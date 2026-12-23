@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-28.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="152335"><span class="nick" style="color:#389600"><a href="#152335" label="[15:23:35]">&lt;aggi&gt;</a></span><span class="message">almost forgot, there is another minor piece dependening on perl a little early</span></div><div class="line" id="152408"><span class="nick" style="color:#389600"><a href="#152408" label="[15:24:08]">&lt;aggi&gt;</a></span><span class="message">isohybrid utility, used to create hybrid ISO which can boot from USB flash instead of CDR</span></div><div class="line" id="152513"><span class="nick" style="color:#389600"><a href="#152513" label="[15:25:13]">&lt;aggi&gt;</a></span><span class="message">it's relevant insofar the bootstrapping target here will be bootable ISO filesystem</span></div><div class="line" id="152537"><span class="nick" style="color:#389600"><a href="#152537" label="[15:25:37]">&lt;aggi&gt;</a></span><span class="message">in this regard cdrtools themselves seem a little problematic too</span></div><div class="line" id="152600"><span class="nick" style="color:#389600"><a href="#152600" label="[15:26:00]">&lt;aggi&gt;</a></span><span class="message">at least i got all those ported to tinycc already</span></div><div class="line" id="152640"><span class="nick" style="color:#389600"><a href="#152640" label="[15:26:40]">&lt;aggi&gt;</a></span><span class="message">another aspect, since i've _never_ played with any LISP/Scheme before</span></div><div class="line" id="152709"><span class="nick" style="color:#389600"><a href="#152709" label="[15:27:09]">&lt;aggi&gt;</a></span><span class="message">i remember GNU guile first, that was pulled into as dependency for GNOME/gtk while ago</span></div><div class="line" id="152736"><span class="nick" style="color:#389600"><a href="#152736" label="[15:27:36]">&lt;aggi&gt;</a></span><span class="message">i noticed the compilation time for guile was significant, hence i detangle and removed that</span></div><div class="line" id="152833"><span class="nick" style="color:#389600"><a href="#152833" label="[15:28:33]">&lt;aggi&gt;</a></span><span class="message">meanwhile, of cause, Scheme did caught my interest, since it's a major language to spawn live-bootstrap</span></div><div class="line" id="152919"><span class="nick" style="color:#389600"><a href="#152919" label="[15:29:19]">&lt;aggi&gt;</a></span><span class="message">good news is, LISP/Scheme are standardized (didn't know that)</span></div><div class="line" id="153015"><span class="nick" style="color:#389600"><a href="#153015" label="[15:30:15]">&lt;aggi&gt;</a></span><span class="message">with many implementations available, including GNU mes</span></div><div class="line" id="153125"><span class="nick" style="color:#389600"><a href="#153125" label="[15:31:25]">&lt;aggi&gt;</a></span><span class="message">and initially i noticed TinyScheme</span></div><div class="line" id="153157"><span class="nick" style="color:#389600"><a href="#153157" label="[15:31:57]">&lt;aggi&gt;</a></span><span class="message">for integration into TinyCC/OS, not sure if that was fully capable implementing related standards</span></div><div class="line" id="153357"><span class="nick" style="color:#389600"><a href="#153357" label="[15:33:57]">&lt;aggi&gt;</a></span><span class="message">anyway, all preparational tasks are finished, tinycc/os is deployed into production, runtime testing passed</span></div><div class="line" id="153432"><span class="nick" style="color:#389600"><a href="#153432" label="[15:34:32]">&lt;aggi&gt;</a></span><span class="message">so, i'll fully focus on a complete review of stage0-posix and live-bootstrap next, and re-integrate a minified tinycc/os release variant</span></div><div class="line" id="153507"><span class="nick" style="color:#389600"><a href="#153507" label="[15:35:07]">&lt;aggi&gt;</a></span><span class="message">i'll try to keep the dependency graph as small as possible (no autotools, no perl, no python, no portage)</span></div><div class="line" id="153551"><span class="nick" style="color:#389600"><a href="#153551" label="[15:35:51]">&lt;aggi&gt;</a></span><span class="message">while ago it was Aboriginal Linux project which seeked to implement a smallest linux/busybox/tinycc possible which can re-compile itself</span></div><div class="line" id="153619"><span class="nick" style="color:#389600"><a href="#153619" label="[15:36:19]">&lt;aggi&gt;</a></span><span class="message">and i'll add full bootstrapping as criteria to this</span></div><div class="line" id="184104"><span class="nick" style="color:#389600"><a href="#184104" label="[18:41:04]">&lt;aggi&gt;</a></span><span class="message">stikonas: good to see you're online</span></div><div class="line" id="184159"><span class="nick" style="color:#389600"><a href="#184159" label="[18:41:59]">&lt;aggi&gt;</a></span><span class="message">since all preperational tasks to re-integrate tinycc/os for a full bootstrap i'll begin a full review of stage0-posix and live-bootstrap now</span></div><div class="line" id="184234"><span class="nick" style="color:#389600"><a href="#184234" label="[18:42:34]">&lt;aggi&gt;</a></span><span class="message">i assume both posix-stage0 and live-bootstrap are sufficiently stable and working on latest HEAD to begin with</span></div><div class="line" id="184355"><span class="nick" style="color:#389600"><a href="#184355" label="[18:43:55]">&lt;aggi&gt;</a></span><span class="message">first i'll test the regular procedure, and then fork live-bootstrap into a repository named tiny-bootstrap with a few changes made there</span></div><div class="line" id="184506"><span class="nick" style="color:#389600"><a href="#184506" label="[18:45:06]">&lt;aggi&gt;</a></span><span class="message">stikones: if there was any known problems on latest HEAD of posix-stage0, livebootstrap or any of the other related repositories (M2-planet etc)  please let me know in advance</span></div><div class="line" id="190949"><span class="nick" style="color:#8dd3c7"><a href="#190949" label="[19:09:49]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Not aware of any problems, though didn't look recently</span></div><div class="line" id="220249"><span class="nick" style="color:#389600"><a href="#220249" label="[22:02:49]">&lt;aggi&gt;</a></span><span class="message">have to take a deep breath... it's been many years of nonstop hacking to get tinycc/os production ready</span></div><div class="line" id="220404"><span class="nick" style="color:#389600"><a href="#220404" label="[22:04:04]">&lt;aggi&gt;</a></span><span class="message">the hope i put into this, it can significantly shrink the total lines of code necessary with initial live-bootstrap (or tiny-bootstrap how i'll name the fork of it)</span></div><div class="line" id="220417"><span class="nick" style="color:#389600"><a href="#220417" label="[22:04:17]">&lt;aggi&gt;</a></span><span class="message">to arrive at a fully capable *nix development host</span></div><div class="line" id="220454"><span class="nick" style="color:#389600"><a href="#220454" label="[22:04:54]">&lt;aggi&gt;</a></span><span class="message">Frans isn't online, currenlty i'm into RTFM and listening to various talks on youtube</span></div><div class="line" id="220536"><span class="nick" style="color:#389600"><a href="#220536" label="[22:05:36]">&lt;aggi&gt;</a></span><span class="message">anyone knows if the MES-replacement is ready for integration with live-bootstrap?</span></div><div class="line" id="220632"><span class="nick" style="color:#389600"><a href="#220632" label="[22:06:32]">&lt;aggi&gt;</a></span><span class="message">i was too listening to the talk from rickmasters again ... seems he's gone too</span></div><div class="line" id="220705"><span class="nick" style="color:#389600"><a href="#220705" label="[22:07:05]">&lt;aggi&gt;</a></span><span class="message">and he too mentioned the major compile-time penalty originates from GNU mes / scheme</span></div><div class="line" id="220732"><span class="nick" style="color:#389600"><a href="#220732" label="[22:07:32]">&lt;aggi&gt;</a></span><span class="message">if anything, time wasted with waiting for compile-jobs to finish is what i dislike most often</span></div><div class="line" id="220804"><span class="nick" style="color:#389600"><a href="#220804" label="[22:08:04]">&lt;aggi&gt;</a></span><span class="message">so, if MES-replacement from Frans was ready, i would consider skipping the GNU mes pieces alltogether</span></div><div class="line" id="220932"><span class="nick" style="color:#389600"><a href="#220932" label="[22:09:32]">&lt;aggi&gt;</a></span><span class="message">besides, in comparison to the tinycc-portage fork which isn't published, i'll git-push the tiny-bootstrap system integration from the beginning</span></div><div class="line" id="221051"><span class="nick" style="color:#389600"><a href="#221051" label="[22:10:51]">&lt;aggi&gt;</a></span><span class="message">other than re-confirming stage0-posix-x86 of cause, i'm not yet sure how to proceed with live-bootstrap/GNU-mes and/or MES-replacement</span></div><div class="line" id="221255"><span class="nick" style="color:#389600"><a href="#221255" label="[22:12:55]">&lt;aggi&gt;</a></span><span class="message">rickmasters mentioned the total compilation time is ~13hours, including binutils/autotools/python/perl/gcc4/linux4 etc... and i'm already certain i can shove a few hours from this with the tinycc/linux2 option ready</span></div><div class="line" id="221357"><span class="nick" style="color:#389600"><a href="#221357" label="[22:13:57]">&lt;aggi&gt;</a></span><span class="message">because that will not need any python/perl/coreutils whatever... i think a linux2/busybox/tinycc/yasm bundled into a bootable ISO will do just fine as developent host to kickstart GNU-toolchain with</span></div><div class="line" id="221543"><span class="nick" style="color:#389600"><a href="#221543" label="[22:15:43]">&lt;aggi&gt;</a></span><span class="message">and well, the linux-tcc system got SMP, which probably will help with spawning gcc etc. significantly</span></div><div class="line" id="235318"><span class="nick" style="color:#389600"><a href="#235318" label="[23:53:18]">&lt;aggi&gt;</a></span><span class="message">according to MES-replacement documentation Frans he considers it mission accomplished for x86... good</span></div><div class="line" id="235446"><span class="nick" style="color:#389600"><a href="#235446" label="[23:54:46]">&lt;aggi&gt;</a></span><span class="message">so i'll skip the scheme pieces alltogether, major reason being compile-time performance</span></div><br /></div></body></html>

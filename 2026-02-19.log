@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-19.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="134434"><span class="nick" style="color:#389600"><a href="#134434" label="[13:44:34]">&lt;aggi&gt;</a></span><span class="message">argh, the qemu-0.14.1.static tinycc/linux2 port does not yet pass runtime testing</span></div><div class="line" id="134503"><span class="nick" style="color:#389600"><a href="#134503" label="[13:45:03]">&lt;aggi&gt;</a></span><span class="message">i think it is posix/timer-subsystem related</span></div><div class="line" id="134550"><span class="nick" style="color:#389600"><a href="#134550" label="[13:45:50]">&lt;aggi&gt;</a></span><span class="message">maybe i can/must backport posix-timer.c</span></div><div class="line" id="134708"><span class="nick" style="color:#389600"><a href="#134708" label="[13:47:08]">&lt;aggi&gt;</a></span><span class="message">however, a few other (non-botstrappable related) software pieces did pass testing (mplayer/ffmpeg/boom, OSS-audio/midi/libsdl, video-out)</span></div><div class="line" id="134755"><span class="nick" style="color:#389600"><a href="#134755" label="[13:47:55]">&lt;aggi&gt;</a></span><span class="message">interestingly, all of the latter can be driven with generic kernel/driver-modules (vesafb, usbaudio-class)</span></div><div class="line" id="134901"><span class="nick" style="color:#389600"><a href="#134901" label="[13:49:01]">&lt;aggi&gt;</a></span><span class="message">the usbaudio could become interesting for playing with AX.25 radio-links (although it's not yet verified if OSS/usbaudio on linux2 did support recording/line-in channel)</span></div><div class="line" id="135020"><span class="nick" style="color:#389600"><a href="#135020" label="[13:50:20]">&lt;aggi&gt;</a></span><span class="message">another remarkable insight, i386-tcc -O0 performance hit is necligible - even with mplayer/ffmpeg/video (without any ASM routines nor other optimizations)</span></div><div class="line" id="135050"><span class="nick" style="color:#389600"><a href="#135050" label="[13:50:50]">&lt;aggi&gt;</a></span><span class="message">it's on par with gcc -O2 compiled software-renderer almost with this test-case</span></div><div class="line" id="135209"><span class="nick" style="color:#389600"><a href="#135209" label="[13:52:09]">&lt;aggi&gt;</a></span><span class="message">i386-tcc binary ELF is decent performance even with realtime audio/video I/O and 3d-software-rasterizing</span></div><div class="line" id="135256"><span class="nick" style="color:#389600"><a href="#135256" label="[13:52:56]">&lt;aggi&gt;</a></span><span class="message">and, it could be even better if i cross-checked some optimized ASM codepaths in libsdl/ffmpeg/etc. (since tcc got assembly support)</span></div><div class="line" id="135424"><span class="nick" style="color:#389600"><a href="#135424" label="[13:54:24]">&lt;aggi&gt;</a></span><span class="message">anyway, the qemu situation is a little concerning - so i'm in mixed mood over recent runtime testing results</span></div><div class="line" id="193715"><span class="nick" style="color:#8dd3c7"><a href="#193715" label="[19:37:15]">&lt;wildwestrom&gt;</a></span><span class="message">I figured I'd leave this here before I go to bed: <a rel="nofollow" href="https://github.com/wildwestrom/stage0-riscv64-baremetal">https://github.com/wildwestrom/stage0-riscv64-baremetal</a> </span></div><div class="line" id="193745"><span class="nick" style="color:#8dd3c7"><a href="#193745" label="[19:37:45]">&lt;wildwestrom&gt;</a></span><span class="message">Work in progress and made with heavy use of LLMs (I'm very sorry).</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-05-10.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="004245"><span class="nick" style="color:#389600"><a href="#004245" label="[00:42:45]">&lt;roconnor&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/NixOS/nixpkgs/pull/460845/changes#diff-2b785bf781ca48bb673412ce518ffc6bfee4606930822e59b7c41816dfb36159R38-R42">https://github.com/NixOS/nixpkgs/pull/460845/changes#diff-2b785bf781ca48bb673412ce518ffc6bfee4606930822e59b7c41816dfb36159R38-R42</a> </span></div><div class="line" id="004247"><span class="nick" style="color:#389600"><a href="#004247" label="[00:42:47]">&lt;roconnor&gt;</a></span><span class="message">interesting</span></div><div class="line" id="004925"><span class="nick" style="color:#8dd3c7"><a href="#004925" label="[00:49:25]">&lt;siraben&gt;</a></span><span class="message">that's a lot of patching</span></div><div class="line" id="010451"><span class="nick" style="color:#389600"><a href="#010451" label="[01:04:51]">&lt;roconnor&gt;</a></span><span class="message">Oh I see, the blynn-complier switches from outputing ION assembly to C at some point.  That's a little sad.</span></div><div class="line" id="015836"><span class="nick" style="color:#8dd3c7"><a href="#015836" label="[01:58:36]">&lt;siraben&gt;</a></span><span class="message">roconnor: well it's still majority ION assembly</span></div><div class="line" id="015841"><span class="nick" style="color:#8dd3c7"><a href="#015841" label="[01:58:41]">&lt;siraben&gt;</a></span><span class="message">in raw bytearray form</span></div><div class="line" id="021048"><span class="nick" style="color:#389600"><a href="#021048" label="[02:10:48]">&lt;roconnor&gt;</a></span><span class="message">Oh I see.</span></div><div class="line" id="072532"><span class="nick" style="color:#2e2a4a"><a href="#072532" label="[07:25:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; roconnor</span></div><div class="line" id="072532"><span class="nick" style="color:#2e2a4a"><a href="#072532" label="[07:25:32]">&lt;matrix_bridge&gt;</a></span><span class="message"> &quot;drive C out of the entire software ecosystem&quot;</span></div><div class="line" id="072613"><span class="nick" style="color:#2e2a4a"><a href="#072613" label="[07:26:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; I understand the urge 100%. That's what initially led me to this project.</span></div><div class="line" id="162341"><span class="nick" style="color:#389600"><a href="#162341" label="[16:23:41]">&lt;roconnor&gt;</a></span><span class="message">wildwestrom: In order to eschew C for functional languages the first thing to do would be to actually bootstrap a functional language without using C.  I had been working on a design for that.</span></div><div class="line" id="162605"><span class="nick" style="color:#389600"><a href="#162605" label="[16:26:05]">&lt;roconnor&gt;</a></span><span class="message">You'd probably want to start with a simple combinator language which is easy to implement in assembly, and build up from there: first implementing a &quot;bracket abstraction&quot; algorithm which lets you add lambda expressions to your language.  Then writing a more complex but better bracket abstraction algorithm with the aid of having lambda expression.  Add datatypes that compile to Church or Scott representations, and something something something.</span></div><div class="line" id="162648"><span class="nick" style="color:#389600"><a href="#162648" label="[16:26:48]">&lt;roconnor&gt;</a></span><span class="message">Anyhow, I didn't know this, but it turns out that Ben Lynn had already figured out and documented such a design years ago.</span></div><div class="line" id="162819"><span class="nick" style="color:#389600"><a href="#162819" label="[16:28:19]">&lt;roconnor&gt;</a></span><span class="message">And while his goals were not quite the same with regards to eliminating C, basically his entire design could achive this with a little bit more work.</span></div><div class="line" id="162933"><span class="nick" style="color:#389600"><a href="#162933" label="[16:29:33]">&lt;roconnor&gt;</a></span><span class="message">Though I still have a bit of an open question with regards to writing a garbage collector where maybe using a linear type system might be the answer.</span></div><div class="line" id="180445"><span class="nick" style="color:#6b8072"><a href="#180445" label="[18:04:45]">&lt;awesomebish&gt;</a></span><span class="message">how does it cut the bootsrap roconnor ? as in gc or not, does it inject before tcc -&gt; gcc say?</span></div><div class="line" id="181506"><span class="nick" style="color:#8dd3c7"><a href="#181506" label="[18:15:06]">&lt;siraben&gt;</a></span><span class="message">roconnor: the vm or rts file could be rewritten in m1 directly I think. with a bit of work could just go to blynn via assembly rather than through m2-planet</span></div><div class="line" id="181550"><span class="nick" style="color:#8dd3c7"><a href="#181550" label="[18:15:50]">&lt;siraben&gt;</a></span><span class="message">let me know if you have any questions or feedback about the bootstrap, can replicate it etc. i added CI yesterday</span></div><div class="line" id="181555"><span class="nick" style="color:#389600"><a href="#181555" label="[18:15:55]">&lt;roconnor&gt;</a></span><span class="message">siraben: That's what I'm imagining.</span></div><div class="line" id="181642"><span class="nick" style="color:#389600"><a href="#181642" label="[18:16:42]">&lt;roconnor&gt;</a></span><span class="message">I'm still working my way slowly through the blynn compiler.  I'll be ready to try our your bit soon.</span></div><div class="line" id="181950"><span class="nick" style="color:#8dd3c7"><a href="#181950" label="[18:19:50]">&lt;siraben&gt;</a></span><span class="message">great.</span></div><div class="line" id="184857"><span class="nick" style="color:#80b1d3"><a href="#184857" label="[18:48:57]">&lt;aggi&gt;</a></span><span class="message">wildwestrom&gt; I understand the urge 100%</span></div><div class="line" id="184909"><span class="nick" style="color:#80b1d3"><a href="#184909" label="[18:49:09]">&lt;aggi&gt;</a></span><span class="message">i don't</span></div><div class="line" id="185022"><span class="nick" style="color:#80b1d3"><a href="#185022" label="[18:50:22]">&lt;aggi&gt;</a></span><span class="message">in the end, the cornerstone of proof is a complete bootstrap including firmware/platform-initialization, bootloader, kernel</span></div><div class="line" id="185037"><span class="nick" style="color:#8dd3c7"><a href="#185037" label="[18:50:37]">&lt;siraben&gt;</a></span><span class="message">no urge im just excited someone else is looking at it too</span></div><div class="line" id="185122"><span class="nick" style="color:#8dd3c7"><a href="#185122" label="[18:51:22]">&lt;siraben&gt;</a></span><span class="message">it's pretty much done i'm just working on whittling down the end-to-end time and extending it for other platforms, need to take some timing measurements against mescc</span></div><div class="line" id="185219"><span class="nick" style="color:#2e2a4a"><a href="#185219" label="[18:52:19]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well, thus far only C, FORTH and Lisp have bootstraps from M0 (with C just being the one that made it to the finish line of bootstrapping first)</span></div><div class="line" id="185230"><span class="nick" style="color:#80b1d3"><a href="#185230" label="[18:52:30]">&lt;aggi&gt;</a></span><span class="message">for that matter, the pnut -&gt; tinycc bootstrap from laurenth is much faster than mescc already</span></div><div class="line" id="185258"><span class="nick" style="color:#8dd3c7"><a href="#185258" label="[18:52:58]">&lt;siraben&gt;</a></span><span class="message">oh, what's pnut?</span></div><div class="line" id="185318"><span class="nick" style="color:#8dd3c7"><a href="#185318" label="[18:53:18]">&lt;siraben&gt;</a></span><span class="message"> <a rel="nofollow" href="https://pnut.sh/">https://pnut.sh/</a> </span></div><div class="line" id="185322"><span class="nick" style="color:#2e2a4a"><a href="#185322" label="[18:53:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Using a shell to bootstrap tcc</span></div><div class="line" id="185326"><span class="nick" style="color:#80b1d3"><a href="#185326" label="[18:53:26]">&lt;aggi&gt;</a></span><span class="message">it's an intermediate c-compiler spawn from M2</span></div><div class="line" id="185352"><span class="nick" style="color:#80b1d3"><a href="#185352" label="[18:53:52]">&lt;aggi&gt;</a></span><span class="message">the posix shell is one variant, there's another for pnut -&gt; tcc</span></div><div class="line" id="185427"><span class="nick" style="color:#80b1d3"><a href="#185427" label="[18:54:27]">&lt;aggi&gt;</a></span><span class="message">i've already re-integrated pnut into the tiny-bootstrap fork (codeberg.org/aggi/tiny-bootstrap)</span></div><div class="line" id="185439"><span class="nick" style="color:#80b1d3"><a href="#185439" label="[18:54:39]">&lt;aggi&gt;</a></span><span class="message">and succeeded to swap tcc-0.9.27 for tcc-head</span></div><div class="line" id="185510"><span class="nick" style="color:#80b1d3"><a href="#185510" label="[18:55:10]">&lt;aggi&gt;</a></span><span class="message">but there's another intermediate tcc-0.9.26 needed which i could not yet replace with tcc-head</span></div><div class="line" id="185521"><span class="nick" style="color:#8dd3c7"><a href="#185521" label="[18:55:21]">&lt;siraben&gt;</a></span><span class="message">cool, so we have a bunch of bootstrap paths now</span></div><div class="line" id="185601"><span class="nick" style="color:#2e2a4a"><a href="#185601" label="[18:56:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; And it’ll only grow with time and make DDC much more robust</span></div><div class="line" id="185618"><span class="nick" style="color:#80b1d3"><a href="#185618" label="[18:56:18]">&lt;aggi&gt;</a></span><span class="message">yes, and as a bonus i could review and re-confirm live-bootstrap stage0/M2-planet was/is relatively stable</span></div><div class="line" id="185632"><span class="nick" style="color:#80b1d3"><a href="#185632" label="[18:56:32]">&lt;aggi&gt;</a></span><span class="message">ddc?</span></div><div class="line" id="185634"><span class="nick" style="color:#8dd3c7"><a href="#185634" label="[18:56:34]">&lt;siraben&gt;</a></span><span class="message">no one has taken up the Forth challenge yet :P I think it's a bit impractical</span></div><div class="line" id="185639"><span class="nick" style="color:#8dd3c7"><a href="#185639" label="[18:56:39]">&lt;siraben&gt;</a></span><span class="message">diverse double compiling</span></div><div class="line" id="185708"><span class="nick" style="color:#2e2a4a"><a href="#185708" label="[18:57:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; <a rel="nofollow" href="https://dwheeler.com/trusting-trust/">https://dwheeler.com/trusting-trust/</a> </span></div><div class="line" id="185730"><span class="nick" style="color:#80b1d3"><a href="#185730" label="[18:57:30]">&lt;aggi&gt;</a></span><span class="message">ok</span></div><div class="line" id="190021"><span class="nick" style="color:#2e2a4a"><a href="#190021" label="[19:00:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Honestly the FORTH development in <a rel="nofollow" href="https://collapseos.org">https://collapseos.org</a>  and <a rel="nofollow" href="https://duskos.org">https://duskos.org</a>  are able too bootstrap M2-Planet targets as well (it is up to M2-Planet parity)</span></div><div class="line" id="190146"><span class="nick" style="color:#2e2a4a"><a href="#190146" label="[19:01:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; And one could connect multiple 8MB ROMs to store the whole bootstrap if one is willing do a little address decoding logic</span></div><div class="line" id="190507"><span class="nick" style="color:#80b1d3"><a href="#190507" label="[19:05:07]">&lt;aggi&gt;</a></span><span class="message">nonetheless i remain sceptical coreboot/SeaBIOS could be a candidate for a firmware-bootstrap</span></div><div class="line" id="190640"><span class="nick" style="color:#80b1d3"><a href="#190640" label="[19:06:40]">&lt;aggi&gt;</a></span><span class="message">although those are more lightweight fitting into 512KiB ROM than typical vendor-bios which ship with 8MiB for AGESA/ACPI/UEFI etc.</span></div><div class="line" id="190846"><span class="nick" style="color:#2e2a4a"><a href="#190846" label="[19:08:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; We don’t need a full bios, only a handful of bios interrupts</span></div><div class="line" id="190848"><span class="nick" style="color:#80b1d3"><a href="#190848" label="[19:08:48]">&lt;aggi&gt;</a></span><span class="message">i'll git-push the coreboot-fork for AMD FM2 soon, it's a nice-to-have only for a linux-tcc 2.4 kernel, which actually is fully functional with a little patching to coreboot</span></div><div class="line" id="190943"><span class="nick" style="color:#2e2a4a"><a href="#190943" label="[19:09:43]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; The only big thing required is RAM initialization (and that is CPU specific and can be done in assembly easily)</span></div><div class="line" id="191055"><span class="nick" style="color:#80b1d3"><a href="#191055" label="[19:10:55]">&lt;aggi&gt;</a></span><span class="message">yes, i do agree, a full firmware coreboot/seabios bootstrap is not feasible, and a minified platform-initialization belongs into the 4KiB size real of rickmasters stage0</span></div><div class="line" id="191102"><span class="nick" style="color:#80b1d3"><a href="#191102" label="[19:11:02]">&lt;aggi&gt;</a></span><span class="message">*realm</span></div><div class="line" id="194040"><span class="nick" style="color:#8dd3c7"><a href="#194040" label="[19:40:40]">&lt;siraben&gt;</a></span><span class="message">hcc path to self-hosting TCC is 7m56s  vs. 4m31s for MesCC</span></div><div class="line" id="194526"><span class="nick" style="color:#389600"><a href="#194526" label="[19:45:26]">&lt;roconnor&gt;</a></span><span class="message">what's hcc?</span></div><div class="line" id="194605"><span class="nick" style="color:#8dd3c7"><a href="#194605" label="[19:46:05]">&lt;siraben&gt;</a></span><span class="message">the c compiler written in haskell</span></div><div class="line" id="202132"><span class="nick" style="color:#389600"><a href="#202132" label="[20:21:32]">&lt;roconnor&gt;</a></span><span class="message">Interesting. <a rel="nofollow" href="https://crypto.stanford.edu/~blynn/compiler/mvp.html">https://crypto.stanford.edu/~blynn/compiler/mvp.html</a>  doesn't have &quot;uniquely&quot;.</span></div><div class="line" id="202200"><span class="nick" style="color:#389600"><a href="#202200" label="[20:22:00]">&lt;roconnor&gt;</a></span><span class="message">it goes from mutually right to virtually.</span></div><div class="line" id="202203"><span class="nick" style="color:#2e2a4a"><a href="#202203" label="[20:22:03]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; this page is probably out of date</span></div><div class="line" id="202238"><span class="nick" style="color:#2e2a4a"><a href="#202238" label="[20:22:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; (though of course I might be wrong)</span></div><div class="line" id="202329"><span class="nick" style="color:#389600"><a href="#202329" label="[20:23:29]">&lt;roconnor&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/blynn/compiler/commit/b65887427dab010388122b7c9020827c3a4b451d">https://github.com/blynn/compiler/commit/b65887427dab010388122b7c9020827c3a4b451d</a> </span></div><div class="line" id="202356"><span class="nick" style="color:#389600"><a href="#202356" label="[20:23:56]">&lt;roconnor&gt;</a></span><span class="message">uniquely was removed in 2023 which was after the repo was forked.</span></div><div class="line" id="202458"><span class="nick" style="color:#389600"><a href="#202458" label="[20:24:58]">&lt;roconnor&gt;</a></span><span class="message">Anyhow, I'll stick with the oriansj/blynn-compiler for nwo.</span></div><div class="line" id="202644"><span class="nick" style="color:#2e2a4a"><a href="#202644" label="[20:26:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; yeah, makes sense now. orisnsj's fork is quite out of date now and didn't see much development</span></div><div class="line" id="204321"><span class="nick" style="color:#8dd3c7"><a href="#204321" label="[20:43:21]">&lt;siraben&gt;</a></span><span class="message">roconnor: I added them as submodules and just went off of blynn's upstream</span></div><div class="line" id="204350"><span class="nick" style="color:#389600"><a href="#204350" label="[20:43:50]">&lt;roconnor&gt;</a></span><span class="message">oh hmm.</span></div><div class="line" id="204455"><span class="nick" style="color:#389600"><a href="#204455" label="[20:44:55]">&lt;roconnor&gt;</a></span><span class="message">Anyhow I ran into a small snag that I cannot build marginally.c with my more recent version of M2-Planet</span></div><div class="line" id="204508"><span class="nick" style="color:#389600"><a href="#204508" label="[20:45:08]">&lt;roconnor&gt;</a></span><span class="message">You are not allowed to use a keyword as a argument variable name</span></div><div class="line" id="204508"><span class="nick" style="color:#389600"><a href="#204508" label="[20:45:08]">&lt;roconnor&gt;</a></span><span class="message">Subprocess error 1</span></div><div class="line" id="204508"><span class="nick" style="color:#389600"><a href="#204508" label="[20:45:08]">&lt;roconnor&gt;</a></span><span class="message">ABORTING HARD</span></div><div class="line" id="204518"><span class="nick" style="color:#389600"><a href="#204518" label="[20:45:18]">&lt;roconnor&gt;</a></span><span class="message">I'll have to figure this out later.</span></div><div class="line" id="204952"><span class="nick" style="color:#389600"><a href="#204952" label="[20:49:52]">&lt;roconnor&gt;</a></span><span class="message">for the record marginally.c is <a rel="nofollow" href="https://paste.sh/YHk413IF#YqXJpqQABvdG40RtEsttsexu">https://paste.sh/YHk413IF#YqXJpqQABvdG40RtEsttsexu</a> </span></div><div class="line" id="205105"><span class="nick" style="color:#8dd3c7"><a href="#205105" label="[20:51:05]">&lt;siraben&gt;</a></span><span class="message">roconnor: on oriansj's fork?</span></div><div class="line" id="205158"><span class="nick" style="color:#389600"><a href="#205158" label="[20:51:58]">&lt;roconnor&gt;</a></span><span class="message">yeah</span></div><div class="line" id="205218"><span class="nick" style="color:#389600"><a href="#205218" label="[20:52:18]">&lt;roconnor&gt;</a></span><span class="message">To be fair, I have a *somewhat* newer M2Planet, so this is not entirely unexpected.</span></div><div class="line" id="205233"><span class="nick" style="color:#389600"><a href="#205233" label="[20:52:33]">&lt;roconnor&gt;</a></span><span class="message">It is a little strange though.</span></div><div class="line" id="205606"><span class="nick" style="color:#8dd3c7"><a href="#205606" label="[20:56:06]">&lt;siraben&gt;</a></span><span class="message">I believe we have a Nix definition in that repo for reproducibility</span></div><div class="line" id="205931"><span class="nick" style="color:#8dd3c7"><a href="#205931" label="[20:59:31]">&lt;siraben&gt;</a></span><span class="message">nix-build -A blynn-compiler</span></div><br /></div></body></html>

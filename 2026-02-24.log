@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-24.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="073954"><span class="nick" style="color:#389600"><a href="#073954" label="[07:39:54]">&lt;aggi&gt;</a></span><span class="message">sigh, dev-libs/elfutils is the WORST build backported to TinyCC/Linux by far</span></div><div class="line" id="074009"><span class="nick" style="color:#389600"><a href="#074009" label="[07:40:09]">&lt;aggi&gt;</a></span><span class="message">a typical RedHat monstrosity</span></div><div class="line" id="074045"><span class="nick" style="color:#389600"><a href="#074045" label="[07:40:45]">&lt;aggi&gt;</a></span><span class="message">thing is, dev-lang/perl-5.36 perlcross does need readelf</span></div><div class="line" id="074121"><span class="nick" style="color:#389600"><a href="#074121" label="[07:41:21]">&lt;aggi&gt;</a></span><span class="message">and i do want a test-run _without_ binutils involved at all</span></div><div class="line" id="074226"><span class="nick" style="color:#389600"><a href="#074226" label="[07:42:26]">&lt;aggi&gt;</a></span><span class="message">so that's two monstrosities at once which block(ed) almost everything, since perl is needed by autoreconf for example</span></div><div class="line" id="074324"><span class="nick" style="color:#389600"><a href="#074324" label="[07:43:24]">&lt;aggi&gt;</a></span><span class="message">i'll just install elfutils prefixed with eu-[ar|ld|readelf|...] proposed by the ebuild already</span></div><div class="line" id="074350"><span class="nick" style="color:#389600"><a href="#074350" label="[07:43:50]">&lt;aggi&gt;</a></span><span class="message">and then this will catch all other builds which pull AR=ar instead of AR=tcc-ar (even when that's passed in ENV)</span></div><div class="line" id="074459"><span class="nick" style="color:#389600"><a href="#074459" label="[07:44:59]">&lt;aggi&gt;</a></span><span class="message">and i did notice already, there's a tendency AR=tcc-ar could have been ignored by various autoconf/automake</span></div><div class="line" id="074607"><span class="nick" style="color:#389600"><a href="#074607" label="[07:46:07]">&lt;aggi&gt;</a></span><span class="message">for that matter i think the legacy perl-5.8.6 version did not need readelf/binutils|elfutils</span></div><div class="line" id="075033"><span class="nick" style="color:#389600"><a href="#075033" label="[07:50:33]">&lt;aggi&gt;</a></span><span class="message">but i've confirmed full cross-compilation support with perl-5.36.0 only</span></div><div class="line" id="075719"><span class="nick" style="color:#389600"><a href="#075719" label="[07:57:19]">&lt;aggi&gt;</a></span><span class="message">the elfutils hack ensures the system-profile can fully transition to a tcc-toolchain only system-integration (except perl-5.36/cross currently)</span></div><div class="line" id="075914"><span class="nick" style="color:#389600"><a href="#075914" label="[07:59:14]">&lt;aggi&gt;</a></span><span class="message">besides kernel bootcode.S pieces that's the last major todo remaining; next i'll re-iterate over live-bootstrap to spawn TinyCC/OS from this</span></div><div class="line" id="115057"><span class="nick" style="color:#389600"><a href="#115057" label="[11:50:57]">&lt;aggi&gt;</a></span><span class="message">ok, perl &gt;&gt;&gt; Source configured ... without binutils</span></div><div class="line" id="115200"><span class="nick" style="color:#389600"><a href="#115200" label="[11:52:00]">&lt;aggi&gt;</a></span><span class="message">although i am not pleased with elfutils-readelf, there is no way around any with perlcross to avoid type size defintions manually set</span></div><div class="line" id="115217"><span class="nick" style="color:#389600"><a href="#115217" label="[11:52:17]">&lt;aggi&gt;</a></span><span class="message">no clue who autotools determine type sizes without readelf</span></div><div class="line" id="115426"><span class="nick" style="color:#389600"><a href="#115426" label="[11:54:26]">&lt;aggi&gt;</a></span><span class="message">i think elfutils themselves which i picked an older version is the only ebuild where binutils-ar slipped through ignoring AR=tcc-ar</span></div><div class="line" id="115451"><span class="nick" style="color:#389600"><a href="#115451" label="[11:54:51]">&lt;aggi&gt;</a></span><span class="message">because at that time autotools did not support AM_PROG_AR or AC_PROG_AR - which is weird</span></div><div class="line" id="115536"><span class="nick" style="color:#389600"><a href="#115536" label="[11:55:36]">&lt;aggi&gt;</a></span><span class="message">autotools test for the entire toolchain (cc,ld,.. etc) but missed ar</span></div><div class="line" id="115632"><span class="nick" style="color:#389600"><a href="#115632" label="[11:56:32]">&lt;aggi&gt;</a></span><span class="message">and i guess that's a rare test-case binutils are completely wiped while compiling a system</span></div><div class="line" id="115752"><span class="nick" style="color:#389600"><a href="#115752" label="[11:57:52]">&lt;aggi&gt;</a></span><span class="message">thinking of a binary propagation attack, of cause it must be ensured AR= is used as what it was defined</span></div><div class="line" id="115825"><span class="nick" style="color:#389600"><a href="#115825" label="[11:58:25]">&lt;aggi&gt;</a></span><span class="message">but autotools/autoconf/automake missed that, assuming AR=ar is always there and it's not ARCH-specific</span></div><div class="line" id="115938"><span class="nick" style="color:#389600"><a href="#115938" label="[11:59:38]">&lt;aggi&gt;</a></span><span class="message">it's just paranoia, AR could misbehave in this regard</span></div><div class="line" id="120046"><span class="nick" style="color:#389600"><a href="#120046" label="[12:00:46]">&lt;aggi&gt;</a></span><span class="message">not important, but elfutils was the WORST backport ever, just to support perl-cross</span></div><div class="line" id="120709"><span class="nick" style="color:#8dd3c7"><a href="#120709" label="[12:07:09]">&lt;nimaje&gt;</a></span><span class="message">doesn't autotools normally create small test programs using sizeof and printf to determine the size of types?</span></div><div class="line" id="120803"><span class="nick" style="color:#389600"><a href="#120803" label="[12:08:03]">&lt;aggi&gt;</a></span><span class="message">yes nimaje, but those tests cannot be executed when cross-compiling for a different TARGET</span></div><div class="line" id="120914"><span class="nick" style="color:#8dd3c7"><a href="#120914" label="[12:09:14]">&lt;nimaje&gt;</a></span><span class="message">does autotools even support cross-compiling normally?</span></div><div class="line" id="120939"><span class="nick" style="color:#389600"><a href="#120939" label="[12:09:39]">&lt;aggi&gt;</a></span><span class="message">yes, although thats badly maintained rather often</span></div><div class="line" id="121002"><span class="nick" style="color:#389600"><a href="#121002" label="[12:10:02]">&lt;aggi&gt;</a></span><span class="message">otherwise, that's the principle idea with autotools, to support cross-compile</span></div><div class="line" id="121120"><span class="nick" style="color:#389600"><a href="#121120" label="[12:11:20]">&lt;aggi&gt;</a></span><span class="message">perl-cross passed. ok, i can spawn a complete system-recompile now, without gcc and without binutils, and elfutils are masked with eu-[readelf,...] prefix</span></div><div class="line" id="121131"><span class="nick" style="color:#389600"><a href="#121131" label="[12:11:31]">&lt;aggi&gt;</a></span><span class="message">so, nothing will slip-through this time</span></div><div class="line" id="121841"><span class="nick" style="color:#389600"><a href="#121841" label="[12:18:41]">&lt;aggi&gt;</a></span><span class="message">i still have in mind to separate autotools-related packages to spawn a minified TinyCC/OS release variant without them</span></div><div class="line" id="121855"><span class="nick" style="color:#389600"><a href="#121855" label="[12:18:55]">&lt;aggi&gt;</a></span><span class="message">because, GNU autotools/toolchain dependency-graph is gigantic</span></div><div class="line" id="121958"><span class="nick" style="color:#389600"><a href="#121958" label="[12:19:58]">&lt;aggi&gt;</a></span><span class="message">aboriginal-linux made an attempt almost 10years to keep a self-hosting compiled *lunix as small as possible</span></div><div class="line" id="122016"><span class="nick" style="color:#389600"><a href="#122016" label="[12:20:16]">&lt;aggi&gt;</a></span><span class="message">*ago</span></div><div class="line" id="122145"><span class="nick" style="color:#389600"><a href="#122145" label="[12:21:45]">&lt;aggi&gt;</a></span><span class="message">one reason i hesitate: i've seen many other packages which exclude autotools (cdrtools, busybox, tinycc etc.) whose build-system finally wasn't much simpler or less painful than autotools often</span></div><div class="line" id="122320"><span class="nick" style="color:#389600"><a href="#122320" label="[12:23:20]">&lt;aggi&gt;</a></span><span class="message">nowadays the trend seems to be python/meson... which is misguided, imo - since autotools do exist and won't vanish anytime</span></div><div class="line" id="122334"><span class="nick" style="color:#389600"><a href="#122334" label="[12:23:34]">&lt;aggi&gt;</a></span><span class="message">so python/meson added even more clutter atop</span></div><div class="line" id="122358"><span class="nick" style="color:#8dd3c7"><a href="#122358" label="[12:23:58]">&lt;nimaje&gt;</a></span><span class="message">wasn't the idea of autotools to provide portability, by doing stuff like checking for functions and their interfaces and sizes of types, but still compile on the target system or some compatible system (older cpu arch, …)?</span></div><div class="line" id="122445"><span class="nick" style="color:#389600"><a href="#122445" label="[12:24:45]">&lt;aggi&gt;</a></span><span class="message">yes, and autotools often does a good job with this, when configure.ac/makefile.am are maintained to meet quality standards</span></div><div class="line" id="122525"><span class="nick" style="color:#389600"><a href="#122525" label="[12:25:25]">&lt;aggi&gt;</a></span><span class="message">and most important, most of the autotools dependencies are covered by POSIX (except perl with autoreconf)</span></div><div class="line" id="122558"><span class="nick" style="color:#389600"><a href="#122558" label="[12:25:58]">&lt;aggi&gt;</a></span><span class="message">for that matter, python is not covered by POSIX either, so i don't see a benefit with meson in this regard either</span></div><div class="line" id="122612"><span class="nick" style="color:#8dd3c7"><a href="#122612" label="[12:26:12]">&lt;nimaje&gt;</a></span><span class="message">that was in resopnse to &quot;that's the principle idea with autotools, to support cross-compile&quot;</span></div><div class="line" id="122704"><span class="nick" style="color:#389600"><a href="#122704" label="[12:27:04]">&lt;aggi&gt;</a></span><span class="message">well, yes, and perl does not use autotools but some custom hacks with readelf involved</span></div><div class="line" id="123105"><span class="nick" style="color:#389600"><a href="#123105" label="[12:31:05]">&lt;aggi&gt;</a></span><span class="message">doesn't matter, it just builds up a problematic dependency graph for cross-compiling scenarios</span></div><div class="line" id="123208"><span class="nick" style="color:#389600"><a href="#123208" label="[12:32:08]">&lt;aggi&gt;</a></span><span class="message">and bootstrappable does not switch ARCH so it's a non-issue in this context</span></div><div class="line" id="123547"><span class="nick" style="color:#389600"><a href="#123547" label="[12:35:47]">&lt;aggi&gt;</a></span><span class="message">i'll have to do some bureaucratic tasks next days, but since all other blockers were coped with i'm excited already to do the REAL live-bootstrap thing soon, to spawn TinyCC/OS with it</span></div><div class="line" id="123648"><span class="nick" style="color:#389600"><a href="#123648" label="[12:36:48]">&lt;aggi&gt;</a></span><span class="message">which will not involve binutils/gcc at all then - that's the main difference</span></div><div class="line" id="123950"><span class="nick" style="color:#389600"><a href="#123950" label="[12:39:50]">&lt;aggi&gt;</a></span><span class="message">it will however bootstrap the forked gentoo-portage/tcc - which then can crossdev all else</span></div><div class="line" id="124707"><span class="nick" style="color:#2e2a4a"><a href="#124707" label="[12:47:07]">&lt;lanodan&gt;</a></span><span class="message">Yeah, sadly autotools merely allows to support cross-compiling, it's a very loose framework so there's a bunch of configure scripts that execute conftest code they just compiled on the host</span></div><div class="line" id="124716"><span class="nick" style="color:#2e2a4a"><a href="#124716" label="[12:47:16]">&lt;lanodan&gt;</a></span><span class="message">It's even given as an example in <a rel="nofollow" href="https://bugs.gentoo.org/show_bug.cgi?id=662714">https://bugs.gentoo.org/show_bug.cgi?id=662714</a> </span></div><div class="line" id="132113"><span class="nick" style="color:#389600"><a href="#132113" label="[13:21:13]">&lt;aggi&gt;</a></span><span class="message">&quot;only works reliably for a minimal set of packages&quot;, yep, it's been a major issue with TinyCC/OS to fully support cross-setup with it for all packages bundled</span></div><div class="line" id="132206"><span class="nick" style="color:#389600"><a href="#132206" label="[13:22:06]">&lt;aggi&gt;</a></span><span class="message">another reason why i hesitate to transition to another non-portage/packaging without python involved</span></div><br /></div></body></html>

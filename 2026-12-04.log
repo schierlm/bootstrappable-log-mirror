@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-12-04.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="092633"><span class="nick" style="color:#389600"><a href="#092633" label="[09:26:33]">&lt;[exa]&gt;</a></span><span class="message">is there a recommended -std (or other compiler flags) to give to gcc when compiling mes?</span></div><div class="line" id="092837"><span class="nick" style="color:#389600"><a href="#092837" label="[09:28:37]">&lt;[exa]&gt;</a></span><span class="message">(I converged to -std=gnu99 which seems to compile through just right, but took some search)</span></div><div class="line" id="154600"><span class="nick" style="color:#8dd3c7"><a href="#154600" label="[15:46:00]">&lt;janneke&gt;</a></span><span class="message">[exa]: i looked at ./configure or `simple.make' reveals --std=c99 and -D_GNU_SOURCE, or --std=gnu99; however, IWBN to have that documented somewhere</span></div><div class="line" id="154959"><span class="nick" style="color:#389600"><a href="#154959" label="[15:49:59]">&lt;[exa]&gt;</a></span><span class="message">yeah in the end I settled on gnu99, other cases were too pedantic about function type signatures, didn't know `asm`, etc.</span></div><div class="line" id="155148"><span class="nick" style="color:#389600"><a href="#155148" label="[15:51:48]">&lt;[exa]&gt;</a></span><span class="message">(does IWBN stand for &quot;it would be nice&quot;? :D )</span></div><div class="line" id="155211"><span class="nick" style="color:#8dd3c7"><a href="#155211" label="[15:52:11]">&lt;janneke&gt;</a></span><span class="message">yes ;)</span></div><div class="line" id="155330"><span class="nick" style="color:#8dd3c7"><a href="#155330" label="[15:53:30]">&lt;janneke&gt;</a></span><span class="message">i've noticed playing with the planned 3-way split and switching to the BLUE build system that using -Wall -Wextra there are *many* warnings, many of them are fixed on the wip-blue-base branch...</span></div><div class="line" id="160259"><span class="nick" style="color:#389600"><a href="#160259" label="[16:02:59]">&lt;[exa]&gt;</a></span><span class="message">oh btw, I guess this is a related question -- is there a &quot;nice&quot; way to run `mes` that I get from package repos everywhere? e.g. from debian package I get something that's not able to find boot-0.scm by default</span></div><div class="line" id="160332"><span class="nick" style="color:#389600"><a href="#160332" label="[16:03:32]">&lt;[exa]&gt;</a></span><span class="message">not a big deal but I thought if I'm not missing some obvious configuration piece or so</span></div><div class="line" id="161827"><span class="nick" style="color:#8dd3c7"><a href="#161827" label="[16:18:27]">&lt;janneke&gt;</a></span><span class="message">[exa]: for the debian packaged we'd best ask vagrant, i guess</span></div><div class="line" id="161913"><span class="nick" style="color:#8dd3c7"><a href="#161913" label="[16:19:13]">&lt;janneke&gt;</a></span><span class="message">what i do know, is that mes needs MES_PREFIX to be set; on debian that's probably something like /usr/bin/share/mes/...</span></div><div class="line" id="161940"><span class="nick" style="color:#389600"><a href="#161940" label="[16:19:40]">&lt;[exa]&gt;</a></span><span class="message">oh!</span></div><div class="line" id="161944"><span class="nick" style="color:#389600"><a href="#161944" label="[16:19:44]">&lt;[exa]&gt;</a></span><span class="message">okay that might do it</span></div><div class="line" id="161945"><span class="nick" style="color:#8dd3c7"><a href="#161945" label="[16:19:45]">&lt;janneke&gt;</a></span><span class="message">when i switched to guix ten years ago, i haven't looked back, and on guix it's just:</span></div><div class="line" id="161950"><span class="nick" style="color:#8dd3c7"><a href="#161950" label="[16:19:50]">&lt;janneke&gt;</a></span><span class="message">guix shell mes -- mes</span></div><div class="line" id="162017"><span class="nick" style="color:#8dd3c7"><a href="#162017" label="[16:20:17]">&lt;janneke&gt;</a></span><span class="message">or guix shell RET mes RET; or guix install mes RET mes; because the guix package manager takes care of environment variables</span></div><div class="line" id="162028"><span class="nick" style="color:#389600"><a href="#162028" label="[16:20:28]">&lt;[exa]&gt;</a></span><span class="message">( my debian lately got a certain init-system-removing surgery so I decided to keep it for 1 more year :D )</span></div><div class="line" id="162105"><span class="nick" style="color:#8dd3c7"><a href="#162105" label="[16:21:05]">&lt;janneke&gt;</a></span><span class="message">the reason we no longer embed mes-prefix into mes, is for reproducibility: mes builds to be bit-reproducible on all platforms</span></div><div class="line" id="162115"><span class="nick" style="color:#389600"><a href="#162115" label="[16:21:15]">&lt;[exa]&gt;</a></span><span class="message">ok it was the missing environment</span></div><div class="line" id="162121"><span class="nick" style="color:#389600"><a href="#162121" label="[16:21:21]">&lt;[exa]&gt;</a></span><span class="message">oic, makes sense, thanks!</span></div><div class="line" id="162213"><span class="nick" style="color:#8dd3c7"><a href="#162213" label="[16:22:13]">&lt;janneke&gt;</a></span><span class="message">hmm, maybe we could (should?) print a hint about setting MES_PREFIX?  ekaitz WDYT?</span></div><div class="line" id="162324"><span class="nick" style="color:#8dd3c7"><a href="#162324" label="[16:23:24]">&lt;janneke&gt;</a></span><span class="message">or possibly install a shell wrapper, that's probably what debian should do; but possibly we could make that easier/the default; dunno?</span></div><div class="line" id="165154"><span class="nick" style="color:#2e2a4a"><a href="#165154" label="[16:51:54]">&lt;aggi&gt;</a></span><span class="message">don't know if anyone followed recently, tinycc-related development</span></div><div class="line" id="165232"><span class="nick" style="color:#2e2a4a"><a href="#165232" label="[16:52:32]">&lt;aggi&gt;</a></span><span class="message">a huge changeset exists for some interesting features which were not yet merged at mob/HEAD</span></div><div class="line" id="165320"><span class="nick" style="color:#2e2a4a"><a href="#165320" label="[16:53:20]">&lt;aggi&gt;</a></span><span class="message">-m16 assembly support (for real mode boot-code asm), tcc -S equivalent to gcc one, some tld linker which could help with linker-scripts</span></div><div class="line" id="165426"><span class="nick" style="color:#2e2a4a"><a href="#165426" label="[16:54:26]">&lt;aggi&gt;</a></span><span class="message">currently it is unmerged ~200patches, with who knows a thousand changes proposed</span></div><div class="line" id="165538"><span class="nick" style="color:#2e2a4a"><a href="#165538" label="[16:55:38]">&lt;aggi&gt;</a></span><span class="message">which needs carefull review and testing, so tcc can support linux-7.3 compilation/linking</span></div><div class="line" id="165620"><span class="nick" style="color:#2e2a4a"><a href="#165620" label="[16:56:20]">&lt;aggi&gt;</a></span><span class="message">that already received a v1.1 release-tag at &quot;Autarkeia OS&quot; maintained at github</span></div><div class="line" id="165719"><span class="nick" style="color:#2e2a4a"><a href="#165719" label="[16:57:19]">&lt;aggi&gt;</a></span><span class="message">the v0.1 release tag btw. proposed 72 patches &quot;only&quot;, and could suffice</span></div><div class="line" id="165740"><span class="nick" style="color:#2e2a4a"><a href="#165740" label="[16:57:40]">&lt;aggi&gt;</a></span><span class="message">complicated situation, to merge/cherry-pick/re-base those onto tinycc main development branch</span></div><div class="line" id="165832"><span class="nick" style="color:#2e2a4a"><a href="#165832" label="[16:58:32]">&lt;aggi&gt;</a></span><span class="message">complicated further because i think the pnut-cc patchset from laurenth deserved a merge at tinycc mob/HEAD, in parallel</span></div><div class="line" id="165909"><span class="nick" style="color:#2e2a4a"><a href="#165909" label="[16:59:09]">&lt;aggi&gt;</a></span><span class="message">the &quot;autarkeia&quot; patchset to tcc seems to have introduced some instabilities, that might need bisecting and testing</span></div><div class="line" id="165947"><span class="nick" style="color:#2e2a4a"><a href="#165947" label="[16:59:47]">&lt;aggi&gt;</a></span><span class="message">not all changes are appreciated by tinycc-devel</span></div><div class="line" id="170030"><span class="nick" style="color:#2e2a4a"><a href="#170030" label="[17:00:30]">&lt;aggi&gt;</a></span><span class="message">and this autarkeia development notes &quot;co-authered&quot; by Claude AI, not sure about this tbh.</span></div><div class="line" id="170401"><span class="nick" style="color:#2e2a4a"><a href="#170401" label="[17:04:01]">&lt;aggi&gt;</a></span><span class="message">myself thinks, complete bootstrapping support of tinycc mob/HEAD should be re-introduced first (to avoide the blockers at intermediate 0.9.26/0.9.27)</span></div><div class="line" id="170505"><span class="nick" style="color:#2e2a4a"><a href="#170505" label="[17:05:05]">&lt;aggi&gt;</a></span><span class="message">and i want to avoide diverting branches with too many conflicting changes</span></div><div class="line" id="172459"><span class="nick" style="color:#2e2a4a"><a href="#172459" label="[17:24:59]">&lt;aggi&gt;</a></span><span class="message"> <a rel="nofollow" href="https://lists.gnu.org/archive/html/tinycc-devel/2026-12/msg00002.html">https://lists.gnu.org/archive/html/tinycc-devel/2026-12/msg00002.html</a> </span></div><div class="line" id="173841"><span class="nick" style="color:#2e2a4a"><a href="#173841" label="[17:38:41]">&lt;aggi&gt;</a></span><span class="message">excellent work done by bootstrappable, by tinycc-devel, laurenth/pnut, autarkeia to seems exciting when tested and stabilized, the old linux-tcc/2.4 kernel supported and tiny-userspace available behaving rock-solid atop linux-tcc, linux-7.3 on the horizon</span></div><div class="line" id="173916"><span class="nick" style="color:#2e2a4a"><a href="#173916" label="[17:39:16]">&lt;aggi&gt;</a></span><span class="message">question for me individually, at this point, if myself shall proceed with anything at all</span></div><div class="line" id="174859"><span class="nick" style="color:#6b8072"><a href="#174859" label="[17:48:59]">&lt;ekaitz&gt;</a></span><span class="message">janneke: i don't like bothering people with messages if they can be avoided</span></div><div class="line" id="174924"><span class="nick" style="color:#6b8072"><a href="#174924" label="[17:49:24]">&lt;ekaitz&gt;</a></span><span class="message">example: guile's auto-compilation message is very annoying for me</span></div><div class="line" id="174931"><span class="nick" style="color:#6b8072"><a href="#174931" label="[17:49:31]">&lt;ekaitz&gt;</a></span><span class="message">we could try to do a shell wrapper</span></div><div class="line" id="175006"><span class="nick" style="color:#6b8072"><a href="#175006" label="[17:50:06]">&lt;ekaitz&gt;</a></span><span class="message">janneke: some script/ that is created during the configure step should be fine shouldn't it?</span></div><div class="line" id="184700"><span class="nick" style="color:#2e2a4a"><a href="#184700" label="[18:47:00]">&lt;aggi&gt;</a></span><span class="message">it's a never-ending pace of changes: GNU/gcc introduce new features into the compiler, then linux-kernel and other depend on those</span></div><div class="line" id="184902"><span class="nick" style="color:#2e2a4a"><a href="#184902" label="[18:49:02]">&lt;aggi&gt;</a></span><span class="message">tinycc-devel did follow along with many of those, myself would consider tinycc itself rather heavy-weight with C-lang features already</span></div><div class="line" id="184914"><span class="nick" style="color:#2e2a4a"><a href="#184914" label="[18:49:14]">&lt;aggi&gt;</a></span><span class="message">hence some bootstrapping hickups with it</span></div><div class="line" id="185038"><span class="nick" style="color:#2e2a4a"><a href="#185038" label="[18:50:38]">&lt;aggi&gt;</a></span><span class="message">new features are committed more easily than removing them later</span></div><div class="line" id="185315"><span class="nick" style="color:#2e2a4a"><a href="#185315" label="[18:53:15]">&lt;aggi&gt;</a></span><span class="message">linux-tcc/i386/static support is rather good as is, behaved rock-solid</span></div><div class="line" id="185329"><span class="nick" style="color:#2e2a4a"><a href="#185329" label="[18:53:29]">&lt;aggi&gt;</a></span><span class="message">and this would NOT need 200patches made to tcc</span></div><div class="line" id="185516"><span class="nick" style="color:#2e2a4a"><a href="#185516" label="[18:55:16]">&lt;aggi&gt;</a></span><span class="message">leave alone either option does NOT need gcc/binutils complexity to arrive at a fully bootstrapped *nix development host</span></div><div class="line" id="185755"><span class="nick" style="color:#2e2a4a"><a href="#185755" label="[18:57:55]">&lt;aggi&gt;</a></span><span class="message">it remains GPL mostly, with a little bit of BSD</span></div><div class="line" id="185827"><span class="nick" style="color:#2e2a4a"><a href="#185827" label="[18:58:27]">&lt;aggi&gt;</a></span><span class="message">ironically some BSD pieces would be needed for bootstrapping, otherwise i could keep the linux-tcc 100% GPL even</span></div><div class="line" id="200036"><span class="nick" style="color:#8dd3c7"><a href="#200036" label="[20:00:36]">&lt;janneke&gt;</a></span><span class="message">ekaitz: fair; otoh; you don't always want a wrapper script, maybe?</span></div><div class="line" id="200245"><span class="nick" style="color:#6b8072"><a href="#200245" label="[20:02:45]">&lt;ekaitz&gt;</a></span><span class="message">janneke: idk</span></div><div class="line" id="200538"><span class="nick" style="color:#8dd3c7"><a href="#200538" label="[20:05:38]">&lt;janneke&gt;</a></span><span class="message">ekaitz: about the message, i would only want to emit that if to boot file can be found, just before crashing</span></div><div class="line" id="200600"><span class="nick" style="color:#6b8072"><a href="#200600" label="[20:06:00]">&lt;ekaitz&gt;</a></span><span class="message">janneke: in that case, i would consent :)</span></div><div class="line" id="200737"><span class="nick" style="color:#8dd3c7"><a href="#200737" label="[20:07:37]">&lt;janneke&gt;</a></span><span class="message">yeah, that was what i meant; of course, i would like for debian to install a wrapper; question is, should we/upstream cater for that?  in guix, there's no need for a wrapper</span></div><br /></div></body></html>

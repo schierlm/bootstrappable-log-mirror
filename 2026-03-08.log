@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-03-08.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="000222"><span class="nick" style="color:#389600"><a href="#000222" label="[00:02:22]">&lt;stikonas&gt;</a></span><span class="message">ekaitz: with your patch :unhandled exception: unbound-variable: (define-private)</span></div><div class="line" id="000226"><span class="nick" style="color:#8dd3c7"><a href="#000226" label="[00:02:26]">&lt;mwette&gt;</a></span><span class="message">right!  not a big deal (C brain at work)</span></div><div class="line" id="000246"><span class="nick" style="color:#2e2a4a"><a href="#000246" label="[00:02:46]">&lt;ekaitz&gt;</a></span><span class="message">that's different!</span></div><div class="line" id="000447"><span class="nick" style="color:#389600"><a href="#000447" label="[00:04:47]">&lt;stikonas&gt;</a></span><span class="message">yes... though why do i see it now...</span></div><div class="line" id="000455"><span class="nick" style="color:#389600"><a href="#000455" label="[00:04:55]">&lt;stikonas&gt;</a></span><span class="message">it's in mes/module/mes/guile-module.mes</span></div><div class="line" id="000521"><span class="nick" style="color:#389600"><a href="#000521" label="[00:05:21]">&lt;stikonas&gt;</a></span><span class="message">probably something for another day, getting late</span></div><div class="line" id="000559"><span class="nick" style="color:#2e2a4a"><a href="#000559" label="[00:05:59]">&lt;ekaitz&gt;</a></span><span class="message">it's missing a macro that defines define-private</span></div><div class="line" id="000611"><span class="nick" style="color:#2e2a4a"><a href="#000611" label="[00:06:11]">&lt;ekaitz&gt;</a></span><span class="message">literally as `define` should be fine</span></div><div class="line" id="000628"><span class="nick" style="color:#2e2a4a"><a href="#000628" label="[00:06:28]">&lt;ekaitz&gt;</a></span><span class="message">you can see that now because the code explodes later I guess</span></div><div class="line" id="000702"><span class="nick" style="color:#2e2a4a"><a href="#000702" label="[00:07:02]">&lt;ekaitz&gt;</a></span><span class="message">stikonas: we have this in mes:</span></div><div class="line" id="000707"><span class="nick" style="color:#2e2a4a"><a href="#000707" label="[00:07:07]">&lt;ekaitz&gt;</a></span><span class="message">;; Mes: FIXME: This causes a segmentation fault.</span></div><div class="line" id="000709"><span class="nick" style="color:#2e2a4a"><a href="#000709" label="[00:07:09]">&lt;ekaitz&gt;</a></span><span class="message">;;(define define-private define)</span></div><div class="line" id="000745"><span class="nick" style="color:#389600"><a href="#000745" label="[00:07:45]">&lt;stikonas&gt;</a></span><span class="message">hmm yes</span></div><div class="line" id="000748"><span class="nick" style="color:#2e2a4a"><a href="#000748" label="[00:07:48]">&lt;ekaitz&gt;</a></span><span class="message">it's probably because it should be something like (define-macro (define-private . x) (cons define x))</span></div><div class="line" id="000929"><span class="nick" style="color:#2e2a4a"><a href="#000929" label="[00:09:29]">&lt;ekaitz&gt;</a></span><span class="message">added a fix for that too</span></div><div class="line" id="000937"><span class="nick" style="color:#389600"><a href="#000937" label="[00:09:37]">&lt;stikonas&gt;</a></span><span class="message">thanks!</span></div><div class="line" id="000954"><span class="nick" style="color:#2e2a4a"><a href="#000954" label="[00:09:54]">&lt;ekaitz&gt;</a></span><span class="message">-;; Mes: FIXME: This causes a segmentation fault.</span></div><div class="line" id="000955"><span class="nick" style="color:#389600"><a href="#000955" label="[00:09:55]">&lt;stikonas&gt;</a></span><span class="message">well, I see your email to bug-mes</span></div><div class="line" id="000956"><span class="nick" style="color:#2e2a4a"><a href="#000956" label="[00:09:56]">&lt;ekaitz&gt;</a></span><span class="message">-;;(define define-private define)</span></div><div class="line" id="000958"><span class="nick" style="color:#2e2a4a"><a href="#000958" label="[00:09:58]">&lt;ekaitz&gt;</a></span><span class="message">+(defmacro define-private args</span></div><div class="line" id="001000"><span class="nick" style="color:#2e2a4a"><a href="#001000" label="[00:10:00]">&lt;ekaitz&gt;</a></span><span class="message">+  (cons 'define args))</span></div><div class="line" id="001250"><span class="nick" style="color:#2e2a4a"><a href="#001250" label="[00:12:50]">&lt;ekaitz&gt;</a></span><span class="message">i probably should run tests on this one</span></div><div class="line" id="001301"><span class="nick" style="color:#2e2a4a"><a href="#001301" label="[00:13:01]">&lt;ekaitz&gt;</a></span><span class="message">ACTION is a cowboy </span></div><div class="line" id="001311"><span class="nick" style="color:#2e2a4a"><a href="#001311" label="[00:13:11]">&lt;ekaitz&gt;</a></span><span class="message">ACTION will send patch anyway</span></div><div class="line" id="001325"><span class="nick" style="color:#2e2a4a"><a href="#001325" label="[00:13:25]">&lt;ekaitz&gt;</a></span><span class="message">stikonas: if you could run it, that would be helpful</span></div><div class="line" id="001434"><span class="nick" style="color:#389600"><a href="#001434" label="[00:14:34]">&lt;stikonas&gt;</a></span><span class="message">yeah, let me try</span></div><div class="line" id="001630"><span class="nick" style="color:#2e2a4a"><a href="#001630" label="[00:16:30]">&lt;ekaitz&gt;</a></span><span class="message">it is a lot of fun that it wasn't fixed before...</span></div><div class="line" id="001639"><span class="nick" style="color:#2e2a4a"><a href="#001639" label="[00:16:39]">&lt;ekaitz&gt;</a></span><span class="message">sometimes you find these gems...</span></div><div class="line" id="002006"><span class="nick" style="color:#389600"><a href="#002006" label="[00:20:06]">&lt;stikonas&gt;</a></span><span class="message">ok, kicked it off, though probably need 15 min</span></div><div class="line" id="002014"><span class="nick" style="color:#389600"><a href="#002014" label="[00:20:14]">&lt;stikonas&gt;</a></span><span class="message">to go past nyacc rebuild stage</span></div><div class="line" id="002226"><span class="nick" style="color:#2e2a4a"><a href="#002226" label="[00:22:26]">&lt;ekaitz&gt;</a></span><span class="message">okay great,</span></div><div class="line" id="002230"><span class="nick" style="color:#2e2a4a"><a href="#002230" label="[00:22:30]">&lt;ekaitz&gt;</a></span><span class="message">no hurries</span></div><div class="line" id="003512"><span class="nick" style="color:#389600"><a href="#003512" label="[00:35:12]">&lt;stikonas&gt;</a></span><span class="message">ekaitz: probably the next error now: <a rel="nofollow" href="https://paste.debian.net/hidden/747137e1">https://paste.debian.net/hidden/747137e1</a> </span></div><div class="line" id="003549"><span class="nick" style="color:#2e2a4a"><a href="#003549" label="[00:35:49]">&lt;ekaitz&gt;</a></span><span class="message">i'm not sure where that's happening...</span></div><div class="line" id="003616"><span class="nick" style="color:#389600"><a href="#003616" label="[00:36:16]">&lt;stikonas&gt;</a></span><span class="message">I think same filel</span></div><div class="line" id="003617"><span class="nick" style="color:#2e2a4a"><a href="#003617" label="[00:36:17]">&lt;ekaitz&gt;</a></span><span class="message">but all these mes issues... weird</span></div><div class="line" id="003631"><span class="nick" style="color:#389600"><a href="#003631" label="[00:36:31]">&lt;stikonas&gt;</a></span><span class="message">probably due to nyacc 3.04</span></div><div class="line" id="003638"><span class="nick" style="color:#389600"><a href="#003638" label="[00:36:38]">&lt;stikonas&gt;</a></span><span class="message">I guess nobody tried mes with it</span></div><div class="line" id="003645"><span class="nick" style="color:#389600"><a href="#003645" label="[00:36:45]">&lt;stikonas&gt;</a></span><span class="message">but yes, a bit strange</span></div><div class="line" id="003710"><span class="nick" style="color:#2e2a4a"><a href="#003710" label="[00:37:10]">&lt;ekaitz&gt;</a></span><span class="message">aaaah that explains things</span></div><div class="line" id="003726"><span class="nick" style="color:#2e2a4a"><a href="#003726" label="[00:37:26]">&lt;ekaitz&gt;</a></span><span class="message">export is for exporting things in modules</span></div><div class="line" id="003738"><span class="nick" style="color:#389600"><a href="#003738" label="[00:37:38]">&lt;stikonas&gt;</a></span><span class="message">anyway, probably enough patching for today</span></div><div class="line" id="003746"><span class="nick" style="color:#2e2a4a"><a href="#003746" label="[00:37:46]">&lt;ekaitz&gt;</a></span><span class="message">maybe nyacc is exporting in the wrong place</span></div><div class="line" id="003748"><span class="nick" style="color:#2e2a4a"><a href="#003748" label="[00:37:48]">&lt;ekaitz&gt;</a></span><span class="message">idk</span></div><div class="line" id="003750"><span class="nick" style="color:#389600"><a href="#003750" label="[00:37:50]">&lt;stikonas&gt;</a></span><span class="message">we found some bugs and you already fixed a few</span></div><div class="line" id="003756"><span class="nick" style="color:#2e2a4a"><a href="#003756" label="[00:37:56]">&lt;ekaitz&gt;</a></span><span class="message">yeah, we did some fixing!</span></div><div class="line" id="003859"><span class="nick" style="color:#8dd3c7"><a href="#003859" label="[00:38:59]">&lt;mwette&gt;</a></span><span class="message">w/o guix, mes was a mystery to build for me; and my only guix install is on aarch64, which didn't work for aht</span></div><div class="line" id="003923"><span class="nick" style="color:#8dd3c7"><a href="#003923" label="[00:39:23]">&lt;mwette&gt;</a></span><span class="message">So, have to rely on you folks to flush it out.</span></div><div class="line" id="004013"><span class="nick" style="color:#8dd3c7"><a href="#004013" label="[00:40:13]">&lt;mwette&gt;</a></span><span class="message">and I don't think I have any odd exports</span></div><div class="line" id="004535"><span class="nick" style="color:#389600"><a href="#004535" label="[00:45:35]">&lt;stikonas&gt;</a></span><span class="message">yeah, mes is a bit tricky to build, though there are various ways...</span></div><div class="line" id="004629"><span class="nick" style="color:#8dd3c7"><a href="#004629" label="[00:46:29]">&lt;mwette&gt;</a></span><span class="message">there is a module called 'export' which could be a problem, but I guess you don't use that; it's not needed</span></div><div class="line" id="004707"><span class="nick" style="color:#2e2a4a"><a href="#004707" label="[00:47:07]">&lt;ekaitz&gt;</a></span><span class="message">mwette: that can be... idk</span></div><div class="line" id="004818"><span class="nick" style="color:#8dd3c7"><a href="#004818" label="[00:48:18]">&lt;mwette&gt;</a></span><span class="message">there is also use of #:re-export</span></div><div class="line" id="004826"><span class="nick" style="color:#8dd3c7"><a href="#004826" label="[00:48:26]">&lt;mwette&gt;</a></span><span class="message">but that's been there a while</span></div><div class="line" id="004923"><span class="nick" style="color:#2e2a4a"><a href="#004923" label="[00:49:23]">&lt;ekaitz&gt;</a></span><span class="message">i think that is ok</span></div><div class="line" id="004934"><span class="nick" style="color:#2e2a4a"><a href="#004934" label="[00:49:34]">&lt;ekaitz&gt;</a></span><span class="message">i'm not a master of the module system, I just had to suffer it a lot haha</span></div><div class="line" id="004953"><span class="nick" style="color:#2e2a4a"><a href="#004953" label="[00:49:53]">&lt;ekaitz&gt;</a></span><span class="message">let me clone nyacc and take a look</span></div><div class="line" id="005244"><span class="nick" style="color:#2e2a4a"><a href="#005244" label="[00:52:44]">&lt;ekaitz&gt;</a></span><span class="message">maybe the exports' level is not calculated properly in mes</span></div><div class="line" id="005246"><span class="nick" style="color:#8dd3c7"><a href="#005246" label="[00:52:46]">&lt;mwette&gt;</a></span><span class="message">c99/munge.scm,parser.scm</span></div><div class="line" id="005543"><span class="nick" style="color:#2e2a4a"><a href="#005543" label="[00:55:43]">&lt;ekaitz&gt;</a></span><span class="message">well, it's probably too late for this</span></div><div class="line" id="005600"><span class="nick" style="color:#2e2a4a"><a href="#005600" label="[00:56:00]">&lt;ekaitz&gt;</a></span><span class="message">i'll try to debug this a little bit tomorrow or so</span></div><div class="line" id="005644"><span class="nick" style="color:#8dd3c7"><a href="#005644" label="[00:56:44]">&lt;mwette&gt;</a></span><span class="message">sleep well</span></div><div class="line" id="005750"><span class="nick" style="color:#2e2a4a"><a href="#005750" label="[00:57:50]">&lt;ekaitz&gt;</a></span><span class="message">thank you, you too (if timezone helps!)</span></div><div class="line" id="021519"><span class="nick" style="color:#6b8072"><a href="#021519" label="[02:15:19]">&lt;aggi&gt;</a></span><span class="message">no problem, but i do see neither the pnut nor the tcc_bootstrap_alt variants were re-integrated into main live-bootstrap</span></div><div class="line" id="073752"><span class="nick" style="color:#80b1d3"><a href="#073752" label="[07:37:52]">&lt;janneke&gt;</a></span><span class="message">snuik: later tell ekaitz: oops, yeah that's an funny (and honest) bug</span></div><div class="line" id="073752"><span class="nick" style="color:#6d2462"><a href="#073752" label="[07:37:52]">&lt;snuik&gt;</a></span><span class="message">Will do.</span></div><div class="line" id="073757"><span class="nick" style="color:#80b1d3"><a href="#073757" label="[07:37:57]">&lt;janneke&gt;</a></span><span class="message">snuik: botsnack</span></div><div class="line" id="073757"><span class="nick" style="color:#6d2462"><a href="#073757" label="[07:37:57]">&lt;snuik&gt;</a></span><span class="message">ty!</span></div><div class="line" id="090106"><span class="nick" style="color:#234e69"><a href="#090106" label="[09:01:06]">&lt;aleksi&gt;</a></span><span class="message">stikonas: Yes, I was able to use nyacc 3.04.0 with Mes. I had to patch out some of the things discussed here.</span></div><div class="line" id="090145"><span class="nick" style="color:#234e69"><a href="#090145" label="[09:01:45]">&lt;aleksi&gt;</a></span><span class="message">That is, (syntax-&gt;datum grammar-symbol) because grammar-symbol, and I also fixed the string-every issue</span></div><div class="line" id="090221"><span class="nick" style="color:#234e69"><a href="#090221" label="[09:02:21]">&lt;aleksi&gt;</a></span><span class="message">And in c99/cpp.scm, I had to replace define-public with define. But I don't remember why exactly, this was a leftover from debugging I did with 3.03</span></div><div class="line" id="142247"><span class="nick" style="color:#234e69"><a href="#142247" label="[14:22:47]">&lt;aleksi&gt;</a></span><span class="message">I think the biggest blocker for building upstream tinycc on i386 will be support for long long, hmm</span></div><div class="line" id="143543"><span class="nick" style="color:#8dd3c7"><a href="#143543" label="[14:35:43]">&lt;mwette&gt;</a></span><span class="message">the only define-public in cpp.scm is for lookup-def which is localonly, I'll make that public.</span></div><div class="line" id="152516"><span class="nick" style="color:#8dd3c7"><a href="#152516" label="[15:25:16]">&lt;mwette&gt;</a></span><span class="message">relevant diffs for 3.04.1 so far: <a rel="nofollow" href="https://paste.debian.net/hidden/e0f81e7a">https://paste.debian.net/hidden/e0f81e7a</a> </span></div><div class="line" id="165829"><span class="nick" style="color:#2e2a4a"><a href="#165829" label="[16:58:29]">&lt;ekaitz&gt;</a></span><span class="message">it would be great if stikonas could run his setup with it</span></div><div class="line" id="165829"><span class="nick" style="color:#6d2462"><a href="#165829" label="[16:58:29]">&lt;snuik&gt;</a></span><span class="message">Welcome back ekaitz you have 1 message</span></div><div class="line" id="165829"><span class="nick" style="color:#6d2462"><a href="#165829" label="[16:58:29]">&lt;snuik&gt;</a></span><span class="message">ekaitz, janneke says: oops, yeah that's an funny (and honest) bug</span></div><div class="line" id="172858"><span class="nick" style="color:#6c3d55"><a href="#172858" label="[17:28:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; ekaitz, mwette: I can try later perhaps, travelling today</span></div><div class="line" id="172920"><span class="nick" style="color:#6c3d55"><a href="#172920" label="[17:29:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But diff looks reasonable</span></div><div class="line" id="173318"><span class="nick" style="color:#8dd3c7"><a href="#173318" label="[17:33:18]">&lt;mwette&gt;</a></span><span class="message">kk: I may just make a 3.04.1 release which Yuo can try later</span></div><div class="line" id="173807"><span class="nick" style="color:#6c3d55"><a href="#173807" label="[17:38:07]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Sure</span></div><div class="line" id="194920"><span class="nick" style="color:#6b8072"><a href="#194920" label="[19:49:20]">&lt;aggi&gt;</a></span><span class="message">ok. with the review i've arrived at script-generator/configurator executing, with approriate steps/manifest steps/env and bootstrap.cfg</span></div><div class="line" id="195025"><span class="nick" style="color:#6b8072"><a href="#195025" label="[19:50:25]">&lt;aggi&gt;</a></span><span class="message">steps/checksum-transcriber-1.0/pass1.kaem is launched; M2-Mesoplant is missing M2LIBC_PATH=&quot;./M2libc&quot; although that's set correctly in both /steps/env and bootstrap.cfg</span></div><div class="line" id="195641"><span class="nick" style="color:#6b8072"><a href="#195641" label="[19:56:41]">&lt;aggi&gt;</a></span><span class="message">moment... the separation of bootstrap.cfg and env is a little confusing</span></div><div class="line" id="200152"><span class="nick" style="color:#6b8072"><a href="#200152" label="[20:01:52]">&lt;aggi&gt;</a></span><span class="message">then i've noticed steps/mes bundles some include/linux headers which i am not sure yet if these match the linux-2.4/fiwix/linux4 ones</span></div><div class="line" id="200202"><span class="nick" style="color:#6b8072"><a href="#200202" label="[20:02:02]">&lt;aggi&gt;</a></span><span class="message">but ok. one step at a time</span></div><div class="line" id="200814"><span class="nick" style="color:#6b8072"><a href="#200814" label="[20:08:14]">&lt;aggi&gt;</a></span><span class="message">aha, script-configurator is a little pedantic over bootstrap.cfg</span></div><div class="line" id="201832"><span class="nick" style="color:#6b8072"><a href="#201832" label="[20:18:32]">&lt;aggi&gt;</a></span><span class="message">didn't help: when using /usr/bin/kaem (mescc-tools/Kaem/kaem.c) ENV is NOT passed along from steps/0.sh into steps/checksum-transcriber-1.0/pass1.kaem</span></div><div class="line" id="212611"><span class="nick" style="color:#6b8072"><a href="#212611" label="[21:26:11]">&lt;aggi&gt;</a></span><span class="message">sigh, found it, my mistake &quot;./M2libc&quot; != &quot;/M2libc&quot;</span></div><div class="line" id="212906"><span class="nick" style="color:#6b8072"><a href="#212906" label="[21:29:06]">&lt;aggi&gt;</a></span><span class="message">kaem-0 however does not support ENV</span></div><div class="line" id="213635"><span class="nick" style="color:#6b8072"><a href="#213635" label="[21:36:35]">&lt;aggi&gt;</a></span><span class="message">good so far, and i tend to enjoy the configurator a bit as a general-purpose build/packaging system</span></div><div class="line" id="213724"><span class="nick" style="color:#6b8072"><a href="#213724" label="[21:37:24]">&lt;aggi&gt;</a></span><span class="message">now it's regular build-system maintenance almost to re-iterate over each individual step and distfile pulled into</span></div><div class="line" id="213856"><span class="nick" style="color:#6b8072"><a href="#213856" label="[21:38:56]">&lt;aggi&gt;</a></span><span class="message">verbose debug log output from kaem and configurator are helpful too</span></div><div class="line" id="214449"><span class="nick" style="color:#6b8072"><a href="#214449" label="[21:44:49]">&lt;aggi&gt;</a></span><span class="message">interestingly, although the checksums from mescc-tools-extra mis-matched, so far the few ones inside steps/ do match</span></div><div class="line" id="232359"><span class="nick" style="color:#6b8072"><a href="#232359" label="[23:23:59]">&lt;aggi&gt;</a></span><span class="message">the mes include/linux/syscall.h headers seems not problematic either, it's aligned to fiwix and won't clash with musl nor linux-2.4 i think</span></div><div class="line" id="233053"><span class="nick" style="color:#6b8072"><a href="#233053" label="[23:30:53]">&lt;aggi&gt;</a></span><span class="message">and i see, a pnut-compiled tcc-0.9.26 does need mes/libc.a, although steps/mes from LaurentH seems to exclude it's compilation, have to see</span></div><br /></div></body></html>

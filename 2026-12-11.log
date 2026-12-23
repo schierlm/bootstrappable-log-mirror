@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-12-11.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="073740"><span class="nick" style="color:#389600"><a href="#073740" label="[07:37:40]">&lt;acki&gt;</a></span><span class="message">tiny-bootstrap can/will modularize the x86_32 bootstrap</span></div><div class="line" id="073824"><span class="nick" style="color:#389600"><a href="#073824" label="[07:38:24]">&lt;acki&gt;</a></span><span class="message">tiny-manifest-pnut-native-fiwix will support a fully native bootstrap to make_bootable fiwix with a dozen steps/</span></div><div class="line" id="073919"><span class="nick" style="color:#389600"><a href="#073919" label="[07:39:19]">&lt;acki&gt;</a></span><span class="message">this yiels a bootable development host in a few minutes which then supports tiny-manifest-pnut-chroot-linux</span></div><div class="line" id="074009"><span class="nick" style="color:#389600"><a href="#074009" label="[07:40:09]">&lt;acki&gt;</a></span><span class="message">for the latter linux-tcc Kbuild was moved into steps-tiny/linux-tcc a moment ago, and pushed to codeberg/aggi/linux-tcc</span></div><div class="line" id="074052"><span class="nick" style="color:#389600"><a href="#074052" label="[07:40:52]">&lt;acki&gt;</a></span><span class="message">tiny-manifest-pnut-chroot-linux will yield a bootable ISO in a few minutes, which too shall become fully self-hosting</span></div><div class="line" id="074839"><span class="nick" style="color:#389600"><a href="#074839" label="[07:48:39]">&lt;acki&gt;</a></span><span class="message">both the fiwix and linux hosts must ship the utilities to emit a bootable linux.iso</span></div><div class="line" id="075018"><span class="nick" style="color:#389600"><a href="#075018" label="[07:50:18]">&lt;acki&gt;</a></span><span class="message">admitted: cdrtools are scary, the additional yasm dependency leaves some questions too</span></div><div class="line" id="075115"><span class="nick" style="color:#389600"><a href="#075115" label="[07:51:15]">&lt;acki&gt;</a></span><span class="message">with the recent experimental 200 patches to tcc that introduce linker-scripts and -m16 asm support, there's a chance to support GRUB-legacy instead of isolinux/yasm</span></div><div class="line" id="080227"><span class="nick" style="color:#389600"><a href="#080227" label="[08:02:27]">&lt;acki&gt;</a></span><span class="message">besides posix-stage0, make_bootable fiwix/tcc is designated stage1, make_bootable linux/tcc stage2 ISO, and optional stage3 can/will ship gcc/binutils (btw. pretty close to what gentoo considers stage3)</span></div><div class="line" id="080434"><span class="nick" style="color:#389600"><a href="#080434" label="[08:04:34]">&lt;acki&gt;</a></span><span class="message">with a minor difference to gentoo stages: stage1 and stage2 will become sufficiently capable and bootable development hosts</span></div><div class="line" id="081128"><span class="nick" style="color:#389600"><a href="#081128" label="[08:11:28]">&lt;acki&gt;</a></span><span class="message">with regards to other ARCH such as riscv64/x86_64 the key element for a complete kernel bootstrap, obviously, is fiwix</span></div><div class="line" id="081559"><span class="nick" style="color:#389600"><a href="#081559" label="[08:15:59]">&lt;acki&gt;</a></span><span class="message">an alternative to fiwix-tcc/stage1 is moving linux-tcc support into (which is feasible with a recent experimental patchset to tcc, but complicated)</span></div><div class="line" id="081752"><span class="nick" style="color:#389600"><a href="#081752" label="[08:17:52]">&lt;acki&gt;</a></span><span class="message">not in the mood to hack some Kbuild.kaem, among other issues</span></div><div class="line" id="195916"><span class="nick" style="color:#389600"><a href="#195916" label="[19:59:16]">&lt;acki&gt;</a></span><span class="message">i am convinced the bootstrapping TARGET=linux/gcc does need/benefit from preceeding development make_bootable hosts stage1 fiwix/tcc and stage2 linux/tcc</span></div><div class="line" id="200008"><span class="nick" style="color:#389600"><a href="#200008" label="[20:00:08]">&lt;acki&gt;</a></span><span class="message">linux/gcc/binutils are different by design, which do not fit into early stages</span></div><div class="line" id="200208"><span class="nick" style="color:#389600"><a href="#200208" label="[20:02:08]">&lt;acki&gt;</a></span><span class="message">the current advantage of live-bootstrap: it's an all-at-once compile in one go which does not need re-boot, instead of different development host stages booted</span></div><div class="line" id="200407"><span class="nick" style="color:#389600"><a href="#200407" label="[20:04:07]">&lt;acki&gt;</a></span><span class="message">i think the make_bootable stage1 fiwix/tcc is crucial, while a stage2 make_bootable linux/tcc can be disputed</span></div><div class="line" id="202131"><span class="nick" style="color:#389600"><a href="#202131" label="[20:21:31]">&lt;acki&gt;</a></span><span class="message">live-bootstrap already does implement staging, implicitely with various kexec calls</span></div><div class="line" id="202207"><span class="nick" style="color:#389600"><a href="#202207" label="[20:22:07]">&lt;acki&gt;</a></span><span class="message">GNU/Linux (say stage3) cannot be bootstrapped without a preceeding stage1</span></div><div class="line" id="202304"><span class="nick" style="color:#389600"><a href="#202304" label="[20:23:04]">&lt;acki&gt;</a></span><span class="message">at stage1 it doesn't necessarily have to be fiwix/tcc, it too could be hurd/mes-cc for example</span></div><div class="line" id="202534"><span class="nick" style="color:#389600"><a href="#202534" label="[20:25:34]">&lt;acki&gt;</a></span><span class="message">although GNU Hurd isn't easily ported to meet stage1 criteria (detangling from autotools, compilation by mes-cc,tcc)</span></div><div class="line" id="202924"><span class="nick" style="color:#389600"><a href="#202924" label="[20:29:24]">&lt;acki&gt;</a></span><span class="message">even linux-7.3/tcc can be tailored into stage1, but the tcc-HEAD needed for this isn't known for a direct bootstrap yet, and Kbuild.kaem isn't trivial</span></div><div class="line" id="204208"><span class="nick" style="color:#389600"><a href="#204208" label="[20:42:08]">&lt;acki&gt;</a></span><span class="message">one obvious difficulty with current live-bootsrap, it cannot yield a GRUB bootloader at stage1</span></div><div class="line" id="204438"><span class="nick" style="color:#389600"><a href="#204438" label="[20:44:38]">&lt;acki&gt;</a></span><span class="message">this is an issue which must be addressed, and there is several options known working now</span></div><div class="line" id="204551"><span class="nick" style="color:#389600"><a href="#204551" label="[20:45:51]">&lt;acki&gt;</a></span><span class="message">tiny-bootstrap syslinux/isolinux/yasm/cdrecord which does not need any stage3 dependency anymore</span></div><div class="line" id="204631"><span class="nick" style="color:#389600"><a href="#204631" label="[20:46:31]">&lt;acki&gt;</a></span><span class="message">and the experimental tcc patchset (-m16 asm, tld-linker) that could be used for GRUB-legacy compile at stage1</span></div><div class="line" id="204925"><span class="nick" style="color:#389600"><a href="#204925" label="[20:49:25]">&lt;acki&gt;</a></span><span class="message">a third option is LILO/as86 (which i didn't test yet because i favor the mkisofs approach)</span></div><div class="line" id="215458"><span class="nick" style="color:#389600"><a href="#215458" label="[21:54:58]">&lt;acki&gt;</a></span><span class="message">bootable/removable-medium support during early stage0 (BIOS/DOS realm) and stage1 remains concerning</span></div><div class="line" id="215530"><span class="nick" style="color:#389600"><a href="#215530" label="[21:55:30]">&lt;acki&gt;</a></span><span class="message">historically that was FAT16/floppy, which fit into size and complexity constraints</span></div><div class="line" id="215614"><span class="nick" style="color:#389600"><a href="#215614" label="[21:56:14]">&lt;acki&gt;</a></span><span class="message">having a look at iso9660... situation becomes really complicated</span></div><div class="line" id="215833"><span class="nick" style="color:#389600"><a href="#215833" label="[21:58:33]">&lt;acki&gt;</a></span><span class="message">interestingly early BIOS emulated floppy-disk for CD/ISO boot, that could be supported with LILO still i think</span></div><div class="line" id="215944"><span class="nick" style="color:#389600"><a href="#215944" label="[21:59:44]">&lt;acki&gt;</a></span><span class="message">that's the X86_32-legacy variant of it, but i would not want to depend on special BIOS support, besides the size-constraint (2.8MiB max i think)</span></div><div class="line" id="220141"><span class="nick" style="color:#389600"><a href="#220141" label="[22:01:41]">&lt;acki&gt;</a></span><span class="message">the modern X86_32 iso9660 boot got limitations from the software-side, cdrtools are complicated, which doesn't really fit into stage0/1 constraints</span></div><div class="line" id="220333"><span class="nick" style="color:#389600"><a href="#220333" label="[22:03:33]">&lt;acki&gt;</a></span><span class="message">outside X86 realm, it's u-boot loader to consider, whose dependencies could not fit into a stage0 bootstrap where this belongs i think</span></div><div class="line" id="220539"><span class="nick" style="color:#389600"><a href="#220539" label="[22:05:39]">&lt;acki&gt;</a></span><span class="message">the solution Intel came up with, to phase out x86_32-legacy/BIOS is mis-guided</span></div><div class="line" id="220551"><span class="nick" style="color:#389600"><a href="#220551" label="[22:05:51]">&lt;acki&gt;</a></span><span class="message">UEFI cannot solve those issues, it's merely hiding them</span></div><div class="line" id="220659"><span class="nick" style="color:#389600"><a href="#220659" label="[22:06:59]">&lt;acki&gt;</a></span><span class="message">minimal firmware development belongs into stage0/1, not stage3</span></div><div class="line" id="222245"><span class="nick" style="color:#389600"><a href="#222245" label="[22:22:45]">&lt;acki&gt;</a></span><span class="message">with X86_32-legacy (PATA-IDE, Floppy), the removable/hot-swap/boot-media are floppy/fat16 and iso9660/cd-rw</span></div><div class="line" id="222309"><span class="nick" style="color:#389600"><a href="#222309" label="[22:23:09]">&lt;acki&gt;</a></span><span class="message">i think IDE-DISK (such as compact-flash) are not removable and need system-reboot</span></div><div class="line" id="222702"><span class="nick" style="color:#389600"><a href="#222702" label="[22:27:02]">&lt;acki&gt;</a></span><span class="message">IDE compact-flash aren't cheap, but there is CF-card/SDHC(X) adapters</span></div><div class="line" id="222809"><span class="nick" style="color:#389600"><a href="#222809" label="[22:28:09]">&lt;acki&gt;</a></span><span class="message">iso9660/cd-rw are not necessary hence</span></div><div class="line" id="223149"><span class="nick" style="color:#389600"><a href="#223149" label="[22:31:49]">&lt;acki&gt;</a></span><span class="message">i don't see cdrtools ported to fiwix yet (although it does install from a bootable cd/ISO)</span></div><div class="line" id="223403"><span class="nick" style="color:#389600"><a href="#223403" label="[22:34:03]">&lt;acki&gt;</a></span><span class="message">got an old Thinkpad T40 here, to try this with fiwix</span></div><div class="line" id="224208"><span class="nick" style="color:#389600"><a href="#224208" label="[22:42:08]">&lt;acki&gt;</a></span><span class="message">i see there's some ide-scsi emulation mentioned for cdrtools/cdrkit/xorriso (with linux-2.4)</span></div><div class="line" id="224232"><span class="nick" style="color:#389600"><a href="#224232" label="[22:42:32]">&lt;acki&gt;</a></span><span class="message">so reading cd-rw on fiwix might work, but not writing to them</span></div><div class="line" id="224521"><span class="nick" style="color:#389600"><a href="#224521" label="[22:45:21]">&lt;acki&gt;</a></span><span class="message">i'll keep iso9660 support at stage2/linux-tcc</span></div><br /></div></body></html>

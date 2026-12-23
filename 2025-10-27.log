@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-10-27.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="142154"><span class="nick" style="color:#389600"><a href="#142154" label="[14:21:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas, oriansj: Any thoughts/opinions on <a rel="nofollow" href="https://github.com/oriansj/M2libc/pull/105?">https://github.com/oriansj/M2libc/pull/105?</a> </span></div><div class="line" id="145556"><span class="nick" style="color:#389600"><a href="#145556" label="[14:55:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I'll take a look in the evening, should be fine I guess</span></div><div class="line" id="145618"><span class="nick" style="color:#389600"><a href="#145618" label="[14:56:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Jeremiah Orians: any thoughts from you?</span></div><div class="line" id="151558"><span class="nick" style="color:#8dd3c7"><a href="#151558" label="[15:15:58]">&lt;laurenth&gt;</a></span><span class="message">oriansj: I ported pnut-exe to M2-Planet over the weekend. The experience was pretty smooth, the only 2 missing features being macros expanding to other macros. <a rel="nofollow" href="https://github.com/udem-dlteam/pnut/pull/208">https://github.com/udem-dlteam/pnut/pull/208</a> </span></div><div class="line" id="151843"><span class="nick" style="color:#8dd3c7"><a href="#151843" label="[15:18:43]">&lt;laurenth&gt;</a></span><span class="message">I had to work around a few bugs as the commit messages show, I didn't have enough time to investigate and fix them</span></div><div class="line" id="152136"><span class="nick" style="color:#8dd3c7"><a href="#152136" label="[15:21:36]">&lt;laurenth&gt;</a></span><span class="message">s/macros expanding to other macros/macros expanding to other macros and ternary operators</span></div><div class="line" id="153059"><span class="nick" style="color:#389600"><a href="#153059" label="[15:30:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; laurenth: Regarding recursive macro expansion, does this branch fix your problems <a rel="nofollow" href="https://github.com/gtker/M2-Planet/tree/recursive-macro">https://github.com/gtker/M2-Planet/tree/recursive-macro</a>  ?</span></div><div class="line" id="153920"><span class="nick" style="color:#8dd3c7"><a href="#153920" label="[15:39:20]">&lt;laurenth&gt;</a></span><span class="message">Seems to work!</span></div><div class="line" id="154233"><span class="nick" style="color:#389600"><a href="#154233" label="[15:42:33]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Cool, created a PR <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/163">https://github.com/oriansj/M2-Planet/pull/163</a>  should be in main soon. I'll see if I can fix some of the other minor things as well</span></div><div class="line" id="154324"><span class="nick" style="color:#8dd3c7"><a href="#154324" label="[15:43:24]">&lt;laurenth&gt;</a></span><span class="message">Great! Let me know if you want me to test again</span></div><div class="line" id="154418"><span class="nick" style="color:#8dd3c7"><a href="#154418" label="[15:44:18]">&lt;laurenth&gt;</a></span><span class="message">If you want to iterate locally, I use the following command to compile pnut `M2-Planet --architecture x86 -D target_i386_linux -D NO_TERNARY_SUPPORT -D ONE_PASS_GENERATOR -D SMALL_HEAP -I $M2LIB --expand-includes --debug pnut.c &gt; pnut.M1`</span></div><div class="line" id="161301"><span class="nick" style="color:#2e2a4a"><a href="#161301" label="[16:13:01]">&lt;Googulator&gt;</a></span><span class="message">What's the difference between --expand-includes and M2-Mesoplanet?</span></div><div class="line" id="161317"><span class="nick" style="color:#2e2a4a"><a href="#161317" label="[16:13:17]">&lt;Googulator&gt;</a></span><span class="message">Is Mesoplanet obsolete now?</span></div><div class="line" id="174400"><span class="nick" style="color:#389600"><a href="#174400" label="[17:44:00]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; laurenth: Try the same branch again for a fix for github.com/udem-dlteam/pnut/pull/208/commits/4f7bf1452d3add8b8ef3fb3b3746fb67ee029641</span></div><div class="line" id="174910"><span class="nick" style="color:#8dd3c7"><a href="#174910" label="[17:49:10]">&lt;laurenth&gt;</a></span><span class="message">That fixes it</span></div><div class="line" id="180104"><span class="nick" style="color:#389600"><a href="#180104" label="[18:01:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Sadly the other issues don't have fixes as easy as those but when the fixes get merged you should be able to drop those two commits at least</span></div><div class="line" id="180910"><span class="nick" style="color:#8dd3c7"><a href="#180910" label="[18:09:10]">&lt;laurenth&gt;</a></span><span class="message">I can understand wanting to keep M2-Planet simple and I really don't mind keeping some work-arounds in pnut's codebase. And 2 out of 4 work-around commits is a still pretty good :-)</span></div><div class="line" id="181031"><span class="nick" style="color:#389600"><a href="#181031" label="[18:10:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; It's not so much wanting to keep it simple as it is needing to do a rather large refactor in order to make information available when it is needed 🙂</span></div><div class="line" id="182347"><span class="nick" style="color:#389600"><a href="#182347" label="[18:23:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; laurenth: good to see it's a fairly small change to support M2-Planet. Do you plan to add M2-Planet build into your CI? iirc pnut used to allocate its heap with mmap. If that's still the case that might block running pnut under builder-hex0. Could brk syscalls be used instead?</span></div><div class="line" id="182704"><span class="nick" style="color:#8dd3c7"><a href="#182704" label="[18:27:04]">&lt;laurenth&gt;</a></span><span class="message">cosinusoidally: Yes, I plan to add M2-Planet to pnut's CI so it doesn't bitrot. Have you tried to build pnut-exe with the `USE_STACK_FOR_GLOBALS` option? It places globals on the stack instead of using mmap</span></div><div class="line" id="182948"><span class="nick" style="color:#8dd3c7"><a href="#182948" label="[18:29:48]">&lt;laurenth&gt;</a></span><span class="message">It should be relatively straightforward to support brk instead of mmap since mmap is only called twice during initialization (once for globals, once for the heap) and with a fixed size</span></div><div class="line" id="184139"><span class="nick" style="color:#389600"><a href="#184139" label="[18:41:39]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; I haven't had a chance to test USE_STACK_FOR_GLOBALS but presumably that would rely on being able to allocate large amounts of memory on the stack (and the heap would be on the stack too)? I think in theory under builder-hex0 the stack can be up to 117MB (according to <a rel="nofollow" href="https://github.com/ironmeld/builder-hex0/blob/main/builder-hex0.hex2#L70">https://github.com/ironmeld/builder-hex0/blob/main/builder-hex0.hex2#L70</a>)  but on Linux you'd likely be limited to 8MB by default.</span></div><div class="line" id="203031"><span class="nick" style="color:#6b8072"><a href="#203031" label="[20:30:31]">&lt;stikonas&gt;</a></span><span class="message">gtker: merged</span></div><div class="line" id="203111"><span class="nick" style="color:#6b8072"><a href="#203111" label="[20:31:11]">&lt;stikonas&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/160">https://github.com/oriansj/M2-Planet/pull/160</a>  has conflictsthough</span></div><div class="line" id="203638"><span class="nick" style="color:#389600"><a href="#203638" label="[20:36:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: Cool. I'll just push the submodule update directly</span></div><div class="line" id="203645"><span class="nick" style="color:#6b8072"><a href="#203645" label="[20:36:45]">&lt;stikonas&gt;</a></span><span class="message">sure</span></div><div class="line" id="203724"><span class="nick" style="color:#6b8072"><a href="#203724" label="[20:37:24]">&lt;stikonas&gt;</a></span><span class="message">what are the other things  that we are missing in M2-Planet?</span></div><div class="line" id="203734"><span class="nick" style="color:#6b8072"><a href="#203734" label="[20:37:34]">&lt;stikonas&gt;</a></span><span class="message">that had to be worked around there</span></div><div class="line" id="203758"><span class="nick" style="color:#6b8072"><a href="#203758" label="[20:37:58]">&lt;stikonas&gt;</a></span><span class="message">hmm, I guess I'll take a look at that PR...</span></div><div class="line" id="203811"><span class="nick" style="color:#389600"><a href="#203811" label="[20:38:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; <a rel="nofollow" href="https://github.com/udem-dlteam/pnut/pull/208/commits/5ebba8f4d48a81fa74173412d237bb0fca60ad45">https://github.com/udem-dlteam/pnut/pull/208/commits/5ebba8f4d48a81fa74173412d237bb0fca60ad45</a>  <a rel="nofollow" href="https://github.com/udem-dlteam/pnut/pull/208/commits/a8a8601f298d2b40dd9ea58f7a28471ac1b286f6">https://github.com/udem-dlteam/pnut/pull/208/commits/a8a8601f298d2b40dd9ea58f7a28471ac1b286f6</a>  <a rel="nofollow" href="https://github.com/udem-dlteam/pnut/pull/208/commits/ad302d56a43c5b2b0c4a3c7d6e9309288f4a179d">https://github.com/udem-dlteam/pnut/pull/208/commits/ad302d56a43c5b2b0c4a3c7d6e9309288f4a179d</a>  as well as ternary operator</span></div><div class="line" id="204058"><span class="nick" style="color:#6b8072"><a href="#204058" label="[20:40:58]">&lt;stikonas&gt;</a></span><span class="message">yeah, some of these are not easy to fix</span></div><div class="line" id="204105"><span class="nick" style="color:#6b8072"><a href="#204105" label="[20:41:05]">&lt;stikonas&gt;</a></span><span class="message">without a proper parser</span></div><br /></div></body></html>

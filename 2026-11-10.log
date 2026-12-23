@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-11-10.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="151302"><span class="nick" style="color:#389600"><a href="#151302" label="[15:13:02]">&lt;aggi&gt;</a></span><span class="message">sigh, seems grub-0.97 isn't trivial to process it's .S assembly files with yasm</span></div><div class="line" id="151340"><span class="nick" style="color:#389600"><a href="#151340" label="[15:13:40]">&lt;aggi&gt;</a></span><span class="message">long story short there is no way around GNU binutils dependency with _all_ x86 bootloaders i knew</span></div><div class="line" id="151421"><span class="nick" style="color:#389600"><a href="#151421" label="[15:14:21]">&lt;aggi&gt;</a></span><span class="message">and the bootstrapping dependency graph of binutils is gigantic</span></div><div class="line" id="151701"><span class="nick" style="color:#389600"><a href="#151701" label="[15:17:01]">&lt;aggi&gt;</a></span><span class="message">depending on the bootloader, it's either binutils-ld/linker-scripts, objcopy needed, and/or yasm itself got problems with various .S GNU-as specifics</span></div><div class="line" id="151819"><span class="nick" style="color:#389600"><a href="#151819" label="[15:18:19]">&lt;aggi&gt;</a></span><span class="message">currently tiny-bootstrap is plagued by one tiny pre-compiled binary remaining: 14KiB from isolinux.bin</span></div><div class="line" id="151852"><span class="nick" style="color:#389600"><a href="#151852" label="[15:18:52]">&lt;aggi&gt;</a></span><span class="message">or otherwise a hundred million lines of code must pass bootstrapping to arrive at binutils</span></div><div class="line" id="152051"><span class="nick" style="color:#8dd3c7"><a href="#152051" label="[15:20:51]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">aggi: are there any remaining candidates for a bootloader in your case?</span></div><div class="line" id="152103"><span class="nick" style="color:#389600"><a href="#152103" label="[15:21:03]">&lt;aggi&gt;</a></span><span class="message">moment... in case of syslinux i got an isolinux-elf.o produced by yasm from isolinux.asm already, but this needs linking with binutils-ld/linker-scripts still</span></div><div class="line" id="152215"><span class="nick" style="color:#389600"><a href="#152215" label="[15:22:15]">&lt;aggi&gt;</a></span><span class="message">maybe i can hack my way around binutils-ld linker-scripts, seeing grub-legacy it's build-system can manually link _without_ linker-scripts (grub linking can do it)</span></div><div class="line" id="152309"><span class="nick" style="color:#389600"><a href="#152309" label="[15:23:09]">&lt;aggi&gt;</a></span><span class="message">AwesomeAdam54321: no, ALL x86 bootloaders do need binutils (add to this i want CD-ISO boot support as an EARLY bootstrap step/)</span></div><div class="line" id="152711"><span class="nick" style="color:#389600"><a href="#152711" label="[15:27:11]">&lt;aggi&gt;</a></span><span class="message">in worst case, there's alot of work remaining with tiny-bootstrap, i may keep a pre-compiled the tiny 14KiB isolinux.bin and take cover when bootstrappable.org are throwing stones at me until the binutils dependency got addressed</span></div><div class="line" id="152856"><span class="nick" style="color:#389600"><a href="#152856" label="[15:28:56]">&lt;aggi&gt;</a></span><span class="message">there must be a way to avoid linker-scripts with syslinux; grub buildsystem issues linking objects with -Wl,-Ttext manually</span></div><div class="line" id="153011"><span class="nick" style="color:#389600"><a href="#153011" label="[15:30:11]">&lt;aggi&gt;</a></span><span class="message">in case of LILO (which uses bin86/as86) i would loose CD ISO boot support</span></div><div class="line" id="153037"><span class="nick" style="color:#389600"><a href="#153037" label="[15:30:37]">&lt;aggi&gt;</a></span><span class="message">at least the various trouble sources identified</span></div><div class="line" id="192622"><span class="nick" style="color:#2e2a4a"><a href="#192622" label="[19:26:22]">&lt;siraben&gt;</a></span><span class="message">Dispute all this LLM progress I still haven't seen someone step up to bootstrap TCC from Forth xD</span></div><div class="line" id="192627"><span class="nick" style="color:#2e2a4a"><a href="#192627" label="[19:26:27]">&lt;siraben&gt;</a></span><span class="message">Despite*</span></div><div class="line" id="205906"><span class="nick" style="color:#6b8072"><a href="#205906" label="[20:59:06]">&lt;stikonas&gt;</a></span><span class="message">siraben: <a rel="nofollow" href="https://github.com/delta9000/seed-forth/tree/master">https://github.com/delta9000/seed-forth/tree/master</a> </span></div><div class="line" id="205959"><span class="nick" style="color:#6b8072"><a href="#205959" label="[20:59:59]">&lt;stikonas&gt;</a></span><span class="message">it's LLM coded, so probably nobody understands it</span></div><div class="line" id="210211"><span class="nick" style="color:#6b8072"><a href="#210211" label="[21:02:11]">&lt;stikonas&gt;</a></span><span class="message">they  seem to use hex0 to directly assemble 1700 byte forth and then build M2-Planet...</span></div><div class="line" id="210243"><span class="nick" style="color:#6b8072"><a href="#210243" label="[21:02:43]">&lt;stikonas&gt;</a></span><span class="message">with 1700 bytes you can as well directly code M0 in hex...</span></div><div class="line" id="210414"><span class="nick" style="color:#6b8072"><a href="#210414" label="[21:04:14]">&lt;stikonas&gt;</a></span><span class="message">but anyway, if you are asking LLM to generate hex0 code, you can as well ask binutils or something similar</span></div><div class="line" id="210614"><span class="nick" style="color:#6b8072"><a href="#210614" label="[21:06:14]">&lt;stikonas&gt;</a></span><span class="message">anyway, with LLM, best not to lose goal</span></div><div class="line" id="210624"><span class="nick" style="color:#6b8072"><a href="#210624" label="[21:06:24]">&lt;stikonas&gt;</a></span><span class="message">you can easily ask LLM to convert GCC to M2-Planet syntax</span></div><div class="line" id="210657"><span class="nick" style="color:#6b8072"><a href="#210657" label="[21:06:57]">&lt;stikonas&gt;</a></span><span class="message">but is it useful...</span></div><div class="line" id="211629"><span class="nick" style="color:#80b1d3"><a href="#211629" label="[21:16:29]">&lt;protvin_&gt;</a></span><span class="message">stikonas: hello. Soon I think publish e2k bootstrap. I think soon I can find time for that. Who want to review that? I can help to get remote access to iron and provide podman container build with qemu-e2k</span></div><div class="line" id="211649"><span class="nick" style="color:#6b8072"><a href="#211649" label="[21:16:49]">&lt;stikonas&gt;</a></span><span class="message">don't think I'll find time to review...</span></div><div class="line" id="211704"><span class="nick" style="color:#80b1d3"><a href="#211704" label="[21:17:04]">&lt;protvin_&gt;</a></span><span class="message">Who can?</span></div><div class="line" id="211704"><span class="nick" style="color:#6b8072"><a href="#211704" label="[21:17:04]">&lt;stikonas&gt;</a></span><span class="message">I still need to finish a lot of M2-Planet reviews from siraben</span></div><div class="line" id="211757"><span class="nick" style="color:#6b8072"><a href="#211757" label="[21:17:57]">&lt;stikonas&gt;</a></span><span class="message">well, send it to mailing list</span></div><div class="line" id="211759"><span class="nick" style="color:#80b1d3"><a href="#211759" label="[21:17:59]">&lt;protvin_&gt;</a></span><span class="message">I am not using github, but have codeberg</span></div><div class="line" id="211835"><span class="nick" style="color:#80b1d3"><a href="#211835" label="[21:18:35]">&lt;protvin_&gt;</a></span><span class="message"> <a rel="nofollow" href="https://codeberg.org/protvin/stage0-posix">https://codeberg.org/protvin/stage0-posix</a> </span></div><div class="line" id="211929"><span class="nick" style="color:#80b1d3"><a href="#211929" label="[21:19:29]">&lt;protvin_&gt;</a></span><span class="message">Currently this just mirror, but soon I think to push my branch and branch with container where I provide build of qemu-e2k for local tests</span></div><div class="line" id="212032"><span class="nick" style="color:#6b8072"><a href="#212032" label="[21:20:32]">&lt;stikonas&gt;</a></span><span class="message">codeberg is fine, nobody insists on githbu</span></div><div class="line" id="212359"><span class="nick" style="color:#6b8072"><a href="#212359" label="[21:23:59]">&lt;stikonas&gt;</a></span><span class="message">protvin_: so mailing list is at bootstrappable@freelists.org</span></div><div class="line" id="212414"><span class="nick" style="color:#6b8072"><a href="#212414" label="[21:24:14]">&lt;stikonas&gt;</a></span><span class="message">it's probably better then irc where it can be missed</span></div><br /></div></body></html>

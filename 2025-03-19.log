@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-19.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="035615"><span class="nick" style="color:#389600"><a href="#035615" label="[03:56:15]">&lt;oriansj&gt;</a></span><span class="message">gtker: I said for byte architectures @ for signed 16bit and $ for unsigned 16bit</span></div><div class="line" id="035636"><span class="nick" style="color:#389600"><a href="#035636" label="[03:56:36]">&lt;oriansj&gt;</a></span><span class="message">for RISC-V (and other word architectures) there is only $ for 16bit values</span></div><div class="line" id="035825"><span class="nick" style="color:#389600"><a href="#035825" label="[03:58:25]">&lt;oriansj&gt;</a></span><span class="message">also a big warning about data alignment in RISC-V; there are some stupid rules involving unaligned (relative to the word) data and RISC-V doesn't work with unaligned instructions. So you may wish to leverage &lt; (to pad things out to the word) after a data block</span></div><div class="line" id="040422"><span class="nick" style="color:#389600"><a href="#040422" label="[04:04:22]">&lt;oriansj&gt;</a></span><span class="message">stikonas: one minor point about RISC-V performance. unaligned load could take hundreds of times longer than aligned loads</span></div><div class="line" id="040516"><span class="nick" style="color:#389600"><a href="#040516" label="[04:05:16]">&lt;oriansj&gt;</a></span><span class="message">so altering M2libc to do word aligned memory allocations might give RISC-V a big speedup</span></div><div class="line" id="040535"><span class="nick" style="color:#389600"><a href="#040535" label="[04:05:35]">&lt;oriansj&gt;</a></span><span class="message">(It'll waste some RAM but oh well)</span></div><div class="line" id="041014"><span class="nick" style="color:#389600"><a href="#041014" label="[04:10:14]">&lt;oriansj&gt;</a></span><span class="message">as for the known_issues.org file; we can delete it if you wish. I just had it there to warn people of how M2-Planet isn't a normal C compiler (which honestly is surprising how that got missed given the name)</span></div><div class="line" id="062958"><span class="nick" style="color:#8dd3c7"><a href="#062958" label="[06:29:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Stikonas: My bad, it's probably the kast indentation change where I forgot</span></div><div class="line" id="063038"><span class="nick" style="color:#8dd3c7"><a href="#063038" label="[06:30:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Oriansj: What counts as bytr archs? Everything other than RISCV?</span></div><div class="line" id="093718"><span class="nick" style="color:#2e2a4a"><a href="#093718" label="[09:37:18]">&lt;ekaitz&gt;</a></span><span class="message">janneke: sorry for the noisy emails yesterday, i don't know what I did :S</span></div><div class="line" id="141708"><span class="nick" style="color:#8dd3c7"><a href="#141708" label="[14:17:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: at the moment yes...</span></div><div class="line" id="141740"><span class="nick" style="color:#8dd3c7"><a href="#141740" label="[14:17:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Though some of them would benefit from rework  into word like arch</span></div><div class="line" id="141746"><span class="nick" style="color:#8dd3c7"><a href="#141746" label="[14:17:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; E.g. aarch64</span></div><div class="line" id="141823"><span class="nick" style="color:#8dd3c7"><a href="#141823" label="[14:18:23]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Note how on riscv we construct instruction from individual Opcodes registers, etc...</span></div><div class="line" id="141859"><span class="nick" style="color:#8dd3c7"><a href="#141859" label="[14:18:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; On x86 is mov_rax, and not mov rax</span></div><div class="line" id="141930"><span class="nick" style="color:#8dd3c7"><a href="#141930" label="[14:19:30]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well x86 we don't have fixes width instructions</span></div><div class="line" id="141944"><span class="nick" style="color:#8dd3c7"><a href="#141944" label="[14:19:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; *on x86</span></div><div class="line" id="142010"><span class="nick" style="color:#8dd3c7"><a href="#142010" label="[14:20:10]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Is that even possible for x86? Doesn't the register value change between instructions?</span></div><div class="line" id="142040"><span class="nick" style="color:#8dd3c7"><a href="#142040" label="[14:20:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; No I don't think so</span></div><div class="line" id="142112"><span class="nick" style="color:#8dd3c7"><a href="#142112" label="[14:21:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, maybe it is possible in octal rather than hex</span></div><div class="line" id="142308"><span class="nick" style="color:#8dd3c7"><a href="#142308" label="[14:23:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But yes, we need to think of something for 16 bits...</span></div><div class="line" id="142325"><span class="nick" style="color:#8dd3c7"><a href="#142325" label="[14:23:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; oriansj: can we not add new symbol?</span></div><div class="line" id="150835"><span class="nick" style="color:#8dd3c7"><a href="#150835" label="[15:08:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Perhaps keeping @ $ for 16 bits and using new one for riscv</span></div><div class="line" id="164701"><span class="nick" style="color:#8dd3c7"><a href="#164701" label="[16:47:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Oh I see oriansj already added $ for riscv</span></div><div class="line" id="164949"><span class="nick" style="color:#8dd3c7"><a href="#164949" label="[16:49:49]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I guess $.would be enough</span></div><div class="line" id="165002"><span class="nick" style="color:#8dd3c7"><a href="#165002" label="[16:50:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; We don't do range checks in riscv anyway</span></div><div class="line" id="171142"><span class="nick" style="color:#8dd3c7"><a href="#171142" label="[17:11:42]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas, oriansj: So @ for signed, $ for unsigned and $ for all RISCV?</span></div><div class="line" id="173627"><span class="nick" style="color:#8dd3c7"><a href="#173627" label="[17:36:27]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker looking at M1 isn't the only difference between @ and $ is range check?</span></div><div class="line" id="173723"><span class="nick" style="color:#8dd3c7"><a href="#173723" label="[17:37:23]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I think bitwise it will be the same representation</span></div><div class="line" id="173739"><span class="nick" style="color:#8dd3c7"><a href="#173739" label="[17:37:39]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Hmm, that might be true</span></div><div class="line" id="173804"><span class="nick" style="color:#8dd3c7"><a href="#173804" label="[17:38:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; So just use $ for all of them?</span></div><div class="line" id="173812"><span class="nick" style="color:#8dd3c7"><a href="#173812" label="[17:38:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; So yeah just use $ for riscv</span></div><div class="line" id="173834"><span class="nick" style="color:#8dd3c7"><a href="#173834" label="[17:38:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; We can distinguish between @ and $ for other arches</span></div><div class="line" id="173844"><span class="nick" style="color:#8dd3c7"><a href="#173844" label="[17:38:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; (And get range check there)</span></div><div class="line" id="173935"><span class="nick" style="color:#8dd3c7"><a href="#173935" label="[17:39:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Anyway see last commit in mescc-tools</span></div><div class="line" id="174000"><span class="nick" style="color:#8dd3c7"><a href="#174000" label="[17:40:00]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; (I'm now on my phone, so I wouldn't be.too helpful</span></div><div class="line" id="174035"><span class="nick" style="color:#8dd3c7"><a href="#174035" label="[17:40:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Yeah, I see it. Alright. I've got a PR that's going up anyway so I'll add the 2 byte values as well</span></div><div class="line" id="180511"><span class="nick" style="color:#8dd3c7"><a href="#180511" label="[18:05:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas, oriansj: Does hex2 not support '$' for RISCV? I'm getting &quot;Target label 13 is not valid&quot; when trying to initialize a value with 13</span></div><div class="line" id="180515"><span class="nick" style="color:#8dd3c7"><a href="#180515" label="[18:05:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; (with newest mescc-tools)</span></div><div class="line" id="191750"><span class="nick" style="color:#8dd3c7"><a href="#191750" label="[19:17:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: hex2 uses $ for encoding J instruction offsets</span></div><div class="line" id="191811"><span class="nick" style="color:#8dd3c7"><a href="#191811" label="[19:18:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; E.g. $label_name jmp</span></div><div class="line" id="191844"><span class="nick" style="color:#8dd3c7"><a href="#191844" label="[19:18:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But sounds like some immediate meant for M1 made its way to hex2 somehow...</span></div><div class="line" id="191921"><span class="nick" style="color:#8dd3c7"><a href="#191921" label="[19:19:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I.e. I would expect $13 to be gone after M1 step</span></div><div class="line" id="192003"><span class="nick" style="color:#8dd3c7"><a href="#192003" label="[19:20:03]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; hex2 would be fine with label :13 and $13 jmp</span></div><div class="line" id="192318"><span class="nick" style="color:#8dd3c7"><a href="#192318" label="[19:23:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; It seems like M1 doesn't handle it correctly for RISCV</span></div><div class="line" id="192318"><span class="nick" style="color:#8dd3c7"><a href="#192318" label="[19:23:18]">&lt;matrix_bridge&gt;</a></span><span class="message">cat test.M1</span></div><div class="line" id="192318"><span class="nick" style="color:#8dd3c7"><a href="#192318" label="[19:23:18]">&lt;matrix_bridge&gt;</a></span><span class="message">./M1 -f test.M1</span></div><div class="line" id="192318"><span class="nick" style="color:#8dd3c7"><a href="#192318" label="[19:23:18]">&lt;matrix_bridge&gt;</a></span><span class="message">0000000D</span></div><div class="line" id="192318"><span class="nick" style="color:#8dd3c7"><a href="#192318" label="[19:23:18]">&lt;matrix_bridge&gt;</a></span><span class="message">000D</span></div><div class="line" id="192318"><span class="nick" style="color:#8dd3c7"><a href="#192318" label="[19:23:18]">&lt;matrix_bridge&gt;</a></span><span class="message">./M1 -A riscv32 -f test.M1</span></div><div class="line" id="192318"><span class="nick" style="color:#8dd3c7"><a href="#192318" label="[19:23:18]">&lt;matrix_bridge&gt;</a></span><span class="message">0000000D</span></div><div class="line" id="192319"><span class="nick" style="color:#8dd3c7"><a href="#192319" label="[19:23:19]">&lt;matrix_bridge&gt;</a></span><span class="message">$13</span></div><div class="line" id="192337"><span class="nick" style="color:#8dd3c7"><a href="#192337" label="[19:23:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; test.M1 contains &quot;%13 $13&quot;</span></div><div class="line" id="192348"><span class="nick" style="color:#8dd3c7"><a href="#192348" label="[19:23:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I guess bug...</span></div><div class="line" id="193205"><span class="nick" style="color:#8dd3c7"><a href="#193205" label="[19:32:05]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And you are on <a rel="nofollow" href="https://github.com/oriansj/mescc-tools/commit/ac940993e025267c8dbba04a693111170368be92">https://github.com/oriansj/mescc-tools/commit/ac940993e025267c8dbba04a693111170368be92</a>  ?</span></div><div class="line" id="193215"><span class="nick" style="color:#8dd3c7"><a href="#193215" label="[19:32:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Yes</span></div><div class="line" id="193854"><span class="nick" style="color:#8dd3c7"><a href="#193854" label="[19:38:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Line 738 in m1-macro.c</span></div><div class="line" id="193948"><span class="nick" style="color:#8dd3c7"><a href="#193948" label="[19:39:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; That fixes it, although it's now a 4 byte value?</span></div><div class="line" id="194004"><span class="nick" style="color:#8dd3c7"><a href="#194004" label="[19:40:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Shouldn't it be a 2 byte value?</span></div><div class="line" id="194105"><span class="nick" style="color:#8dd3c7"><a href="#194105" label="[19:41:05]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Oh we can't do 2 bytes in that function yet</span></div><div class="line" id="194117"><span class="nick" style="color:#8dd3c7"><a href="#194117" label="[19:41:17]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Needs more special casing</span></div><div class="line" id="195034"><span class="nick" style="color:#8dd3c7"><a href="#195034" label="[19:50:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I guess size needs setting</span></div><div class="line" id="201437"><span class="nick" style="color:#8dd3c7"><a href="#201437" label="[20:14:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: did M2-Planet tokenizer already support ++ ?</span></div><div class="line" id="201447"><span class="nick" style="color:#8dd3c7"><a href="#201447" label="[20:14:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Yes</span></div><div class="line" id="201507"><span class="nick" style="color:#8dd3c7"><a href="#201507" label="[20:15:07]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I guess I added that during the last attempt to support ++</span></div><div class="line" id="201531"><span class="nick" style="color:#8dd3c7"><a href="#201531" label="[20:15:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; but I got confused by various special cases and eventually reverted it</span></div><div class="line" id="201622"><span class="nick" style="color:#8dd3c7"><a href="#201622" label="[20:16:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Yeah, I'm also not sure I'm covering 100% of cases, but it's enough for tcc_1_7 at least</span></div><div class="line" id="201658"><span class="nick" style="color:#8dd3c7"><a href="#201658" label="[20:16:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; *++ though is fairly common usecase, isn't it?</span></div><div class="line" id="201703"><span class="nick" style="color:#8dd3c7"><a href="#201703" label="[20:17:03]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; but maybe we can start with something</span></div><div class="line" id="201731"><span class="nick" style="color:#8dd3c7"><a href="#201731" label="[20:17:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; it might be similar issue as pointer arithmetic with + and - which was also tricky...</span></div><div class="line" id="202825"><span class="nick" style="color:#8dd3c7"><a href="#202825" label="[20:28:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; *a++ is pretty common, but I'm not sure if *++a is</span></div><div class="line" id="202923"><span class="nick" style="color:#8dd3c7"><a href="#202923" label="[20:29:23]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; If necessary it's probably relatively easy to add later</span></div><br /></div></body></html>

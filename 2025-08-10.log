@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-08-10.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="012910"><span class="nick" style="color:#389600"><a href="#012910" label="[01:29:10]">&lt;stikonas&gt;</a></span><span class="message">ok, I think I managed to bootstrap re2c 0.13.6 without using pregenerated files... Need to push the code to some repo now</span></div><div class="line" id="013903"><span class="nick" style="color:#389600"><a href="#013903" label="[01:39:03]">&lt;stikonas&gt;</a></span><span class="message">argh, no, still have some bugs...</span></div><div class="line" id="173731"><span class="nick" style="color:#389600"><a href="#173731" label="[17:37:31]">&lt;stikonas&gt;</a></span><span class="message">lanodan: ok, so I've now finished bootstrapping (an old version) of re2c: <a rel="nofollow" href="https://git.stikonas.eu/andrius/re2c-bootstrap">https://git.stikonas.eu/andrius/re2c-bootstrap</a> </span></div><div class="line" id="173752"><span class="nick" style="color:#389600"><a href="#173752" label="[17:37:52]">&lt;stikonas&gt;</a></span><span class="message">you mentioned it in January that it relies on pre-generated files</span></div><div class="line" id="173759"><span class="nick" style="color:#389600"><a href="#173759" label="[17:37:59]">&lt;stikonas&gt;</a></span><span class="message">fossy: any chance you could review it?</span></div><div class="line" id="173857"><span class="nick" style="color:#389600"><a href="#173857" label="[17:38:57]">&lt;stikonas&gt;</a></span><span class="message">(anybody else also feel free to check)</span></div><div class="line" id="174454"><span class="nick" style="color:#8dd3c7"><a href="#174454" label="[17:44:54]">&lt;lanodan&gt;</a></span><span class="message">I guess ./bootstrap.sh uses the custom tarball rather than the git snapshot one?</span></div><div class="line" id="174509"><span class="nick" style="color:#389600"><a href="#174509" label="[17:45:09]">&lt;stikonas&gt;</a></span><span class="message">oh, I just downloaded release tarball</span></div><div class="line" id="174531"><span class="nick" style="color:#389600"><a href="#174531" label="[17:45:31]">&lt;stikonas&gt;</a></span><span class="message">git snapshot could be used too, but it has a different directory structure</span></div><div class="line" id="174603"><span class="nick" style="color:#389600"><a href="#174603" label="[17:46:03]">&lt;stikonas&gt;</a></span><span class="message">I think re2c sourcecode is one directory deeper</span></div><div class="line" id="174623"><span class="nick" style="color:#389600"><a href="#174623" label="[17:46:23]">&lt;stikonas&gt;</a></span><span class="message">trivial changes to bootstrap script (just need to adjust cd and ../ -&gt; ../../)</span></div><div class="line" id="174706"><span class="nick" style="color:#389600"><a href="#174706" label="[17:47:06]">&lt;stikonas&gt;</a></span><span class="message">and I haven't looked at all (so far at least) how to build to newer versions of re2c</span></div><div class="line" id="174739"><span class="nick" style="color:#389600"><a href="#174739" label="[17:47:39]">&lt;stikonas&gt;</a></span><span class="message">hopefully one can just do it via intermediate versions and without writing any code</span></div><div class="line" id="175006"><span class="nick" style="color:#8dd3c7"><a href="#175006" label="[17:50:06]">&lt;lanodan&gt;</a></span><span class="message">Yeah, slightly different structure, built it successfully with basic modifications: <a rel="nofollow" href="https://hacktivis.me/tmp/re2c-bootstrap_0.13.6-gh-snapshot.diff">https://hacktivis.me/tmp/re2c-bootstrap_0.13.6-gh-snapshot.diff</a> </span></div><div class="line" id="181534"><span class="nick" style="color:#389600"><a href="#181534" label="[18:15:34]">&lt;stikonas&gt;</a></span><span class="message">argh, annoyingly, it might not be possible to just use old version to build new ones...</span></div><div class="line" id="181911"><span class="nick" style="color:#389600"><a href="#181911" label="[18:19:11]">&lt;stikonas&gt;</a></span><span class="message">some small patching of .re files might be needed to build future versions</span></div><div class="line" id="182156"><span class="nick" style="color:#389600"><a href="#182156" label="[18:21:56]">&lt;stikonas&gt;</a></span><span class="message">(just tried to build 0.14 using 0.13.6 and it was using * to denote any character which previous version didn't suppport. though * -&gt; [\000-\377] seems to workaround it</span></div><br /></div></body></html>

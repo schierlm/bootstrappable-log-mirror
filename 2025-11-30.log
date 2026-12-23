@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-11-30.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="124956"><span class="nick" style="color:#389600"><a href="#124956" label="[12:49:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: hmm, found another post/prefix increment problem ☹️ in M2-Planet: <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/issues/165">https://github.com/oriansj/M2-Planet/issues/165</a> </span></div><div class="line" id="125020"><span class="nick" style="color:#389600"><a href="#125020" label="[12:50:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; very similar to <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/issues/156">https://github.com/oriansj/M2-Planet/issues/156</a>  I guess</span></div><div class="line" id="130052"><span class="nick" style="color:#389600"><a href="#130052" label="[13:00:52]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; strange, we seem to have some test coverage of this: <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/blob/cee2359694740a7c1b5a85a16b0f96f5aa74e1ac/test/run-pass/prefix_postfix.c#L334">https://github.com/oriansj/M2-Planet/blob/cee2359694740a7c1b5a85a16b0f96f5aa74e1ac/test/run-pass/prefix_postfix.c#L334</a> </span></div><div class="line" id="130108"><span class="nick" style="color:#389600"><a href="#130108" label="[13:01:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; something is different in my reproducer then...</span></div><div class="line" id="130715"><span class="nick" style="color:#389600"><a href="#130715" label="[13:07:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; ok, it's because one is static array, the other is calloc'ed pointer</span></div><div class="line" id="164401"><span class="nick" style="color:#389600"><a href="#164401" label="[16:44:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: I think it's because the type is a &quot;int*&quot; instead of &quot;int&quot;, since it's incrementing by sizeof(int)</span></div><div class="line" id="165516"><span class="nick" style="color:#389600"><a href="#165516" label="[16:55:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: but int has the same size, doens't it?</span></div><div class="line" id="165534"><span class="nick" style="color:#389600"><a href="#165534" label="[16:55:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; well, I guess it's just applying pointer arithmetic</span></div><div class="line" id="165537"><span class="nick" style="color:#389600"><a href="#165537" label="[16:55:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; when it shouldn't</span></div><div class="line" id="165823"><span class="nick" style="color:#389600"><a href="#165823" label="[16:58:23]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; well with current parser, we won't be able to fix all corner cases, but I guess this one is still widely used...</span></div><div class="line" id="165848"><span class="nick" style="color:#389600"><a href="#165848" label="[16:58:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; e.g. our parser looks for 2 tokens back before [ for prefix operators, but one can add ( around variables...</span></div><div class="line" id="165941"><span class="nick" style="color:#389600"><a href="#165941" label="[16:59:41]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Yeah, exactly. I think &quot;current_type&quot; comparison method is just inherently bad since not every operation correctly sets it. Ultimately the solution is to parse into an AST and potentially then into other more convenient forms, but I don't really have the time right now for that kind of work 🙂</span></div><div class="line" id="170122"><span class="nick" style="color:#389600"><a href="#170122" label="[17:01:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; I think in theory we could make a small change where we just eat the potentially infinite lookahead and just see if there's a &quot;=&quot; token before a &quot;;&quot; in order to detect the current status, but that's also not bulletproof for something like &quot;a + b[0] = 1;&quot;, which wouldn't be detected correctly</span></div><div class="line" id="172051"><span class="nick" style="color:#389600"><a href="#172051" label="[17:20:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; yeah, I guess I should not convert this particular case to postfix increment in mescc-tools-extra...</span></div><div class="line" id="172124"><span class="nick" style="color:#389600"><a href="#172124" label="[17:21:24]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I have a yet unpushed commit that switches a lot of expresisons like &quot;i = i + 1&quot; to &quot;i++&quot;</span></div><br /></div></body></html>

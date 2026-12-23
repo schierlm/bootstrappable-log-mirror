@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-11-13.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="003156"><span class="nick" style="color:#389600"><a href="#003156" label="[00:31:56]">&lt;protvin&gt;</a></span><span class="message">AwesomeAdam54321: in few days I think to publish my branches on codeberg. I want to build guix on real hardware</span></div><div class="line" id="003325"><span class="nick" style="color:#389600"><a href="#003325" label="[00:33:25]">&lt;protvin&gt;</a></span><span class="message">Oh, that old message</span></div><div class="line" id="063958"><span class="nick" style="color:#8dd3c7"><a href="#063958" label="[06:39:58]">&lt;ludocode&gt;</a></span><span class="message">Anybody know if it's possible to make the TinyCC build reproducible?</span></div><div class="line" id="064153"><span class="nick" style="color:#8dd3c7"><a href="#064153" label="[06:41:53]">&lt;ludocode&gt;</a></span><span class="message">I noticed if I build TinyCC mob with, say, GCC, then use that TinyCC to rebuild itself, and do it a third time, and a fourth... the four builds of TinyCC all have different hashes</span></div><div class="line" id="064210"><span class="nick" style="color:#8dd3c7"><a href="#064210" label="[06:42:10]">&lt;ludocode&gt;</a></span><span class="message">Of course the one built with GCC should have a different hash, but I would have expected the TinyCC-built ones to stabilize at some point</span></div><div class="line" id="064533"><span class="nick" style="color:#8dd3c7"><a href="#064533" label="[06:45:33]">&lt;ludocode&gt;</a></span><span class="message">The reason I ask is because I'm finally able to build a working TinyCC with Onramp (kind of a huge milestone, only took me four years.) So I built Onramp -&gt; TinyCC -&gt; TinyCC -&gt; TinyCC, and they all seem to work, but they all have different hashes so I can't really trust that they're correct</span></div><div class="line" id="064550"><span class="nick" style="color:#8dd3c7"><a href="#064550" label="[06:45:50]">&lt;ludocode&gt;</a></span><span class="message">I was hoping Onramp -&gt; TinyCC -&gt; TinyCC would produce the same hash as GCC -&gt; TinyCC -&gt; TinyCC</span></div><div class="line" id="071437"><span class="nick" style="color:#2e2a4a"><a href="#071437" label="[07:14:37]">&lt;aleksi&gt;</a></span><span class="message">ludocode: Have you tried diffoscope to see what changes between the tinycc stages?</span></div><div class="line" id="071600"><span class="nick" style="color:#2e2a4a"><a href="#071600" label="[07:16:00]">&lt;aleksi&gt;</a></span><span class="message">Also, how did you deal with the use of long double in tccpp.c? parse_number has been my nemesis</span></div><div class="line" id="121028"><span class="nick" style="color:#6b8072"><a href="#121028" label="[12:10:28]">&lt;aggi&gt;</a></span><span class="message">finally got some isolinux.bin compiled/linked with yasm/i386-tcc, _without_ binutils-ld/binutils-as (syslinux-2.13 from year 2004)</span></div><div class="line" id="121129"><span class="nick" style="color:#6b8072"><a href="#121129" label="[12:11:29]">&lt;aggi&gt;</a></span><span class="message">porting cdrtools to an early bootstrap steps/ won't be trivial, but it's feasible</span></div><div class="line" id="121156"><span class="nick" style="color:#6b8072"><a href="#121156" label="[12:11:56]">&lt;aggi&gt;</a></span><span class="message">then mkisofs can be used to emit some bootable ISO</span></div><div class="line" id="121511"><span class="nick" style="color:#6b8072"><a href="#121511" label="[12:15:11]">&lt;aggi&gt;</a></span><span class="message">if the kexec_linux into linux-tcc/2.4 succeeds, then such an ISO can be burned during bootstrap itself because linux-2.4 supports CD-R/sata/ide</span></div><div class="line" id="121722"><span class="nick" style="color:#6b8072"><a href="#121722" label="[12:17:22]">&lt;aggi&gt;</a></span><span class="message">in the end it's been easy, only had to pick a rather old version of syslinux</span></div><div class="line" id="121826"><span class="nick" style="color:#6b8072"><a href="#121826" label="[12:18:26]">&lt;aggi&gt;</a></span><span class="message">there's alot of other work remaining on todo to finalize this into something useful</span></div><div class="line" id="122059"><span class="nick" style="color:#6b8072"><a href="#122059" label="[12:20:59]">&lt;aggi&gt;</a></span><span class="message">at least i don't have to rely upon any pre-compiled isolinux.bin when dropping GNU toolchain, which was an unavoidable heresy against boostrappable criteria</span></div><div class="line" id="122142"><span class="nick" style="color:#6b8072"><a href="#122142" label="[12:21:42]">&lt;aggi&gt;</a></span><span class="message">and of cause syslinux can be used with other typical filesystems just like GRUB can</span></div><div class="line" id="122318"><span class="nick" style="color:#6b8072"><a href="#122318" label="[12:23:18]">&lt;aggi&gt;</a></span><span class="message">disadvantage remaining is the need to boostrap yasm or nasm early, which is done for yasm with only little pre-generated header file magic (sufficiently comprehensible though)</span></div><div class="line" id="122352"><span class="nick" style="color:#6b8072"><a href="#122352" label="[12:23:52]">&lt;aggi&gt;</a></span><span class="message">the tradeoff in this case is either a 100 million lines of code for binutils/gcc dependencies, or mentioned few hundred lines of c header sources</span></div><div class="line" id="122642"><span class="nick" style="color:#6b8072"><a href="#122642" label="[12:26:42]">&lt;aggi&gt;</a></span><span class="message">and overall the complexity of Assembler support remains concerning, with any of either yasm/nasm/gas/as86</span></div><div class="line" id="130045"><span class="nick" style="color:#8dd3c7"><a href="#130045" label="[13:00:45]">&lt;ludocode&gt;</a></span><span class="message">aleksi: In Onramp right now long double and double are both mapped to float; they're all 32 bits. I'm also building with TCC_USING_DOUBLE_FOR_LDOUBLE.</span></div><div class="line" id="130145"><span class="nick" style="color:#8dd3c7"><a href="#130145" label="[13:01:45]">&lt;ludocode&gt;</a></span><span class="message">I've only implemented about two thirds of floating point math and for 32 bits only. It seems to be enough to get a working TinyCC. It's all software emulated so it's really hard.</span></div><div class="line" id="130317"><span class="nick" style="color:#8dd3c7"><a href="#130317" label="[13:03:17]">&lt;ludocode&gt;</a></span><span class="message">Haven't tried diffoscope yet, never used it before, looks pretty cool. I'll give it a try soon</span></div><div class="line" id="131253"><span class="nick" style="color:#2e2a4a"><a href="#131253" label="[13:12:53]">&lt;aleksi&gt;</a></span><span class="message">Ah I see, I wonder if the DOUBLE_FOR_LDOUBLE flag is supported by all backends. I think it's mostly meant for arm64</span></div><div class="line" id="131520"><span class="nick" style="color:#2e2a4a"><a href="#131520" label="[13:15:20]">&lt;aleksi&gt;</a></span><span class="message">It can have weird interactions because it sets the flags of values to VT_LONG|VT_DOUBLE, but I'm not quite sure whether that will matter in the end</span></div><div class="line" id="131915"><span class="nick" style="color:#2e2a4a"><a href="#131915" label="[13:19:15]">&lt;aleksi&gt;</a></span><span class="message">Oh and if they're mapped to 32-bit float, that can probably trigger some odd math clashes because tinycc generates code that assumes specific representations. And also there's quite large float constants in tccpp.c that might cause inaccuracies in float parsing if the compiler doesn't give full precision. I've had some trouble with them when bootstrapping tinycc in the past</span></div><br /></div></body></html>

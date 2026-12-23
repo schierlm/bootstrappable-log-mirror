@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-10-07.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="165438"><span class="nick" style="color:#389600"><a href="#165438" label="[16:54:38]">&lt;mid-kid1&gt;</a></span><span class="message">Does anyone use something like docker to iterate on live-bootstrap?</span></div><div class="line" id="165528"><span class="nick" style="color:#8dd3c7"><a href="#165528" label="[16:55:28]">&lt;mid-kid&gt;</a></span><span class="message">(sorry had to re-log in)</span></div><div class="line" id="165558"><span class="nick" style="color:#8dd3c7"><a href="#165558" label="[16:55:58]">&lt;mid-kid&gt;</a></span><span class="message">Mostly asking because I've been using buildah/Containerfiles to iterate on my gentoo bootstrap and it's kind of insane.</span></div><div class="line" id="165640"><span class="nick" style="color:#8dd3c7"><a href="#165640" label="[16:56:40]">&lt;mid-kid&gt;</a></span><span class="message">Previously I'd have dismissed the method due to the inability to do bind mounts to cache downloaded files.</span></div><div class="line" id="165715"><span class="nick" style="color:#8dd3c7"><a href="#165715" label="[16:57:15]">&lt;mid-kid&gt;</a></span><span class="message">Just knowing that if I change something, it won't re-run the entire thing but only the things that changed, nice.</span></div><div class="line" id="165753"><span class="nick" style="color:#8dd3c7"><a href="#165753" label="[16:57:53]">&lt;mid-kid&gt;</a></span><span class="message">I know live-bootstrap has a package cache, but I don't think it has an option to re-do everything after a certain step, does it?</span></div><div class="line" id="203212"><span class="nick" style="color:#2e2a4a"><a href="#203212" label="[20:32:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; mid-kid, well, it will re-do ecerything after certain step if you only supply earlier packages in package cache</span></div><div class="line" id="211813"><span class="nick" style="color:#8dd3c7"><a href="#211813" label="[21:18:13]">&lt;mid-kid&gt;</a></span><span class="message">I guess you're right, but that's a bit manual...</span></div><div class="line" id="211816"><span class="nick" style="color:#8dd3c7"><a href="#211816" label="[21:18:16]">&lt;mid-kid&gt;</a></span><span class="message">oh well</span></div><div class="line" id="211901"><span class="nick" style="color:#6b8072"><a href="#211901" label="[21:19:01]">&lt;superstar64&gt;</a></span><span class="message">Hello, I'm currently in the process of writing a Haskell compiler which I'm calling Hazy and I want to ask for opinion on my bootstrapping strategy. My current plan is to have Javacript backend for bootstrapping (and testing) reasons where I compile the compiler into npm package then chuck that into version control (probably a Git submodule). Does this sound reasonable?</span></div><div class="line" id="212902"><span class="nick" style="color:#80b1d3"><a href="#212902" label="[21:29:02]">&lt;stikonas&gt;</a></span><span class="message">hmm, I don't think anybody looked at full bootstrappability of npm though</span></div><div class="line" id="212918"><span class="nick" style="color:#80b1d3"><a href="#212918" label="[21:29:18]">&lt;stikonas&gt;</a></span><span class="message">perhaps it is, perhaps it isn't, I can't tell</span></div><div class="line" id="212959"><span class="nick" style="color:#80b1d3"><a href="#212959" label="[21:29:59]">&lt;stikonas&gt;</a></span><span class="message">but more impotantly, when you compile it into javascript, that wouldn't be proper source code</span></div><div class="line" id="213014"><span class="nick" style="color:#80b1d3"><a href="#213014" label="[21:30:14]">&lt;stikonas&gt;</a></span><span class="message">it's a generated file probably just barely easier to read than binary</span></div><div class="line" id="213019"><span class="nick" style="color:#6b8072"><a href="#213019" label="[21:30:19]">&lt;superstar64&gt;</a></span><span class="message">Okay, probably shouldn't have mentioned npm. I'll just be a nodejs program with no dependencies.</span></div><div class="line" id="213031"><span class="nick" style="color:#6d2462"><a href="#213031" label="[21:30:31]">&lt;lanodan&gt;</a></span><span class="message">I doubt npm is given how few the nodejs buildsystems don't self-host or have circule dependencies.</span></div><div class="line" id="213055"><span class="nick" style="color:#80b1d3"><a href="#213055" label="[21:30:55]">&lt;stikonas&gt;</a></span><span class="message">superstar64: but which language are you writing hazy in?</span></div><div class="line" id="213101"><span class="nick" style="color:#6b8072"><a href="#213101" label="[21:31:01]">&lt;superstar64&gt;</a></span><span class="message">Haskell</span></div><div class="line" id="213130"><span class="nick" style="color:#6b8072"><a href="#213130" label="[21:31:30]">&lt;superstar64&gt;</a></span><span class="message">GHC specific Haskell, Hugs can't build it, MicroHS can _maybe_ build it if I change things around.</span></div><div class="line" id="213140"><span class="nick" style="color:#80b1d3"><a href="#213140" label="[21:31:40]">&lt;stikonas&gt;</a></span><span class="message">ok, so it woudn't really help that much with bootstrappability from lets say C / assembly / hex</span></div><div class="line" id="213149"><span class="nick" style="color:#80b1d3"><a href="#213149" label="[21:31:49]">&lt;stikonas&gt;</a></span><span class="message">at least not without using some pregenerated files</span></div><div class="line" id="213215"><span class="nick" style="color:#80b1d3"><a href="#213215" label="[21:32:15]">&lt;stikonas&gt;</a></span><span class="message">well, unless somehow microhs can build it</span></div><div class="line" id="213224"><span class="nick" style="color:#6b8072"><a href="#213224" label="[21:32:24]">&lt;superstar64&gt;</a></span><span class="message">Maybe I can take the generated JS and edit it to make it readable?</span></div><div class="line" id="213244"><span class="nick" style="color:#80b1d3"><a href="#213244" label="[21:32:44]">&lt;stikonas&gt;</a></span><span class="message">but that's probably as much work as writing a 2nd compiler from scratch</span></div><div class="line" id="213257"><span class="nick" style="color:#80b1d3"><a href="#213257" label="[21:32:57]">&lt;stikonas&gt;</a></span><span class="message">e.g. GHC is not bootstrapped right now</span></div><div class="line" id="213312"><span class="nick" style="color:#6b8072"><a href="#213312" label="[21:33:12]">&lt;superstar64&gt;</a></span><span class="message">Yea, I don't really have good options right now.</span></div><div class="line" id="213313"><span class="nick" style="color:#80b1d3"><a href="#213313" label="[21:33:13]">&lt;stikonas&gt;</a></span><span class="message">but nobody stops us rewriging each function line by line into some other language</span></div><div class="line" id="213328"><span class="nick" style="color:#80b1d3"><a href="#213328" label="[21:33:28]">&lt;stikonas&gt;</a></span><span class="message">somebody did look into microhs</span></div><div class="line" id="213337"><span class="nick" style="color:#80b1d3"><a href="#213337" label="[21:33:37]">&lt;stikonas&gt;</a></span><span class="message">I don't remember the status</span></div><div class="line" id="213339"><span class="nick" style="color:#80b1d3"><a href="#213339" label="[21:33:39]">&lt;stikonas&gt;</a></span><span class="message">but that might be helpful</span></div><div class="line" id="213346"><span class="nick" style="color:#80b1d3"><a href="#213346" label="[21:33:46]">&lt;stikonas&gt;</a></span><span class="message">if microhs can be used</span></div><div class="line" id="213349"><span class="nick" style="color:#6b8072"><a href="#213349" label="[21:33:49]">&lt;superstar64&gt;</a></span><span class="message">MicroHS can be bootstrapped from Hugs, but like there's bugs in Hugs that stops that from being too stable.</span></div><div class="line" id="213400"><span class="nick" style="color:#6b8072"><a href="#213400" label="[21:34:00]">&lt;superstar64&gt;</a></span><span class="message">(and MicroHS needed patching for that)</span></div><div class="line" id="213438"><span class="nick" style="color:#80b1d3"><a href="#213438" label="[21:34:38]">&lt;stikonas&gt;</a></span><span class="message">I think there was some discusson <a rel="nofollow" href="https://logs.guix.gnu.org/bootstrappable/2025-01-19.log">https://logs.guix.gnu.org/bootstrappable/2025-01-19.log</a> </span></div><div class="line" id="213456"><span class="nick" style="color:#80b1d3"><a href="#213456" label="[21:34:56]">&lt;stikonas&gt;</a></span><span class="message">yeah, looks like you are right here</span></div><div class="line" id="213633"><span class="nick" style="color:#80b1d3"><a href="#213633" label="[21:36:33]">&lt;stikonas&gt;</a></span><span class="message">well, haskell is old enough that we don't have history of how it was bootstrapped...</span></div><div class="line" id="213726"><span class="nick" style="color:#80b1d3"><a href="#213726" label="[21:37:26]">&lt;stikonas&gt;</a></span><span class="message">with newer languages such as zig, you can at least follow git history and build multiple intermediate versions. Sometimes with some patches or small hacks, so not always straightforward but doable...</span></div><div class="line" id="213748"><span class="nick" style="color:#80b1d3"><a href="#213748" label="[21:37:48]">&lt;stikonas&gt;</a></span><span class="message">but bootstrap of haskell predates proper version control...</span></div><div class="line" id="213812"><span class="nick" style="color:#80b1d3"><a href="#213812" label="[21:38:12]">&lt;stikonas&gt;</a></span><span class="message">(and I guess originally involved proprietary compilers)</span></div><div class="line" id="214308"><span class="nick" style="color:#234e69"><a href="#214308" label="[21:43:08]">&lt;[exa]&gt;</a></span><span class="message">superstar64: I was always wondering; MicroHS is actually combinators, wouldn't it be quite easy to bootstrap it via lisp/scheme just by exporting the combinator blob a s-expression?</span></div><div class="line" id="214345"><span class="nick" style="color:#234e69"><a href="#214345" label="[21:43:45]">&lt;[exa]&gt;</a></span><span class="message">(the current porting strategy is IIRC exactly that, export the combinator blob to another gcc, see what happens and fiddle around if required)</span></div><div class="line" id="214410"><span class="nick" style="color:#6b8072"><a href="#214410" label="[21:44:10]">&lt;superstar64&gt;</a></span><span class="message">[exa], They do that already. See <a rel="nofollow" href="https://raw.githubusercontent.com/augustss/MicroHs/refs/heads/master/generated/mhs.c">https://raw.githubusercontent.com/augustss/MicroHs/refs/heads/master/generated/mhs.c</a> </span></div><div class="line" id="214454"><span class="nick" style="color:#234e69"><a href="#214454" label="[21:44:54]">&lt;[exa]&gt;</a></span><span class="message">how's Hazy compiled (i.e. how much effort is it to get the combinator blob there :) )</span></div><div class="line" id="214524"><span class="nick" style="color:#6b8072"><a href="#214524" label="[21:45:24]">&lt;superstar64&gt;</a></span><span class="message">Oh wait, I misread what you wrote. They have their own C runtime. It's basically the same result as exporting to Lisp.</span></div><div class="line" id="214559"><span class="nick" style="color:#80b1d3"><a href="#214559" label="[21:45:59]">&lt;stikonas&gt;</a></span><span class="message">oh, that mhs.c is not readable either...</span></div><div class="line" id="214612"><span class="nick" style="color:#6b8072"><a href="#214612" label="[21:46:12]">&lt;superstar64&gt;</a></span><span class="message">[exa], I don't have a backend yet. My main global is to implement Haskell with reference counting, but I'm going to have a Javascript (or somethintg else) backend for testing purposes.</span></div><div class="line" id="214615"><span class="nick" style="color:#234e69"><a href="#214615" label="[21:46:15]">&lt;[exa]&gt;</a></span><span class="message">like, you can simulate that C runtime in lisp without much effort</span></div><div class="line" id="214637"><span class="nick" style="color:#6b8072"><a href="#214637" label="[21:46:37]">&lt;superstar64&gt;</a></span><span class="message">Type checking is still being work on too. It's still very WIP.</span></div><div class="line" id="214724"><span class="nick" style="color:#234e69"><a href="#214724" label="[21:47:24]">&lt;[exa]&gt;</a></span><span class="message">haskell with refcounting? (what would e.g. the zipFibs do?)</span></div><div class="line" id="214734"><span class="nick" style="color:#6b8072"><a href="#214734" label="[21:47:34]">&lt;superstar64&gt;</a></span><span class="message">stikonas, I do feel like generated JS would be a lot easier to read than a raw binary. You would have garbage collection, closures, variables with scopes. All the globals would have names.</span></div><div class="line" id="214738"><span class="nick" style="color:#234e69"><a href="#214738" label="[21:47:38]">&lt;[exa]&gt;</a></span><span class="message">(zipFibs = 0:1:zipWith (+) zipFibs (tail zipFibs))</span></div><div class="line" id="214841"><span class="nick" style="color:#80b1d3"><a href="#214841" label="[21:48:41]">&lt;stikonas&gt;</a></span><span class="message">perhaps... Though garbage collection is often optional in bootstrap...</span></div><div class="line" id="214914"><span class="nick" style="color:#6b8072"><a href="#214914" label="[21:49:14]">&lt;superstar64&gt;</a></span><span class="message">[exa], I would statically remove the cycles, just like how lambda calculus can be implement with just reference counting. To be more specific I would lambda lift all non-global recursive bindings and global bindings don't have ref counts so they can cycle.</span></div><div class="line" id="214915"><span class="nick" style="color:#80b1d3"><a href="#214915" label="[21:49:15]">&lt;stikonas&gt;</a></span><span class="message">maybe not in haskell compiler sized program...</span></div><div class="line" id="214929"><span class="nick" style="color:#6d2462"><a href="#214929" label="[21:49:29]">&lt;lanodan&gt;</a></span><span class="message">To me bootstrapping should be from Source Code as defined in GPLv3 (preferred form of making modification), mostly because codegen isn't just readability but also editing/patching.</span></div><div class="line" id="214934"><span class="nick" style="color:#80b1d3"><a href="#214934" label="[21:49:34]">&lt;stikonas&gt;</a></span><span class="message">but in stage0-posix one can get away by not free'ing any malloced memory</span></div><div class="line" id="214957"><span class="nick" style="color:#80b1d3"><a href="#214957" label="[21:49:57]">&lt;stikonas&gt;</a></span><span class="message">yeah, to me it's the same as lanodan mentioned</span></div><div class="line" id="215019"><span class="nick" style="color:#80b1d3"><a href="#215019" label="[21:50:19]">&lt;stikonas&gt;</a></span><span class="message">pregenerated backends is more like porting aid</span></div><div class="line" id="215032"><span class="nick" style="color:#80b1d3"><a href="#215032" label="[21:50:32]">&lt;stikonas&gt;</a></span><span class="message">which is weaker than full bootstrapping</span></div><div class="line" id="215034"><span class="nick" style="color:#234e69"><a href="#215034" label="[21:50:34]">&lt;[exa]&gt;</a></span><span class="message">superstar64: ah so, that works, ok</span></div><div class="line" id="215058"><span class="nick" style="color:#234e69"><a href="#215058" label="[21:50:58]">&lt;[exa]&gt;</a></span><span class="message">superstar64: btw you might like my nonsense here <a rel="nofollow" href="https://git.e-x-a.org/exa/uskel">https://git.e-x-a.org/exa/uskel</a> </span></div><div class="line" id="215107"><span class="nick" style="color:#6d2462"><a href="#215107" label="[21:51:07]">&lt;lanodan&gt;</a></span><span class="message">Specially as so far I feel like we've managed to bootstrap quite few languages to generate code with. (And reminds me I need to audit lua)</span></div><div class="line" id="215435"><span class="nick" style="color:#6b8072"><a href="#215435" label="[21:54:35]">&lt;superstar64&gt;</a></span><span class="message">[exa], I'm specially writing this compiler to fit into the C world. I want the like lack of automatic green threading runtime, with the easy ability to call Hazy code from C and to ability to compile ABI stable shared libraries. It's why I'm going with reference counting.</span></div><div class="line" id="215503"><span class="nick" style="color:#6b8072"><a href="#215503" label="[21:55:03]">&lt;superstar64&gt;</a></span><span class="message">Cool project though.</span></div><div class="line" id="215614"><span class="nick" style="color:#234e69"><a href="#215614" label="[21:56:14]">&lt;[exa]&gt;</a></span><span class="message">ah, C interop. Yeah there you'll need something less invasive for GC</span></div><div class="line" id="215648"><span class="nick" style="color:#6b8072"><a href="#215648" label="[21:56:48]">&lt;superstar64&gt;</a></span><span class="message">I just mentioned reference counting. I'm not going to use GC.</span></div><div class="line" id="215910"><span class="nick" style="color:#6b8072"><a href="#215910" label="[21:59:10]">&lt;superstar64&gt;</a></span><span class="message">This is getting a bit off topic. Anyway, so could my time be better spent making Hazy compile with MicroHS or working on JS backend (or both)?</span></div><div class="line" id="220135"><span class="nick" style="color:#234e69"><a href="#220135" label="[22:01:35]">&lt;[exa]&gt;</a></span><span class="message">yeah I thought that it might be quite easy to get MicroHS into a &quot;sufficiently bootstrapped&quot; shape with the combinator blob trick, and then you could just run Hazy off that.</span></div><div class="line" id="220222"><span class="nick" style="color:#234e69"><a href="#220222" label="[22:02:22]">&lt;[exa]&gt;</a></span><span class="message">(or at least until it gets a backend, at which point you'll be able to see a good approach to remove MicroHs from the bootstrap sequence)</span></div><div class="line" id="220345"><span class="nick" style="color:#234e69"><a href="#220345" label="[22:03:45]">&lt;[exa]&gt;</a></span><span class="message">anyway, good luck there</span></div><div class="line" id="220416"><span class="nick" style="color:#6b8072"><a href="#220416" label="[22:04:16]">&lt;superstar64&gt;</a></span><span class="message">[exa], thank you.</span></div><div class="line" id="224420"><span class="nick" style="color:#6b8072"><a href="#224420" label="[22:44:20]">&lt;superstar64&gt;</a></span><span class="message">stikonas, on GHC history, The first version of GHC was written in Lazy ML and Lazy ML was written by Augustsson, the same author of MicroHS. Funny how that works out.</span></div><div class="line" id="224455"><span class="nick" style="color:#6b8072"><a href="#224455" label="[22:44:55]">&lt;superstar64&gt;</a></span><span class="message">I'm unaware if either Lazy ML or prebootstrap GHC where ever published.</span></div><div class="line" id="224458"><span class="nick" style="color:#80b1d3"><a href="#224458" label="[22:44:58]">&lt;stikonas&gt;</a></span><span class="message">yeah, rekado mentioned lazyml somewhere</span></div><div class="line" id="224509"><span class="nick" style="color:#80b1d3"><a href="#224509" label="[22:45:09]">&lt;stikonas&gt;</a></span><span class="message">but lazyml was also not bootstrappable</span></div><div class="line" id="224516"><span class="nick" style="color:#80b1d3"><a href="#224516" label="[22:45:16]">&lt;stikonas&gt;</a></span><span class="message">and I don't think rekado got any further</span></div><div class="line" id="224618"><span class="nick" style="color:#80b1d3"><a href="#224618" label="[22:46:18]">&lt;stikonas&gt;</a></span><span class="message">yeah, looks like it was lmlc -&gt; lmlc -&gt; hbc -&gt; ghc</span></div><div class="line" id="224643"><span class="nick" style="color:#6b8072"><a href="#224643" label="[22:46:43]">&lt;superstar64&gt;</a></span><span class="message">Do you know here the source code of Lazy ML and pre-bootstrap GHC is? I'm curious.</span></div><div class="line" id="235218"><span class="nick" style="color:#80b1d3"><a href="#235218" label="[23:52:18]">&lt;stikonas&gt;</a></span><span class="message">hmm, I've seen in somewhere but don't remember now</span></div><div class="line" id="235321"><span class="nick" style="color:#80b1d3"><a href="#235321" label="[23:53:21]">&lt;stikonas&gt;</a></span><span class="message">searching through irclogs yields this archive <a rel="nofollow" href="https://archive.org/details/ghc-history.tar">https://archive.org/details/ghc-history.tar</a> </span></div><div class="line" id="235416"><span class="nick" style="color:#80b1d3"><a href="#235416" label="[23:54:16]">&lt;stikonas&gt;</a></span><span class="message">but it's also real pain to build I would guess</span></div><div class="line" id="235432"><span class="nick" style="color:#80b1d3"><a href="#235432" label="[23:54:32]">&lt;stikonas&gt;</a></span><span class="message">probably old non-standard C that most compilers now struggle to build</span></div><br /></div></body></html>

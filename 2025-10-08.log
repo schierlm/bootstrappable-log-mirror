@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-10-08.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="051436"><span class="nick" style="color:#389600"><a href="#051436" label="[05:14:36]">&lt;superstar64&gt;</a></span><span class="message">I am now realizing I forgot to thank stikonas for the link. Welp.</span></div><div class="line" id="064538"><span class="nick" style="color:#8dd3c7"><a href="#064538" label="[06:45:38]">&lt;fossy&gt;</a></span><span class="message">Why has reuse just started failing :\</span></div><div class="line" id="064553"><span class="nick" style="color:#8dd3c7"><a href="#064553" label="[06:45:53]">&lt;fossy&gt;</a></span><span class="message">we don't even have a SPDX-LicenseIdentifier GPL-2.0 in the repo</span></div><div class="line" id="064604"><span class="nick" style="color:#8dd3c7"><a href="#064604" label="[06:46:04]">&lt;fossy&gt;</a></span><span class="message">hmm it might be matching against that in one of the patches???</span></div><div class="line" id="064613"><span class="nick" style="color:#8dd3c7"><a href="#064613" label="[06:46:13]">&lt;fossy&gt;</a></span><span class="message">like actually in the patch diff??</span></div><div class="line" id="162404"><span class="nick" style="color:#2e2a4a"><a href="#162404" label="[16:24:04]">&lt;Googulator&gt;</a></span><span class="message">About the Haskell bootstrap discussion yesterday: I do have some old versions of lmlc that I salvaged from various FTP sites archived on archive.org - unfortunately, the earliest version I found (0.99 from 1990-08-20 - older than myself!) is already written in LazyML</span></div><div class="line" id="162431"><span class="nick" style="color:#2e2a4a"><a href="#162431" label="[16:24:31]">&lt;Googulator&gt;</a></span><span class="message">The only other LazyML compiler is written in modern Haskell :(</span></div><div class="line" id="162626"><span class="nick" style="color:#2e2a4a"><a href="#162626" label="[16:26:26]">&lt;Googulator&gt;</a></span><span class="message">Earliest GHC we have source code for is 0.26. Earliest GHC with binaries available is 0.10 - the source code seems to be lost for that one.</span></div><div class="line" id="210534"><span class="nick" style="color:#389600"><a href="#210534" label="[21:05:34]">&lt;superstar64&gt;</a></span><span class="message">So I forgot to mention this yesterday, but on bootstrapping Haskell, there is Blynn's compiler: <a rel="nofollow" href="https://crypto.stanford.edu/~blynn/compiler/">https://crypto.stanford.edu/~blynn/compiler/</a>  <a rel="nofollow" href="https://github.com/blynn/compiler.">https://github.com/blynn/compiler.</a>  It's made to be bootstrap able from just a C compiler. It's not quite a Haskell 2010 compiler though. I would probably take a lot of work to get it to build MicroHs.</span></div><div class="line" id="210645"><span class="nick" style="color:#2e2a4a"><a href="#210645" label="[21:06:45]">&lt;Googulator&gt;</a></span><span class="message">AFAIK we can already build MicroHs via Hugs, including regenerating those blobby C files.</span></div><div class="line" id="210705"><span class="nick" style="color:#2e2a4a"><a href="#210705" label="[21:07:05]">&lt;Googulator&gt;</a></span><span class="message">The problem is getting from MicroHs (or really anything) to GHC.</span></div><div class="line" id="210815"><span class="nick" style="color:#389600"><a href="#210815" label="[21:08:15]">&lt;superstar64&gt;</a></span><span class="message">Googulator, I know it's just that building MicroHs with Hugs is kinda unstable. You need a patched version of Hugs that like disables overflow checks.</span></div><div class="line" id="210830"><span class="nick" style="color:#389600"><a href="#210830" label="[21:08:30]">&lt;superstar64&gt;</a></span><span class="message">Having more then one bootstrap path would be neat too.</span></div><div class="line" id="211555"><span class="nick" style="color:#389600"><a href="#211555" label="[21:15:55]">&lt;superstar64&gt;</a></span><span class="message">Googulator, I just checked the logs. What's the other LazyML compiler written in modern Haskell? I was unaware of this. Can that Lazy ML compiler build the old version of GHC?</span></div><div class="line" id="211831"><span class="nick" style="color:#6b8072"><a href="#211831" label="[21:18:31]">&lt;stikonas&gt;</a></span><span class="message">well, patching files during bootstrap is not unusual</span></div><div class="line" id="211903"><span class="nick" style="color:#6b8072"><a href="#211903" label="[21:19:03]">&lt;stikonas&gt;</a></span><span class="message">especially when you have some thing so old as hugs</span></div><div class="line" id="211917"><span class="nick" style="color:#6b8072"><a href="#211917" label="[21:19:17]">&lt;stikonas&gt;</a></span><span class="message">you might also need to patch some other C stuff to be able to build using modern GCC</span></div><div class="line" id="212016"><span class="nick" style="color:#389600"><a href="#212016" label="[21:20:16]">&lt;superstar64&gt;</a></span><span class="message">Oh wow, there's more Haskell implementations then I thought: <a rel="nofollow" href="https://github.com/haskell-implementations.">https://github.com/haskell-implementations.</a>  There's like a Haskell compiler written in Rust, a Haskell compiler intel made. They're all dead now, but still cool.</span></div><div class="line" id="212330"><span class="nick" style="color:#2e2a4a"><a href="#212330" label="[21:23:30]">&lt;Googulator&gt;</a></span><span class="message">superstar64: I found it on GitHub a while ago, but now I can't find it unfortunately</span></div><div class="line" id="212400"><span class="nick" style="color:#2e2a4a"><a href="#212400" label="[21:24:00]">&lt;Googulator&gt;</a></span><span class="message">but do note that we have no surviving version of the GHC prototype compiler (which was written in LazyML) in either source or binary form</span></div><div class="line" id="212507"><span class="nick" style="color:#2e2a4a"><a href="#212507" label="[21:25:07]">&lt;Googulator&gt;</a></span><span class="message">0.10 was already written in Haskell, although it was compilable using HBC, unlike 0.26, which strictly requires GHC for compilation</span></div><div class="line" id="212517"><span class="nick" style="color:#2e2a4a"><a href="#212517" label="[21:25:17]">&lt;Googulator&gt;</a></span><span class="message">sadly it's lost, apart from some Sun4 binaries</span></div><div class="line" id="212552"><span class="nick" style="color:#389600"><a href="#212552" label="[21:25:52]">&lt;superstar64&gt;</a></span><span class="message">Aww, I didn't realize LazyML GHC was gone.</span></div><div class="line" id="212610"><span class="nick" style="color:#2e2a4a"><a href="#212610" label="[21:26:10]">&lt;Googulator&gt;</a></span><span class="message">AFAIK it was never really distributed</span></div><div class="line" id="212641"><span class="nick" style="color:#2e2a4a"><a href="#212641" label="[21:26:41]">&lt;Googulator&gt;</a></span><span class="message">it was written in the UK before the UK had a proper connection to the modern Internet</span></div><div class="line" id="212712"><span class="nick" style="color:#2e2a4a"><a href="#212712" label="[21:27:12]">&lt;Googulator&gt;</a></span><span class="message">UK used to have its own Internet-like network, incompatible with standard Internet</span></div><div class="line" id="212724"><span class="nick" style="color:#2e2a4a"><a href="#212724" label="[21:27:24]">&lt;Googulator&gt;</a></span><span class="message">with its own protocols instead of things like IP or TCP</span></div><div class="line" id="212726"><span class="nick" style="color:#2e2a4a"><a href="#212726" label="[21:27:26]">&lt;Googulator&gt;</a></span><span class="message">or DNS</span></div><div class="line" id="212806"><span class="nick" style="color:#2e2a4a"><a href="#212806" label="[21:28:06]">&lt;Googulator&gt;</a></span><span class="message">the code possibly never left the mainframe it was written on</span></div><div class="line" id="212956"><span class="nick" style="color:#2e2a4a"><a href="#212956" label="[21:29:56]">&lt;Googulator&gt;</a></span><span class="message">0.06 appears to have been the first version to be made accessible via FTP, through a process that appears to have involved shipping tapes to Chalmers &amp; Yale from Glasgow via courier, as Glasgow still had no Internet connection</span></div><div class="line" id="213023"><span class="nick" style="color:#2e2a4a"><a href="#213023" label="[21:30:23]">&lt;Googulator&gt;</a></span><span class="message">it's completely lost, but from surviving email discussions, it appears to have been already written in Haskell</span></div><div class="line" id="213127"><span class="nick" style="color:#389600"><a href="#213127" label="[21:31:27]">&lt;superstar64&gt;</a></span><span class="message">Wow, I didn't realize that much was lost and that was only ~35 years ago.</span></div><div class="line" id="213201"><span class="nick" style="color:#2e2a4a"><a href="#213201" label="[21:32:01]">&lt;Googulator&gt;</a></span><span class="message">Unfortunately the Haskell FTP sites had a policy of not archiving older versions</span></div><div class="line" id="213217"><span class="nick" style="color:#2e2a4a"><a href="#213217" label="[21:32:17]">&lt;Googulator&gt;</a></span><span class="message">so e.g. when 0.29 was uploaded, 0.28 was deleted</span></div><div class="line" id="213242"><span class="nick" style="color:#2e2a4a"><a href="#213242" label="[21:32:42]">&lt;Googulator&gt;</a></span><span class="message">the only reason why we have 0.26 was because that's when the Glasgow team started using CVS</span></div><div class="line" id="213356"><span class="nick" style="color:#2e2a4a"><a href="#213356" label="[21:33:56]">&lt;Googulator&gt;</a></span><span class="message">the repository was then converted to Darcs (possibly with SVN as an intermediate), and then again to Git, each time preserving the commit history</span></div><div class="line" id="213438"><span class="nick" style="color:#2e2a4a"><a href="#213438" label="[21:34:38]">&lt;Googulator&gt;</a></span><span class="message">sadly, 0.26 was also the version that dropped the ability to be compiled using HBC (even though HBC's development continued for several years after that)</span></div><div class="line" id="213504"><span class="nick" style="color:#389600"><a href="#213504" label="[21:35:04]">&lt;superstar64&gt;</a></span><span class="message">Wow, that's really unfortunate.</span></div><div class="line" id="213515"><span class="nick" style="color:#2e2a4a"><a href="#213515" label="[21:35:15]">&lt;Googulator&gt;</a></span><span class="message">if we had 0.24, then rebootstrapping LazyML &amp; HBC could be a viable route to GHC</span></div><div class="line" id="213517"><span class="nick" style="color:#2e2a4a"><a href="#213517" label="[21:35:17]">&lt;Googulator&gt;</a></span><span class="message">but we don't</span></div><div class="line" id="213537"><span class="nick" style="color:#389600"><a href="#213537" label="[21:35:37]">&lt;superstar64&gt;</a></span><span class="message">I really need to read the history paper about GHC at some point.</span></div><div class="line" id="213548"><span class="nick" style="color:#389600"><a href="#213548" label="[21:35:48]">&lt;superstar64&gt;</a></span><span class="message">History paper about Haskell I mean.</span></div><div class="line" id="213641"><span class="nick" style="color:#2e2a4a"><a href="#213641" label="[21:36:41]">&lt;Googulator&gt;</a></span><span class="message">0.10 binaries were preserved by some random uni student, who also happened to have a tarball of the 0.26 sources as was distributed on FTP</span></div><div class="line" id="213710"><span class="nick" style="color:#2e2a4a"><a href="#213710" label="[21:37:10]">&lt;Googulator&gt;</a></span><span class="message">those sources are slightly different from the 0.26 found in the Git repo</span></div><div class="line" id="213727"><span class="nick" style="color:#2e2a4a"><a href="#213727" label="[21:37:27]">&lt;Googulator&gt;</a></span><span class="message">also - there never was a proper 0.25</span></div><div class="line" id="213810"><span class="nick" style="color:#2e2a4a"><a href="#213810" label="[21:38:10]">&lt;Googulator&gt;</a></span><span class="message">0.24's Linux/i386 binary was found to have been miscompiled, and the fixed one was labeled 0.25</span></div><div class="line" id="213823"><span class="nick" style="color:#2e2a4a"><a href="#213823" label="[21:38:23]">&lt;Googulator&gt;</a></span><span class="message">but it was built from the 0.24 source code</span></div><div class="line" id="214003"><span class="nick" style="color:#389600"><a href="#214003" label="[21:40:03]">&lt;superstar64&gt;</a></span><span class="message">You know, I kinda wonder which GHC version would the best try to bootstrap. You would want one that's old enough to not use too many advanced features, but one that's too old that it's too compatible with modern Haskell.</span></div><div class="line" id="214158"><span class="nick" style="color:#2e2a4a"><a href="#214158" label="[21:41:58]">&lt;Googulator&gt;</a></span><span class="message">We have a chain from 4.08.2 up to modern Haskell completed (x86-32 only, for now): <a rel="nofollow" href="https://gist.github.com/Googulator/4fbf4c02802ec30e182338eec4b983b6">https://gist.github.com/Googulator/4fbf4c02802ec30e182338eec4b983b6</a> </span></div><div class="line" id="214210"><span class="nick" style="color:#2e2a4a"><a href="#214210" label="[21:42:10]">&lt;Googulator&gt;</a></span><span class="message">where 4.08.2 is built from transpiled C code</span></div><div class="line" id="214245"><span class="nick" style="color:#389600"><a href="#214245" label="[21:42:45]">&lt;superstar64&gt;</a></span><span class="message">No luck compiling 4.08.2 from older versions?</span></div><div class="line" id="214327"><span class="nick" style="color:#2e2a4a"><a href="#214327" label="[21:43:27]">&lt;Googulator&gt;</a></span><span class="message">Haven't been tried AFAIK</span></div><div class="line" id="214341"><span class="nick" style="color:#2e2a4a"><a href="#214341" label="[21:43:41]">&lt;Googulator&gt;</a></span><span class="message">also, there are likely issues with GCC compatibility for the transpiled sources</span></div><div class="line" id="214414"><span class="nick" style="color:#2e2a4a"><a href="#214414" label="[21:44:14]">&lt;Googulator&gt;</a></span><span class="message">4.08.2 is compiled using GCC 2.95, commented &quot;Needed to support lvalue casts.&quot;</span></div><div class="line" id="214601"><span class="nick" style="color:#2e2a4a"><a href="#214601" label="[21:46:01]">&lt;Googulator&gt;</a></span><span class="message">But we do have transpiled C code for 0.29, and thanks to that Git repository, development history from 0.29 to 4.08.2 is completely preserved, so a bootstrap chain should exist there, assuming that commit hygiene was good</span></div><div class="line" id="214616"><span class="nick" style="color:#2e2a4a"><a href="#214616" label="[21:46:16]">&lt;Googulator&gt;</a></span><span class="message">i.e. no commit introducing and immediately depending on a new language feature</span></div><div class="line" id="214719"><span class="nick" style="color:#2e2a4a"><a href="#214719" label="[21:47:19]">&lt;Googulator&gt;</a></span><span class="message">The main gap that needs closing is from MicroHs to 4.08</span></div><div class="line" id="214739"><span class="nick" style="color:#2e2a4a"><a href="#214739" label="[21:47:39]">&lt;Googulator&gt;</a></span><span class="message">plus, there's a lesser gap of going from x86-32 to x86-64</span></div><div class="line" id="214753"><span class="nick" style="color:#389600"><a href="#214753" label="[21:47:53]">&lt;superstar64&gt;</a></span><span class="message">That's just cross compiling no?</span></div><div class="line" id="214754"><span class="nick" style="color:#2e2a4a"><a href="#214754" label="[21:47:54]">&lt;Googulator&gt;</a></span><span class="message">which could be done in any version basically</span></div><div class="line" id="214809"><span class="nick" style="color:#2e2a4a"><a href="#214809" label="[21:48:09]">&lt;Googulator&gt;</a></span><span class="message">yeah, but cross-compiling Haskell wasn't really well tested</span></div><div class="line" id="214825"><span class="nick" style="color:#2e2a4a"><a href="#214825" label="[21:48:25]">&lt;Googulator&gt;</a></span><span class="message">I gave up after many attempts with 7.10</span></div><div class="line" id="214857"><span class="nick" style="color:#2e2a4a"><a href="#214857" label="[21:48:57]">&lt;Googulator&gt;</a></span><span class="message">7.10 is significant because Guix currently bootstraps by building 7.10 using prebuilt binaries of 7.8</span></div><div class="line" id="214912"><span class="nick" style="color:#2e2a4a"><a href="#214912" label="[21:49:12]">&lt;Googulator&gt;</a></span><span class="message">with a separate, disconnected bootstrap chain going from 4.08 to 7.0</span></div><div class="line" id="214941"><span class="nick" style="color:#2e2a4a"><a href="#214941" label="[21:49:41]">&lt;Googulator&gt;</a></span><span class="message">all I did in that gist was to close the gap from 7.0 to 7.10</span></div><div class="line" id="215552"><span class="nick" style="color:#389600"><a href="#215552" label="[21:55:52]">&lt;superstar64&gt;</a></span><span class="message">Googulator, is GCC 2.95 required when you compile the transpiled C code or compile GHC 4.08 proper (or both)?</span></div><div class="line" id="215622"><span class="nick" style="color:#2e2a4a"><a href="#215622" label="[21:56:22]">&lt;Googulator&gt;</a></span><span class="message">I don't know; it's treated as one step</span></div><div class="line" id="215654"><span class="nick" style="color:#2e2a4a"><a href="#215654" label="[21:56:54]">&lt;Googulator&gt;</a></span><span class="message">I'm not sure if GHC 4.08 uses GCC as a backend when compiling normal Haskell code</span></div><div class="line" id="215717"><span class="nick" style="color:#389600"><a href="#215717" label="[21:57:17]">&lt;superstar64&gt;</a></span><span class="message">GHC's runtime is written in C.</span></div><div class="line" id="215738"><span class="nick" style="color:#2e2a4a"><a href="#215738" label="[21:57:38]">&lt;Googulator&gt;</a></span><span class="message">AFAIK the problem is not with the runtime, but with the transpiled sources</span></div><div class="line" id="215752"><span class="nick" style="color:#2e2a4a"><a href="#215752" label="[21:57:52]">&lt;Googulator&gt;</a></span><span class="message">but I'm not sure if 4.08 already has native code generation for x86</span></div><div class="line" id="215850"><span class="nick" style="color:#2e2a4a"><a href="#215850" label="[21:58:50]">&lt;Googulator&gt;</a></span><span class="message">we do know that the transpiled sources were generated by running a binary of GHC 4.08.2 on its own source code</span></div><div class="line" id="215851"><span class="nick" style="color:#389600"><a href="#215851" label="[21:58:51]">&lt;superstar64&gt;</a></span><span class="message">My hunch says yea it does, but you clearly know more about the history then I do.</span></div><div class="line" id="215950"><span class="nick" style="color:#2e2a4a"><a href="#215950" label="[21:59:50]">&lt;Googulator&gt;</a></span><span class="message">so assuming GCC isn't involved in the Haskell-to-x86-machine-code pipeline of GHC 4.08.2, we might be able to get away with not using an old GCC if transpiled sources aren't involved</span></div><div class="line" id="220031"><span class="nick" style="color:#389600"><a href="#220031" label="[22:00:31]">&lt;superstar64&gt;</a></span><span class="message">If the runtime can compile with modern GCC.</span></div><br /></div></body></html>

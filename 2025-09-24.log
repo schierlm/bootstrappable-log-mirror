@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-09-24.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="014120"><span class="nick" style="color:#389600"><a href="#014120" label="[01:41:20]">&lt;stikonas&gt;</a></span><span class="message">hmm, I was able to regenerate cpp and c99cx files in nyacc-3.0-dev (after injecting mv binary but that's solvable)</span></div><div class="line" id="014131"><span class="nick" style="color:#389600"><a href="#014131" label="[01:41:31]">&lt;stikonas&gt;</a></span><span class="message">but gen-c99-files failed with unhandled exception: not-a-pair: (&quot;EOF in list&quot;)</span></div><div class="line" id="221302"><span class="nick" style="color:#8dd3c7"><a href="#221302" label="[22:13:02]">&lt;Googulator&gt;</a></span><span class="message">stikonas: isn't gen-c99-files also the one that needs more arena space?</span></div><div class="line" id="221314"><span class="nick" style="color:#389600"><a href="#221314" label="[22:13:14]">&lt;stikonas&gt;</a></span><span class="message">yes</span></div><div class="line" id="221324"><span class="nick" style="color:#389600"><a href="#221324" label="[22:13:24]">&lt;stikonas&gt;</a></span><span class="message">but I didn't change kaem script...</span></div><div class="line" id="221334"><span class="nick" style="color:#389600"><a href="#221334" label="[22:13:34]">&lt;stikonas&gt;</a></span><span class="message">so it still should have got more...</span></div><div class="line" id="221351"><span class="nick" style="color:#389600"><a href="#221351" label="[22:13:51]">&lt;stikonas&gt;</a></span><span class="message">anyway, first I think I'll add some basic mv to mescc-tools-extra</span></div><div class="line" id="221354"><span class="nick" style="color:#8dd3c7"><a href="#221354" label="[22:13:54]">&lt;Googulator&gt;</a></span><span class="message">maybe the newer version needs even more?</span></div><div class="line" id="221409"><span class="nick" style="color:#389600"><a href="#221409" label="[22:14:09]">&lt;stikonas&gt;</a></span><span class="message">hmm, maybe. But wouldn't that end up in a crash?</span></div><div class="line" id="221411"><span class="nick" style="color:#8dd3c7"><a href="#221411" label="[22:14:11]">&lt;Googulator&gt;</a></span><span class="message">For mv, you can just abuse cp</span></div><div class="line" id="221412"><span class="nick" style="color:#389600"><a href="#221412" label="[22:14:12]">&lt;stikonas&gt;</a></span><span class="message">rather than just some error</span></div><div class="line" id="221422"><span class="nick" style="color:#389600"><a href="#221422" label="[22:14:22]">&lt;stikonas&gt;</a></span><span class="message">Googulator: yeah, that's what I'm going to do, execve cp and rm</span></div><div class="line" id="221422"><span class="nick" style="color:#8dd3c7"><a href="#221422" label="[22:14:22]">&lt;Googulator&gt;</a></span><span class="message">Since we can't delete files anyway</span></div><div class="line" id="221435"><span class="nick" style="color:#8dd3c7"><a href="#221435" label="[22:14:35]">&lt;Googulator&gt;</a></span><span class="message">rm does nothing</span></div><div class="line" id="221439"><span class="nick" style="color:#389600"><a href="#221439" label="[22:14:39]">&lt;stikonas&gt;</a></span><span class="message">well, on some platforms rm does something</span></div><div class="line" id="221441"><span class="nick" style="color:#8dd3c7"><a href="#221441" label="[22:14:41]">&lt;Googulator&gt;</a></span><span class="message">unlink() is dummy</span></div><div class="line" id="221442"><span class="nick" style="color:#389600"><a href="#221442" label="[22:14:42]">&lt;stikonas&gt;</a></span><span class="message">just not on builder-hex0</span></div><div class="line" id="221522"><span class="nick" style="color:#8dd3c7"><a href="#221522" label="[22:15:22]">&lt;Googulator&gt;</a></span><span class="message">Can kaem and/or builder-hex0 run scripts with a shebang?</span></div><div class="line" id="221528"><span class="nick" style="color:#389600"><a href="#221528" label="[22:15:28]">&lt;stikonas&gt;</a></span><span class="message">no, I don't think so</span></div><div class="line" id="221555"><span class="nick" style="color:#389600"><a href="#221555" label="[22:15:55]">&lt;stikonas&gt;</a></span><span class="message">but yeah, maybe we could just use cp completely...</span></div><div class="line" id="221607"><span class="nick" style="color:#8dd3c7"><a href="#221607" label="[22:16:07]">&lt;Googulator&gt;</a></span><span class="message">also, &quot;cmp&quot; just always needs to return &quot;changed&quot;</span></div><div class="line" id="221611"><span class="nick" style="color:#8dd3c7"><a href="#221611" label="[22:16:11]">&lt;Googulator&gt;</a></span><span class="message">so something like true</span></div><div class="line" id="221613"><span class="nick" style="color:#8dd3c7"><a href="#221613" label="[22:16:13]">&lt;Googulator&gt;</a></span><span class="message">or false</span></div><div class="line" id="221619"><span class="nick" style="color:#8dd3c7"><a href="#221619" label="[22:16:19]">&lt;Googulator&gt;</a></span><span class="message">not sure what the convention for cmp is</span></div><div class="line" id="221623"><span class="nick" style="color:#389600"><a href="#221623" label="[22:16:23]">&lt;stikonas&gt;</a></span><span class="message">I think that is not a problem</span></div><div class="line" id="221630"><span class="nick" style="color:#389600"><a href="#221630" label="[22:16:30]">&lt;stikonas&gt;</a></span><span class="message">when destination file doesn't exist</span></div><div class="line" id="221638"><span class="nick" style="color:#389600"><a href="#221638" label="[22:16:38]">&lt;stikonas&gt;</a></span><span class="message">nyacc source code handles that case correctly</span></div><div class="line" id="221641"><span class="nick" style="color:#8dd3c7"><a href="#221641" label="[22:16:41]">&lt;Googulator&gt;</a></span><span class="message">It will exist</span></div><div class="line" id="221648"><span class="nick" style="color:#8dd3c7"><a href="#221648" label="[22:16:48]">&lt;Googulator&gt;</a></span><span class="message">Because a pregen file is shipped</span></div><div class="line" id="221648"><span class="nick" style="color:#389600"><a href="#221648" label="[22:16:48]">&lt;stikonas&gt;</a></span><span class="message">oh, in builder-hex0?</span></div><div class="line" id="221654"><span class="nick" style="color:#389600"><a href="#221654" label="[22:16:54]">&lt;stikonas&gt;</a></span><span class="message">hmm, yeah...</span></div><div class="line" id="221658"><span class="nick" style="color:#8dd3c7"><a href="#221658" label="[22:16:58]">&lt;Googulator&gt;</a></span><span class="message">We try to delete it, but of course, unlink() is dummy</span></div><div class="line" id="221742"><span class="nick" style="color:#8dd3c7"><a href="#221742" label="[22:17:42]">&lt;Googulator&gt;</a></span><span class="message">So cmp gets called</span></div><div class="line" id="221749"><span class="nick" style="color:#8dd3c7"><a href="#221749" label="[22:17:49]">&lt;Googulator&gt;</a></span><span class="message">and it needs to return whatever value means &quot;different&quot;</span></div><div class="line" id="221756"><span class="nick" style="color:#389600"><a href="#221756" label="[22:17:56]">&lt;stikonas&gt;</a></span><span class="message">well, basically need something like &quot;/bin/false&quot;</span></div><div class="line" id="221846"><span class="nick" style="color:#389600"><a href="#221846" label="[22:18:46]">&lt;stikonas&gt;</a></span><span class="message">can abuse some other program...</span></div><div class="line" id="221857"><span class="nick" style="color:#389600"><a href="#221857" label="[22:18:57]">&lt;stikonas&gt;</a></span><span class="message">&quot;cp /usr/bin/match /usr/bin/cmp&quot; ?</span></div><div class="line" id="221920"><span class="nick" style="color:#389600"><a href="#221920" label="[22:19:20]">&lt;stikonas&gt;</a></span><span class="message">that will return 1 as long as source path and destination paths are different</span></div><div class="line" id="222414"><span class="nick" style="color:#8dd3c7"><a href="#222414" label="[22:24:14]">&lt;Googulator&gt;</a></span><span class="message">is 1 = &quot;different&quot;?</span></div><div class="line" id="222436"><span class="nick" style="color:#8dd3c7"><a href="#222436" label="[22:24:36]">&lt;Googulator&gt;</a></span><span class="message">in that case, match will work</span></div><div class="line" id="222439"><span class="nick" style="color:#8dd3c7"><a href="#222439" label="[22:24:39]">&lt;Googulator&gt;</a></span><span class="message">as a dummy cmp</span></div><div class="line" id="222458"><span class="nick" style="color:#2e2a4a"><a href="#222458" label="[22:24:58]">&lt;lanodan&gt;</a></span><span class="message">cmp is 0 for identical, 1 for different, &gt;1 for error</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-04-05.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="011542"><span class="nick" style="color:#389600"><a href="#011542" label="[01:15:42]">&lt;stikonas&gt;</a></span><span class="message">ok, the good news is that stage0-posix runs now</span></div><div class="line" id="011549"><span class="nick" style="color:#389600"><a href="#011549" label="[01:15:49]">&lt;stikonas&gt;</a></span><span class="message">so it's just switch statement that needs fixing</span></div><div class="line" id="023217"><span class="nick" style="color:#389600"><a href="#023217" label="[02:32:17]">&lt;stikonas&gt;</a></span><span class="message">deesix: ok, looks like LOAD_W16_AHEAD is indeed missing there</span></div><div class="line" id="023229"><span class="nick" style="color:#389600"><a href="#023229" label="[02:32:29]">&lt;stikonas&gt;</a></span><span class="message">I'll re-add it</span></div><div class="line" id="023236"><span class="nick" style="color:#389600"><a href="#023236" label="[02:32:36]">&lt;stikonas&gt;</a></span><span class="message">probalby there are more issues like you have said</span></div><div class="line" id="180430"><span class="nick" style="color:#389600"><a href="#180430" label="[18:04:30]">&lt;stikonas&gt;</a></span><span class="message">gtker: so far I've pushed a fix for one issue that deesix noticed</span></div><div class="line" id="180503"><span class="nick" style="color:#389600"><a href="#180503" label="[18:05:03]">&lt;stikonas&gt;</a></span><span class="message">but most of the test0031 testcases are still failing (though no longer in an infinite loop)</span></div><div class="line" id="180534"><span class="nick" style="color:#8dd3c7"><a href="#180534" label="[18:05:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Very cool. I've also discovered some issues with armv7l and will have a PR up for those in a minute. Currently armv7l hangs on 0015 for me</span></div><div class="line" id="180725"><span class="nick" style="color:#8dd3c7"><a href="#180725" label="[18:07:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; I'll investigate armv7l further, are you looking at the aarch64 issues?</span></div><div class="line" id="181702"><span class="nick" style="color:#389600"><a href="#181702" label="[18:17:02]">&lt;stikonas&gt;</a></span><span class="message">I was looking at aarch64, not right now, but maybe I'll still have more context</span></div><div class="line" id="184243"><span class="nick" style="color:#389600"><a href="#184243" label="[18:42:43]">&lt;stikonas&gt;</a></span><span class="message">gtker: ok, the other place has the same aarch64 bug</span></div><div class="line" id="184250"><span class="nick" style="color:#389600"><a href="#184250" label="[18:42:50]">&lt;stikonas&gt;</a></span><span class="message">and now the tests passes...</span></div><div class="line" id="184257"><span class="nick" style="color:#389600"><a href="#184257" label="[18:42:57]">&lt;stikonas&gt;</a></span><span class="message">so I'll push it...</span></div><div class="line" id="184303"><span class="nick" style="color:#8dd3c7"><a href="#184303" label="[18:43:03]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Which other place?</span></div><div class="line" id="184306"><span class="nick" style="color:#389600"><a href="#184306" label="[18:43:06]">&lt;stikonas&gt;</a></span><span class="message">it's just another missing LOAD_W16_AHEAD</span></div><div class="line" id="184316"><span class="nick" style="color:#389600"><a href="#184316" label="[18:43:16]">&lt;stikonas&gt;</a></span><span class="message">in :default section</span></div><div class="line" id="184326"><span class="nick" style="color:#389600"><a href="#184326" label="[18:43:26]">&lt;stikonas&gt;</a></span><span class="message">well, I can create a PR if you want to take a look</span></div><div class="line" id="184336"><span class="nick" style="color:#8dd3c7"><a href="#184336" label="[18:43:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Alright, cool. I've found one of the armv7l issues. Now it's segfaulting on test0020</span></div><div class="line" id="184404"><span class="nick" style="color:#8dd3c7"><a href="#184404" label="[18:44:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Sure. I'll keep making PRs even though I've got write access (unless it's a burden on you?)</span></div><div class="line" id="184546"><span class="nick" style="color:#389600"><a href="#184546" label="[18:45:46]">&lt;stikonas&gt;</a></span><span class="message">gtker: it's just <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/124">https://github.com/oriansj/M2-Planet/pull/124</a> </span></div><div class="line" id="184602"><span class="nick" style="color:#389600"><a href="#184602" label="[18:46:02]">&lt;stikonas&gt;</a></span><span class="message">yeah, sure, I want to keep track of changes at leats to some extent</span></div><div class="line" id="184620"><span class="nick" style="color:#8dd3c7"><a href="#184620" label="[18:46:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Ah, of course. It makes sense when you see them side by side 😄</span></div><div class="line" id="184631"><span class="nick" style="color:#389600"><a href="#184631" label="[18:46:31]">&lt;stikonas&gt;</a></span><span class="message">hmm, can't add you as reviewer</span></div><div class="line" id="184633"><span class="nick" style="color:#389600"><a href="#184633" label="[18:46:33]">&lt;stikonas&gt;</a></span><span class="message">for some reason</span></div><div class="line" id="184643"><span class="nick" style="color:#389600"><a href="#184643" label="[18:46:43]">&lt;stikonas&gt;</a></span><span class="message">I thought it should be posible now since you have write access</span></div><div class="line" id="184659"><span class="nick" style="color:#8dd3c7"><a href="#184659" label="[18:46:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Might not have write access anyway. At least it says &quot;gtker Approved these changes with read-only permissions&quot;</span></div><div class="line" id="184704"><span class="nick" style="color:#389600"><a href="#184704" label="[18:47:04]">&lt;stikonas&gt;</a></span><span class="message">yeah...</span></div><div class="line" id="184710"><span class="nick" style="color:#389600"><a href="#184710" label="[18:47:10]">&lt;stikonas&gt;</a></span><span class="message">did you accept invite then?</span></div><div class="line" id="184720"><span class="nick" style="color:#389600"><a href="#184720" label="[18:47:20]">&lt;stikonas&gt;</a></span><span class="message">or maybe oriansj hasn't sent it yet...</span></div><div class="line" id="184737"><span class="nick" style="color:#8dd3c7"><a href="#184737" label="[18:47:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Not that I recall? I didn't think you had to accept on github?</span></div><div class="line" id="184751"><span class="nick" style="color:#389600"><a href="#184751" label="[18:47:51]">&lt;stikonas&gt;</a></span><span class="message">I think you do...</span></div><div class="line" id="184829"><span class="nick" style="color:#389600"><a href="#184829" label="[18:48:29]">&lt;stikonas&gt;</a></span><span class="message">ok, I should also update stage0-posix. armv7l doesn't matter there anyway</span></div><div class="line" id="184910"><span class="nick" style="color:#8dd3c7"><a href="#184910" label="[18:49:10]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Opened a PR with the armv7l fix in case you wanted it in anyway</span></div><div class="line" id="184925"><span class="nick" style="color:#389600"><a href="#184925" label="[18:49:25]">&lt;stikonas&gt;</a></span><span class="message">sure, let's get it in</span></div><div class="line" id="184941"><span class="nick" style="color:#389600"><a href="#184941" label="[18:49:41]">&lt;stikonas&gt;</a></span><span class="message">well, stage0-posix doesn't have armv7l support but let's pull it in</span></div><div class="line" id="185416"><span class="nick" style="color:#389600"><a href="#185416" label="[18:54:16]">&lt;stikonas&gt;</a></span><span class="message">so armv7l now works?</span></div><div class="line" id="185423"><span class="nick" style="color:#389600"><a href="#185423" label="[18:54:23]">&lt;stikonas&gt;</a></span><span class="message">or are there other test failures?</span></div><div class="line" id="185538"><span class="nick" style="color:#8dd3c7"><a href="#185538" label="[18:55:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Fails on test0020 with a segfault</span></div><div class="line" id="185956"><span class="nick" style="color:#8dd3c7"><a href="#185956" label="[18:59:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Although to be fair it seems even 0036 segfaults in Release_1.11.0, which was before I had a chance to mess things up 😄</span></div><div class="line" id="190008"><span class="nick" style="color:#8dd3c7"><a href="#190008" label="[19:00:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; on the Release_1.11.0 tag*</span></div><div class="line" id="190148"><span class="nick" style="color:#389600"><a href="#190148" label="[19:01:48]">&lt;stikonas&gt;</a></span><span class="message">well, armv7l is far less tested than other arches</span></div><div class="line" id="190154"><span class="nick" style="color:#389600"><a href="#190154" label="[19:01:54]">&lt;stikonas&gt;</a></span><span class="message">well, maybe similar to knight...</span></div><div class="line" id="190206"><span class="nick" style="color:#389600"><a href="#190206" label="[19:02:06]">&lt;stikonas&gt;</a></span><span class="message">stage0-posix supports aarch64, x86, amd64 and riscv32/64</span></div><div class="line" id="190210"><span class="nick" style="color:#389600"><a href="#190210" label="[19:02:10]">&lt;stikonas&gt;</a></span><span class="message">so those are far more tested</span></div><div class="line" id="190235"><span class="nick" style="color:#389600"><a href="#190235" label="[19:02:35]">&lt;stikonas&gt;</a></span><span class="message">personally I no longer have any armv7l hardware either</span></div><div class="line" id="190749"><span class="nick" style="color:#8dd3c7"><a href="#190749" label="[19:07:49]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; I don't believe I have any either. When did the raspberry pis change to armv8?</span></div><div class="line" id="190817"><span class="nick" style="color:#389600"><a href="#190817" label="[19:08:17]">&lt;stikonas&gt;</a></span><span class="message">hmm, maybe 4?</span></div><div class="line" id="190842"><span class="nick" style="color:#389600"><a href="#190842" label="[19:08:42]">&lt;stikonas&gt;</a></span><span class="message">I used to have odroid-u2 sometime ago but later power supply broke off...</span></div><div class="line" id="190914"><span class="nick" style="color:#389600"><a href="#190914" label="[19:09:14]">&lt;stikonas&gt;</a></span><span class="message">anyway, I just ran tests on aarch64 and riscv64 hardware and they all pass</span></div><div class="line" id="191145"><span class="nick" style="color:#8dd3c7"><a href="#191145" label="[19:11:45]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; I'll investigate the armv7l stuff then, but might do some feature stuff if it isn't super critical</span></div><div class="line" id="191413"><span class="nick" style="color:#389600"><a href="#191413" label="[19:14:13]">&lt;stikonas&gt;</a></span><span class="message">yeah. armv7l is not super critical...</span></div><div class="line" id="191435"><span class="nick" style="color:#389600"><a href="#191435" label="[19:14:35]">&lt;stikonas&gt;</a></span><span class="message">given that other arches work well now, I think we have stabilized everything enough</span></div><div class="line" id="191506"><span class="nick" style="color:#389600"><a href="#191506" label="[19:15:06]">&lt;stikonas&gt;</a></span><span class="message">argh, actually my riscv64 final test got wrong checksum...</span></div><div class="line" id="191508"><span class="nick" style="color:#389600"><a href="#191508" label="[19:15:08]">&lt;stikonas&gt;</a></span><span class="message">hmm</span></div><div class="line" id="191512"><span class="nick" style="color:#389600"><a href="#191512" label="[19:15:12]">&lt;stikonas&gt;</a></span><span class="message">maybe I just forgot to update it</span></div><div class="line" id="191658"><span class="nick" style="color:#389600"><a href="#191658" label="[19:16:58]">&lt;stikonas&gt;</a></span><span class="message">oh, that was a conflict between your and my changes</span></div><div class="line" id="191818"><span class="nick" style="color:#8dd3c7"><a href="#191818" label="[19:18:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Ah yeah, I probably forgot to update the checksum, oops</span></div><div class="line" id="195802"><span class="nick" style="color:#8dd3c7"><a href="#195802" label="[19:58:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: Got all tests passing for armv7l. It was likely some swapped parameters in the huge if blocks of code generation before we did the emit_ functions that caused it to segfault in 1.11.0</span></div><div class="line" id="200602"><span class="nick" style="color:#2e2a4a"><a href="#200602" label="[20:06:02]">&lt;oriansj&gt;</a></span><span class="message">gtker: you should have the invite for M2-Planet collaborator</span></div><div class="line" id="200620"><span class="nick" style="color:#8dd3c7"><a href="#200620" label="[20:06:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; oriansj: Thanks</span></div><div class="line" id="200653"><span class="nick" style="color:#2e2a4a"><a href="#200653" label="[20:06:53]">&lt;oriansj&gt;</a></span><span class="message">I used the jetbrains@gtker.com email address that github provided for you account</span></div><div class="line" id="200837"><span class="nick" style="color:#8dd3c7"><a href="#200837" label="[20:08:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; That's fine, I have received the request 😄</span></div><div class="line" id="201113"><span class="nick" style="color:#8dd3c7"><a href="#201113" label="[20:11:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; fwiw every rpi above the rpi1 can run armv7 code (at least in userspace)</span></div><div class="line" id="204527"><span class="nick" style="color:#389600"><a href="#204527" label="[20:45:27]">&lt;stikonas&gt;</a></span><span class="message">oh yes, my rockpro64 can also run armv7 code</span></div><div class="line" id="204538"><span class="nick" style="color:#389600"><a href="#204538" label="[20:45:38]">&lt;stikonas&gt;</a></span><span class="message">but visionfive2 can't run riscv32 code...</span></div><div class="line" id="225300"><span class="nick" style="color:#389600"><a href="#225300" label="[22:53:00]">&lt;stikonas&gt;</a></span><span class="message">gtker: I'll probably look at tokenizing : separately</span></div><div class="line" id="225305"><span class="nick" style="color:#389600"><a href="#225305" label="[22:53:05]">&lt;stikonas&gt;</a></span><span class="message">I've got labels to work now</span></div><div class="line" id="225311"><span class="nick" style="color:#389600"><a href="#225311" label="[22:53:11]">&lt;stikonas&gt;</a></span><span class="message">just need to undo all those hacks in switches</span></div><div class="line" id="225450"><span class="nick" style="color:#389600"><a href="#225450" label="[22:54:50]">&lt;stikonas&gt;</a></span><span class="message">lucklily we have a fairly good  test coverage now</span></div><br /></div></body></html>

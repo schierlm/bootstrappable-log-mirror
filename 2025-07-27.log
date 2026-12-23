@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-07-27.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="135623"><span class="nick" style="color:#389600"><a href="#135623" label="[13:56:23]">&lt;oriansj&gt;</a></span><span class="message">gtker: well M2-Mesoplanet -E should output approximately the exact same thing as gcc -E ; so you might be able to leverage that to find issues with M2-Mesoplanet's output.</span></div><div class="line" id="142308"><span class="nick" style="color:#8dd3c7"><a href="#142308" label="[14:23:08]">&lt;stikonas&gt;</a></span><span class="message">oriansj: well, the main issue is now that with cat change (which fixes builder-hex0) we can't pick  libc-full.M1</span></div><div class="line" id="142334"><span class="nick" style="color:#8dd3c7"><a href="#142334" label="[14:23:34]">&lt;stikonas&gt;</a></span><span class="message">hmm, perhaps we could restrict that feature only to the cases when libc-full is used</span></div><div class="line" id="142341"><span class="nick" style="color:#8dd3c7"><a href="#142341" label="[14:23:41]">&lt;stikonas&gt;</a></span><span class="message">and use libc-full unconditionally</span></div><div class="line" id="142455"><span class="nick" style="color:#2e2a4a"><a href="#142455" label="[14:24:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: We can't use libc-full unconditionally because it depends on some things from the C files being there in order to initialize some globals, at least as far as I remember</span></div><div class="line" id="142543"><span class="nick" style="color:#389600"><a href="#142543" label="[14:25:43]">&lt;oriansj&gt;</a></span><span class="message">well the only difference between the full and minimal is if stdio.h is used</span></div><div class="line" id="142556"><span class="nick" style="color:#8dd3c7"><a href="#142556" label="[14:25:56]">&lt;stikonas&gt;</a></span><span class="message">gtker: oh I see</span></div><div class="line" id="142617"><span class="nick" style="color:#8dd3c7"><a href="#142617" label="[14:26:17]">&lt;stikonas&gt;</a></span><span class="message">oriansj: yes, but we need some logic to determine that</span></div><div class="line" id="142648"><span class="nick" style="color:#8dd3c7"><a href="#142648" label="[14:26:48]">&lt;stikonas&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/oriansj/M2-Mesoplanet/commit/1389e4ead3b888615327937dc74c6d6323bcc1cc#diff-1fffe4cbc72425230e08ab39a5b191a9529fea4e89807c96a130f27e16ed92c2">https://github.com/oriansj/M2-Mesoplanet/commit/1389e4ead3b888615327937dc74c6d6323bcc1cc#diff-1fffe4cbc72425230e08ab39a5b191a9529fea4e89807c96a130f27e16ed92c2</a>  removed that</span></div><div class="line" id="142657"><span class="nick" style="color:#8dd3c7"><a href="#142657" label="[14:26:57]">&lt;stikonas&gt;</a></span><span class="message">see comment: /* Need to know if stdio has been used to choose correct libc. */</span></div><div class="line" id="142722"><span class="nick" style="color:#8dd3c7"><a href="#142722" label="[14:27:22]">&lt;stikonas&gt;</a></span><span class="message">but maybe &quot;reimplementing&quot; catm inside M2-Mesoplanet  is not too bad</span></div><div class="line" id="142743"><span class="nick" style="color:#8dd3c7"><a href="#142743" label="[14:27:43]">&lt;stikonas&gt;</a></span><span class="message">we already coppied kaem spawning logic into M2-mesoplanet</span></div><div class="line" id="142827"><span class="nick" style="color:#389600"><a href="#142827" label="[14:28:27]">&lt;oriansj&gt;</a></span><span class="message">or just make full the default and have a flag for changing it to something else</span></div><div class="line" id="143011"><span class="nick" style="color:#8dd3c7"><a href="#143011" label="[14:30:11]">&lt;stikonas&gt;</a></span><span class="message">gtker: can we not unconditionally include stdio.h?</span></div><div class="line" id="143023"><span class="nick" style="color:#8dd3c7"><a href="#143023" label="[14:30:23]">&lt;stikonas&gt;</a></span><span class="message">though it's not completely standard...</span></div><div class="line" id="143115"><span class="nick" style="color:#2e2a4a"><a href="#143115" label="[14:31:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; I guess we could, although it will bloat up binaries that don't use stdio.h</span></div><div class="line" id="143133"><span class="nick" style="color:#389600"><a href="#143133" label="[14:31:33]">&lt;oriansj&gt;</a></span><span class="message">or just track what files are being cat'd and see if the name of any of them match stdio.h</span></div><div class="line" id="143134"><span class="nick" style="color:#8dd3c7"><a href="#143134" label="[14:31:34]">&lt;stikonas&gt;</a></span><span class="message">(perhaps not the whole stdio.h then but only the parts needed by libc-full)</span></div><div class="line" id="143142"><span class="nick" style="color:#8dd3c7"><a href="#143142" label="[14:31:42]">&lt;stikonas&gt;</a></span><span class="message">yeah, that's another option</span></div><br /></div></body></html>

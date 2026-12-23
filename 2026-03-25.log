@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-03-25.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="102105"><span class="nick" style="color:#389600"><a href="#102105" label="[10:21:05]">&lt;alganet&gt;</a></span><span class="message">the kernels (builder-hex0-aarch64 and builder-hex0-riscv64) completed the stage0-posix bootstrap with minor changes. It was easier than I imagined.</span></div><div class="line" id="102312"><span class="nick" style="color:#389600"><a href="#102312" label="[10:23:12]">&lt;alganet&gt;</a></span><span class="message">I will now spend some time investigating stage0-uefi, and possibly trying to hoan the bootstrapper to take the new builder-hex0 variants up to the mes build</span></div><div class="line" id="113637"><span class="nick" style="color:#8dd3c7"><a href="#113637" label="[11:36:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Uefi is tricker because you don't own entire memory...</span></div><div class="line" id="113720"><span class="nick" style="color:#8dd3c7"><a href="#113720" label="[11:37:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Alrhough I did get POSIX (amd64) version of mes to run on UEFI</span></div><div class="line" id="113819"><span class="nick" style="color:#8dd3c7"><a href="#113819" label="[11:38:19]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But to get more progress in emulating POSIX than i did, one need to have implement memory mapping</span></div><div class="line" id="113942"><span class="nick" style="color:#8dd3c7"><a href="#113942" label="[11:39:42]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And then parse Elf sections to place them in correct locations</span></div><div class="line" id="114239"><span class="nick" style="color:#8dd3c7"><a href="#114239" label="[11:42:39]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; @irc_libera_alganet:stikonas.eu: <a rel="nofollow" href="https://git.stikonas.eu/andrius/stage0-uefi/src/branch/main/posix-runner/posix-runner.c">https://git.stikonas.eu/andrius/stage0-uefi/src/branch/main/posix-runner/posix-runner.c</a>  can run mes on amd64</span></div><div class="line" id="114332"><span class="nick" style="color:#8dd3c7"><a href="#114332" label="[11:43:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But obviously this file is arch specific</span></div><div class="line" id="213217"><span class="nick" style="color:#389600"><a href="#213217" label="[21:32:17]">&lt;alganet&gt;</a></span><span class="message">stikonas on stage0-uefi, I'm getting &quot;fputs is not a defined symbol&quot; just right after &quot; +&gt; amd64\artifact\cc_amd64.efi amd64\artifact\M2-0.c amd64\artifact\M2-0.M1&quot;</span></div><div class="line" id="213224"><span class="nick" style="color:#389600"><a href="#213224" label="[21:32:24]">&lt;alganet&gt;</a></span><span class="message">Am I doing something wrong there?</span></div><div class="line" id="213251"><span class="nick" style="color:#389600"><a href="#213251" label="[21:32:51]">&lt;alganet&gt;</a></span><span class="message">1.9.1</span></div><div class="line" id="215218"><span class="nick" style="color:#2e2a4a"><a href="#215218" label="[21:52:18]">&lt;stikonas&gt;</a></span><span class="message">hmm, let me try, haven't ran it for a long time</span></div><div class="line" id="215224"><span class="nick" style="color:#2e2a4a"><a href="#215224" label="[21:52:24]">&lt;stikonas&gt;</a></span><span class="message">probably M2libc versions is wrong</span></div><div class="line" id="215334"><span class="nick" style="color:#2e2a4a"><a href="#215334" label="[21:53:34]">&lt;stikonas&gt;</a></span><span class="message">alganet: hmm, ran to completion</span></div><div class="line" id="215347"><span class="nick" style="color:#2e2a4a"><a href="#215347" label="[21:53:47]">&lt;stikonas&gt;</a></span><span class="message">alganet: next thing to check, did you run git submodule update --init --recursive</span></div><div class="line" id="215517"><span class="nick" style="color:#389600"><a href="#215517" label="[21:55:17]">&lt;alganet&gt;</a></span><span class="message">gonna check the m2libc version, thanks! I'm doing it from the tarball, probably messed up something there, maybe it needs a pinned version</span></div><div class="line" id="215556"><span class="nick" style="color:#2e2a4a"><a href="#215556" label="[21:55:56]">&lt;stikonas&gt;</a></span><span class="message">probably no submodule if it's git archive</span></div><div class="line" id="215602"><span class="nick" style="color:#2e2a4a"><a href="#215602" label="[21:56:02]">&lt;stikonas&gt;</a></span><span class="message">I'm doing it from the repo</span></div><div class="line" id="215618"><span class="nick" style="color:#2e2a4a"><a href="#215618" label="[21:56:18]">&lt;stikonas&gt;</a></span><span class="message">it's the same story with stage0-posix</span></div><div class="line" id="215627"><span class="nick" style="color:#2e2a4a"><a href="#215627" label="[21:56:27]">&lt;stikonas&gt;</a></span><span class="message">it also needs submodules init'ed</span></div><div class="line" id="215905"><span class="nick" style="color:#389600"><a href="#215905" label="[21:59:05]">&lt;alganet&gt;</a></span><span class="message">their tarball has the deps included pinned to the version <a rel="nofollow" href="https://github.com/oriansj/stage0-posix/releases/download/Release_1.9.1/stage0-posix-1.9.1.tar.gz">https://github.com/oriansj/stage0-posix/releases/download/Release_1.9.1/stage0-posix-1.9.1.tar.gz</a> </span></div><div class="line" id="215936"><span class="nick" style="color:#389600"><a href="#215936" label="[21:59:36]">&lt;alganet&gt;</a></span><span class="message">but you're right! I will check with the git submodule flow, I think it's going to work</span></div><div class="line" id="215936"><span class="nick" style="color:#2e2a4a"><a href="#215936" label="[21:59:36]">&lt;stikonas&gt;</a></span><span class="message">yeah, I know. I uploadaed that tarball</span></div><div class="line" id="220022"><span class="nick" style="color:#389600"><a href="#220022" label="[22:00:22]">&lt;alganet&gt;</a></span><span class="message">it's a great help, submodules are fine but sometimes savannah git goes out and suddenly everything breaks</span></div><div class="line" id="220103"><span class="nick" style="color:#2e2a4a"><a href="#220103" label="[22:01:03]">&lt;stikonas&gt;</a></span><span class="message">well, only mescc-tools are on savannah</span></div><div class="line" id="220109"><span class="nick" style="color:#2e2a4a"><a href="#220109" label="[22:01:09]">&lt;stikonas&gt;</a></span><span class="message">and I think there is a copy on github</span></div><div class="line" id="220125"><span class="nick" style="color:#2e2a4a"><a href="#220125" label="[22:01:25]">&lt;stikonas&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/oriansj/mescc-tools">https://github.com/oriansj/mescc-tools</a> </span></div><div class="line" id="220328"><span class="nick" style="color:#389600"><a href="#220328" label="[22:03:28]">&lt;alganet&gt;</a></span><span class="message">probably a skill issue on my part, but I was never able to replace submodule origins in github ci</span></div><div class="line" id="220410"><span class="nick" style="color:#389600"><a href="#220410" label="[22:04:10]">&lt;alganet&gt;</a></span><span class="message">I end up cloning and replacing the contents, that's why I ended up going for the tarball builds</span></div><div class="line" id="220442"><span class="nick" style="color:#389600"><a href="#220442" label="[22:04:42]">&lt;alganet&gt;</a></span><span class="message">I eventually want to put stage0-uefi as it is on automated builds, like this one: <a rel="nofollow" href="https://github.com/alganet/abuild/actions/runs/23533620102">https://github.com/alganet/abuild/actions/runs/23533620102</a> </span></div><div class="line" id="220447"><span class="nick" style="color:#2e2a4a"><a href="#220447" label="[22:04:47]">&lt;stikonas&gt;</a></span><span class="message">anyway, looks like mescc-tools is also pointing to github</span></div><div class="line" id="220605"><span class="nick" style="color:#2e2a4a"><a href="#220605" label="[22:06:05]">&lt;stikonas&gt;</a></span><span class="message">anyway, I can probably generate tarball for 1.9.1 too</span></div><div class="line" id="221141"><span class="nick" style="color:#389600"><a href="#221141" label="[22:11:41]">&lt;alganet&gt;</a></span><span class="message">I'll use the submodule path for now. The tarball would be great in the future, but it's not anything urgent</span></div><div class="line" id="221441"><span class="nick" style="color:#389600"><a href="#221441" label="[22:14:41]">&lt;alganet&gt;</a></span><span class="message">confirmed, fputs was me using wrong files! Thanks for the help!</span></div><div class="line" id="221704"><span class="nick" style="color:#2e2a4a"><a href="#221704" label="[22:17:04]">&lt;stikonas&gt;</a></span><span class="message">yeah, ok...</span></div><div class="line" id="221719"><span class="nick" style="color:#2e2a4a"><a href="#221719" label="[22:17:19]">&lt;stikonas&gt;</a></span><span class="message">probably need to add some make target to get tarball</span></div><div class="line" id="221725"><span class="nick" style="color:#2e2a4a"><a href="#221725" label="[22:17:25]">&lt;stikonas&gt;</a></span><span class="message">like stage0-posix has &quot;make dist&quot;</span></div><div class="line" id="221739"><span class="nick" style="color:#2e2a4a"><a href="#221739" label="[22:17:39]">&lt;stikonas&gt;</a></span><span class="message">alganet: so it ran to completion?</span></div><div class="line" id="221808"><span class="nick" style="color:#2e2a4a"><a href="#221808" label="[22:18:08]">&lt;stikonas&gt;</a></span><span class="message">the last thing it builds there is posix-runner.efi</span></div><div class="line" id="221848"><span class="nick" style="color:#2e2a4a"><a href="#221848" label="[22:18:48]">&lt;stikonas&gt;</a></span><span class="message">though it has been 2 years since I've hacked on posix-runner...</span></div><div class="line" id="222035"><span class="nick" style="color:#389600"><a href="#222035" label="[22:20:35]">&lt;alganet&gt;</a></span><span class="message">I'm probably stepping in my own toes here, but I'm not using its makefile directly. I'm trying to reuse the existing flow for abuild which generates the image using stage0. So now I'm bumping into short name MESCC-~1 FAT issues with my homegrown image builder</span></div><div class="line" id="222106"><span class="nick" style="color:#389600"><a href="#222106" label="[22:21:06]">&lt;alganet&gt;</a></span><span class="message">that has nothing to do with stage0-uefi, it's entirely on my own</span></div><div class="line" id="222204"><span class="nick" style="color:#389600"><a href="#222204" label="[22:22:04]">&lt;alganet&gt;</a></span><span class="message">host builds stage0 -&gt; uses wrap to build image -&gt; qemu boots completely stage0-built image</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-11-17.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="091511"><span class="nick" style="color:#389600"><a href="#091511" label="[09:15:11]">&lt;agg1&gt;</a></span><span class="message">strugging with i386-tcc mis-compiled bash.static bug</span></div><div class="line" id="091533"><span class="nick" style="color:#389600"><a href="#091533" label="[09:15:33]">&lt;agg1&gt;</a></span><span class="message">disabled bash-malloc as Mikaku suggested</span></div><div class="line" id="091548"><span class="nick" style="color:#389600"><a href="#091548" label="[09:15:48]">&lt;agg1&gt;</a></span><span class="message">no difference</span></div><div class="line" id="091625"><span class="nick" style="color:#389600"><a href="#091625" label="[09:16:25]">&lt;agg1&gt;</a></span><span class="message">tested several bash versions, bash-2.05, bash-3.2, bash-4.4, bash-5.2</span></div><div class="line" id="091659"><span class="nick" style="color:#389600"><a href="#091659" label="[09:16:59]">&lt;agg1&gt;</a></span><span class="message">it seems bash-2.05 works, but it is insufficient to support bashism inside portage tooling</span></div><div class="line" id="091746"><span class="nick" style="color:#389600"><a href="#091746" label="[09:17:46]">&lt;agg1&gt;</a></span><span class="message">got some gdb backtrace, will reconfirm different bash versions next if it's the same bug with all of them</span></div><div class="line" id="091824"><span class="nick" style="color:#389600"><a href="#091824" label="[09:18:24]">&lt;agg1&gt;</a></span><span class="message">i already got a complete tinycc-compiled distribution here, but it's not self-hosting yet with portage tooling</span></div><div class="line" id="091850"><span class="nick" style="color:#389600"><a href="#091850" label="[09:18:50]">&lt;agg1&gt;</a></span><span class="message">and this is the problem for error-reporting, because a self-hosting distribution release was required</span></div><div class="line" id="091936"><span class="nick" style="color:#389600"><a href="#091936" label="[09:19:36]">&lt;agg1&gt;</a></span><span class="message">so, currently i could throw some emerge.log files and gdb backtraces around, but it's not possible to re-produce this with mentioned tinycc-compiled system</span></div><div class="line" id="092040"><span class="nick" style="color:#389600"><a href="#092040" label="[09:20:40]">&lt;agg1&gt;</a></span><span class="message">i'll try to summarize a report for tinycc mailing list</span></div><div class="line" id="092238"><span class="nick" style="color:#389600"><a href="#092238" label="[09:22:38]">&lt;agg1&gt;</a></span><span class="message">i see bootstrappable compiled bash-2.05 with tinycc, and bash-5.x with gcc</span></div><div class="line" id="092317"><span class="nick" style="color:#389600"><a href="#092317" label="[09:23:17]">&lt;agg1&gt;</a></span><span class="message">what's really strange about this, i got a complete system compiled, linux-2.4/tinycc/musl-1.1, it boots, ssh, nfs, irc, links browser</span></div><div class="line" id="092334"><span class="nick" style="color:#389600"><a href="#092334" label="[09:23:34]">&lt;agg1&gt;</a></span><span class="message">oksh, busybox, all of it works, except bash.static</span></div><div class="line" id="092537"><span class="nick" style="color:#389600"><a href="#092537" label="[09:25:37]">&lt;agg1&gt;</a></span><span class="message">it errors/segfaults on brace expansion, not sure if this is a symptom of any other problem</span></div><div class="line" id="092551"><span class="nick" style="color:#389600"><a href="#092551" label="[09:25:51]">&lt;agg1&gt;</a></span><span class="message">in either tinycc itself or bash-specific</span></div><div class="line" id="092619"><span class="nick" style="color:#389600"><a href="#092619" label="[09:26:19]">&lt;agg1&gt;</a></span><span class="message">it's a nasty show-stopper, because i can't keep portage tooling self-hosting with tinycc due to this</span></div><div class="line" id="092650"><span class="nick" style="color:#389600"><a href="#092650" label="[09:26:50]">&lt;agg1&gt;</a></span><span class="message">i already could hack together a python.static and perl.static which work with portage tooling, compiled/linked with tinycc</span></div><div class="line" id="092711"><span class="nick" style="color:#389600"><a href="#092711" label="[09:27:11]">&lt;agg1&gt;</a></span><span class="message">but i'm pulling my hair out over the bash.static one for a half a year already</span></div><div class="line" id="133328"><span class="nick" style="color:#389600"><a href="#133328" label="[13:33:28]">&lt;agg1&gt;</a></span><span class="message">sigh, found a bash-version which isn't mis-compiled with tinycc AND supports sufficient bashism for portage tooling</span></div><div class="line" id="133352"><span class="nick" style="color:#389600"><a href="#133352" label="[13:33:52]">&lt;agg1&gt;</a></span><span class="message">but it is alot of work remaining to make portage tooling fully self-hosting again on a tinycc-compiled buildhost</span></div><div class="line" id="133506"><span class="nick" style="color:#389600"><a href="#133506" label="[13:35:06]">&lt;agg1&gt;</a></span><span class="message">the bootstrappable build scripting seems appealing, but i fear this one misses cross-compilation support</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-04-24.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="090126"><span class="nick" style="color:#389600"><a href="#090126" label="[09:01:26]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; oriansj: could you please merge <a rel="nofollow" href="https://github.com/oriansj/stage0-posix-aarch64/pull/9">https://github.com/oriansj/stage0-posix-aarch64/pull/9</a>  ?</span></div><div class="line" id="090159"><span class="nick" style="color:#389600"><a href="#090159" label="[09:01:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; (cc: Jeremiah Orians)</span></div><div class="line" id="115906"><span class="nick" style="color:#8dd3c7"><a href="#115906" label="[11:59:06]">&lt;oriansj&gt;</a></span><span class="message">sorry for the delays, have been out sick. stikonas, you should have merge permissions on aarch64 now.</span></div><div class="line" id="115954"><span class="nick" style="color:#2e2a4a"><a href="#115954" label="[11:59:54]">&lt;stikonas&gt;</a></span><span class="message">no worries, hopefully you are better now</span></div><div class="line" id="120418"><span class="nick" style="color:#8dd3c7"><a href="#120418" label="[12:04:18]">&lt;oriansj&gt;</a></span><span class="message">working on it.</span></div><div class="line" id="120625"><span class="nick" style="color:#8dd3c7"><a href="#120625" label="[12:06:25]">&lt;oriansj&gt;</a></span><span class="message">eliwhitehouse_: sure, I'll give you an email with my phone number so we can chat if that helps.</span></div><div class="line" id="121147"><span class="nick" style="color:#8dd3c7"><a href="#121147" label="[12:11:47]">&lt;oriansj&gt;</a></span><span class="message">As for the c library ordering problem; Turns out to be an old one in the C world and there are two solutions.</span></div><div class="line" id="123641"><span class="nick" style="color:#8dd3c7"><a href="#123641" label="[12:36:41]">&lt;oriansj&gt;</a></span><span class="message">1) separate the body from the header (what M2libc tries to do) or 2) Turn off the feature in your C compiler that throws an error when it hit something undefined (not an option with M2-Planet)</span></div><div class="line" id="123816"><span class="nick" style="color:#8dd3c7"><a href="#123816" label="[12:38:16]">&lt;oriansj&gt;</a></span><span class="message">so assuming the .h files only has externs and function prototypes, the order shouldn't matter as all of the .h headers needed would be loaded first and then after the .c bodies would be loaded.</span></div><div class="line" id="123903"><span class="nick" style="color:#2e2a4a"><a href="#123903" label="[12:39:03]">&lt;stikonas&gt;</a></span><span class="message">hmm, in <a rel="nofollow" href="https://github.com/oriansj/M2-Mesoplanet/issues/15">https://github.com/oriansj/M2-Mesoplanet/issues/15</a>  though I think it is some kind of M2-Mesoplanet bug...</span></div><div class="line" id="123922"><span class="nick" style="color:#2e2a4a"><a href="#123922" label="[12:39:22]">&lt;stikonas&gt;</a></span><span class="message">it should have included that header, though I didn't look too much into that...</span></div><div class="line" id="123950"><span class="nick" style="color:#2e2a4a"><a href="#123950" label="[12:39:50]">&lt;stikonas&gt;</a></span><span class="message">anyway, I'm out at the moment, so can't look too much into it</span></div><div class="line" id="124206"><span class="nick" style="color:#8dd3c7"><a href="#124206" label="[12:42:06]">&lt;oriansj&gt;</a></span><span class="message">if the .c has an include that the .h does not, could produce that behavior</span></div><div class="line" id="140145"><span class="nick" style="color:#8dd3c7"><a href="#140145" label="[14:01:45]">&lt;oriansj&gt;</a></span><span class="message">in sys/stat.h you #include &lt;sys/types.h&gt; after including #include &lt;amd64/linux/sys/stat.c&gt; which requires sys/types.h for mode_t</span></div><div class="line" id="140733"><span class="nick" style="color:#8dd3c7"><a href="#140733" label="[14:07:33]">&lt;oriansj&gt;</a></span><span class="message">but that file does include #include &lt;sys/types.h&gt;</span></div><div class="line" id="141446"><span class="nick" style="color:#8dd3c7"><a href="#141446" label="[14:14:46]">&lt;oriansj&gt;</a></span><span class="message">which means the cc_reader.c in M2-Mesoplanet isn't seeing the #include for some reason</span></div><div class="line" id="194621"><span class="nick" style="color:#389600"><a href="#194621" label="[19:46:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas, oriansj: In general it seems like M2-Mesoplanet expands (and then marks as already-seen) the includes before checking if they actually need to be expanded?</span></div><br /></div></body></html>

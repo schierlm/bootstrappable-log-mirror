@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-12-06.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="000702"><span class="nick" style="color:#389600"><a href="#000702" label="[00:07:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; well, some stuff was recently fixed in M2-Planet</span></div><div class="line" id="000709"><span class="nick" style="color:#389600"><a href="#000709" label="[00:07:09]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; and new features added</span></div><div class="line" id="000744"><span class="nick" style="color:#389600"><a href="#000744" label="[00:07:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; but there could be a few possibilities, perhaps some regression. Or perhaps pnut was relying on some wrong M2-Planet behaviour, e.g. bad pointer arithmetic</span></div><div class="line" id="000748"><span class="nick" style="color:#389600"><a href="#000748" label="[00:07:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; which got fixed</span></div><div class="line" id="000755"><span class="nick" style="color:#389600"><a href="#000755" label="[00:07:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; hard to tell without debugging</span></div><div class="line" id="001209"><span class="nick" style="color:#8dd3c7"><a href="#001209" label="[00:12:09]">&lt;aggi&gt;</a></span><span class="message">stikonas: tried several M2 versions, gdb backtrace on the core-dump doesn't reveal any more</span></div><div class="line" id="001308"><span class="nick" style="color:#8dd3c7"><a href="#001308" label="[00:13:08]">&lt;aggi&gt;</a></span><span class="message">i will git-push the experimental steps-pnut/pnut-head to tiny-bootstrap, if anyone else wishes to re-produce</span></div><div class="line" id="001439"><span class="nick" style="color:#8dd3c7"><a href="#001439" label="[00:14:39]">&lt;aggi&gt;</a></span><span class="message">currently nothing is blocked, so i may proceed with cdrtools, syslinux/isolinux, and the final make_bootable of linux-tcc</span></div><div class="line" id="001656"><span class="nick" style="color:#8dd3c7"><a href="#001656" label="[00:16:56]">&lt;aggi&gt;</a></span><span class="message">idea being still such a complete system-bootstrap yields a bootable *nix development host in a few minutes</span></div><div class="line" id="001829"><span class="nick" style="color:#8dd3c7"><a href="#001829" label="[00:18:29]">&lt;aggi&gt;</a></span><span class="message">pnut-head/tcc-head or any future mes-cc bootstrapping variant is not yet needed for this, except if anyone wishes to get along with linux-7.3/tcc/x86_64 already</span></div><div class="line" id="004541"><span class="nick" style="color:#2e2a4a"><a href="#004541" label="[00:45:41]">&lt;stikonas_&gt;</a></span><span class="message">gdb backtrace is not the easiest way to investigate</span></div><div class="line" id="004557"><span class="nick" style="color:#6b8072"><a href="#004557" label="[00:45:57]">&lt;stikonas&gt;</a></span><span class="message">you can just do git bisect</span></div><div class="line" id="004809"><span class="nick" style="color:#8dd3c7"><a href="#004809" label="[00:48:09]">&lt;aggi&gt;</a></span><span class="message">bisecting against tcc-head/pnut-head won't help i think, and for M2 pieces there is no known versions which could spawn a pnut-HEAD</span></div><div class="line" id="004955"><span class="nick" style="color:#8dd3c7"><a href="#004955" label="[00:49:55]">&lt;aggi&gt;</a></span><span class="message">for x86_32 i can arrive at tcc-HEAD anyway, with intermediate 0.9.26 in between</span></div><div class="line" id="005047"><span class="nick" style="color:#8dd3c7"><a href="#005047" label="[00:50:47]">&lt;aggi&gt;</a></span><span class="message">this variant already is git-pushed to tiny-bootstrap</span></div><div class="line" id="005155"><span class="nick" style="color:#8dd3c7"><a href="#005155" label="[00:51:55]">&lt;aggi&gt;</a></span><span class="message">myself does not need to unblock tcc-0.9.26, but live-bootstrap may wish to do so in the future for the sake of other ARCH or kernel versions</span></div><div class="line" id="005343"><span class="nick" style="color:#8dd3c7"><a href="#005343" label="[00:53:43]">&lt;aggi&gt;</a></span><span class="message">the tcc/linux-7.3 support is not yet pushed to mob/HEAD, and that's NONE of my concerns either to review almost 200 patches to tcc needed for this</span></div><div class="line" id="100608"><span class="nick" style="color:#80b1d3"><a href="#100608" label="[10:06:08]">&lt;protvin_&gt;</a></span><span class="message">Hello</span></div><div class="line" id="100922"><span class="nick" style="color:#6d2462"><a href="#100922" label="[10:09:22]">&lt;[exa]&gt;</a></span><span class="message">hi!</span></div><br /></div></body></html>

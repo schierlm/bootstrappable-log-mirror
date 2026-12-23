@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-12-18.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="112611"><span class="nick" style="color:#389600"><a href="#112611" label="[11:26:11]">&lt;acki&gt;</a></span><span class="message">FYI added many steps/ to tiny-bootstrap</span></div><div class="line" id="112709"><span class="nick" style="color:#389600"><a href="#112709" label="[11:27:09]">&lt;acki&gt;</a></span><span class="message">stage2 _without_ autotools; hacked util-linux and coreutils package to compile without autotools</span></div><div class="line" id="112802"><span class="nick" style="color:#389600"><a href="#112802" label="[11:28:02]">&lt;acki&gt;</a></span><span class="message">so far tiny-bootstrap is confirmed to yield a bootstrapped tinylive-stage2.iso</span></div><div class="line" id="112845"><span class="nick" style="color:#389600"><a href="#112845" label="[11:28:45]">&lt;acki&gt;</a></span><span class="message">manifest and steps-tiny/ folder can provide some insight if live-bootstrap wishes to pick a few of those forked steps/</span></div><div class="line" id="112945"><span class="nick" style="color:#389600"><a href="#112945" label="[11:29:45]">&lt;acki&gt;</a></span><span class="message">README tries to explain the bootstrap staging concept</span></div><div class="line" id="113109"><span class="nick" style="color:#389600"><a href="#113109" label="[11:31:09]">&lt;acki&gt;</a></span><span class="message">i've too implemented steps-tiny/improve/override_helpers_stage1.sh which supports /external/db/&lt;pkg&gt;/CONTENTS|DIGEST</span></div><div class="line" id="113125"><span class="nick" style="color:#389600"><a href="#113125" label="[11:31:25]">&lt;acki&gt;</a></span><span class="message">without keeping compressed pkg.tar.bz2, to safe space</span></div><div class="line" id="113154"><span class="nick" style="color:#389600"><a href="#113154" label="[11:31:54]">&lt;acki&gt;</a></span><span class="message">currently the ISO is ~40MiB in size (with optional util-linux, coreutils and a few more steps without autotools)</span></div><div class="line" id="113251"><span class="nick" style="color:#389600"><a href="#113251" label="[11:32:51]">&lt;acki&gt;</a></span><span class="message">needed distfiles are listed in SOURCES</span></div><div class="line" id="113442"><span class="nick" style="color:#389600"><a href="#113442" label="[11:34:42]">&lt;acki&gt;</a></span><span class="message">the stage2 ISO is bootstrapped/compiled in ~10minutes still</span></div><div class="line" id="114138"><span class="nick" style="color:#389600"><a href="#114138" label="[11:41:38]">&lt;acki&gt;</a></span><span class="message">tcc-head/pass5.sh emits all cross-compilers, an early busybox works atop stage2/linux-tcc (and maybe then fiwix stage1 too)</span></div><div class="line" id="114528"><span class="nick" style="color:#389600"><a href="#114528" label="[11:45:28]">&lt;acki&gt;</a></span><span class="message">since fiwix and linux-tcc/2.4 got a similar syscall ABI, chances are most of current stage2/linux-tcc can be ported to stage1/fiwix-tcc</span></div><div class="line" id="114658"><span class="nick" style="color:#389600"><a href="#114658" label="[11:46:58]">&lt;acki&gt;</a></span><span class="message">such as mentioned busybox, steps-tiny/musl-libc patched for linux2.4</span></div><div class="line" id="114946"><span class="nick" style="color:#389600"><a href="#114946" label="[11:49:46]">&lt;acki&gt;</a></span><span class="message"> <a rel="nofollow" href="https://codeberg.org/aggi/tiny-bootstrap">https://codeberg.org/aggi/tiny-bootstrap</a> </span></div><div class="line" id="233918"><span class="nick" style="color:#8dd3c7"><a href="#233918" label="[23:39:18]">&lt;mihi&gt;</a></span><span class="message">aggi/acki, stikonas, siraben: Seems that the issue in <a rel="nofollow" href="https://logs.guix.gnu.org/bootstrappable/2026-12-05.log#173052">https://logs.guix.gnu.org/bootstrappable/2026-12-05.log#173052</a>  (tested against latest M2-Planet as well as latest pnut) is caused by trying to ++ increment a global non-pointer...</span></div><div class="line" id="233929"><span class="nick" style="color:#8dd3c7"><a href="#233929" label="[23:39:29]">&lt;mihi&gt;</a></span><span class="message">Is that a known limitation of M2-Planet?</span></div><div class="line" id="233948"><span class="nick" style="color:#8dd3c7"><a href="#233948" label="[23:39:48]">&lt;mihi&gt;</a></span><span class="message">Minimal reproducer: &quot;int foo; int main() { foo++; return 0;}&quot;</span></div><div class="line" id="234000"><span class="nick" style="color:#8dd3c7"><a href="#234000" label="[23:40:00]">&lt;mihi&gt;</a></span><span class="message">replacing ++ by +=1 makes it work.</span></div><div class="line" id="234200"><span class="nick" style="color:#2e2a4a"><a href="#234200" label="[23:42:00]">&lt;stikonas&gt;</a></span><span class="message">hmm, looks like it segfaults on latest master</span></div><div class="line" id="234236"><span class="nick" style="color:#2e2a4a"><a href="#234236" label="[23:42:36]">&lt;stikonas&gt;</a></span><span class="message">I guess bug</span></div><div class="line" id="234308"><span class="nick" style="color:#2e2a4a"><a href="#234308" label="[23:43:08]">&lt;stikonas&gt;</a></span><span class="message">local does work though</span></div><div class="line" id="234346"><span class="nick" style="color:#8dd3c7"><a href="#234346" label="[23:43:46]">&lt;mihi&gt;</a></span><span class="message">it also segfaults on Release_1_13_1, if I am not mistaken.</span></div><div class="line" id="234352"><span class="nick" style="color:#8dd3c7"><a href="#234352" label="[23:43:52]">&lt;mihi&gt;</a></span><span class="message">Workaround patch for pnut: <a rel="nofollow" href="https://gist.github.com/schierlm/065ba8012fa8cdb9e69c0923f95c621f">https://gist.github.com/schierlm/065ba8012fa8cdb9e69c0923f95c621f</a> </span></div><div class="line" id="234530"><span class="nick" style="color:#8dd3c7"><a href="#234530" label="[23:45:30]">&lt;mihi&gt;</a></span><span class="message">by the way, the best way I found to debug M2 compiled binaries is to run them in gdb with &quot;layout asm&quot; enabled, and then match up the assembly instructions shown (and their labels) against M1 file, which usually has enough comments...</span></div><div class="line" id="234540"><span class="nick" style="color:#8dd3c7"><a href="#234540" label="[23:45:40]">&lt;mihi&gt;</a></span><span class="message">but I am lost how to do the same with pnut compiled executables...</span></div><br /></div></body></html>

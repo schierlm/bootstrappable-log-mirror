@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-10-01.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="023711"><span class="nick" style="color:#389600"><a href="#023711" label="[02:37:11]">&lt;ludocode&gt;</a></span><span class="message">The EDG C++ frontend has just gone open source: <a rel="nofollow" href="https://github.com/edgcpp/compiler">https://github.com/edgcpp/compiler</a> </span></div><div class="line" id="023726"><span class="nick" style="color:#389600"><a href="#023726" label="[02:37:26]">&lt;ludocode&gt;</a></span><span class="message">Supports C++20 yet it looks like it's mostly written in C</span></div><div class="line" id="023840"><span class="nick" style="color:#389600"><a href="#023840" label="[02:38:40]">&lt;ludocode&gt;</a></span><span class="message">Could this be potentially a much faster bootstrap path to GCC? Not sure how much work it would take, but it seems like it might be possible to go TinyCC -&gt; EDG -&gt; GCC</span></div><div class="line" id="031451"><span class="nick" style="color:#8dd3c7"><a href="#031451" label="[03:14:51]">&lt;notgull&gt;</a></span><span class="message">Yeah I just saw this</span></div><div class="line" id="031505"><span class="nick" style="color:#8dd3c7"><a href="#031505" label="[03:15:05]">&lt;notgull&gt;</a></span><span class="message">I think it would definitely be a viable option</span></div><div class="line" id="031659"><span class="nick" style="color:#8dd3c7"><a href="#031659" label="[03:16:59]">&lt;notgull&gt;</a></span><span class="message">It also comes with a backend that spits out C code</span></div><div class="line" id="055329"><span class="nick" style="color:#2e2a4a"><a href="#055329" label="[05:53:29]">&lt;Googulator&gt;</a></span><span class="message">Imagine if it could be used as a frontend for M2-Planet...</span></div><div class="line" id="055545"><span class="nick" style="color:#2e2a4a"><a href="#055545" label="[05:55:45]">&lt;Googulator&gt;</a></span><span class="message">basically it would shrink the C++ chain to just hex0 -&gt; hex1 -&gt; hex2 -&gt; M0 -&gt; M2 -&gt; (rebuild hex2, M1, etc. from C source) -&gt; M2-EDG -&gt; modern GNU tooling</span></div><div class="line" id="055604"><span class="nick" style="color:#2e2a4a"><a href="#055604" label="[05:56:04]">&lt;Googulator&gt;</a></span><span class="message">of course, who knows how complex EDG's C output is</span></div><div class="line" id="055731"><span class="nick" style="color:#2e2a4a"><a href="#055731" label="[05:57:31]">&lt;Googulator&gt;</a></span><span class="message">hmm, looks like it isn't really C (EDG's own source code, that is): <a rel="nofollow" href="https://github.com/edgcpp/compiler/blob/main/src/lexical.c#L69">https://github.com/edgcpp/compiler/blob/main/src/lexical.c#L69</a> </span></div><div class="line" id="055749"><span class="nick" style="color:#2e2a4a"><a href="#055749" label="[05:57:49]">&lt;Googulator&gt;</a></span><span class="message">&quot;.c&quot; extension, but that looks like C++ OO code</span></div><div class="line" id="055853"><span class="nick" style="color:#2e2a4a"><a href="#055853" label="[05:58:53]">&lt;Googulator&gt;</a></span><span class="message">yeah, it even uses templates: <a rel="nofollow" href="https://github.com/edgcpp/compiler/blob/main/src/lexical.h#L944">https://github.com/edgcpp/compiler/blob/main/src/lexical.h#L944</a> </span></div><div class="line" id="060333"><span class="nick" style="color:#2e2a4a"><a href="#060333" label="[06:03:33]">&lt;Googulator&gt;</a></span><span class="message">wow, that's an impressive commit history: <a rel="nofollow" href="https://github.com/edgcpp/compiler/commits/main/?after=89e67e07c7f6d0fc38622f9778d8e79f40deaa0f+62315">https://github.com/edgcpp/compiler/commits/main/?after=89e67e07c7f6d0fc38622f9778d8e79f40deaa0f+62315</a> </span></div><div class="line" id="060337"><span class="nick" style="color:#2e2a4a"><a href="#060337" label="[06:03:37]">&lt;Googulator&gt;</a></span><span class="message">it's older than me :)</span></div><div class="line" id="134610"><span class="nick" style="color:#6b8072"><a href="#134610" label="[13:46:10]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; I can't even get EDG to build on my Ubuntu 22.04 system out of the box. Hopefully they will sort that some point. I think currently they recommend building in their docker images, so that may work. Interestingly it appears that older versions (pre version 6) are written in C. Not sure if that version is also open source now though.</span></div><div class="line" id="134651"><span class="nick" style="color:#2e2a4a"><a href="#134651" label="[13:46:51]">&lt;Googulator&gt;</a></span><span class="message">All versions back to at least 3.0 are in the repo, although the license headers obviously only change in the current one.</span></div><div class="line" id="140408"><span class="nick" style="color:#80b1d3"><a href="#140408" label="[14:04:08]">&lt;nikolar&gt;</a></span><span class="message">what's edg</span></div><div class="line" id="141411"><span class="nick" style="color:#2e2a4a"><a href="#141411" label="[14:14:11]">&lt;Googulator&gt;</a></span><span class="message">newly open sourced C++ to C transpiler</span></div><div class="line" id="141603"><span class="nick" style="color:#80b1d3"><a href="#141603" label="[14:16:03]">&lt;nikolar&gt;</a></span><span class="message">i see</span></div><div class="line" id="164416"><span class="nick" style="color:#8dd3c7"><a href="#164416" label="[16:44:16]">&lt;notgull&gt;</a></span><span class="message">Yeah it’s C++</span></div><div class="line" id="164430"><span class="nick" style="color:#8dd3c7"><a href="#164430" label="[16:44:30]">&lt;notgull&gt;</a></span><span class="message">But hopefully could be ported to compliant C</span></div><div class="line" id="194352"><span class="nick" style="color:#6d2462"><a href="#194352" label="[19:43:52]">&lt;mwette&gt;</a></span><span class="message">IIRC, in the 90's the EDG front end was used by many C++ compiler vendors because is was compliant and not buggy.  (Not gnu for g++.)</span></div><br /></div></body></html>

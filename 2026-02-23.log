@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-23.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="151953"><span class="nick" style="color:#389600"><a href="#151953" label="[15:19:53]">&lt;aggi&gt;</a></span><span class="message">so, next one: i'll re-test compilation of the entire TinyCC/OS profile with sys-devel/binutils wiped</span></div><div class="line" id="152009"><span class="nick" style="color:#389600"><a href="#152009" label="[15:20:09]">&lt;aggi&gt;</a></span><span class="message">to re-confirm none of it's utils were picked by some configure/make by accident anywhere</span></div><div class="line" id="152052"><span class="nick" style="color:#389600"><a href="#152052" label="[15:20:52]">&lt;aggi&gt;</a></span><span class="message">i do see already, dev-lang/perl-5.36.0 perlcross does need readelf ...</span></div><div class="line" id="152105"><span class="nick" style="color:#389600"><a href="#152105" label="[15:21:05]">&lt;aggi&gt;</a></span><span class="message">it's just a sanity check</span></div><div class="line" id="152151"><span class="nick" style="color:#389600"><a href="#152151" label="[15:21:51]">&lt;aggi&gt;</a></span><span class="message">then next, i'll re-write linux-tcc kernel bootsect.S pieces for as86/nasm/whatever... so self-hosting of the entire system is confirmed without binutils then too</span></div><div class="line" id="152320"><span class="nick" style="color:#389600"><a href="#152320" label="[15:23:20]">&lt;aggi&gt;</a></span><span class="message">i kept in mind the original tccboot from bellard too, if rewritten this could shorten the kernel-bootstrap towards a linux-2.4 directly</span></div><div class="line" id="152436"><span class="nick" style="color:#389600"><a href="#152436" label="[15:24:36]">&lt;aggi&gt;</a></span><span class="message">without SMP in this case, but that's no major concern since SMP support can be spawn easily later</span></div><div class="line" id="152825"><span class="nick" style="color:#389600"><a href="#152825" label="[15:28:25]">&lt;aggi&gt;</a></span><span class="message">not sure if tccboot would be helpful, because tccboot does need a gcc/tcc itself, hence live-bootstrap must arrive at tcc in any case</span></div><div class="line" id="153234"><span class="nick" style="color:#389600"><a href="#153234" label="[15:32:34]">&lt;aggi&gt;</a></span><span class="message">long story short, i want to accomplish a complete bootstrap arriving at TinyCC/OS _without_ gcc/binutils involved</span></div><div class="line" id="153323"><span class="nick" style="color:#389600"><a href="#153323" label="[15:33:23]">&lt;aggi&gt;</a></span><span class="message">and then utilize this as development host to spawn gcc/binutils, to keep those optional</span></div><br /></div></body></html>

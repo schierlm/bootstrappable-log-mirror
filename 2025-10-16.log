@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-10-16.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="182821"><span class="nick" style="color:#389600"><a href="#182821" label="[18:28:21]">&lt;Guest91&gt;</a></span><span class="message">I have some questions about <a rel="nofollow" href="https://github.com/oriansj/stage0-posix-amd64/blob/master/hex0_AMD64.hex0:">https://github.com/oriansj/stage0-posix-amd64/blob/master/hex0_AMD64.hex0:</a>  Why does the first instruction use rax instead of rdi? Why is the loop_reset_all jump target (line 76) and the xor instruction on line 77 necessary? On line 72, is ebx (sign extended on line 73) guaranteed to be positive? If it isn't, maybe the fd</span></div><div class="line" id="182821"><span class="nick" style="color:#389600"><a href="#182821" label="[18:28:21]">&lt;Guest91&gt;</a></span><span class="message">returned from open could be sign extended--not an actual suggestion, just pointing it out</span></div><div class="line" id="183623"><span class="nick" style="color:#8dd3c7"><a href="#183623" label="[18:36:23]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Guest91: hi</span></div><div class="line" id="183645"><span class="nick" style="color:#389600"><a href="#183645" label="[18:36:45]">&lt;Guest91&gt;</a></span><span class="message">I just noticed the comment says the fd should be sign extended, along with another instance of a comment disagreeing with the code on line 142</span></div><div class="line" id="183654"><span class="nick" style="color:#8dd3c7"><a href="#183654" label="[18:36:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; First instruction uses rax because that's where we want to store number of arguments</span></div><div class="line" id="183732"><span class="nick" style="color:#8dd3c7"><a href="#183732" label="[18:37:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; 2nd and 3rd are both rdi because we don't care about program name</span></div><div class="line" id="183748"><span class="nick" style="color:#8dd3c7"><a href="#183748" label="[18:37:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; So we save it to rdi and immediately overwrite it</span></div><div class="line" id="183818"><span class="nick" style="color:#389600"><a href="#183818" label="[18:38:18]">&lt;Guest91&gt;</a></span><span class="message">I was asking because rax (argc) is also discarded</span></div><div class="line" id="183918"><span class="nick" style="color:#8dd3c7"><a href="#183918" label="[18:39:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Guest91: oh that might be because we want to initialize rax</span></div><div class="line" id="183929"><span class="nick" style="color:#8dd3c7"><a href="#183929" label="[18:39:29]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I.e. make sure high bits are 0</span></div><div class="line" id="184004"><span class="nick" style="color:#389600"><a href="#184004" label="[18:40:04]">&lt;Guest91&gt;</a></span><span class="message">Well, it's overwritten by another pop rax instruction</span></div><div class="line" id="184004"><span class="nick" style="color:#8dd3c7"><a href="#184004" label="[18:40:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Later we often use short instructions e.g. cmp al instead of cmp rax</span></div><div class="line" id="184124"><span class="nick" style="color:#8dd3c7"><a href="#184124" label="[18:41:24]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Hmm, perhaps any other sparr register could be used there then</span></div><div class="line" id="184201"><span class="nick" style="color:#389600"><a href="#184201" label="[18:42:01]">&lt;Guest91&gt;</a></span><span class="message">I was thinking maybe it's because the instruction is shorter on x86?</span></div><div class="line" id="184215"><span class="nick" style="color:#389600"><a href="#184215" label="[18:42:15]">&lt;Guest91&gt;</a></span><span class="message">But I haven't checked</span></div><div class="line" id="184226"><span class="nick" style="color:#8dd3c7"><a href="#184226" label="[18:42:26]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; All pops are one byte</span></div><div class="line" id="184243"><span class="nick" style="color:#8dd3c7"><a href="#184243" label="[18:42:43]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, x86 register pops</span></div><div class="line" id="184259"><span class="nick" style="color:#8dd3c7"><a href="#184259" label="[18:42:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; New ones such as pop r14 are two bytes</span></div><div class="line" id="184404"><span class="nick" style="color:#389600"><a href="#184404" label="[18:44:04]">&lt;Guest91&gt;</a></span><span class="message">It's minor, but using rdi instead of rax would make it immediately obvious it's discarded. Writing discard instead of get in the comment wouldn't hurt either</span></div><div class="line" id="184740"><span class="nick" style="color:#8dd3c7"><a href="#184740" label="[18:47:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Might be copy paste from kaem</span></div><div class="line" id="184750"><span class="nick" style="color:#8dd3c7"><a href="#184750" label="[18:47:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I think there it ia not overwrtitten</span></div><div class="line" id="184844"><span class="nick" style="color:#8dd3c7"><a href="#184844" label="[18:48:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; x86 also does that...</span></div><div class="line" id="184847"><span class="nick" style="color:#8dd3c7"><a href="#184847" label="[18:48:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; <a rel="nofollow" href="https://github.com/oriansj/bootstrap-seeds/blob/cedec6b8066d1db229b6c77d42d120a23c6980ed/POSIX/x86/hex0_x86.hex0#L64">https://github.com/oriansj/bootstrap-seeds/blob/cedec6b8066d1db229b6c77d42d120a23c6980ed/POSIX/x86/hex0_x86.hex0#L64</a> </span></div><div class="line" id="185039"><span class="nick" style="color:#8dd3c7"><a href="#185039" label="[18:50:39]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Any riscv has none of that <a rel="nofollow" href="https://github.com/oriansj/bootstrap-seeds/blob/cedec6b8066d1db229b6c77d42d120a23c6980ed/POSIX/riscv64/hex0_riscv64.hex0#L73">https://github.com/oriansj/bootstrap-seeds/blob/cedec6b8066d1db229b6c77d42d120a23c6980ed/POSIX/riscv64/hex0_riscv64.hex0#L73</a>  since we just access stack by offset</span></div><div class="line" id="185046"><span class="nick" style="color:#8dd3c7"><a href="#185046" label="[18:50:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Not pop one bybone</span></div><div class="line" id="185451"><span class="nick" style="color:#389600"><a href="#185451" label="[18:54:51]">&lt;Guest91&gt;</a></span><span class="message">Why is kaem called kaem?</span></div><div class="line" id="190110"><span class="nick" style="color:#8dd3c7"><a href="#190110" label="[19:01:10]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Anagram of make according to oriansj</span></div><div class="line" id="190152"><span class="nick" style="color:#389600"><a href="#190152" label="[19:01:52]">&lt;Guest91&gt;</a></span><span class="message">I have some questions about cp or mescc-tools-extra in general, too, but maybe I should talk to someone in private, if that's possible, to not spam the channel too much</span></div><div class="line" id="190201"><span class="nick" style="color:#389600"><a href="#190201" label="[19:02:01]">&lt;Guest91&gt;</a></span><span class="message">Oh, that's cool</span></div><div class="line" id="190226"><span class="nick" style="color:#389600"><a href="#190226" label="[19:02:26]">&lt;Guest91&gt;</a></span><span class="message">I presumed as much and was already fond of calling the scripts kaemfiles</span></div><div class="line" id="190712"><span class="nick" style="color:#8dd3c7"><a href="#190712" label="[19:07:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Probably better here</span></div><div class="line" id="190719"><span class="nick" style="color:#8dd3c7"><a href="#190719" label="[19:07:19]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; More people can answer</span></div><div class="line" id="190737"><span class="nick" style="color:#8dd3c7"><a href="#190737" label="[19:07:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I'm not home yet right now and will be offline soon</span></div><div class="line" id="192419"><span class="nick" style="color:#389600"><a href="#192419" label="[19:24:19]">&lt;Guest91&gt;</a></span><span class="message">have you looked at what I reported about M2-Mesoplanet? can you reproduce &quot;M2-Mesoplanet --debug-mode 15 --preprocess-only --architecture amd64 --operating-system Linux -I stage0-posix-1.9.1/M2libc --file stage0-posix-1.9.1/mescc-tools-extra/catm.c --output catm.M1&quot; failing, &quot;M2LIBC_PATH=stage0-posix-1.9.1/M2libc M2-Mesoplanet --debug-mode 15</span></div><div class="line" id="192419"><span class="nick" style="color:#389600"><a href="#192419" label="[19:24:19]">&lt;Guest91&gt;</a></span><span class="message">--preprocess-only --architecture amd64 --operating-system Linux -I stage0-posix-1.9.1/M2libc --file stage0-posix-1.9.1/mescc-tools-extra/catm.c --output catm.M1&quot; succeeding?</span></div><div class="line" id="193348"><span class="nick" style="color:#389600"><a href="#193348" label="[19:33:48]">&lt;Guest91&gt;</a></span><span class="message">I should have cloned master for this, but the result is the same. Is there an easy way to fetch stage0-posix including all submodules?</span></div><div class="line" id="193641"><span class="nick" style="color:#389600"><a href="#193641" label="[19:36:41]">&lt;Guest91&gt;</a></span><span class="message">Never mind, it's in the readme</span></div><div class="line" id="195543"><span class="nick" style="color:#389600"><a href="#195543" label="[19:55:43]">&lt;Guest91&gt;</a></span><span class="message">By the way, really nice work on hex0!</span></div><div class="line" id="195747"><span class="nick" style="color:#389600"><a href="#195747" label="[19:57:47]">&lt;Guest91&gt;</a></span><span class="message">Everything made sense in the end and I wasn't able to improve anything. Didn't read the code until the very end, just debugged and ported to macOS</span></div><br /></div></body></html>

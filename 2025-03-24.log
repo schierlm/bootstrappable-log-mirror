@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-24.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="010422"><span class="nick" style="color:#389600"><a href="#010422" label="[01:04:22]">&lt;oriansj&gt;</a></span><span class="message">the reason has to do with M2libc compatibility with M0 and the hex2 written in hex1.</span></div><div class="line" id="010516"><span class="nick" style="color:#389600"><a href="#010516" label="[01:05:16]">&lt;oriansj&gt;</a></span><span class="message">M2libc is free to use all M2-Planet features except the bootstrap files which are quite restricted (and slow)</span></div><div class="line" id="010604"><span class="nick" style="color:#389600"><a href="#010604" label="[01:06:04]">&lt;oriansj&gt;</a></span><span class="message">and mescc-tools doesn't leverage the performance advantages the full M2libc provides until the second round of bootstrapping.</span></div><div class="line" id="012259"><span class="nick" style="color:#8dd3c7"><a href="#012259" label="[01:22:59]">&lt;stikonas&gt;</a></span><span class="message">yeah, this I understand...</span></div><div class="line" id="012313"><span class="nick" style="color:#8dd3c7"><a href="#012313" label="[01:23:13]">&lt;stikonas&gt;</a></span><span class="message">I was mostly saying it's also other C features that are restricted</span></div><div class="line" id="012317"><span class="nick" style="color:#8dd3c7"><a href="#012317" label="[01:23:17]">&lt;stikonas&gt;</a></span><span class="message">but I guess we can live with it</span></div><div class="line" id="012625"><span class="nick" style="color:#389600"><a href="#012625" label="[01:26:25]">&lt;oriansj&gt;</a></span><span class="message">but kaem could be built after M1 and hex2's C versions and thus could avoid the --bootstrap-mode entirely</span></div><div class="line" id="012644"><span class="nick" style="color:#389600"><a href="#012644" label="[01:26:44]">&lt;oriansj&gt;</a></span><span class="message">but I worry about nondeterministic behavior in kaem</span></div><div class="line" id="014038"><span class="nick" style="color:#2e2a4a"><a href="#014038" label="[01:40:38]">&lt;LaurentH&gt;</a></span><span class="message">cosinusoidally: Cool! It doesn't sound so bad, since __floatundixf is probably never called? Also, for the __va_start function that gcc is also reporting as missing, did you use tcc/lib/va_list.c?</span></div><div class="line" id="014303"><span class="nick" style="color:#2e2a4a"><a href="#014303" label="[01:43:03]">&lt;LaurentH&gt;</a></span><span class="message">Also, I managed to get tcc-by-pnut -ar working and made libc-mini.a by following mes-0.27/pass1.kaem in live-boostrap. I'm still reading live-boostrap's scripts, but it seems we may be able to build mes's libc using tcc-by-pnut and then recompile tcc with that libc?</span></div><div class="line" id="015731"><span class="nick" style="color:#8dd3c7"><a href="#015731" label="[01:57:31]">&lt;stikonas&gt;</a></span><span class="message">yeah, kaem is indeed built without --bootstrap-mode</span></div><div class="line" id="015800"><span class="nick" style="color:#8dd3c7"><a href="#015800" label="[01:58:00]">&lt;stikonas&gt;</a></span><span class="message">and perhaps we don't need to add nondeterministic behavious there given that we sped up meslibc build significantly using unified-libc file</span></div><div class="line" id="015908"><span class="nick" style="color:#8dd3c7"><a href="#015908" label="[01:59:08]">&lt;stikonas&gt;</a></span><span class="message">(which fossy tested and I merged today)</span></div><div class="line" id="093031"><span class="nick" style="color:#6b8072"><a href="#093031" label="[09:30:31]">&lt;fossy&gt;</a></span><span class="message">stikonas: i think maybe not needed....</span></div><div class="line" id="093052"><span class="nick" style="color:#6b8072"><a href="#093052" label="[09:30:52]">&lt;fossy&gt;</a></span><span class="message">LaurentH: that libc path sounds doable!</span></div><div class="line" id="093103"><span class="nick" style="color:#6b8072"><a href="#093103" label="[09:31:03]">&lt;fossy&gt;</a></span><span class="message">if you can get all the way to libc+tcc in mes-0.27</span></div><div class="line" id="093137"><span class="nick" style="color:#6b8072"><a href="#093137" label="[09:31:37]">&lt;fossy&gt;</a></span><span class="message">(that is, literally libc+tcc.a)</span></div><div class="line" id="133639"><span class="nick" style="color:#80b1d3"><a href="#133639" label="[13:36:39]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; LaurentH: yep I also needed to compile va_list.c (which tcc-by-pnut compiled fine)</span></div><div class="line" id="154342"><span class="nick" style="color:#6d2462"><a href="#154342" label="[15:43:42]">&lt;ekaitz&gt;</a></span><span class="message">janneke: i wrote a super simple benchmark setup in the simple.make file of mes, should we include that in the repo?</span></div><div class="line" id="154932"><span class="nick" style="color:#6d2462"><a href="#154932" label="[15:49:32]">&lt;ekaitz&gt;</a></span><span class="message">i'll send you the patch an let you decide</span></div><div class="line" id="163420"><span class="nick" style="color:#234e69"><a href="#163420" label="[16:34:20]">&lt;janneke&gt;</a></span><span class="message">ekaitz: most probably</span></div><div class="line" id="163452"><span class="nick" style="color:#6d2462"><a href="#163452" label="[16:34:52]">&lt;ekaitz&gt;</a></span><span class="message">janneke: good! my approach has been the simplest possible</span></div><div class="line" id="163620"><span class="nick" style="color:#6d2462"><a href="#163620" label="[16:36:20]">&lt;ekaitz&gt;</a></span><span class="message">oh also mes-gcc is like twice as fast as mes-m2</span></div><div class="line" id="163701"><span class="nick" style="color:#6d2462"><a href="#163701" label="[16:37:01]">&lt;ekaitz&gt;</a></span><span class="message">let me try to remove optimizations</span></div><div class="line" id="164641"><span class="nick" style="color:#6d2462"><a href="#164641" label="[16:46:41]">&lt;ekaitz&gt;</a></span><span class="message">-O0 makes one of the runs a 20% slower</span></div><div class="line" id="164643"><span class="nick" style="color:#6d2462"><a href="#164643" label="[16:46:43]">&lt;ekaitz&gt;</a></span><span class="message">but that's all</span></div><div class="line" id="212514"><span class="nick" style="color:#8dd3c7"><a href="#212514" label="[21:25:14]">&lt;stikonas&gt;</a></span><span class="message">janneke: by the way, we'll have to sync more M1 defines from M2libc to meslibc...</span></div><div class="line" id="212556"><span class="nick" style="color:#8dd3c7"><a href="#212556" label="[21:25:56]">&lt;stikonas&gt;</a></span><span class="message">there were more updates in <a rel="nofollow" href="https://github.com/oriansj/M2libc/pull/75">https://github.com/oriansj/M2libc/pull/75</a> </span></div><div class="line" id="212816"><span class="nick" style="color:#8dd3c7"><a href="#212816" label="[21:28:16]">&lt;stikonas&gt;</a></span><span class="message">though these fill be for the future release of M2-Planet 1.13...</span></div><div class="line" id="212821"><span class="nick" style="color:#8dd3c7"><a href="#212821" label="[21:28:21]">&lt;stikonas&gt;</a></span><span class="message">s/fill/will/</span></div><div class="line" id="213015"><span class="nick" style="color:#234e69"><a href="#213015" label="[21:30:15]">&lt;janneke&gt;</a></span><span class="message">stikonas: okay, thanks for the heads-up</span></div><div class="line" id="213037"><span class="nick" style="color:#8dd3c7"><a href="#213037" label="[21:30:37]">&lt;stikonas&gt;</a></span><span class="message">should I send a patch on top of the previous one?</span></div><div class="line" id="213529"><span class="nick" style="color:#8dd3c7"><a href="#213529" label="[21:35:29]">&lt;stikonas&gt;</a></span><span class="message">anyway, patch sent to bug-mes list</span></div><div class="line" id="215259"><span class="nick" style="color:#6d2462"><a href="#215259" label="[21:52:59]">&lt;ekaitz&gt;</a></span><span class="message">janneke: i saw your email, isn't the guix.git the place were I've put the dependency?</span></div><div class="line" id="215302"><span class="nick" style="color:#6d2462"><a href="#215302" label="[21:53:02]">&lt;ekaitz&gt;</a></span><span class="message">it's in mes.git</span></div><div class="line" id="215308"><span class="nick" style="color:#6d2462"><a href="#215308" label="[21:53:08]">&lt;ekaitz&gt;</a></span><span class="message">same as gdb</span></div><br /></div></body></html>

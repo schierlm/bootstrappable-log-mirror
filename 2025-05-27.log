@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-05-27.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="152502"><span class="nick" style="color:#389600"><a href="#152502" label="[15:25:02]">&lt;vasi&gt;</a></span><span class="message">Hi folks! Does anyone know of a list anywhere of which distros are bootstrappable, and in which ways?</span></div><div class="line" id="153307"><span class="nick" style="color:#8dd3c7"><a href="#153307" label="[15:33:07]">&lt;civodul&gt;</a></span><span class="message">i only know of live-bootstrap and Guix currently, but IWBN to have a list at <a rel="nofollow" href="https://bootstrappable.org!">https://bootstrappable.org!</a> </span></div><div class="line" id="153324"><span class="nick" style="color:#8dd3c7"><a href="#153324" label="[15:33:24]">&lt;civodul&gt;</a></span><span class="message">more generally, the site needs an update about stage0, Mes, etc.</span></div><div class="line" id="153758"><span class="nick" style="color:#389600"><a href="#153758" label="[15:37:58]">&lt;vasi&gt;</a></span><span class="message">I suppose the definition of &quot;bootstrappable&quot; I'm most interested in for distros is: can i re-create this distro without already running the distro?</span></div><div class="line" id="153816"><span class="nick" style="color:#389600"><a href="#153816" label="[15:38:16]">&lt;vasi&gt;</a></span><span class="message">So things like NetBSD's build.sh would count, probably things like T2/Yocto too</span></div><div class="line" id="160041"><span class="nick" style="color:#2e2a4a"><a href="#160041" label="[16:00:41]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; vasi: I don't think there is a list, but e.g. it is not hard to build gentoo from live-bootstrap</span></div><div class="line" id="160216"><span class="nick" style="color:#2e2a4a"><a href="#160216" label="[16:02:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; <a rel="nofollow" href="https://mid-kid.root.sx/git/mid-kid/bootstrap/src/branch/master/gentoo-2025/gentoo.txt">https://mid-kid.root.sx/git/mid-kid/bootstrap/src/branch/master/gentoo-2025/gentoo.txt</a> </span></div><div class="line" id="175918"><span class="nick" style="color:#389600"><a href="#175918" label="[17:59:18]">&lt;vasi&gt;</a></span><span class="message">matrix_bridge: I think Funtoo has a semi-automatic system for this too, &quot;Funtoo From Scratch&quot;. I'll see if I can collect some examples of distros</span></div><div class="line" id="234605"><span class="nick" style="color:#6b8072"><a href="#234605" label="[23:46:05]">&lt;kindling&gt;</a></span><span class="message">I saw this in the stage0 README: &quot;Implement the Knight processor in FPGA and then convert into TTL.&quot;</span></div><div class="line" id="234646"><span class="nick" style="color:#6b8072"><a href="#234646" label="[23:46:46]">&lt;kindling&gt;</a></span><span class="message">Is there any interest in using a hex keypad connected to an SPI -&gt; SDC application instead?</span></div><div class="line" id="234728"><span class="nick" style="color:#6b8072"><a href="#234728" label="[23:47:28]">&lt;kindling&gt;</a></span><span class="message">I'm thinking of using an embedded system to type a small MBR + partition that hosts enough code for computing CRC32 values.</span></div><div class="line" id="234845"><span class="nick" style="color:#6b8072"><a href="#234845" label="[23:48:45]">&lt;kindling&gt;</a></span><span class="message">That would at least let you compute checksums for use in GPT headers, so that you can type something UEFI can boot nto an SDC.</span></div><div class="line" id="234858"><span class="nick" style="color:#6b8072"><a href="#234858" label="[23:48:58]">&lt;kindling&gt;</a></span><span class="message">into*</span></div><div class="line" id="235033"><span class="nick" style="color:#6b8072"><a href="#235033" label="[23:50:33]">&lt;kindling&gt;</a></span><span class="message">Problem is, I never built an embedded system before. I'll do the work if someone can help me understand what goes between a hex keypad and an SPI module without an OS dependency.</span></div><div class="line" id="235144"><span class="nick" style="color:#80b1d3"><a href="#235144" label="[23:51:44]">&lt;theruran&gt;</a></span><span class="message"> <a rel="nofollow" href="https://www.osnews.com/story/142449/10biforthos-a-full-8086-os-in-46-bytes/">https://www.osnews.com/story/142449/10biforthos-a-full-8086-os-in-46-bytes/</a> </span></div><div class="line" id="235439"><span class="nick" style="color:#6b8072"><a href="#235439" label="[23:54:39]">&lt;kindling&gt;</a></span><span class="message">That's a really cool case to try.</span></div><br /></div></body></html>

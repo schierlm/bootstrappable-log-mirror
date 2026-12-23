@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-28.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="012820"><span class="nick" style="color:#389600"><a href="#012820" label="[01:28:20]">&lt;oriansj&gt;</a></span><span class="message">gtker: Knight uses HALCODE which the kernel is able to define effectively an interrupt table. Which when userspace executes a HALCODE instruction it jumps to the address stored in that index in that table. So for the sake of simplicity, I defined all Linux HALCODE numbers to be identical to the AMD64 ABI (with the difference being the number AMD64 would put into RAX would be the number in the HALCODE immediate field, RDI =&gt; R0, RSI =&gt;</span></div><div class="line" id="012820"><span class="nick" style="color:#389600"><a href="#012820" label="[01:28:20]">&lt;oriansj&gt;</a></span><span class="message">R1, RDX =&gt; R2, R10 =&gt; R3, R8 =&gt; R4, R9 =&gt; R5)</span></div><div class="line" id="012955"><span class="nick" style="color:#389600"><a href="#012955" label="[01:29:55]">&lt;oriansj&gt;</a></span><span class="message">I only defined a subset in the VM but I can easily add more</span></div><div class="line" id="013658"><span class="nick" style="color:#389600"><a href="#013658" label="[01:36:58]">&lt;oriansj&gt;</a></span><span class="message">There is also a subset that the kernel can't use (10 xx xx =&gt; FF FF FF) as they are reserved for the hardware, bootloader and hypervisor</span></div><div class="line" id="013838"><span class="nick" style="color:#389600"><a href="#013838" label="[01:38:38]">&lt;oriansj&gt;</a></span><span class="message">but 256K possible kernel HALCODE is more than plenty to support Linux's full set of syscalls</span></div><div class="line" id="014215"><span class="nick" style="color:#389600"><a href="#014215" label="[01:42:15]">&lt;oriansj&gt;</a></span><span class="message">(The original hardware only supported 64 kernel entries with the rest being reserved for future expansion and some references that only those in high memory being able to directly interact with hardware)</span></div><div class="line" id="014729"><span class="nick" style="color:#389600"><a href="#014729" label="[01:47:29]">&lt;oriansj&gt;</a></span><span class="message">which means there is no way to pass the syscall number to a function to execute. The function already has to have the syscall number embedded in the HALCODE as program memory is READ-EXECUTE no WRITE and HEAP/STACK space is READ-WRITE but no EXCECUTE</span></div><div class="line" id="014922"><span class="nick" style="color:#389600"><a href="#014922" label="[01:49:22]">&lt;oriansj&gt;</a></span><span class="message">(Makes FORTHs a bit of a problem for Knight but Lisp, C and assembly map nicely)</span></div><div class="line" id="015247"><span class="nick" style="color:#8dd3c7"><a href="#015247" label="[01:52:47]">&lt;agg1&gt;</a></span><span class="message">reading along, Knight was mentioned on several occasions before, and now HALCODE. simple question, out of curiosity, what is this?</span></div><div class="line" id="020141"><span class="nick" style="color:#389600"><a href="#020141" label="[02:01:41]">&lt;oriansj&gt;</a></span><span class="message">aggi: Knight is a CPU architecture that died young and I thought was neat, so I created a VM from what documentation I could find and used it as one of the targets for stage0</span></div><div class="line" id="020544"><span class="nick" style="color:#389600"><a href="#020544" label="[02:05:44]">&lt;oriansj&gt;</a></span><span class="message">It has no stack or conditional registers; it has weird skip instructions and other odd details</span></div><div class="line" id="020828"><span class="nick" style="color:#8dd3c7"><a href="#020828" label="[02:08:28]">&lt;agg1&gt;</a></span><span class="message">thanks oriansj; i suspect knight ISA shouldn't be confused with Intel(R) knights architecture</span></div><div class="line" id="020855"><span class="nick" style="color:#8dd3c7"><a href="#020855" label="[02:08:55]">&lt;agg1&gt;</a></span><span class="message">otherwise i couldn't find reference online that mentioned a historical knights ISA</span></div><div class="line" id="021347"><span class="nick" style="color:#389600"><a href="#021347" label="[02:13:47]">&lt;oriansj&gt;</a></span><span class="message">correct, nor the Knight Lisp machines nor the British Knight system (There are a bunch of things in computing with the name Knight)</span></div><div class="line" id="021944"><span class="nick" style="color:#2e2a4a"><a href="#021944" label="[02:19:44]">&lt;deesix&gt;</a></span><span class="message">Where's that documentation you found?</span></div><div class="line" id="130506"><span class="nick" style="color:#389600"><a href="#130506" label="[13:05:06]">&lt;oriansj&gt;</a></span><span class="message">deesix: a copy of all that I found is in the stage0 repo. (I had to guess at opcode encoding as that information isn't available)</span></div><div class="line" id="131230"><span class="nick" style="color:#2e2a4a"><a href="#131230" label="[13:12:30]">&lt;deesix&gt;</a></span><span class="message">oriansj, I mean the original sources of that information.</span></div><div class="line" id="140340"><span class="nick" style="color:#6b8072"><a href="#140340" label="[14:03:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; deesix: in some old computing journal if I recall correctly</span></div><div class="line" id="141107"><span class="nick" style="color:#2e2a4a"><a href="#141107" label="[14:11:07]">&lt;deesix&gt;</a></span><span class="message">That's kind of vague. I'm hoping for precise references.</span></div><div class="line" id="215825"><span class="nick" style="color:#80b1d3"><a href="#215825" label="[21:58:25]">&lt;LaurentH&gt;</a></span><span class="message">Is it possible that the mirrors and source on live-bootstrap/main are out of sync? I wasn't able to pull all the dependencies from the 2 mirrors and some of the hashes don't match</span></div><div class="line" id="232249"><span class="nick" style="color:#6d2462"><a href="#232249" label="[23:22:49]">&lt;stikonas&gt;</a></span><span class="message">LaurentH: yes, it is possible</span></div><div class="line" id="234249"><span class="nick" style="color:#389600"><a href="#234249" label="[23:42:49]">&lt;oriansj&gt;</a></span><span class="message">deesix: well it is hard to reliably recall where one got information from over a decade ago.</span></div><div class="line" id="234852"><span class="nick" style="color:#6d2462"><a href="#234852" label="[23:48:52]">&lt;stikonas&gt;</a></span><span class="message">LaurentH: I've just re-ran mirror.sh on my mirror, it downloaded a few files</span></div><div class="line" id="235034"><span class="nick" style="color:#6d2462"><a href="#235034" label="[23:50:34]">&lt;stikonas&gt;</a></span><span class="message">as for knight, it probably doesn't matter now</span></div><div class="line" id="235046"><span class="nick" style="color:#6d2462"><a href="#235046" label="[23:50:46]">&lt;stikonas&gt;</a></span><span class="message">that company was long dead before the internet</span></div><div class="line" id="235051"><span class="nick" style="color:#6d2462"><a href="#235051" label="[23:50:51]">&lt;stikonas&gt;</a></span><span class="message">so there are no references there</span></div><div class="line" id="235104"><span class="nick" style="color:#6d2462"><a href="#235104" label="[23:51:04]">&lt;stikonas&gt;</a></span><span class="message">you could just as well assume that oriansj invented all the opcodes there</span></div><br /></div></body></html>

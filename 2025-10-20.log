@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-10-20.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="114252"><span class="nick" style="color:#389600"><a href="#114252" label="[11:42:52]">&lt;stikonas&gt;</a></span><span class="message">Guest91|2: don't we need to make sure rdx = 0 before the first call</span></div><div class="line" id="114258"><span class="nick" style="color:#389600"><a href="#114258" label="[11:42:58]">&lt;stikonas&gt;</a></span><span class="message">when we call open to set &quot;mode</span></div><div class="line" id="114303"><span class="nick" style="color:#389600"><a href="#114303" label="[11:43:03]">&lt;stikonas&gt;</a></span><span class="message">to set &quot;mode&quot; to 0</span></div><div class="line" id="114402"><span class="nick" style="color:#389600"><a href="#114402" label="[11:44:02]">&lt;stikonas&gt;</a></span><span class="message">it's probably less important for reads</span></div><div class="line" id="114406"><span class="nick" style="color:#389600"><a href="#114406" label="[11:44:06]">&lt;stikonas&gt;</a></span><span class="message">but probably better to do so</span></div><div class="line" id="114440"><span class="nick" style="color:#8dd3c7"><a href="#114440" label="[11:44:40]">&lt;Guest91|2&gt;</a></span><span class="message">&quot;man open&quot; says mode is ignored for O_RDONLY, but it doesn't hurt zeroing it there--but the comment should make it clear that it's more important for the 2nd open call</span></div><div class="line" id="114529"><span class="nick" style="color:#8dd3c7"><a href="#114529" label="[11:45:29]">&lt;Guest91|2&gt;</a></span><span class="message">or maybe just move it down--hex1 doesn't zero it for the first call</span></div><div class="line" id="114714"><span class="nick" style="color:#8dd3c7"><a href="#114714" label="[11:47:14]">&lt;Guest91|2&gt;</a></span><span class="message">speaking of hex1, I was working on that one. It seems very hard to understand right now, or is that just me? How do you feel about all the global state accessed and read syscalls issued from everywhere?</span></div><div class="line" id="115013"><span class="nick" style="color:#8dd3c7"><a href="#115013" label="[11:50:13]">&lt;Guest91|2&gt;</a></span><span class="message">easiest fix to make it much more maintainable and auditable would be to make pass1 and pass2 exactly the same and adding another lseek for the outfile</span></div><div class="line" id="115046"><span class="nick" style="color:#389600"><a href="#115046" label="[11:50:46]">&lt;stikonas&gt;</a></span><span class="message">well, feel free to try to improve it and create a PR :)</span></div><div class="line" id="115123"><span class="nick" style="color:#389600"><a href="#115123" label="[11:51:23]">&lt;stikonas&gt;</a></span><span class="message">especially if it's less code in hex1, that will be good</span></div><div class="line" id="115214"><span class="nick" style="color:#389600"><a href="#115214" label="[11:52:14]">&lt;stikonas&gt;</a></span><span class="message">also hex0 has been significanty rewritten a year or so ago</span></div><div class="line" id="115226"><span class="nick" style="color:#389600"><a href="#115226" label="[11:52:26]">&lt;stikonas&gt;</a></span><span class="message">it went down in size a lot then</span></div><div class="line" id="115248"><span class="nick" style="color:#389600"><a href="#115248" label="[11:52:48]">&lt;stikonas&gt;</a></span><span class="message">whereas hex1 was untouched and used similar code that hex0 had</span></div><div class="line" id="115331"><span class="nick" style="color:#8dd3c7"><a href="#115331" label="[11:53:31]">&lt;Guest91|2&gt;</a></span><span class="message">did you do the rewrite?</span></div><div class="line" id="115717"><span class="nick" style="color:#389600"><a href="#115717" label="[11:57:17]">&lt;stikonas&gt;</a></span><span class="message">depends on the definition</span></div><div class="line" id="115725"><span class="nick" style="color:#389600"><a href="#115725" label="[11:57:25]">&lt;stikonas&gt;</a></span><span class="message">somebody did the rewrite of x86 version</span></div><div class="line" id="115731"><span class="nick" style="color:#389600"><a href="#115731" label="[11:57:31]">&lt;stikonas&gt;</a></span><span class="message">I think I then ported it to amd64</span></div><div class="line" id="115739"><span class="nick" style="color:#389600"><a href="#115739" label="[11:57:39]">&lt;stikonas&gt;</a></span><span class="message">and also to stage0-uefi</span></div><div class="line" id="115801"><span class="nick" style="color:#389600"><a href="#115801" label="[11:58:01]">&lt;stikonas&gt;</a></span><span class="message">but original rewrite idea was not mine</span></div><div class="line" id="115841"><span class="nick" style="color:#389600"><a href="#115841" label="[11:58:41]">&lt;stikonas&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/oriansj/bootstrap-seeds/pull/44">https://github.com/oriansj/bootstrap-seeds/pull/44</a> </span></div><div class="line" id="115913"><span class="nick" style="color:#389600"><a href="#115913" label="[11:59:13]">&lt;stikonas&gt;</a></span><span class="message">that was shrinking it from 256 to 190 bytes</span></div><div class="line" id="115925"><span class="nick" style="color:#389600"><a href="#115925" label="[11:59:25]">&lt;stikonas&gt;</a></span><span class="message">I think later I managed to shrink it  to 181 byte on x86</span></div><div class="line" id="120042"><span class="nick" style="color:#389600"><a href="#120042" label="[12:00:42]">&lt;stikonas&gt;</a></span><span class="message">worth looking  at that pr is you compare hex0 and hex1</span></div><div class="line" id="120449"><span class="nick" style="color:#8dd3c7"><a href="#120449" label="[12:04:49]">&lt;Guest91|2&gt;</a></span><span class="message">thanks for the link</span></div><div class="line" id="130628"><span class="nick" style="color:#8dd3c7"><a href="#130628" label="[13:06:28]">&lt;Guest91|2&gt;</a></span><span class="message">Why are strcmp and printf avoided in mescc-tools-extra in favor of match and puts?</span></div><div class="line" id="130818"><span class="nick" style="color:#2e2a4a"><a href="#130818" label="[13:08:18]">&lt;Googulator&gt;</a></span><span class="message">Probably so it's easier to build with a minimal libc</span></div><div class="line" id="130836"><span class="nick" style="color:#2e2a4a"><a href="#130836" label="[13:08:36]">&lt;Googulator&gt;</a></span><span class="message">I guess M2libc had no printf when they were written</span></div><div class="line" id="130925"><span class="nick" style="color:#6b8072"><a href="#130925" label="[13:09:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; yes, printf is very recent, from this year</span></div><div class="line" id="130938"><span class="nick" style="color:#6b8072"><a href="#130938" label="[13:09:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; before that M2-Planet couldn't support it as it had no support for varargs at all</span></div><div class="line" id="131045"><span class="nick" style="color:#6b8072"><a href="#131045" label="[13:10:45]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; strcmp could be used in mescc-tools-extra</span></div><div class="line" id="131145"><span class="nick" style="color:#8dd3c7"><a href="#131145" label="[13:11:45]">&lt;Guest91|2&gt;</a></span><span class="message">Should printf still be avoided?</span></div><div class="line" id="131202"><span class="nick" style="color:#6b8072"><a href="#131202" label="[13:12:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; they are fine mescc-tools-extra I guess</span></div><div class="line" id="131218"><span class="nick" style="color:#6b8072"><a href="#131218" label="[13:12:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; but not in M2-Planet M1 or hex2 I think</span></div><div class="line" id="131242"><span class="nick" style="color:#6b8072"><a href="#131242" label="[13:12:42]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; need to double check about hex2, perhaps hex2 is fine</span></div><div class="line" id="131259"><span class="nick" style="color:#6b8072"><a href="#131259" label="[13:12:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; but at least one of M1 / hex2 needs to be buildable with a simplified bootstrap M2libc</span></div><div class="line" id="131304"><span class="nick" style="color:#6b8072"><a href="#131304" label="[13:13:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; so no advanced features</span></div><div class="line" id="131337"><span class="nick" style="color:#8dd3c7"><a href="#131337" label="[13:13:37]">&lt;Guest91|2&gt;</a></span><span class="message">Why does match exist?</span></div><div class="line" id="131356"><span class="nick" style="color:#8dd3c7"><a href="#131356" label="[13:13:56]">&lt;Guest91|2&gt;</a></span><span class="message">the function, not the program</span></div><div class="line" id="131430"><span class="nick" style="color:#6b8072"><a href="#131430" label="[13:14:30]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I think it even predates M2libc</span></div><div class="line" id="131446"><span class="nick" style="color:#389600"><a href="#131446" label="[13:14:46]">&lt;stikonas&gt;</a></span><span class="message">probably oriansj wrote something simple to compare strings</span></div><div class="line" id="131626"><span class="nick" style="color:#8dd3c7"><a href="#131626" label="[13:16:26]">&lt;Guest91|2&gt;</a></span><span class="message">Wait, is it more than a strcmp equivalent? I've just encountered it as a strcmp replacement</span></div><div class="line" id="131644"><span class="nick" style="color:#389600"><a href="#131644" label="[13:16:44]">&lt;stikonas&gt;</a></span><span class="message">it is equivalent</span></div><div class="line" id="131648"><span class="nick" style="color:#389600"><a href="#131648" label="[13:16:48]">&lt;stikonas&gt;</a></span><span class="message">before we had strcmp</span></div><div class="line" id="131652"><span class="nick" style="color:#389600"><a href="#131652" label="[13:16:52]">&lt;stikonas&gt;</a></span><span class="message">we are not trying to replace strcmp</span></div><div class="line" id="131720"><span class="nick" style="color:#389600"><a href="#131720" label="[13:17:20]">&lt;stikonas&gt;</a></span><span class="message">also see <a rel="nofollow" href="https://github.com/oriansj/M2libc/issues/74">https://github.com/oriansj/M2libc/issues/74</a> </span></div><div class="line" id="131735"><span class="nick" style="color:#389600"><a href="#131735" label="[13:17:35]">&lt;stikonas&gt;</a></span><span class="message">and discussion in the ticket</span></div><div class="line" id="131853"><span class="nick" style="color:#8dd3c7"><a href="#131853" label="[13:18:53]">&lt;Guest91|2&gt;</a></span><span class="message">Thanks</span></div><div class="line" id="132356"><span class="nick" style="color:#8dd3c7"><a href="#132356" label="[13:23:56]">&lt;Guest91|2&gt;</a></span><span class="message">Is it expected that there is a segfault when you fgetc from a file &gt;= 1G?</span></div><div class="line" id="132439"><span class="nick" style="color:#80b1d3"><a href="#132439" label="[13:24:39]">&lt;Googulator87&gt;</a></span><span class="message">I guess M2libc had no printf when they were written</span></div><div class="line" id="132448"><span class="nick" style="color:#80b1d3"><a href="#132448" label="[13:24:48]">&lt;Googulator87&gt;</a></span><span class="message">oops...</span></div><div class="line" id="132452"><span class="nick" style="color:#80b1d3"><a href="#132452" label="[13:24:52]">&lt;Googulator87&gt;</a></span><span class="message">meant to change my nick</span></div><div class="line" id="132728"><span class="nick" style="color:#6d2462"><a href="#132728" label="[13:27:28]">&lt;fossy&gt;</a></span><span class="message">Guest91|2: to be honest, I would guess no one has tried that</span></div><div class="line" id="132844"><span class="nick" style="color:#6d2462"><a href="#132844" label="[13:28:44]">&lt;fossy&gt;</a></span><span class="message">FILE* is handled very oddly in the M2-* ecosystem though</span></div><div class="line" id="132906"><span class="nick" style="color:#6d2462"><a href="#132906" label="[13:29:06]">&lt;fossy&gt;</a></span><span class="message">so wouldnt be surprised if theres weird things going on with it</span></div><div class="line" id="133133"><span class="nick" style="color:#8dd3c7"><a href="#133133" label="[13:31:33]">&lt;Guest91|2&gt;</a></span><span class="message">Is fossy fosslinux on github?</span></div><div class="line" id="133707"><span class="nick" style="color:#6d2462"><a href="#133707" label="[13:37:07]">&lt;fossy&gt;</a></span><span class="message">yep!</span></div><div class="line" id="133714"><span class="nick" style="color:#6d2462"><a href="#133714" label="[13:37:14]">&lt;fossy&gt;</a></span><span class="message">:wave:</span></div><div class="line" id="133720"><span class="nick" style="color:#8dd3c7"><a href="#133720" label="[13:37:20]">&lt;Guest91|2&gt;</a></span><span class="message">Hi</span></div><div class="line" id="133806"><span class="nick" style="color:#8dd3c7"><a href="#133806" label="[13:38:06]">&lt;Guest91|2&gt;</a></span><span class="message">Could you explain this comment: <a rel="nofollow" href="https://github.com/oriansj/mescc-tools-extra/blob/master/cp.c#L110">https://github.com/oriansj/mescc-tools-extra/blob/master/cp.c#L110</a> </span></div><div class="line" id="134003"><span class="nick" style="color:#8dd3c7"><a href="#134003" label="[13:40:03]">&lt;Guest91|2&gt;</a></span><span class="message">I don't understand what M2-Planet has to do with the return value of a syscall</span></div><div class="line" id="134502"><span class="nick" style="color:#8dd3c7"><a href="#134502" label="[13:45:02]">&lt;Guest91|2&gt;</a></span><span class="message">(I think the chdir trick can be replaced by just trying to write to maybe_dir/basename first; nevertheless I'd like to understand what's going on there)</span></div><div class="line" id="134754"><span class="nick" style="color:#6d2462"><a href="#134754" label="[13:47:54]">&lt;fossy&gt;</a></span><span class="message">tbh, I'm pretty unsure what I meant too</span></div><div class="line" id="134802"><span class="nick" style="color:#6d2462"><a href="#134802" label="[13:48:02]">&lt;fossy&gt;</a></span><span class="message">it does seem wholly irrelevant doesn't it</span></div><div class="line" id="135813"><span class="nick" style="color:#2e2a4a"><a href="#135813" label="[13:58:13]">&lt;Googulator&gt;</a></span><span class="message">and AFAIK it doesn't even work with builder-hex0, which doesn't distinguish between files and directories</span></div><div class="line" id="135827"><span class="nick" style="color:#2e2a4a"><a href="#135827" label="[13:58:27]">&lt;Googulator&gt;</a></span><span class="message">directories just have a 0-byte body by default</span></div><div class="line" id="135929"><span class="nick" style="color:#8dd3c7"><a href="#135929" label="[13:59:29]">&lt;Guest91|2&gt;</a></span><span class="message">would the heuristic I just described work?</span></div><div class="line" id="140033"><span class="nick" style="color:#2e2a4a"><a href="#140033" label="[14:00:33]">&lt;Googulator&gt;</a></span><span class="message">probably not - regular files with a real content body having child files is allowed on builder-hex0</span></div><div class="line" id="140055"><span class="nick" style="color:#2e2a4a"><a href="#140055" label="[14:00:55]">&lt;Googulator&gt;</a></span><span class="message">and probably also by some real-world file systems (NTFS comes to mind)</span></div><div class="line" id="140211"><span class="nick" style="color:#2e2a4a"><a href="#140211" label="[14:02:11]">&lt;Googulator&gt;</a></span><span class="message">in live-bootstrap, make_fiwix_initrd just assumes that every 0-byte file is meant to be a directory</span></div><div class="line" id="140531"><span class="nick" style="color:#8dd3c7"><a href="#140531" label="[14:05:31]">&lt;Guest91|2&gt;</a></span><span class="message">So no way at all to distinguish between a file and a directory?</span></div><div class="line" id="141750"><span class="nick" style="color:#8dd3c7"><a href="#141750" label="[14:17:50]">&lt;Guest91|2&gt;</a></span><span class="message">Do you mean alternate data streams in NTFS?</span></div><div class="line" id="143354"><span class="nick" style="color:#8dd3c7"><a href="#143354" label="[14:33:54]">&lt;Guest91|2&gt;</a></span><span class="message">Why is there support for CR as an alternative newline character in hex1?</span></div><div class="line" id="152006"><span class="nick" style="color:#8dd3c7"><a href="#152006" label="[15:20:06]">&lt;Guest91|2&gt;</a></span><span class="message">Googulator74: I couldn't verify that there are filesystems behaving this way. NTFS has alternate data streams﻿, but they are referenced as filename:streamname, not filename/streamname</span></div><div class="line" id="153936"><span class="nick" style="color:#8dd3c7"><a href="#153936" label="[15:39:36]">&lt;Guest91|2&gt;</a></span><span class="message">Googulator50: Is there any way at all to detect if something is a file or a directory on builder-hex0?</span></div><div class="line" id="172145"><span class="nick" style="color:#6b8072"><a href="#172145" label="[17:21:45]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Guest91|2: where exactly is alternative newline implemented?</span></div><div class="line" id="172433"><span class="nick" style="color:#8dd3c7"><a href="#172433" label="[17:24:33]">&lt;Guest91|2&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/oriansj/stage0-posix-amd64/blob/master/hex1_AMD64.hex0#L231">https://github.com/oriansj/stage0-posix-amd64/blob/master/hex1_AMD64.hex0#L231</a> </span></div><div class="line" id="175147"><span class="nick" style="color:#6b8072"><a href="#175147" label="[17:51:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: Currently all the arches have their own &quot;bootstrap.c&quot; file <a rel="nofollow" href="https://github.com/oriansj/M2libc/blob/main/armv7l/linux/bootstrap.c">https://github.com/oriansj/M2libc/blob/main/armv7l/linux/bootstrap.c</a>,  would you be against moving all the non-assembly functions out into a shared file? It would be breaking, but keeping 6+ implementations in sync is also annoying</span></div><div class="line" id="175406"><span class="nick" style="color:#6b8072"><a href="#175406" label="[17:54:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Guest91: I remember seeing an implementation for a PE file header somewhere, so possibly somebody wanted to add Windows support at some point</span></div><div class="line" id="180936"><span class="nick" style="color:#6b8072"><a href="#180936" label="[18:09:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: Fine with me but would be good to confirm with oriansj...</span></div><div class="line" id="181357"><span class="nick" style="color:#6b8072"><a href="#181357" label="[18:13:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; As for newline, it's not that hard to ignore CR, so perhaps it was just done anyway...</span></div><div class="line" id="181428"><span class="nick" style="color:#6b8072"><a href="#181428" label="[18:14:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; There are some not strictly required features in hex files</span></div><div class="line" id="181450"><span class="nick" style="color:#6b8072"><a href="#181450" label="[18:14:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; E.g. both lowercase and uppercase hex numbers are supported</span></div><div class="line" id="181459"><span class="nick" style="color:#6b8072"><a href="#181459" label="[18:14:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; There are 2 types of comments</span></div><br /></div></body></html>

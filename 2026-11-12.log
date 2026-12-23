@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-11-12.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="152931"><span class="nick" style="color:#389600"><a href="#152931" label="[15:29:31]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">protvin: how much left is there to do?</span></div><div class="line" id="164944"><span class="nick" style="color:#8dd3c7"><a href="#164944" label="[16:49:44]">&lt;aggi&gt;</a></span><span class="message">sigh... dissected a kaem-style build-script from grub-0.97/*makefile.am to move this into an early bootstrap step/ later</span></div><div class="line" id="165047"><span class="nick" style="color:#8dd3c7"><a href="#165047" label="[16:50:47]">&lt;aggi&gt;</a></span><span class="message">yasm -p gas does not support the location counter syntax from binutils-as (. =) with the dot referencing current address :(</span></div><div class="line" id="165254"><span class="nick" style="color:#8dd3c7"><a href="#165254" label="[16:52:54]">&lt;aggi&gt;</a></span><span class="message">i did however use some stable dev-lang/yasm-1.3.0-r2 release, maybe latest git version got that... not giving up yet...</span></div><div class="line" id="165411"><span class="nick" style="color:#8dd3c7"><a href="#165411" label="[16:54:11]">&lt;aggi&gt;</a></span><span class="message">so far it seems, yasm/i386-tcc can provide the required toolchain pieces to compile/link GRUB early without binutils</span></div><div class="line" id="165456"><span class="nick" style="color:#8dd3c7"><a href="#165456" label="[16:54:56]">&lt;aggi&gt;</a></span><span class="message">for example tcc supports -Wl,--oformat,binary to output raw binary directly (instead of ELF) needed for bootcode pieces</span></div><div class="line" id="165513"><span class="nick" style="color:#8dd3c7"><a href="#165513" label="[16:55:13]">&lt;aggi&gt;</a></span><span class="message">no need for binutils-objcopy in this case</span></div><div class="line" id="165626"><span class="nick" style="color:#8dd3c7"><a href="#165626" label="[16:56:26]">&lt;aggi&gt;</a></span><span class="message">crossing fingers, hopefully latest yasm version in git can handle binutils-as specific location counter syntax</span></div><div class="line" id="165759"><span class="nick" style="color:#389600"><a href="#165759" label="[16:57:59]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">good luck!</span></div><div class="line" id="165821"><span class="nick" style="color:#8dd3c7"><a href="#165821" label="[16:58:21]">&lt;aggi&gt;</a></span><span class="message">for that matter, given some assembler is needed for bootloader pieces, the bin86/as86 seems the least complicated among them</span></div><div class="line" id="165844"><span class="nick" style="color:#8dd3c7"><a href="#165844" label="[16:58:44]">&lt;aggi&gt;</a></span><span class="message">older linux versions (2.2 and earlier) and too LILO did use bin86 assembler instead of GNU as</span></div><div class="line" id="165930"><span class="nick" style="color:#8dd3c7"><a href="#165930" label="[16:59:30]">&lt;aggi&gt;</a></span><span class="message">but i am stuck at linux-2.4 (for hardware support) and unwilling to re-write/port the old bootcode.S pieces</span></div><div class="line" id="165945"><span class="nick" style="color:#8dd3c7"><a href="#165945" label="[16:59:45]">&lt;aggi&gt;</a></span><span class="message">and LILO does not support CD ISO boot i think</span></div><div class="line" id="170217"><span class="nick" style="color:#8dd3c7"><a href="#170217" label="[17:02:17]">&lt;aggi&gt;</a></span><span class="message">hopefully i can port grub-0.97 for/with i386-tcc/yasm</span></div><div class="line" id="170333"><span class="nick" style="color:#8dd3c7"><a href="#170333" label="[17:03:33]">&lt;aggi&gt;</a></span><span class="message">another option remaining, Oasis-Linux re-wrote the entire build-system for binutils (with their lua-scripting)</span></div><div class="line" id="170347"><span class="nick" style="color:#2e2a4a"><a href="#170347" label="[17:03:47]">&lt;siraben&gt;</a></span><span class="message">updated live bootstrap bake to latest heads on the deps, haven't updated to 0.28 yet <a rel="nofollow" href="https://github.com/siraben/live-bootstrap-bake">https://github.com/siraben/live-bootstrap-bake</a> </span></div><div class="line" id="170352"><span class="nick" style="color:#8dd3c7"><a href="#170352" label="[17:03:52]">&lt;aggi&gt;</a></span><span class="message">in worst case i may scrape this for a kaem-style re-write to have binutils available early</span></div><div class="line" id="170414"><span class="nick" style="color:#2e2a4a"><a href="#170414" label="[17:04:14]">&lt;siraben&gt;</a></span><span class="message">net -2890 LOC replacing kaem with bake (bootstrappable make)</span></div><div class="line" id="170529"><span class="nick" style="color:#8dd3c7"><a href="#170529" label="[17:05:29]">&lt;aggi&gt;</a></span><span class="message">siraben, good point, such a make-system could come in handy for things like a simple Kbuild, re-writing GRUB makefile.am, and all else</span></div><div class="line" id="170622"><span class="nick" style="color:#8dd3c7"><a href="#170622" label="[17:06:22]">&lt;aggi&gt;</a></span><span class="message">for that matter, *BSD maintain their entire base-system with Makefile (kernel, userspace)</span></div><div class="line" id="172107"><span class="nick" style="color:#8dd3c7"><a href="#172107" label="[17:21:07]">&lt;aggi&gt;</a></span><span class="message">the whole assembler/binutils situation is giving me headache</span></div><div class="line" id="172212"><span class="nick" style="color:#8dd3c7"><a href="#172212" label="[17:22:12]">&lt;aggi&gt;</a></span><span class="message">it's at least three different syntax variants involved (intel bin86, yasm/nasm, GNU gas, plus the stage0 hex0 ones)</span></div><div class="line" id="172342"><span class="nick" style="color:#8dd3c7"><a href="#172342" label="[17:23:42]">&lt;aggi&gt;</a></span><span class="message">and i can't grasp how crucial bootloader pieces required early those build up the most complicated compile-time dependency graph ever</span></div><div class="line" id="172434"><span class="nick" style="color:#8dd3c7"><a href="#172434" label="[17:24:34]">&lt;aggi&gt;</a></span><span class="message">nowadays hiding some of those issues behind proprietary UEFI blobs</span></div><div class="line" id="172501"><span class="nick" style="color:#8dd3c7"><a href="#172501" label="[17:25:01]">&lt;aggi&gt;</a></span><span class="message">as if those real-mode BIOS pieces didn't exist if noone bothered about those</span></div><div class="line" id="172747"><span class="nick" style="color:#8dd3c7"><a href="#172747" label="[17:27:47]">&lt;aggi&gt;</a></span><span class="message">and even when GRUB can be ported for/with i386-tcc/yasm this does not solve the issue, it merely could drop a few million lines of code</span></div><div class="line" id="182243"><span class="nick" style="color:#8dd3c7"><a href="#182243" label="[18:22:43]">&lt;aggi&gt;</a></span><span class="message">sigh... latest yasm.git does not support GNU gas location counter syntax either, grub-0.97 asm.S pieces depend on this</span></div><div class="line" id="182353"><span class="nick" style="color:#8dd3c7"><a href="#182353" label="[18:23:53]">&lt;aggi&gt;</a></span><span class="message">back to syslinux that is written in NASM syntax, but needs binutils-ld linker scripts... maybe i can hack my way around this with LD=i386-tcc linker</span></div><div class="line" id="182403"><span class="nick" style="color:#8dd3c7"><a href="#182403" label="[18:24:03]">&lt;aggi&gt;</a></span><span class="message">probably not... too complicated</span></div><div class="line" id="182747"><span class="nick" style="color:#8dd3c7"><a href="#182747" label="[18:27:47]">&lt;aggi&gt;</a></span><span class="message">i could re-write grub from gas to nasm syntax, the latter got location counter identified with $</span></div><div class="line" id="185252"><span class="nick" style="color:#6b8072"><a href="#185252" label="[18:52:52]">&lt;protvin&gt;</a></span><span class="message">AwesomeAdam54321: around weeks. I found all neccessary for port in open sources.</span></div><div class="line" id="210850"><span class="nick" style="color:#80b1d3"><a href="#210850" label="[21:08:50]">&lt;stikonas&gt;</a></span><span class="message">siraben: I'll soon merge that mes-0.28 branch</span></div><div class="line" id="210900"><span class="nick" style="color:#80b1d3"><a href="#210900" label="[21:09:00]">&lt;stikonas&gt;</a></span><span class="message">it's all ready now, was just waiting for CI</span></div><div class="line" id="210922"><span class="nick" style="color:#80b1d3"><a href="#210922" label="[21:09:22]">&lt;stikonas&gt;</a></span><span class="message">though CI run is already way further than mes</span></div><div class="line" id="211435"><span class="nick" style="color:#6d2462"><a href="#211435" label="[21:14:35]">&lt;janneke&gt;</a></span><span class="message">stikonas: lovely</span></div><div class="line" id="221720"><span class="nick" style="color:#8dd3c7"><a href="#221720" label="[22:17:20]">&lt;aggi&gt;</a></span><span class="message">a little sign of hope, there's an even older version of syslinux available, that did NOT need binutils-ld linker scripts for final linking of isolinux.bin</span></div><div class="line" id="222122"><span class="nick" style="color:#8dd3c7"><a href="#222122" label="[22:21:22]">&lt;aggi&gt;</a></span><span class="message">in worst case i may have to make nasm bootstrappable instead of yasm</span></div><div class="line" id="222301"><span class="nick" style="color:#8dd3c7"><a href="#222301" label="[22:23:01]">&lt;aggi&gt;</a></span><span class="message">overall i would prefer the Intel bin86/as86 asm shipping with linux-2.2 and LILO, but that got no easy cd-iso boot</span></div><div class="line" id="222336"><span class="nick" style="color:#8dd3c7"><a href="#222336" label="[22:23:36]">&lt;aggi&gt;</a></span><span class="message">as86 seems the easiest assembler to bootstrap (in comparison to gas, nasm etc)</span></div><div class="line" id="222507"><span class="nick" style="color:#8dd3c7"><a href="#222507" label="[22:25:07]">&lt;aggi&gt;</a></span><span class="message">if real-mode BIOS wasn't obsoleted by Intel, re-writing syslinux into as86 syntax could be considered</span></div><div class="line" id="222620"><span class="nick" style="color:#8dd3c7"><a href="#222620" label="[22:26:20]">&lt;aggi&gt;</a></span><span class="message">i386-tcc completely removed support for .code16 while ago</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-12-29.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="130933"><span class="nick" style="color:#389600"><a href="#130933" label="[13:09:33]">&lt;aggi&gt;</a></span><span class="message">sortie: thanks again for the perl.static/cross hint, it's been an important piece missing for a while</span></div><div class="line" id="130943"><span class="nick" style="color:#8dd3c7"><a href="#130943" label="[13:09:43]">&lt;sortie&gt;</a></span><span class="message">:) !</span></div><div class="line" id="131046"><span class="nick" style="color:#8dd3c7"><a href="#131046" label="[13:10:46]">&lt;sortie&gt;</a></span><span class="message">Honestly it took a long while for me to get perl working properly, due to their insistence on the weirdest unexpected build system, so I'm really happy to share my insights and patches :)</span></div><div class="line" id="131122"><span class="nick" style="color:#8dd3c7"><a href="#131122" label="[13:11:22]">&lt;sortie&gt;</a></span><span class="message">Better cross-compilation and static linking generally helps everyone and bootstrapping is definitely an important use</span></div><div class="line" id="131231"><span class="nick" style="color:#389600"><a href="#131231" label="[13:12:31]">&lt;aggi&gt;</a></span><span class="message">this is the idea, to retain a fully tinycc-driven system, statically linked</span></div><div class="line" id="131257"><span class="nick" style="color:#389600"><a href="#131257" label="[13:12:57]">&lt;aggi&gt;</a></span><span class="message">which can be both fully cross-compiled and/or be spawn from bootstrappable</span></div><div class="line" id="131312"><span class="nick" style="color:#389600"><a href="#131312" label="[13:13:12]">&lt;aggi&gt;</a></span><span class="message">then itself being used as _comfortable_ buildhost to spawn any other system</span></div><div class="line" id="131554"><span class="nick" style="color:#8dd3c7"><a href="#131554" label="[13:15:54]">&lt;sortie&gt;</a></span><span class="message">I definitely need to do a full bootstrap from stage0 at some point. I wrote my entire own OS, and it can be bootstrapped (cross-compiled) from a C++ gcc GNU-esque world easily, and I test that every night. It could be fun to link that up to the boostrap of a C++ world, that problem is super solved by now</span></div><div class="line" id="131803"><span class="nick" style="color:#389600"><a href="#131803" label="[13:18:03]">&lt;aggi&gt;</a></span><span class="message">that's another aspect, once the bootstrapping from stage0-&gt;tinycc/linux system was re-confirmed</span></div><div class="line" id="131910"><span class="nick" style="color:#389600"><a href="#131910" label="[13:19:10]">&lt;aggi&gt;</a></span><span class="message">then it's mainly the transition from tcc-&gt;gcc/g++ to bother with remaining almost always</span></div><div class="line" id="131953"><span class="nick" style="color:#389600"><a href="#131953" label="[13:19:53]">&lt;aggi&gt;</a></span><span class="message">and that's much easier done with some bootable linux2/tinycc ISO instead of hours and days compile-time</span></div><div class="line" id="132108"><span class="nick" style="color:#389600"><a href="#132108" label="[13:21:08]">&lt;aggi&gt;</a></span><span class="message">i've not re-confirmed the stage0 procedure myself yet, and trust live-bootstrap is readily available to do so, which it is</span></div><div class="line" id="132504"><span class="nick" style="color:#389600"><a href="#132504" label="[13:25:04]">&lt;aggi&gt;</a></span><span class="message">and i want to move my main development host back onto linux-2.4/tcc, which currently seems only blocked by some instability bug inside a backported usb-ethernet dongle</span></div><div class="line" id="132804"><span class="nick" style="color:#389600"><a href="#132804" label="[13:28:04]">&lt;aggi&gt;</a></span><span class="message">because, besides qemu/virtualbox, tinycc/linux is intended to run on bare-metal hardware easily, that's a main reason linux2 was worth a little effort</span></div><div class="line" id="132946"><span class="nick" style="color:#2e2a4a"><a href="#132946" label="[13:29:46]">&lt;nikolar&gt;</a></span><span class="message">the hardware compatibility is limited though i imagine</span></div><div class="line" id="133006"><span class="nick" style="color:#389600"><a href="#133006" label="[13:30:06]">&lt;aggi&gt;</a></span><span class="message">for this, ethernet is important, and i can't nor won't backport dozens of different ethernet chips</span></div><div class="line" id="133034"><span class="nick" style="color:#389600"><a href="#133034" label="[13:30:34]">&lt;aggi&gt;</a></span><span class="message">well, the AX8872 rev a/b/c does work already, but it's hit by some instability bug with large packets sent - i'll debug this again</span></div><div class="line" id="133114"><span class="nick" style="color:#389600"><a href="#133114" label="[13:31:14]">&lt;aggi&gt;</a></span><span class="message">with regards to SATA/IDE, inside virtual box sata and ide ports are detected by ahci and libata, on some old thinkpad t40 libata detects the ide ports</span></div><div class="line" id="133149"><span class="nick" style="color:#389600"><a href="#133149" label="[13:31:49]">&lt;aggi&gt;</a></span><span class="message">on some newer hp t620 thin client i have to check again, why sata ports aren't detected (linux2.4 had different drivers)</span></div><div class="line" id="133213"><span class="nick" style="color:#389600"><a href="#133213" label="[13:32:13]">&lt;aggi&gt;</a></span><span class="message">at minimum i want to see sata ports detected _always_ with the IDE-compatibility mode</span></div><div class="line" id="133247"><span class="nick" style="color:#389600"><a href="#133247" label="[13:32:47]">&lt;aggi&gt;</a></span><span class="message">usb2-flash/cdrom is detected always already</span></div><div class="line" id="133403"><span class="nick" style="color:#389600"><a href="#133403" label="[13:34:03]">&lt;aggi&gt;</a></span><span class="message">vesa-framebuffer high-resolution, FullHD did test OK too, which needs the mode passed at kernel command line, it's just not auto-detected</span></div><div class="line" id="133522"><span class="nick" style="color:#389600"><a href="#133522" label="[13:35:22]">&lt;aggi&gt;</a></span><span class="message">the old t40 thinkpad is supported just fine by linux-2.4: audio, onboard ethernet, ide</span></div><div class="line" id="133538"><span class="nick" style="color:#389600"><a href="#133538" label="[13:35:38]">&lt;aggi&gt;</a></span><span class="message">usb-audio class should work, i've just no device to test with currently</span></div><div class="line" id="133714"><span class="nick" style="color:#389600"><a href="#133714" label="[13:37:14]">&lt;aggi&gt;</a></span><span class="message">i want to backport some cheapo ush-hdmi grabber too, it's sufficient to grab some dvb-t2 stream with ffmpeg/mplayer onto framebuffer-terminal</span></div><div class="line" id="133842"><span class="nick" style="color:#389600"><a href="#133842" label="[13:38:42]">&lt;aggi&gt;</a></span><span class="message">WiFi/WLAN is a challenge, rtl8188(eu) would be desirable, but it's notable efforts and can't be used easily blobless</span></div><div class="line" id="134524"><span class="nick" style="color:#389600"><a href="#134524" label="[13:45:24]">&lt;aggi&gt;</a></span><span class="message">most important, it's cleaning up chaos inside the userspace-fork, to git-push this</span></div><div class="line" id="134624"><span class="nick" style="color:#389600"><a href="#134624" label="[13:46:24]">&lt;aggi&gt;</a></span><span class="message">ideally it's had a tad more runtime testing other than self-hosting re-compilation</span></div><div class="line" id="140109"><span class="nick" style="color:#389600"><a href="#140109" label="[14:01:09]">&lt;aggi&gt;</a></span><span class="message">time to reboot</span></div><div class="line" id="155025"><span class="nick" style="color:#6b8072"><a href="#155025" label="[15:50:25]">&lt;sh4&gt;</a></span><span class="message">aggi: ftr, dalias, the author of musl considers 2.6.30 to be the baseline that's sufficiently &quot;modern&quot; to support all of musl's features correctly, most importantly threading</span></div><div class="line" id="155057"><span class="nick" style="color:#6b8072"><a href="#155057" label="[15:50:57]">&lt;sh4&gt;</a></span><span class="message">2.4.x is likely pretty broken in that regard</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-09-11.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="015914"><span class="nick" style="color:#389600"><a href="#015914" label="[01:59:14]">&lt;vasi&gt;</a></span><span class="message">Ah I just got that too, thanks for debugging!</span></div><div class="line" id="020008"><span class="nick" style="color:#389600"><a href="#020008" label="[02:00:08]">&lt;vasi&gt;</a></span><span class="message">Also had a failure in skopeo: `open /dev/stdin: no such file or directory`. Let me get my kernel fixed first, and will look into that later</span></div><div class="line" id="020128"><span class="nick" style="color:#389600"><a href="#020128" label="[02:01:28]">&lt;vasi&gt;</a></span><span class="message">heh, i also noticed discard was off</span></div><div class="line" id="020354"><span class="nick" style="color:#389600"><a href="#020354" label="[02:03:54]">&lt;vasi&gt;</a></span><span class="message">Googulator: did you completely remove the &quot;make iso&quot; step from your gist?</span></div><div class="line" id="025306"><span class="nick" style="color:#389600"><a href="#025306" label="[02:53:06]">&lt;vasi&gt;</a></span><span class="message">Using the new kernel config, I get errno -93 (EPROTONOSUPPORT) instead of libkcapi</span></div><div class="line" id="025312"><span class="nick" style="color:#389600"><a href="#025312" label="[02:53:12]">&lt;vasi&gt;</a></span><span class="message">*for libkcapi</span></div><div class="line" id="044242"><span class="nick" style="color:#389600"><a href="#044242" label="[04:42:42]">&lt;vasi&gt;</a></span><span class="message">What's the best way to debug a build? `make containerized-rpmbuild`?</span></div><div class="line" id="052100"><span class="nick" style="color:#8dd3c7"><a href="#052100" label="[05:21:00]">&lt;fossy&gt;</a></span><span class="message">stikonas: libtcc.c:819, in tcc-0.9.27</span></div><div class="line" id="055000"><span class="nick" style="color:#2e2a4a"><a href="#055000" label="[05:50:00]">&lt;Googulator&gt;</a></span><span class="message">vasi: looks like I screwed up the ccache removal and removed the whole &quot;make iso&quot; line, good catch</span></div><div class="line" id="055910"><span class="nick" style="color:#2e2a4a"><a href="#055910" label="[05:59:10]">&lt;Googulator&gt;</a></span><span class="message">Updated the kconfig again, with more crypto options - if this doesn't help, please post your /root/azurelinux/build/logs/pkggen/rpmbuilding/libkcapi-1.5.0-2.azl3.src.rpm.log</span></div><div class="line" id="100524"><span class="nick" style="color:#2e2a4a"><a href="#100524" label="[10:05:24]">&lt;Googulator&gt;</a></span><span class="message">vasi: looks like my build has concluded, with 2 package-level failures (libkcapi, skopeo), that may not even be relevant for image generation - for skopeo, I already have a fix (the symlinks /dev/stdin, /dev/stdout and /dev/stderr need to be manually created because we are using devtmpfs intead of udev/systemd)</span></div><div class="line" id="100755"><span class="nick" style="color:#2e2a4a"><a href="#100755" label="[10:07:55]">&lt;Googulator&gt;</a></span><span class="message">libkcapi is probably trying to call some kernel crypto API that's still disabled in the kernel config</span></div><div class="line" id="102509"><span class="nick" style="color:#2e2a4a"><a href="#102509" label="[10:25:09]">&lt;Googulator&gt;</a></span><span class="message">Currently running the image stage of the build, which however started a 2nd package build internally - probably to build a few additional packages that weren't included in the original package stage</span></div><div class="line" id="113624"><span class="nick" style="color:#2e2a4a"><a href="#113624" label="[11:36:24]">&lt;Googulator&gt;</a></span><span class="message">After rebooting to new kernel with the latest config, and fixing those missing /dev symlinks, skopeo and libkcapi both built successfully - proceeding to image generation again</span></div><div class="line" id="121208"><span class="nick" style="color:#2e2a4a"><a href="#121208" label="[12:12:08]">&lt;Googulator&gt;</a></span><span class="message">vasi: we have an initrd...</span></div><div class="line" id="121215"><span class="nick" style="color:#2e2a4a"><a href="#121215" label="[12:12:15]">&lt;Googulator&gt;</a></span><span class="message">...and an ISO!</span></div><div class="line" id="132858"><span class="nick" style="color:#6b8072"><a href="#132858" label="[13:28:58]">&lt;[exa]&gt;</a></span><span class="message">#selda</span></div><div class="line" id="132906"><span class="nick" style="color:#6b8072"><a href="#132906" label="[13:29:06]">&lt;[exa]&gt;</a></span><span class="message">(oops sorry)</span></div><div class="line" id="144112"><span class="nick" style="color:#389600"><a href="#144112" label="[14:41:12]">&lt;vasi&gt;</a></span><span class="message">Googulator: thanks for updates, will retry</span></div><div class="line" id="152522"><span class="nick" style="color:#389600"><a href="#152522" label="[15:25:22]">&lt;vasi&gt;</a></span><span class="message">Googulator: is this the ccache error you got? <a rel="nofollow" href="https://gist.github.com/vasi/8cdbb9b39cc8b7c3f1b4b61463e3b80f">https://gist.github.com/vasi/8cdbb9b39cc8b7c3f1b4b61463e3b80f</a> </span></div><div class="line" id="152553"><span class="nick" style="color:#2e2a4a"><a href="#152553" label="[15:25:53]">&lt;Googulator&gt;</a></span><span class="message">yeah, that's it - it's a complete red herring</span></div><div class="line" id="152616"><span class="nick" style="color:#2e2a4a"><a href="#152616" label="[15:26:16]">&lt;Googulator&gt;</a></span><span class="message">it just happens to get printed before the cause of any actual error</span></div><div class="line" id="152623"><span class="nick" style="color:#2e2a4a"><a href="#152623" label="[15:26:23]">&lt;Googulator&gt;</a></span><span class="message">so it looks like ccache is to blame</span></div><div class="line" id="152734"><span class="nick" style="color:#389600"><a href="#152734" label="[15:27:34]">&lt;vasi&gt;</a></span><span class="message">yeah, it's just a warning i guess. but i don't understand why php-pear failed then</span></div><div class="line" id="152751"><span class="nick" style="color:#389600"><a href="#152751" label="[15:27:51]">&lt;vasi&gt;</a></span><span class="message">lemme re-run the build and see if it happens again</span></div><div class="line" id="152915"><span class="nick" style="color:#2e2a4a"><a href="#152915" label="[15:29:15]">&lt;Googulator&gt;</a></span><span class="message">did you check the build log for php-pear?</span></div><div class="line" id="152923"><span class="nick" style="color:#2e2a4a"><a href="#152923" label="[15:29:23]">&lt;Googulator&gt;</a></span><span class="message">it's in build/logs/pkggen</span></div><div class="line" id="153031"><span class="nick" style="color:#389600"><a href="#153031" label="[15:30:31]">&lt;vasi&gt;</a></span><span class="message">what i pasted is the entire log (from /root/azurelinux/build/logs/pkggen/rpmbuilding/php-pear-1.10.13-4.azl3.src.rpm.log)</span></div><div class="line" id="153056"><span class="nick" style="color:#389600"><a href="#153056" label="[15:30:56]">&lt;vasi&gt;</a></span><span class="message">that's why i'm so confused, i'd expect it to have printed some sort of error instead of just...ending</span></div><div class="line" id="153257"><span class="nick" style="color:#389600"><a href="#153257" label="[15:32:57]">&lt;vasi&gt;</a></span><span class="message">(fwiw, libkcapi and skopeo completed successfully, yay!)</span></div><div class="line" id="160107"><span class="nick" style="color:#389600"><a href="#160107" label="[16:01:07]">&lt;vasi&gt;</a></span><span class="message">it reproduced, with a slightly longer long (added to the paste). but it doesn't really solve much, just looks like the previous broken build caused the next one to break</span></div><div class="line" id="160154"><span class="nick" style="color:#389600"><a href="#160154" label="[16:01:54]">&lt;vasi&gt;</a></span><span class="message">(cuz it left a chroot without cleaning it up)</span></div><div class="line" id="161224"><span class="nick" style="color:#389600"><a href="#161224" label="[16:12:24]">&lt;vasi&gt;</a></span><span class="message">huh it mysteriously succeeded the third time (after i deleted the chroot build #1 left around)</span></div><div class="line" id="161310"><span class="nick" style="color:#389600"><a href="#161310" label="[16:13:10]">&lt;vasi&gt;</a></span><span class="message">and i got an ISO! hurray!</span></div><div class="line" id="163053"><span class="nick" style="color:#389600"><a href="#163053" label="[16:30:53]">&lt;vasi&gt;</a></span><span class="message">Googulator: possibly stupid question, for the third stage (building on the target), why are we still using NO_TOOLCHAIN_CONTAINER? couldn't we just create a container without upstream at this point?</span></div><div class="line" id="163249"><span class="nick" style="color:#389600"><a href="#163249" label="[16:32:49]">&lt;vasi&gt;</a></span><span class="message">i guess it doesn't matter very much, since it's just for the toolchain. but it'd be nice if after a certain point, commands on our bootstrapped target converge with normal instructions</span></div><div class="line" id="165315"><span class="nick" style="color:#2e2a4a"><a href="#165315" label="[16:53:15]">&lt;Googulator&gt;</a></span><span class="message">It's because the container path is hardcoded to pull a prebuilt container and install prebuilt packages into it.</span></div><div class="line" id="165345"><span class="nick" style="color:#2e2a4a"><a href="#165345" label="[16:53:45]">&lt;Googulator&gt;</a></span><span class="message">Also, I'm not sure our kernel is capable of hosting containers.</span></div><div class="line" id="214054"><span class="nick" style="color:#389600"><a href="#214054" label="[21:40:54]">&lt;vasi&gt;</a></span><span class="message">Googulator: if we just created a container with the name they use in their `FROM` statement, i think docker/podman would just use that instead of pulling from a remote. i did that as part of the stagex bootstrap and it worked fine</span></div><br /></div></body></html>

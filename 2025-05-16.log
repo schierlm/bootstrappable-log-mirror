@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-05-16.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="093301"><span class="nick" style="color:#389600"><a href="#093301" label="[09:33:01]">&lt;euouae&gt;</a></span><span class="message">Hello</span></div><div class="line" id="093339"><span class="nick" style="color:#389600"><a href="#093339" label="[09:33:39]">&lt;euouae&gt;</a></span><span class="message">I'm writing an m4 clone in Python and there's someone who wished it'd be lower in the bootstrap hierarchy. I'm wondering if anyone here thinks it's a good idea to try and implement it in GNU Mes?</span></div><div class="line" id="161611"><span class="nick" style="color:#8dd3c7"><a href="#161611" label="[16:16:11]">&lt;deesix&gt;</a></span><span class="message">M2-Planet has some pointer arithmetic support since 1.12 I think, given that a227f2cb185b57ea1f8dfc8f0c7d502af9b136f7 seems to be part of that release. The merge commit talks about &quot;&quot;&quot;`+=`, `-=`, `+`, and `-`&quot;&quot;&quot; but here on IRC I read it's only about `+=` and `-=`, right? The CHANGELOG.org is AFAICT surprisingly quiet about this important change (which creates backward incompatibility). I'm a bit</span></div><div class="line" id="161617"><span class="nick" style="color:#8dd3c7"><a href="#161617" label="[16:16:17]">&lt;deesix&gt;</a></span><span class="message">confused... Is just the merge message wrong? What's the &quot;policy&quot; for incompatible changes? No major version bump?</span></div><div class="line" id="162002"><span class="nick" style="color:#8dd3c7"><a href="#162002" label="[16:20:02]">&lt;deesix&gt;</a></span><span class="message">(mostly rhetoric questions, but I'm really hoping the changelog will get some note about the change)</span></div><div class="line" id="162850"><span class="nick" style="color:#8dd3c7"><a href="#162850" label="[16:28:50]">&lt;deesix&gt;</a></span><span class="message">(maybe a note on the 1.12 section... and a note on the section on the next release, about the former note)</span></div><div class="line" id="171336"><span class="nick" style="color:#2e2a4a"><a href="#171336" label="[17:13:36]">&lt;nikolar&gt;</a></span><span class="message">how's adding pointer arithmetic a breaking change?</span></div><div class="line" id="171910"><span class="nick" style="color:#8dd3c7"><a href="#171910" label="[17:19:10]">&lt;deesix&gt;</a></span><span class="message">Because there's code using the older behavior.</span></div><div class="line" id="172218"><span class="nick" style="color:#8dd3c7"><a href="#172218" label="[17:22:18]">&lt;deesix&gt;</a></span><span class="message">s/using/expecting/</span></div><div class="line" id="172837"><span class="nick" style="color:#8dd3c7"><a href="#172837" label="[17:28:37]">&lt;deesix&gt;</a></span><span class="message">The message mentions one such example, a7b40ff870c37f8d726d2ed8d9e4f5ad3a51b882</span></div><div class="line" id="173412"><span class="nick" style="color:#2e2a4a"><a href="#173412" label="[17:34:12]">&lt;nikolar&gt;</a></span><span class="message">i mean that code was using borked arithmetic</span></div><div class="line" id="173419"><span class="nick" style="color:#2e2a4a"><a href="#173419" label="[17:34:19]">&lt;nikolar&gt;</a></span><span class="message">it's not something to be emulated in your code</span></div><div class="line" id="173609"><span class="nick" style="color:#8dd3c7"><a href="#173609" label="[17:36:09]">&lt;deesix&gt;</a></span><span class="message">The code was using what was available (from M2-Planet) for it; workarounds for sure, but those are affected nonetheless.</span></div><div class="line" id="174922"><span class="nick" style="color:#8dd3c7"><a href="#174922" label="[17:49:22]">&lt;deesix&gt;</a></span><span class="message">nikolar, let me know if you want a more concrete picture of the situation; not sure if I'm explaining it well enough.</span></div><div class="line" id="175109"><span class="nick" style="color:#2e2a4a"><a href="#175109" label="[17:51:09]">&lt;nikolar&gt;</a></span><span class="message">What I'm saying is, the code that was m2libc was already booked</span></div><div class="line" id="175113"><span class="nick" style="color:#2e2a4a"><a href="#175113" label="[17:51:13]">&lt;nikolar&gt;</a></span><span class="message">*borked</span></div><div class="line" id="175502"><span class="nick" style="color:#8dd3c7"><a href="#175502" label="[17:55:02]">&lt;deesix&gt;</a></span><span class="message">The point is the &quot;borked&quot; code had no other way of doing some operations, because M2-Planet did not provide pointer arithmetic (so the code is written taking the known missing feature into account); and that code needs to be compiled by M2-Planet.</span></div><div class="line" id="175552"><span class="nick" style="color:#8dd3c7"><a href="#175552" label="[17:55:52]">&lt;deesix&gt;</a></span><span class="message">Now that the feature is not missing, the arithmetic changes.</span></div><div class="line" id="175938"><span class="nick" style="color:#8dd3c7"><a href="#175938" label="[17:59:38]">&lt;deesix&gt;</a></span><span class="message">(so the workaround needs to be removed... hence breaking change)</span></div><div class="line" id="180154"><span class="nick" style="color:#8dd3c7"><a href="#180154" label="[18:01:54]">&lt;deesix&gt;</a></span><span class="message">For example, regular C (and new M2-Planet) is just `p += 42` (p being a pointer). But programs have workarounds like `p += 42 * sizeof(&lt;type_of_p&gt;)`.</span></div><div class="line" id="183125"><span class="nick" style="color:#6b8072"><a href="#183125" label="[18:31:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; deesix: do we have actual examples of such programs?</span></div><div class="line" id="183144"><span class="nick" style="color:#6b8072"><a href="#183144" label="[18:31:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; mescc-tools and mescc-tools-extra were fixed</span></div><div class="line" id="183213"><span class="nick" style="color:#6b8072"><a href="#183213" label="[18:32:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; mes didn't use += anywhere with pointer arithmetic...</span></div><div class="line" id="183328"><span class="nick" style="color:#6b8072"><a href="#183328" label="[18:33:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; We are making more incompatible changes in the next release too but all gets closer to C</span></div><div class="line" id="183351"><span class="nick" style="color:#6b8072"><a href="#183351" label="[18:33:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; E.g. // CONSTANT is being removed</span></div><div class="line" id="183915"><span class="nick" style="color:#8dd3c7"><a href="#183915" label="[18:39:15]">&lt;deesix&gt;</a></span><span class="message">I have patches to mes that are affected; in any case... the main problem I'm trying to make is lack of documentation about the breaking change.</span></div><div class="line" id="184001"><span class="nick" style="color:#8dd3c7"><a href="#184001" label="[18:40:01]">&lt;deesix&gt;</a></span><span class="message">... and conflicting information about it, adding to the confusion.</span></div><div class="line" id="184028"><span class="nick" style="color:#8dd3c7"><a href="#184028" label="[18:40:28]">&lt;deesix&gt;</a></span><span class="message">s/problem/point/</span></div><div class="line" id="184127"><span class="nick" style="color:#8dd3c7"><a href="#184127" label="[18:41:27]">&lt;deesix&gt;</a></span><span class="message">We don't know if there're more programs out there.</span></div><div class="line" id="184346"><span class="nick" style="color:#6b8072"><a href="#184346" label="[18:43:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I thought changelog mentioned it</span></div><div class="line" id="184348"><span class="nick" style="color:#6b8072"><a href="#184348" label="[18:43:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Let me see</span></div><div class="line" id="184656"><span class="nick" style="color:#6b8072"><a href="#184656" label="[18:46:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; <a rel="nofollow" href="https://github.com/oriansj/stage0-posix/blob/a79d862bed4e37a5e9dcebc15d555d176ef880ee/CHANGELOG.org?plain=1#L69">https://github.com/oriansj/stage0-posix/blob/a79d862bed4e37a5e9dcebc15d555d176ef880ee/CHANGELOG.org?plain=1#L69</a> </span></div><div class="line" id="184738"><span class="nick" style="color:#6b8072"><a href="#184738" label="[18:47:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; ++ and -- also works</span></div><div class="line" id="184749"><span class="nick" style="color:#6b8072"><a href="#184749" label="[18:47:49]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; <a rel="nofollow" href="https://github.com/oriansj/stage0-posix/blob/a79d862bed4e37a5e9dcebc15d555d176ef880ee/CHANGELOG.org?plain=1#L8">https://github.com/oriansj/stage0-posix/blob/a79d862bed4e37a5e9dcebc15d555d176ef880ee/CHANGELOG.org?plain=1#L8</a> </span></div><div class="line" id="184801"><span class="nick" style="color:#6b8072"><a href="#184801" label="[18:48:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Though it doesn't explicitly talk about pointers</span></div><div class="line" id="184813"><span class="nick" style="color:#6b8072"><a href="#184813" label="[18:48:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But that's new code anyway</span></div><div class="line" id="184837"><span class="nick" style="color:#6b8072"><a href="#184837" label="[18:48:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; There wouldn't be old hacks relying on bad behaviour of ++</span></div><div class="line" id="185010"><span class="nick" style="color:#8dd3c7"><a href="#185010" label="[18:50:10]">&lt;deesix&gt;</a></span><span class="message">I'm looking at M2-Planet's CHANGELOG.org.</span></div><div class="line" id="185103"><span class="nick" style="color:#6b8072"><a href="#185103" label="[18:51:03]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, add more explicit note there I guess</span></div><div class="line" id="185135"><span class="nick" style="color:#6b8072"><a href="#185135" label="[18:51:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Probably was forgotten</span></div><div class="line" id="185238"><span class="nick" style="color:#8dd3c7"><a href="#185238" label="[18:52:38]">&lt;deesix&gt;</a></span><span class="message">(and, for reference, the commits I referenced are also from M2-Planet repo)</span></div><div class="line" id="185421"><span class="nick" style="color:#8dd3c7"><a href="#185421" label="[18:54:21]">&lt;deesix&gt;</a></span><span class="message">I'm not saying the info was not there on purpose (forgotten is fine, it happens).</span></div><div class="line" id="185514"><span class="nick" style="color:#8dd3c7"><a href="#185514" label="[18:55:14]">&lt;deesix&gt;</a></span><span class="message">The merge message is really misleading, in any case (again, it happens, sure).</span></div><div class="line" id="185652"><span class="nick" style="color:#6b8072"><a href="#185652" label="[18:56:52]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I think because originally gtker tried to add both for + and - too</span></div><div class="line" id="185723"><span class="nick" style="color:#6b8072"><a href="#185723" label="[18:57:23]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But then there we too many edge cases and too hard with current M2-planet architecture</span></div><div class="line" id="185732"><span class="nick" style="color:#6b8072"><a href="#185732" label="[18:57:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; So we reduced the scope</span></div><div class="line" id="185744"><span class="nick" style="color:#6b8072"><a href="#185744" label="[18:57:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But probably forgot to update PR title</span></div><div class="line" id="190121"><span class="nick" style="color:#6b8072"><a href="#190121" label="[19:01:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Aldo for mes it generally gets incompatible after any more significant codegen change</span></div><div class="line" id="190140"><span class="nick" style="color:#6b8072"><a href="#190140" label="[19:01:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; As we need to update M1 defines in mes repo</span></div><br /></div></body></html>

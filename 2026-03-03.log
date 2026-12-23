@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-03-03.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="021519"><span class="nick" style="color:#389600"><a href="#021519" label="[02:15:19]">&lt;Googulator&gt;</a></span><span class="message">aggi: A make_bootable-like step is certainly not feasible under builder-hex0, as make_bootable depends on having actual hardware access on the kernel side, something we don't currently get until we kexec into Linux.</span></div><div class="line" id="021600"><span class="nick" style="color:#389600"><a href="#021600" label="[02:16:00]">&lt;Googulator&gt;</a></span><span class="message">The only hardware accessible at runtime before starting Linux is the display, everything else happens in memory.</span></div><div class="line" id="021714"><span class="nick" style="color:#389600"><a href="#021714" label="[02:17:14]">&lt;Googulator&gt;</a></span><span class="message">Instead, you would have to load a newly built Linux kernel in an ad-hoc way, similar to how kexec-fiwix loads Fiwix, and then once Linux is running, you can access hardware and create a persistent system.</span></div><div class="line" id="021908"><span class="nick" style="color:#389600"><a href="#021908" label="[02:19:08]">&lt;Googulator&gt;</a></span><span class="message">The two biggest limitations of the builder-hex0 kernel are 1. no real multiprocessing (i.e. fork must be immediately followed by exec. and the parent process can't get control back until the child exits for good), and 2. no deleting files (it's relatively easy to implement a &quot;fake delete&quot; that renders deleted files inaccessible without releasing</span></div><div class="line" id="021909"><span class="nick" style="color:#389600"><a href="#021909" label="[02:19:09]">&lt;Googulator&gt;</a></span><span class="message">their memory space, but actually reclaiming memory held by deleted files is considered an insurmountable problem)</span></div><div class="line" id="021951"><span class="nick" style="color:#389600"><a href="#021951" label="[02:19:51]">&lt;Googulator&gt;</a></span><span class="message">No real multiprocessing, in turn, means, no &quot;make&quot;.</span></div><div class="line" id="022011"><span class="nick" style="color:#389600"><a href="#022011" label="[02:20:11]">&lt;Googulator&gt;</a></span><span class="message">And no real shell.</span></div><div class="line" id="022025"><span class="nick" style="color:#389600"><a href="#022025" label="[02:20:25]">&lt;Googulator&gt;</a></span><span class="message">Nothing more capable than Kaem, that is.</span></div><div class="line" id="022141"><span class="nick" style="color:#389600"><a href="#022141" label="[02:21:41]">&lt;Googulator&gt;</a></span><span class="message">I was slightly wrong about Fiwix only interacting with the display - it can also interact with the keyboard. But, most notably, not the disk or network subsystem.</span></div><div class="line" id="022243"><span class="nick" style="color:#389600"><a href="#022243" label="[02:22:43]">&lt;Googulator&gt;</a></span><span class="message">(Fiwix does have some disk support, but it's limited to legacy hardware that can emulate an IBM PC/AT hard disk.)</span></div><div class="line" id="022344"><span class="nick" style="color:#389600"><a href="#022344" label="[02:23:44]">&lt;Googulator&gt;</a></span><span class="message">i.e. SATA disks can work so long as the controller is set to legacy IDE emulation mode, and you don't try to access anything PC/AT's original IDE protocol couldn't.</span></div><div class="line" id="022410"><span class="nick" style="color:#389600"><a href="#022410" label="[02:24:10]">&lt;Googulator&gt;</a></span><span class="message">Mikaku: is 28-bit LBA supported at least, or only CHS?</span></div><div class="line" id="022722"><span class="nick" style="color:#8dd3c7"><a href="#022722" label="[02:27:22]">&lt;lanodan&gt;</a></span><span class="message">Haha that reminds me I have an old IDE HDD with a jumper setting for 4092 cylinder limit</span></div><div class="line" id="073514"><span class="nick" style="color:#2e2a4a"><a href="#073514" label="[07:35:14]">&lt;Mikaku&gt;</a></span><span class="message">Googulator: 28-bit LBA is supported (136GB disk size)</span></div><div class="line" id="131801"><span class="nick" style="color:#6b8072"><a href="#131801" label="[13:18:01]">&lt;aggi&gt;</a></span><span class="message">Googulator: this is the answer I needed. and i am not disappointed at all if kexec remains. merely tried to verify all options in advance.</span></div><div class="line" id="131835"><span class="nick" style="color:#6b8072"><a href="#131835" label="[13:18:35]">&lt;aggi&gt;</a></span><span class="message">with regards to hardware-support, well, yes, a kexec linux-tcc has advantages</span></div><div class="line" id="131906"><span class="nick" style="color:#6b8072"><a href="#131906" label="[13:19:06]">&lt;aggi&gt;</a></span><span class="message">although PATA-IDE with fiwix should be good enough for bootstrapping requirements</span></div><div class="line" id="132144"><span class="nick" style="color:#6b8072"><a href="#132144" label="[13:21:44]">&lt;aggi&gt;</a></span><span class="message">otherwise, network driver support was one major issue with linux-2.4 too, hence i backported ax8872 ethernet dongle support, and some latest realtek gigabit ethernet driver version</span></div><div class="line" id="132435"><span class="nick" style="color:#6b8072"><a href="#132435" label="[13:24:35]">&lt;aggi&gt;</a></span><span class="message">sata/ahci tested OK too.</span></div><div class="line" id="132538"><span class="nick" style="color:#6b8072"><a href="#132538" label="[13:25:38]">&lt;aggi&gt;</a></span><span class="message">however, the real reason i kept this kernel in maintenance wasn't a replacement option for fiwix, but a replacement option for linux4/5 since the latter could not be supported with tinycc</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-04-28.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="162742"><span class="nick" style="color:#389600"><a href="#162742" label="[16:27:42]">&lt;aggi&gt;</a></span><span class="message">seems recent coreboot versions are tied to modern gcc/g++ versions</span></div><div class="line" id="162826"><span class="nick" style="color:#389600"><a href="#162826" label="[16:28:26]">&lt;aggi&gt;</a></span><span class="message">currently patching coreboot 4.18 for the board i got here to pass with &lt;=gcc-4.7 at least</span></div><div class="line" id="162920"><span class="nick" style="color:#389600"><a href="#162920" label="[16:29:20]">&lt;aggi&gt;</a></span><span class="message">there's no way around the circular dependency graphs for firmware development anyway</span></div><div class="line" id="163012"><span class="nick" style="color:#389600"><a href="#163012" label="[16:30:12]">&lt;aggi&gt;</a></span><span class="message">atop of that, UEFI/tianocore blew up the size of the dependency graph further, at least i can skip that and stick to SeaBIOS</span></div><div class="line" id="163140"><span class="nick" style="color:#389600"><a href="#163140" label="[16:31:40]">&lt;aggi&gt;</a></span><span class="message">in theory, all the BIOS/firmware components belonged into the realm of stage0-posix seeds, which is not feasible in practice nowadays</span></div><div class="line" id="191058"><span class="nick" style="color:#389600"><a href="#191058" label="[19:10:58]">&lt;aggi&gt;</a></span><span class="message">besides coreboot, seabios payload blows up dependency graph further with python</span></div><div class="line" id="191157"><span class="nick" style="color:#389600"><a href="#191157" label="[19:11:57]">&lt;aggi&gt;</a></span><span class="message">just as said, in this regard UEFI/tianocore are no different then traditional BIOS, UEFI is even worse</span></div><div class="line" id="191335"><span class="nick" style="color:#389600"><a href="#191335" label="[19:13:35]">&lt;aggi&gt;</a></span><span class="message">given this i remember some little Motorola 68k hacking at Telekom from 20years ago</span></div><div class="line" id="191355"><span class="nick" style="color:#389600"><a href="#191355" label="[19:13:55]">&lt;aggi&gt;</a></span><span class="message">which didn't need any &quot;BIOS&quot; firmware to get it up and running</span></div><div class="line" id="191421"><span class="nick" style="color:#389600"><a href="#191421" label="[19:14:21]">&lt;aggi&gt;</a></span><span class="message">it has been only a few bits to be flipped inside registers for address layout</span></div><div class="line" id="191453"><span class="nick" style="color:#389600"><a href="#191453" label="[19:14:53]">&lt;aggi&gt;</a></span><span class="message">but even this required some giant micros~1 windows PC and utilities to do it</span></div><div class="line" id="191534"><span class="nick" style="color:#389600"><a href="#191534" label="[19:15:34]">&lt;aggi&gt;</a></span><span class="message">simplified speaking, modern computers - even simplest ones - cannot be powered on and started _WITHOUT_ another computer running before</span></div><div class="line" id="191645"><span class="nick" style="color:#389600"><a href="#191645" label="[19:16:45]">&lt;aggi&gt;</a></span><span class="message">which reminds me of another piece, that was the LC80 learning computer, a former GDR z80 clone design for teaching</span></div><div class="line" id="191740"><span class="nick" style="color:#389600"><a href="#191740" label="[19:17:40]">&lt;aggi&gt;</a></span><span class="message">this one was equipped with some HEX-keyboard to manually type into all code needed</span></div><div class="line" id="191808"><span class="nick" style="color:#389600"><a href="#191808" label="[19:18:08]">&lt;aggi&gt;</a></span><span class="message">it's the only known design to me which filled that gap</span></div><div class="line" id="191831"><span class="nick" style="color:#389600"><a href="#191831" label="[19:18:31]">&lt;aggi&gt;</a></span><span class="message">there's a little history attached to that thing too</span></div><div class="line" id="191910"><span class="nick" style="color:#389600"><a href="#191910" label="[19:19:10]">&lt;aggi&gt;</a></span><span class="message">officially GDR was sanctioned by COCOM (i think, and 1984 semiconductor chip protection act SCPA) at that time</span></div><div class="line" id="191945"><span class="nick" style="color:#389600"><a href="#191945" label="[19:19:45]">&lt;aggi&gt;</a></span><span class="message">which prohibited exports into GDR by western companies</span></div><div class="line" id="192038"><span class="nick" style="color:#389600"><a href="#192038" label="[19:20:38]">&lt;aggi&gt;</a></span><span class="message">a twisted perspective i think, because it was GDR who exported the LC80 to western &quot;capitalist class enemy&quot;, UK at that time</span></div><div class="line" id="192042"><span class="nick" style="color:#389600"><a href="#192042" label="[19:20:42]">&lt;aggi&gt;</a></span><span class="message">according to wikipedia</span></div><div class="line" id="192121"><span class="nick" style="color:#389600"><a href="#192121" label="[19:21:21]">&lt;aggi&gt;</a></span><span class="message">i got no other sources nowadays to backtrack x86/z80 development history, because the entire scientific complex and industry was abandoned in 1990s</span></div><div class="line" id="192209"><span class="nick" style="color:#389600"><a href="#192209" label="[19:22:09]">&lt;aggi&gt;</a></span><span class="message">and i've not seen LC80 learning computers anywhere nowadays</span></div><div class="line" id="192238"><span class="nick" style="color:#389600"><a href="#192238" label="[19:22:38]">&lt;aggi&gt;</a></span><span class="message">of cause, there's Z80 boards available, but those miss the HEX keyboard for example and the documentation</span></div><div class="line" id="192342"><span class="nick" style="color:#389600"><a href="#192342" label="[19:23:42]">&lt;aggi&gt;</a></span><span class="message">then again, such 16bit systems which BIOS boot relies upon until today, those cannot bridge the gap towards modern computers anyway</span></div><div class="line" id="192402"><span class="nick" style="color:#389600"><a href="#192402" label="[19:24:02]">&lt;aggi&gt;</a></span><span class="message">and the entire industry remains trapped in a gigantic circular dependency</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-05-26.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="004301"><span class="nick" style="color:#389600"><a href="#004301" label="[00:43:01]">&lt;roconnor&gt;</a></span><span class="message">xentrac: I was thinking more like basement lithography a la youtube channels @projectsinflight and @Dr.Semiconductor</span></div><div class="line" id="004353"><span class="nick" style="color:#389600"><a href="#004353" label="[00:43:53]">&lt;roconnor&gt;</a></span><span class="message">Apparently when you build a fab in your shed you get to 100k subscribers quick.</span></div><div class="line" id="014306"><span class="nick" style="color:#8dd3c7"><a href="#014306" label="[01:43:06]">&lt;xentrac&gt;</a></span><span class="message">roconnor: that's probably harder</span></div><div class="line" id="151211"><span class="nick" style="color:#2e2a4a"><a href="#151211" label="[15:12:11]">&lt;stabbles&gt;</a></span><span class="message">Hi all, I'm looking to do bootstrap tcc using GNU mes, entirely with x86_64. I noticed that Guix uses 32-bit binaries. Has anyone done this before? If I'm sticking to the same versions as Guix w/ x86, I'm hitting `unexpected size:42` during the first tcc build, and the CCLD step seems to be hanging using 4GB of memory. When I try the latest GNU mes</span></div><div class="line" id="151212"><span class="nick" style="color:#2e2a4a"><a href="#151212" label="[15:12:12]">&lt;stabbles&gt;</a></span><span class="message">I'm getting a segfault, even with what I think are compatible stage0-posix / nyacc.</span></div><div class="line" id="155314"><span class="nick" style="color:#6b8072"><a href="#155314" label="[15:53:14]">&lt;janneke&gt;</a></span><span class="message">stabbles: a native x86_64 bootstrap is being worked on</span></div><div class="line" id="155358"><span class="nick" style="color:#6b8072"><a href="#155358" label="[15:53:58]">&lt;janneke&gt;</a></span><span class="message">it might be that nixos found some clever way to do it, i'm unsure</span></div><div class="line" id="155434"><span class="nick" style="color:#6b8072"><a href="#155434" label="[15:54:34]">&lt;janneke&gt;</a></span><span class="message">we're planning to have a native x86_64 bootstrap available in a couple of months</span></div><div class="line" id="155852"><span class="nick" style="color:#2e2a4a"><a href="#155852" label="[15:58:52]">&lt;stabbles&gt;</a></span><span class="message">Oh, good to know, then I won't spend too much time on it now. What needs to be done to make that work? (fyi, I'm not particularly familiar with anything below tcc in the bootstrap chain :) )</span></div><div class="line" id="161245"><span class="nick" style="color:#6b8072"><a href="#161245" label="[16:12:45]">&lt;janneke&gt;</a></span><span class="message">mostly compile.scm work, lotsa work ;)</span></div><div class="line" id="161325"><span class="nick" style="color:#6b8072"><a href="#161325" label="[16:13:25]">&lt;janneke&gt;</a></span><span class="message">any particular reason you cannot/do not want to/ use 32bit for stage0-&gt;tcc?</span></div><div class="line" id="161341"><span class="nick" style="color:#6b8072"><a href="#161341" label="[16:13:41]">&lt;janneke&gt;</a></span><span class="message">other than, yeah, we all want that:)</span></div><div class="line" id="162145"><span class="nick" style="color:#2e2a4a"><a href="#162145" label="[16:21:45]">&lt;stabbles&gt;</a></span><span class="message">That I've managed to do, which is very cool already :D thanks for all the work! The idea was to be able to bootstrap GCC+glibc in a directory of choice on any existing distro, without root access or user namespaces. I believe certain distros now disabled support for 32-bit ELF files</span></div><div class="line" id="162626"><span class="nick" style="color:#6b8072"><a href="#162626" label="[16:26:26]">&lt;janneke&gt;</a></span><span class="message">stabbles: that makes sense, and thanks!</span></div><div class="line" id="162650"><span class="nick" style="color:#6b8072"><a href="#162650" label="[16:26:50]">&lt;janneke&gt;</a></span><span class="message">stabbles: what distro/project are you working on?</span></div><div class="line" id="163032"><span class="nick" style="color:#2e2a4a"><a href="#163032" label="[16:30:32]">&lt;stabbles&gt;</a></span><span class="message">The Spack package manager. I recently added support for lightweight sandboxing with Linux Landlock, and that allows me to make just a handful of system executables available, like `/bin/sh`, coreutils, sed/awk/grep. And that's enough to kick off the stage0 -&gt; mes -&gt; tcc chain, etc.</span></div><div class="line" id="185705"><span class="nick" style="color:#80b1d3"><a href="#185705" label="[18:57:05]">&lt;wolfdog&gt;</a></span><span class="message">is this the right place to ask questions about live-bootstrap? I wanted to know how well trodden is the kernel bootstrap path in it</span></div><div class="line" id="185749"><span class="nick" style="color:#80b1d3"><a href="#185749" label="[18:57:49]">&lt;wolfdog&gt;</a></span><span class="message">I've been experiencing a lot of flakiness with the early bootstrap process (mainly Fiwix) with multiple cores and I wanted to know if this is something someone else has experienced</span></div><div class="line" id="190217"><span class="nick" style="color:#389600"><a href="#190217" label="[19:02:17]">&lt;roconnor&gt;</a></span><span class="message">xentrac: siraben: I've completed my first draft of my graph reduction maching written in RISC-V assembly @ <a rel="nofollow" href="https://hub.darcs.net/roconnor/F-Zero">https://hub.darcs.net/roconnor/F-Zero</a> </span></div><div class="line" id="190237"><span class="nick" style="color:#389600"><a href="#190237" label="[19:02:37]">&lt;roconnor&gt;</a></span><span class="message">Now I need to start my own version of Ben Lynn's Compiler Quest</span></div><div class="line" id="190302"><span class="nick" style="color:#389600"><a href="#190302" label="[19:03:02]">&lt;roconnor&gt;</a></span><span class="message">Also there is no garbage collector yet and that will probably eventually be needed.</span></div><div class="line" id="190631"><span class="nick" style="color:#8dd3c7"><a href="#190631" label="[19:06:31]">&lt;xentrac&gt;</a></span><span class="message">roconnor: congratulations!</span></div><div class="line" id="190722"><span class="nick" style="color:#8dd3c7"><a href="#190722" label="[19:07:22]">&lt;xentrac&gt;</a></span><span class="message">it's been a lot of years since I last wrote a combinator graph reduction interpreter.  Beatrice and I were still married</span></div><div class="line" id="190754"><span class="nick" style="color:#8dd3c7"><a href="#190754" label="[19:07:54]">&lt;xentrac&gt;</a></span><span class="message">I wrote it in JS, so it got a lot faster when Chrome came out</span></div><div class="line" id="190932"><span class="nick" style="color:#389600"><a href="#190932" label="[19:09:32]">&lt;roconnor&gt;</a></span><span class="message">My RVE variant is so much slower that the RVI variant.  I knew it would be slower but even this exceeded my expectations.  Things will need to be revisited when I write a GC.</span></div><div class="line" id="192100"><span class="nick" style="color:#8dd3c7"><a href="#192100" label="[19:21:00]">&lt;xentrac&gt;</a></span><span class="message">does your graph-reduction virtual machine need more than 16 registers?</span></div><div class="line" id="192207"><span class="nick" style="color:#8dd3c7"><a href="#192207" label="[19:22:07]">&lt;xentrac&gt;</a></span><span class="message">wolfdog: I think this is absolutely the right place to ask, and if I knew the answer, I would answer.  hopefully someone more knowledgeable will (janneke? oriansj?)</span></div><div class="line" id="192304"><span class="nick" style="color:#389600"><a href="#192304" label="[19:23:04]">&lt;roconnor&gt;</a></span><span class="message">xentrac: I have two versions of &quot;libf0&quot;, one that uses extra saved registers and one that doesn't.</span></div><div class="line" id="192350"><span class="nick" style="color:#389600"><a href="#192350" label="[19:23:50]">&lt;roconnor&gt;</a></span><span class="message">The one that doesn't saves global variables into memory instead.</span></div><div class="line" id="192622"><span class="nick" style="color:#6d2462"><a href="#192622" label="[19:26:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; It has been transversed a few times but different hardware can bring problems that haven’t been resolved yet and honestly might not be easy to debug as hardware manufacturers don’t care about us.</span></div><div class="line" id="192852"><span class="nick" style="color:#6b8072"><a href="#192852" label="[19:28:52]">&lt;janneke&gt;</a></span><span class="message">wolfdog: for live-bootstrap i think you need stikonas (or fossy?)</span></div><div class="line" id="192956"><span class="nick" style="color:#234e69"><a href="#192956" label="[19:29:56]">&lt;stikonas&gt;</a></span><span class="message">wolfdog: are you running it on BIOS system or UEFI emulating BIOS?</span></div><div class="line" id="193025"><span class="nick" style="color:#80b1d3"><a href="#193025" label="[19:30:25]">&lt;wolfdog&gt;</a></span><span class="message">this is on QEMU</span></div><div class="line" id="193036"><span class="nick" style="color:#80b1d3"><a href="#193036" label="[19:30:36]">&lt;wolfdog&gt;</a></span><span class="message">using the normal rootfs.py script</span></div><div class="line" id="193412"><span class="nick" style="color:#80b1d3"><a href="#193412" label="[19:34:12]">&lt;wolfdog&gt;</a></span><span class="message">so far adding `-cpu=host,-x2apic` to the QEMU invocation seems to help with the flakiness, but this is on another machine, since I'm also testing on another machine while I let another invocation of lb to finish (on single-core)</span></div><div class="line" id="193859"><span class="nick" style="color:#234e69"><a href="#193859" label="[19:38:59]">&lt;stikonas&gt;</a></span><span class="message">hmm, a bit strange that there were no reports of this before but I guess ounds reasonable</span></div><div class="line" id="193915"><span class="nick" style="color:#234e69"><a href="#193915" label="[19:39:15]">&lt;stikonas&gt;</a></span><span class="message">that something in cpu propagates to qemu environment and causes problem</span></div><div class="line" id="194200"><span class="nick" style="color:#80b1d3"><a href="#194200" label="[19:42:00]">&lt;wolfdog&gt;</a></span><span class="message">the one report i can find that is similar to what im going through is github.com/fosslinux/live-bootstrap/issues/430</span></div><div class="line" id="194309"><span class="nick" style="color:#80b1d3"><a href="#194309" label="[19:43:09]">&lt;wolfdog&gt;</a></span><span class="message">i haven't let it run for 5 days, but it matches what i see with Fiwix stuck after the device tree printing with 100% CPU</span></div><div class="line" id="194631"><span class="nick" style="color:#234e69"><a href="#194631" label="[19:46:31]">&lt;stikonas&gt;</a></span><span class="message">in 5 days you can probably run it witout kvm...</span></div><div class="line" id="194645"><span class="nick" style="color:#234e69"><a href="#194645" label="[19:46:45]">&lt;stikonas&gt;</a></span><span class="message">and I guess that protects against most polution from host kernel/cpu</span></div><div class="line" id="214232"><span class="nick" style="color:#6c3d55"><a href="#214232" label="[21:42:32]">&lt;Mikaku&gt;</a></span><span class="message">wolfdog: looks like a problem of an oversized initrd image</span></div><div class="line" id="215109"><span class="nick" style="color:#8dd3c7"><a href="#215109" label="[21:51:09]">&lt;xentrac&gt;</a></span><span class="message">oh cool</span></div><div class="line" id="215125"><span class="nick" style="color:#8dd3c7"><a href="#215125" label="[21:51:25]">&lt;xentrac&gt;</a></span><span class="message">there sure was a sharp spike of &quot;microprocessor&quot; in 01982: <a rel="nofollow" href="https://books.google.com/ngrams/graph?content=microprocessor">https://books.google.com/ngrams/graph?content=microprocessor</a> </span></div><div class="line" id="215245"><span class="nick" style="color:#80b1d3"><a href="#215245" label="[21:52:45]">&lt;wolfdog&gt;</a></span><span class="message">Mikaku: how can I troubleshoot that?</span></div><div class="line" id="215535"><span class="nick" style="color:#6c3d55"><a href="#215535" label="[21:55:35]">&lt;Mikaku&gt;</a></span><span class="message">well the first step is using the QEMU monitor and run 'info registers', then check the address of EIP to get an idea of what the kernel is doing</span></div><div class="line" id="215819"><span class="nick" style="color:#80b1d3"><a href="#215819" label="[21:58:19]">&lt;wolfdog&gt;</a></span><span class="message">ok, thanks</span></div><div class="line" id="215824"><span class="nick" style="color:#80b1d3"><a href="#215824" label="[21:58:24]">&lt;wolfdog&gt;</a></span><span class="message">will do when I have the time : )</span></div><br /></div></body></html>

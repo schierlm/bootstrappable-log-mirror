@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-10-02.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="124136"><span class="nick" style="color:#389600"><a href="#124136" label="[12:41:36]">&lt;aggi&gt;</a></span><span class="message">the major problem with c++ (among many other dependencies): it has become a mandatory dependency in early system-integration/bootstrapping stages</span></div><div class="line" id="124310"><span class="nick" style="color:#389600"><a href="#124310" label="[12:43:10]">&lt;aggi&gt;</a></span><span class="message">unnecessarily</span></div><div class="line" id="124526"><span class="nick" style="color:#389600"><a href="#124526" label="[12:45:26]">&lt;aggi&gt;</a></span><span class="message">nowadays it is impossible in terms of live-bootstrap to make_bootable any *nix without hundreds of millions of lines of code pulled into</span></div><div class="line" id="125245"><span class="nick" style="color:#389600"><a href="#125245" label="[12:52:45]">&lt;aggi&gt;</a></span><span class="message">that's why some extraordinary boring bootstrappable linux/fiwix/busybox/tcc type minimal *nix system is worth a little fortune</span></div><div class="line" id="125344"><span class="nick" style="color:#389600"><a href="#125344" label="[12:53:44]">&lt;aggi&gt;</a></span><span class="message">because this required a total non-trivial overhaul of the entire compile-time and run-time dependency graph, hundreds of patches and hacks</span></div><div class="line" id="125413"><span class="nick" style="color:#389600"><a href="#125413" label="[12:54:13]">&lt;aggi&gt;</a></span><span class="message">backtracking various component versions over 20years of foss development history</span></div><div class="line" id="145040"><span class="nick" style="color:#8dd3c7"><a href="#145040" label="[14:50:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; aggi: well that is the thing. Fiwix is an entirely usable Unix and one doesn’t have to go full anything. Heck one could use it to bootstrap OpenBSB and stick to a minimal source code stack without having many features</span></div><div class="line" id="152430"><span class="nick" style="color:#8dd3c7"><a href="#152430" label="[15:24:30]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; I spotted this the other day <a rel="nofollow" href="https://hackaday.com/2026/09/13/a-386-pc-for-your-rp2350/">https://hackaday.com/2026/09/13/a-386-pc-for-your-rp2350/</a>  . It's a x86 emulator that runs on microcontrollers with a couple of megs of serial RAM. Pretty much a mid 90s PC (~Pentium 1 100MHz with 8MB of RAM). I wonder how viable bootstrapping would have been back then. tinycc could probably just about do it. Might even be just about possible to build a 2.X version of gcc...</span></div><div class="line" id="152435"><span class="nick" style="color:#8dd3c7"><a href="#152435" label="[15:24:35]">&lt;matrix_bridge&gt;</a></span><span class="message">... too.</span></div><div class="line" id="152503"><span class="nick" style="color:#8dd3c7"><a href="#152503" label="[15:25:03]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; Though obviously tcc didn't exist in 1996.</span></div><div class="line" id="154931"><span class="nick" style="color:#389600"><a href="#154931" label="[15:49:31]">&lt;aggi&gt;</a></span><span class="message">that's why it is important basic FOSS components should remain portable with different C-toolchains</span></div><div class="line" id="155102"><span class="nick" style="color:#389600"><a href="#155102" label="[15:51:02]">&lt;aggi&gt;</a></span><span class="message">while backporting onto linux-2.4/tcc so far i arrived at working TeTeX, ghostscript, gnuplot, mplayer/ffmpeg, etc. etc.</span></div><div class="line" id="155239"><span class="nick" style="color:#389600"><a href="#155239" label="[15:52:39]">&lt;aggi&gt;</a></span><span class="message">maybe some of this could help with backporting onto fiwix because it's syscall ABI is closer to the one of linux-2.4</span></div><div class="line" id="155400"><span class="nick" style="color:#389600"><a href="#155400" label="[15:54:00]">&lt;aggi&gt;</a></span><span class="message">i'm slowly recovering from this summer's heat-wave and sleep deprivation, no progress made for 6month already</span></div><div class="line" id="155438"><span class="nick" style="color:#389600"><a href="#155438" label="[15:54:38]">&lt;aggi&gt;</a></span><span class="message">although it's menial re-packaging into the configurator steps/ system remaining only</span></div><div class="line" id="155511"><span class="nick" style="color:#389600"><a href="#155511" label="[15:55:11]">&lt;aggi&gt;</a></span><span class="message">plus the pnut-patchset re-base for tcc mob/HEAD</span></div><div class="line" id="155548"><span class="nick" style="color:#389600"><a href="#155548" label="[15:55:48]">&lt;aggi&gt;</a></span><span class="message">but there's been no progress with inquiries at universities and employers either</span></div><div class="line" id="155652"><span class="nick" style="color:#389600"><a href="#155652" label="[15:56:52]">&lt;aggi&gt;</a></span><span class="message">and only little time remaining until february next year for the next round of buraucratic paper-work</span></div><div class="line" id="155733"><span class="nick" style="color:#389600"><a href="#155733" label="[15:57:33]">&lt;aggi&gt;</a></span><span class="message">which is a few hours only, but relies upon the &quot;good-will&quot; of government bureaucrats</span></div><div class="line" id="160323"><span class="nick" style="color:#389600"><a href="#160323" label="[16:03:23]">&lt;aggi&gt;</a></span><span class="message">that's something i hope to cope with here myself in germany</span></div><div class="line" id="160356"><span class="nick" style="color:#389600"><a href="#160356" label="[16:03:56]">&lt;aggi&gt;</a></span><span class="message">strangely labor unions and politics arranged for an excess increase in special defense budget, &gt;100billion</span></div><div class="line" id="160444"><span class="nick" style="color:#389600"><a href="#160444" label="[16:04:44]">&lt;aggi&gt;</a></span><span class="message">but there is no way through the bureaucratic HR jungle here</span></div><div class="line" id="160633"><span class="nick" style="color:#389600"><a href="#160633" label="[16:06:33]">&lt;aggi&gt;</a></span><span class="message">at best they're merely scraping from my documents</span></div><div class="line" id="160823"><span class="nick" style="color:#389600"><a href="#160823" label="[16:08:23]">&lt;aggi&gt;</a></span><span class="message">last time i asked for an appointment i was being told by one of their bureaucrats i've supposedly been absent from any work in tech sector for too long</span></div><div class="line" id="160842"><span class="nick" style="color:#389600"><a href="#160842" label="[16:08:42]">&lt;aggi&gt;</a></span><span class="message">yet have to follow any order of theirs anytime without compensation nor salary</span></div><div class="line" id="160936"><span class="nick" style="color:#8dd3c7"><a href="#160936" label="[16:09:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; As someone who works in a government bureaucracy managing systems that help people get welfare benefits. Honestly, they are just collecting the paperwork required before they can legally click the checkbox and then the payments start flowing.</span></div><div class="line" id="161015"><span class="nick" style="color:#389600"><a href="#161015" label="[16:10:15]">&lt;aggi&gt;</a></span><span class="message">i don't want to waste anyone's attention with this</span></div><div class="line" id="161033"><span class="nick" style="color:#8dd3c7"><a href="#161033" label="[16:10:33]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Fair enough</span></div><div class="line" id="161039"><span class="nick" style="color:#389600"><a href="#161039" label="[16:10:39]">&lt;aggi&gt;</a></span><span class="message">i wasn't educated for welfare, but interational telco management</span></div><div class="line" id="161545"><span class="nick" style="color:#389600"><a href="#161545" label="[16:15:45]">&lt;aggi&gt;</a></span><span class="message">reminds me, i've had a simple (A)X.25 bootstrap on my TODO list for a while</span></div><div class="line" id="161620"><span class="nick" style="color:#389600"><a href="#161620" label="[16:16:20]">&lt;aggi&gt;</a></span><span class="message">given networking was some recent topic among fiwix</span></div><div class="line" id="161709"><span class="nick" style="color:#389600"><a href="#161709" label="[16:17:09]">&lt;aggi&gt;</a></span><span class="message">on the linux-2.4 side there's two options for this: doing it in userspace with a re-worked direwolf software-modem stack (detangling from cmake etc)</span></div><div class="line" id="161741"><span class="nick" style="color:#389600"><a href="#161741" label="[16:17:41]">&lt;aggi&gt;</a></span><span class="message">and there's some pieces on the kernel-side</span></div><div class="line" id="161833"><span class="nick" style="color:#389600"><a href="#161833" label="[16:18:33]">&lt;aggi&gt;</a></span><span class="message">plus testing of ppp/modem-dialup (i've scraped, backported and tested most components with linux-2.4/tcc already)</span></div><div class="line" id="162031"><span class="nick" style="color:#389600"><a href="#162031" label="[16:20:31]">&lt;aggi&gt;</a></span><span class="message">interestingly some 2400baud type AX.25 would be rather close the the abilities of persistent NATO standards which they seek to replace</span></div><div class="line" id="162247"><span class="nick" style="color:#389600"><a href="#162247" label="[16:22:47]">&lt;aggi&gt;</a></span><span class="message">there's just too many standards and protocols anyway</span></div><div class="line" id="164131"><span class="nick" style="color:#2e2a4a"><a href="#164131" label="[16:41:31]">&lt;mwette&gt;</a></span><span class="message">just saw a reference to this compiler-tester: <a rel="nofollow" href="https://github.com/csmith-project/csmith">https://github.com/csmith-project/csmith</a> </span></div><br /></div></body></html>

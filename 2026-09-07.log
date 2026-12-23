@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-09-07.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="003324"><span class="nick" style="color:#389600"><a href="#003324" label="[00:33:24]">&lt;xentrac&gt;</a></span><span class="message">I fed the README file for <a rel="nofollow" href="https://github.com/kragen/calculusvaporis">https://github.com/kragen/calculusvaporis</a>  to Claude Opus 5 today and asked it to implement a bit-serial version of it in Verilog.  I haven't validated that it works yet, but `nextpnr-ice40 --freq 150 --up5k --json cv_core.json --verbose` reports that the 12-bit CPU core itself should require about 102 4-LUT logic elements out of an iCE40UP5K and run at 150 MHz</span></div><div class="line" id="003415"><span class="nick" style="color:#389600"><a href="#003415" label="[00:34:15]">&lt;xentrac&gt;</a></span><span class="message">24 of the logic cells are only used as D flip-flops</span></div><div class="line" id="003539"><span class="nick" style="color:#389600"><a href="#003539" label="[00:35:39]">&lt;xentrac&gt;</a></span><span class="message">for context, the iCE40UP5K has 5280 logic elements, and Lattice's smallest FPGAs like iCELP384 have 384 logic elements, so this is a very small CPU indeed</span></div><div class="line" id="003557"><span class="nick" style="color:#389600"><a href="#003557" label="[00:35:57]">&lt;xentrac&gt;</a></span><span class="message">it requires 14 clocks per instruction though</span></div><div class="line" id="003710"><span class="nick" style="color:#389600"><a href="#003710" label="[00:37:10]">&lt;xentrac&gt;</a></span><span class="message">and its instructions are really very limited indeed; the only arithmetic is NAND and subtraction, so you have to synthesize addition out of multiple instructions</span></div><div class="line" id="003716"><span class="nick" style="color:#389600"><a href="#003716" label="[00:37:16]">&lt;xentrac&gt;</a></span><span class="message">also the iCELP384 doesn't have any RAM</span></div><div class="line" id="004753"><span class="nick" style="color:#389600"><a href="#004753" label="[00:47:53]">&lt;xentrac&gt;</a></span><span class="message">if each 4-LUT is equivalent to about 10 gates, as in the case of SeRV &lt;<a rel="nofollow" href="https://github.com/olofk/serv">https://github.com/olofk/serv</a>&gt;,  that works out to about 1000 gates.  That would be about 200 chips, but I think a pretty large fraction of that is actually shift registers, which are more compact</span></div><br /></div></body></html>

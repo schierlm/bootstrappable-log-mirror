@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-04-09.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="040732"><span class="nick" style="color:#389600"><a href="#040732" label="[04:07:32]">&lt;oriansj&gt;</a></span><span class="message">gtker: well M2-Planet doesn't have to support CONSTANT, it needs to include the // CONSTANT X86 3 where #define X86 3 lines exist</span></div><div class="line" id="040745"><span class="nick" style="color:#389600"><a href="#040745" label="[04:07:45]">&lt;oriansj&gt;</a></span><span class="message">so that cc_* can build the same code</span></div><div class="line" id="040813"><span class="nick" style="color:#389600"><a href="#040813" label="[04:08:13]">&lt;oriansj&gt;</a></span><span class="message">so having // just straight drop the lines is fine</span></div><div class="line" id="040819"><span class="nick" style="color:#389600"><a href="#040819" label="[04:08:19]">&lt;oriansj&gt;</a></span><span class="message">(in M2-Planet)</span></div><div class="line" id="041028"><span class="nick" style="color:#389600"><a href="#041028" label="[04:10:28]">&lt;oriansj&gt;</a></span><span class="message">(and sadly why enum can't be used in M2-Planet)</span></div><div class="line" id="062920"><span class="nick" style="color:#8dd3c7"><a href="#062920" label="[06:29:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Oriansj: We can't just drop the lines because we need it in bootstrap mode and it causes issues if we try to guard it with bootstrap mode since files are tokenized immediately after they appear on the cli</span></div><div class="line" id="083648"><span class="nick" style="color:#8dd3c7"><a href="#083648" label="[08:36:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Oriansj, stikonas: Would it be possible to move all the emit_ related functionality in M2-Planet into a new file? It's getting a little spammy at the top of cc_core.c but I'm not sure how much it's going to break things for people who build M2-Planet</span></div><div class="line" id="100427"><span class="nick" style="color:#8dd3c7"><a href="#100427" label="[10:04:27]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Should just need updating kaem files</span></div><div class="line" id="140234"><span class="nick" style="color:#389600"><a href="#140234" label="[14:02:34]">&lt;oriansj&gt;</a></span><span class="message">gtker: well there are three ways we can fix that. Either require --bootstrap-mode to be the first option (if used), have an option pre-reader (like M2-Mesoplanet) or just queue up the files in a list and process them after the options have been read.</span></div><div class="line" id="144321"><span class="nick" style="color:#8dd3c7"><a href="#144321" label="[14:43:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; oriansj: Ah, that's why there's a prechecker in M2-Mesoplanet</span></div><div class="line" id="144411"><span class="nick" style="color:#8dd3c7"><a href="#144411" label="[14:44:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; It's true that there are easier ways around it, but from a top level view IMO it makes sense that the &quot;cc_*&quot; language doesn't have hidden traps like that, especially when the entire purpose is to make it easy to spot vulnerabilties</span></div><div class="line" id="201645"><span class="nick" style="color:#2e2a4a"><a href="#201645" label="[20:16:45]">&lt;stikonas&gt;</a></span><span class="message">well, if cc_* patch does not make assembly significantly more complicated, I don't mind fixing cc_*</span></div><div class="line" id="201655"><span class="nick" style="color:#2e2a4a"><a href="#201655" label="[20:16:55]">&lt;stikonas&gt;</a></span><span class="message">I could perhaps help with porting...</span></div><div class="line" id="201716"><span class="nick" style="color:#2e2a4a"><a href="#201716" label="[20:17:16]">&lt;stikonas&gt;</a></span><span class="message">thoguh I'll be somewhat busy in the 2nd half of april and the beginning of May</span></div><div class="line" id="204851"><span class="nick" style="color:#8dd3c7"><a href="#204851" label="[20:48:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: Cool. I might also take a look but I'll probably focus on M2-Planet</span></div><div class="line" id="211010"><span class="nick" style="color:#2e2a4a"><a href="#211010" label="[21:10:10]">&lt;stikonas&gt;</a></span><span class="message">anyway, we'll see who gets there first</span></div><div class="line" id="211019"><span class="nick" style="color:#2e2a4a"><a href="#211019" label="[21:10:19]">&lt;stikonas&gt;</a></span><span class="message">but like I said, nothing till mid may from me...</span></div><br /></div></body></html>

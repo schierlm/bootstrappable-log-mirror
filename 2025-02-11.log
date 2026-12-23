@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-02-11.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="010322"><span class="nick" style="color:#389600"><a href="#010322" label="[01:03:22]">&lt;stikonas&gt;</a></span><span class="message">gtker: hmm, so I've ran live-bootstrap on x86 and amd64, there are no new issues</span></div><div class="line" id="010333"><span class="nick" style="color:#389600"><a href="#010333" label="[01:03:33]">&lt;stikonas&gt;</a></span><span class="message">on riscv64 I think there is an issue...</span></div><div class="line" id="010345"><span class="nick" style="color:#389600"><a href="#010345" label="[01:03:45]">&lt;stikonas&gt;</a></span><span class="message"> +&gt; ./configurator /steps/configurator</span></div><div class="line" id="010346"><span class="nick" style="color:#389600"><a href="#010346" label="[01:03:46]">&lt;stikonas&gt;</a></span><span class="message">./configurator abnormal termination, signal number = 11</span></div><div class="line" id="010828"><span class="nick" style="color:#389600"><a href="#010828" label="[01:08:28]">&lt;stikonas&gt;</a></span><span class="message">gtker, ok, ungz also crashes</span></div><div class="line" id="010844"><span class="nick" style="color:#389600"><a href="#010844" label="[01:08:44]">&lt;stikonas&gt;</a></span><span class="message">we'll have to double check assembly instructions in multiply logic</span></div><div class="line" id="012109"><span class="nick" style="color:#389600"><a href="#012109" label="[01:21:09]">&lt;stikonas&gt;</a></span><span class="message">hmm, the crash might be somewhere else, not in pointer arithmtic</span></div><div class="line" id="024610"><span class="nick" style="color:#8dd3c7"><a href="#024610" label="[02:46:10]">&lt;oriansj&gt;</a></span><span class="message">well, I have cleared out a dozen segfaults in M2-Planet but I somehow managed to find a segfault in M2-Planet that crashed the host system 0_0</span></div><div class="line" id="024810"><span class="nick" style="color:#389600"><a href="#024810" label="[02:48:10]">&lt;stikonas&gt;</a></span><span class="message">well, my ungz crash was in the binary compiled by M2-Planet...</span></div><div class="line" id="025506"><span class="nick" style="color:#8dd3c7"><a href="#025506" label="[02:55:06]">&lt;oriansj&gt;</a></span><span class="message">risc-v instructions appear to be missing: rd_sp rs1_sp !-12 addi</span></div><div class="line" id="030113"><span class="nick" style="color:#8dd3c7"><a href="#030113" label="[03:01:13]">&lt;oriansj&gt;</a></span><span class="message">as there is a push onto the stack without a matching allocation</span></div><div class="line" id="030217"><span class="nick" style="color:#8dd3c7"><a href="#030217" label="[03:02:17]">&lt;oriansj&gt;</a></span><span class="message">x86 and amd64 (and armv7l and aarch64) all update the stack pointer with every push and pop</span></div><div class="line" id="030347"><span class="nick" style="color:#8dd3c7"><a href="#030347" label="[03:03:47]">&lt;oriansj&gt;</a></span><span class="message">and my segfault fixes have been merged</span></div><div class="line" id="030502"><span class="nick" style="color:#389600"><a href="#030502" label="[03:05:02]">&lt;stikonas&gt;</a></span><span class="message">oh, perhaps we indeed can't use  stack withotu allocating it</span></div><div class="line" id="031905"><span class="nick" style="color:#8dd3c7"><a href="#031905" label="[03:19:05]">&lt;oriansj&gt;</a></span><span class="message">good news is RISC-V can avoid that entirely for the pointer arithmetic by just dedicating a register for the immediate value</span></div><br /></div></body></html>

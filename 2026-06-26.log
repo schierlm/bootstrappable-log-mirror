@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-06-26.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="074836"><span class="nick" style="color:#389600"><a href="#074836" label="[07:48:36]">&lt;alganet&gt;</a></span><span class="message">VERSION might have been a stretch (I could be wrong, would love to hear the rationale behind it). I like the idea of the fs</span></div><div class="line" id="105418"><span class="nick" style="color:#8dd3c7"><a href="#105418" label="[10:54:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; The idea is to make it cheap to determine the latest version of a file/folder and possible to identify and access specific previous versions of the file. If you have bugs in your implementation of this file system, it might allow you to recover a previous version of a file.(It is also a feature that existed on ITS and RSX-11 operating systems (Files-11 file system) that seemed worth keeping alive)</span></div><div class="line" id="121809"><span class="nick" style="color:#2e2a4a"><a href="#121809" label="[12:18:09]">&lt;xentrac&gt;</a></span><span class="message">yeah, I grew up on VMS, which also did this</span></div><div class="line" id="121932"><span class="nick" style="color:#2e2a4a"><a href="#121932" label="[12:19:32]">&lt;xentrac&gt;</a></span><span class="message">basically the full VMS filename syntax was DEVICE:[USER.SUBDIR.SUBSUBDIR]FILENAME.EXT;53 where 53 was the version</span></div><div class="line" id="122048"><span class="nick" style="color:#2e2a4a"><a href="#122048" label="[12:20:48]">&lt;xentrac&gt;</a></span><span class="message">but most of those elements were optional; usually you could use just the FILENAME part, which defaulted to the current directory, some contextually appropriate extension (file type), and the latest version</span></div><div class="line" id="122117"><span class="nick" style="color:#2e2a4a"><a href="#122117" label="[12:21:17]">&lt;xentrac&gt;</a></span><span class="message">there was a PURGE command which deleted all but the latest version of the file</span></div><div class="line" id="122251"><span class="nick" style="color:#2e2a4a"><a href="#122251" label="[12:22:51]">&lt;xentrac&gt;</a></span><span class="message">I forget if there was also an auto-purge limit you could set which would delete the oldest version of the file if too many of them existed.  Emacs's numbered backups feature, obviously inspired by having this feature on ITS, does do this</span></div><div class="line" id="122514"><span class="nick" style="color:#2e2a4a"><a href="#122514" label="[12:25:14]">&lt;xentrac&gt;</a></span><span class="message">IIRC when you listed a directory you would always see all the versions of the file.  and they did not share space, so having 10 almost identical versions of a file would use up 10 times as much of your disk quota</span></div><div class="line" id="122705"><span class="nick" style="color:#2e2a4a"><a href="#122705" label="[12:27:05]">&lt;xentrac&gt;</a></span><span class="message">however, the filesystem versioning scheme I liked better was NetApp's WAFL implementation of &quot;snapshots&quot;.  NetApp builds NFS servers</span></div><div class="line" id="122831"><span class="nick" style="color:#2e2a4a"><a href="#122831" label="[12:28:31]">&lt;xentrac&gt;</a></span><span class="message">in every directory on a WAFL filesystem you can always &quot;cd .snapshot&quot;, although there is no &quot;.snapshot&quot; directory visible.  and there you would see subdirectories hourly.0, hourly.1, hourly.2, ... daily.0, daily.1, ... weekly.0, weekly.1, etc.</span></div><div class="line" id="122930"><span class="nick" style="color:#2e2a4a"><a href="#122930" label="[12:29:30]">&lt;xentrac&gt;</a></span><span class="message">and inside those subdirectories you would find all your files exactly as they had been at the time of the snapshot in question --- but sharing space with the current version of the files, unless they had been changed.</span></div><div class="line" id="123054"><span class="nick" style="color:#2e2a4a"><a href="#123054" label="[12:30:54]">&lt;xentrac&gt;</a></span><span class="message">in the very common case where you deleted or overwrote a file by accident and realized it immediately, you could basically always recover it from .snapshot/hourly.0</span></div><div class="line" id="123117"><span class="nick" style="color:#2e2a4a"><a href="#123117" label="[12:31:17]">&lt;xentrac&gt;</a></span><span class="message">only losing whatever other changes had happened in the last hour</span></div><div class="line" id="123225"><span class="nick" style="color:#2e2a4a"><a href="#123225" label="[12:32:25]">&lt;xentrac&gt;</a></span><span class="message">unlike VMS's approach, the WAFL approach also worked with database tablespace files, and even preserved all the within-datat</span></div><div class="line" id="123302"><span class="nick" style="color:#2e2a4a"><a href="#123302" label="[12:33:02]">&lt;xentrac&gt;</a></span><span class="message">unlike VMS's approach, the WAFL approach also worked with database tablespace files, and even preserved all the within-database consistency propertes that might involve multiple tables in multiple tablespaces, as long as they were in the same filesystem</span></div><div class="line" id="123345"><span class="nick" style="color:#2e2a4a"><a href="#123345" label="[12:33:45]">&lt;xentrac&gt;</a></span><span class="message">and the consistent snapshot also permitted you to back the database up with regular file copying facilities</span></div><div class="line" id="123828"><span class="nick" style="color:#2e2a4a"><a href="#123828" label="[12:38:28]">&lt;xentrac&gt;</a></span><span class="message">the filesystem was designed to always write modified filesystem data into a new, unused location on the disk, never overwriting in place.  NetApp was driven to this approach by, among other things, their choice of RAID4, which has a terrible parity-disk hotspot problem for small writes, so they had to group together a large group of writes to go in the same place.  but once you're doing that,</span></div><div class="line" id="123834"><span class="nick" style="color:#2e2a4a"><a href="#123834" label="[12:38:34]">&lt;xentrac&gt;</a></span><span class="message">providing consistent snapshots and preserving them for future use is not that hard</span></div><div class="line" id="225441"><span class="nick" style="color:#8dd3c7"><a href="#225441" label="[22:54:41]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well, you could tie the new version behavior to an fsync and get the database sort of behavior</span></div><div class="line" id="225527"><span class="nick" style="color:#2e2a4a"><a href="#225527" label="[22:55:27]">&lt;xentrac&gt;</a></span><span class="message">hmm</span></div><div class="line" id="225533"><span class="nick" style="color:#8dd3c7"><a href="#225533" label="[22:55:33]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; I am guessing that the hourly snapshots were a solution to if no fsync occurs</span></div><div class="line" id="225658"><span class="nick" style="color:#2e2a4a"><a href="#225658" label="[22:56:58]">&lt;xentrac&gt;</a></span><span class="message">you mean when you're trying to back up database tablespaces?</span></div><div class="line" id="225854"><span class="nick" style="color:#8dd3c7"><a href="#225854" label="[22:58:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well database tablespaces are just files; if the database does an fsync when all is to be committed. Then you can be certain that it is in a good state at that moment (while the database waits for the fsync to get back)</span></div><div class="line" id="230439"><span class="nick" style="color:#8dd3c7"><a href="#230439" label="[23:04:39]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Moving old versions into a .snapshot directory seems relatively straightforward. But that would be more work that could just be done by user space code and not by the file system itself</span></div><div class="line" id="230524"><span class="nick" style="color:#2e2a4a"><a href="#230524" label="[23:05:24]">&lt;xentrac&gt;</a></span><span class="message">so the thing about databases is that they have to be able to recover not just from the point where they maybe called fsync()</span></div><div class="line" id="230532"><span class="nick" style="color:#2e2a4a"><a href="#230532" label="[23:05:32]">&lt;xentrac&gt;</a></span><span class="message">but also from intermediate points between fsync()s</span></div><div class="line" id="230601"><span class="nick" style="color:#2e2a4a"><a href="#230601" label="[23:06:01]">&lt;xentrac&gt;</a></span><span class="message">at which point some unknown subset of the post-fsync() writes may have been committed to disk at the time of power failure</span></div><div class="line" id="230606"><span class="nick" style="color:#8dd3c7"><a href="#230606" label="[23:06:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well yes, that is why they have journal files</span></div><div class="line" id="230610"><span class="nick" style="color:#2e2a4a"><a href="#230610" label="[23:06:10]">&lt;xentrac&gt;</a></span><span class="message">right</span></div><div class="line" id="230628"><span class="nick" style="color:#2e2a4a"><a href="#230628" label="[23:06:28]">&lt;xentrac&gt;</a></span><span class="message">fsync() isn't for consistency.  it's for durability.  you have to *always* be in a consistent state</span></div><div class="line" id="230708"><span class="nick" style="color:#2e2a4a"><a href="#230708" label="[23:07:08]">&lt;xentrac&gt;</a></span><span class="message">so you might reasonably think you can just back up an active database with `cp` on any Unix system, if the database on disk is always in a consistent state?</span></div><div class="line" id="230742"><span class="nick" style="color:#2e2a4a"><a href="#230742" label="[23:07:42]">&lt;xentrac&gt;</a></span><span class="message">but that turns out not to be true, and the reason is that `cp` reads different parts of the file at different times, typically starting from the beginning of the file</span></div><div class="line" id="230823"><span class="nick" style="color:#2e2a4a"><a href="#230823" label="[23:08:23]">&lt;xentrac&gt;</a></span><span class="message">there might be many transactions during the time that `cp` is reading the tablespace, with many fsync()s</span></div><div class="line" id="230850"><span class="nick" style="color:#8dd3c7"><a href="#230850" label="[23:08:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; But with copy on write handles, the file can’t change on you while copying</span></div><div class="line" id="230932"><span class="nick" style="color:#2e2a4a"><a href="#230932" label="[23:09:32]">&lt;xentrac&gt;</a></span><span class="message">yes, and WAFL snapshots are copy-on-write &quot;handles&quot; to the entire filesystem</span></div><div class="line" id="231014"><span class="nick" style="color:#8dd3c7"><a href="#231014" label="[23:10:14]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; That is what the old directory and old file handles are</span></div><div class="line" id="231027"><span class="nick" style="color:#2e2a4a"><a href="#231027" label="[23:10:27]">&lt;xentrac&gt;</a></span><span class="message">which means that even transactions that involve multiple tablespace files are guaranteed to be in a consistent state, at least if the database was ever capable of recovering from a power failure reliably</span></div><div class="line" id="231031"><span class="nick" style="color:#2e2a4a"><a href="#231031" label="[23:10:31]">&lt;xentrac&gt;</a></span><span class="message">yes, exactly</span></div><div class="line" id="231127"><span class="nick" style="color:#2e2a4a"><a href="#231127" label="[23:11:27]">&lt;xentrac&gt;</a></span><span class="message">Linux has a thing called &quot;reflinks&quot; which creates a copy-on-write snapshot of a single file, although it isn't supported on ext4fs</span></div><div class="line" id="231215"><span class="nick" style="color:#2e2a4a"><a href="#231215" label="[23:12:15]">&lt;xentrac&gt;</a></span><span class="message">so the advantage of hourly.0, hourly.1, hourly.2, ... daily.0, daily.1, ... over the VMS approach is twofold:</span></div><div class="line" id="231247"><span class="nick" style="color:#2e2a4a"><a href="#231247" label="[23:12:47]">&lt;xentrac&gt;</a></span><span class="message">1. Copy-on-write.</span></div><div class="line" id="231347"><span class="nick" style="color:#2e2a4a"><a href="#231347" label="[23:13:47]">&lt;xentrac&gt;</a></span><span class="message">2. Usually, if a file is changing many times per hour, it is more valuable to have five hourly snapshots of the file than to have the last five versions of the file all within the last hour</span></div><div class="line" id="231451"><span class="nick" style="color:#2e2a4a"><a href="#231451" label="[23:14:51]">&lt;xentrac&gt;</a></span><span class="message">I say &quot;the VMS approach&quot; because that's where I experienced it; I never used ITS or RSX-11</span></div><div class="line" id="231501"><span class="nick" style="color:#2e2a4a"><a href="#231501" label="[23:15:01]">&lt;xentrac&gt;</a></span><span class="message">there might be differences I'm not aware of</span></div><div class="line" id="231615"><span class="nick" style="color:#8dd3c7"><a href="#231615" label="[23:16:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; RSX-11 was just a more primitive version of what VMS ultimately had (files-11)</span></div><div class="line" id="231813"><span class="nick" style="color:#8dd3c7"><a href="#231813" label="[23:18:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; ITS was much more full featured from what I can tell but most of the advanced stuff was not in the file system but manipulating it from user space to save disk space and customization of the versioning behavior</span></div><div class="line" id="231919"><span class="nick" style="color:#2e2a4a"><a href="#231919" label="[23:19:19]">&lt;xentrac&gt;</a></span><span class="message">yeah, VMS had APIs with horrible bletcherous names for manipulating the versions</span></div><div class="line" id="231943"><span class="nick" style="color:#2e2a4a"><a href="#231943" label="[23:19:43]">&lt;xentrac&gt;</a></span><span class="message">also at the most basic level you could DELETE a particular version of the file, including the latest one</span></div><div class="line" id="232103"><span class="nick" style="color:#2e2a4a"><a href="#232103" label="[23:21:03]">&lt;xentrac&gt;</a></span><span class="message">everything about VMS kind of felt like some kind of industrial machinery you'd expect to find in a factory, covered in soot and dripping oil</span></div><div class="line" id="232116"><span class="nick" style="color:#8dd3c7"><a href="#232116" label="[23:21:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well DCL was the spiritual father of PowerShell and all the classic vms +1 jokes about WNT</span></div><div class="line" id="232257"><span class="nick" style="color:#2e2a4a"><a href="#232257" label="[23:22:57]">&lt;xentrac&gt;</a></span><span class="message">yes</span></div><div class="line" id="232325"><span class="nick" style="color:#8dd3c7"><a href="#232325" label="[23:23:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Although NTFS does have a horrible track record with corrupting databases (it is why PostgreSQL recommends Linux and Oracle recommends giving them their own proprietary file system)</span></div><div class="line" id="232347"><span class="nick" style="color:#2e2a4a"><a href="#232347" label="[23:23:47]">&lt;xentrac&gt;</a></span><span class="message">it was in many ways a very capable system, but it was much better at making hard things possible than at making easy things easy</span></div><div class="line" id="232400"><span class="nick" style="color:#2e2a4a"><a href="#232400" label="[23:24:00]">&lt;xentrac&gt;</a></span><span class="message">and it was not aesthetically pleasing at all</span></div><div class="line" id="232413"><span class="nick" style="color:#2e2a4a"><a href="#232413" label="[23:24:13]">&lt;xentrac&gt;</a></span><span class="message">the VMS authors had abominable taste</span></div><div class="line" id="232538"><span class="nick" style="color:#8dd3c7"><a href="#232538" label="[23:25:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well I did like their PRISM cpu design that ultimately got turned into Alpha and ripped out half the registers and removed the byte instructions</span></div><div class="line" id="232705"><span class="nick" style="color:#2e2a4a"><a href="#232705" label="[23:27:05]">&lt;xentrac&gt;</a></span><span class="message">yeah, but PRISM wasn't done by the VMS designers</span></div><div class="line" id="232726"><span class="nick" style="color:#2e2a4a"><a href="#232726" label="[23:27:26]">&lt;xentrac&gt;</a></span><span class="message">it was barely even the same company.  wasn't PRISM from DECWRL?</span></div><div class="line" id="232841"><span class="nick" style="color:#8dd3c7"><a href="#232841" label="[23:28:41]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Nope pure DEC <a rel="nofollow" href="https://bitsavers.org/pdf/dec/prism/memos/881021_uPRISM_charcterization.pdf">https://bitsavers.org/pdf/dec/prism/memos/881021_uPRISM_charcterization.pdf</a> </span></div><div class="line" id="232943"><span class="nick" style="color:#2e2a4a"><a href="#232943" label="[23:29:43]">&lt;xentrac&gt;</a></span><span class="message">DECWRL was also pure DEC, but I think I was wrong: <a rel="nofollow" href="https://simh.trailing-edge.com/semi/uprism.html">https://simh.trailing-edge.com/semi/uprism.html</a> </span></div><div class="line" id="233438"><span class="nick" style="color:#8dd3c7"><a href="#233438" label="[23:34:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; It was part of the whole Crystal themed project that ultimately was doomed and resulted in Windows NT when the OS designers booked it to Microsoft</span></div><div class="line" id="233628"><span class="nick" style="color:#8dd3c7"><a href="#233628" label="[23:36:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Which definitely suffered from second system effect</span></div><div class="line" id="234721"><span class="nick" style="color:#8dd3c7"><a href="#234721" label="[23:47:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; But ultimately, I know that I can’t do simpler than builder-hex0 as that is an append only file system</span></div><div class="line" id="234826"><span class="nick" style="color:#2e2a4a"><a href="#234826" label="[23:48:26]">&lt;xentrac&gt;</a></span><span class="message">probably you can't do anything simpler in this context</span></div><div class="line" id="234834"><span class="nick" style="color:#2e2a4a"><a href="#234834" label="[23:48:34]">&lt;xentrac&gt;</a></span><span class="message">but Forth systems did do something simpler</span></div><div class="line" id="234858"><span class="nick" style="color:#2e2a4a"><a href="#234858" label="[23:48:58]">&lt;xentrac&gt;</a></span><span class="message">also bootOS</span></div><div class="line" id="235555"><span class="nick" style="color:#8dd3c7"><a href="#235555" label="[23:55:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well BootOS is just clever in its density</span></div><div class="line" id="235555"><span class="nick" style="color:#8dd3c7"><a href="#235555" label="[23:55:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; It hides its complexity in that density</span></div><div class="line" id="235711"><span class="nick" style="color:#2e2a4a"><a href="#235711" label="[23:57:11]">&lt;xentrac&gt;</a></span><span class="message">what I mean is that bootOS's filesystem has named files, but they're of a single fixed size, 512 bytes</span></div><div class="line" id="235823"><span class="nick" style="color:#2e2a4a"><a href="#235823" label="[23:58:23]">&lt;xentrac&gt;</a></span><span class="message">Forth systems have &quot;blocks&quot; which they use sort of like source files.  they're 1024 bytes, and for text-file use, they are divided into 16 lines of 64 characters, space-padded</span></div><div class="line" id="235846"><span class="nick" style="color:#2e2a4a"><a href="#235846" label="[23:58:46]">&lt;xentrac&gt;</a></span><span class="message">they go one step further than bootOS in reducing functionality by not naming them, just numbering them</span></div><div class="line" id="235906"><span class="nick" style="color:#8dd3c7"><a href="#235906" label="[23:59:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well that makes perfect sense when you have to write every file in hex unless you create a text editor like SET in 512 bytes</span></div><div class="line" id="235945"><span class="nick" style="color:#2e2a4a"><a href="#235945" label="[23:59:45]">&lt;xentrac&gt;</a></span><span class="message">I think the F-83 text editor is about three 1024-byte blocks, but that's in source-code form</span></div><br /></div></body></html>

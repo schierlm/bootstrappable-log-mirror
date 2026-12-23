@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-10-15.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="151436"><span class="nick" style="color:#389600"><a href="#151436" label="[15:14:36]">&lt;jbowen&gt;</a></span><span class="message">Just saw Mes/MesCC was awarded an NGI Zero Commons Fund! <a rel="nofollow" href="https://nlnet.nl/project/MesCC/">https://nlnet.nl/project/MesCC/</a> </span></div><div class="line" id="151818"><span class="nick" style="color:#8dd3c7"><a href="#151818" label="[15:18:18]">&lt;ekaitz&gt;</a></span><span class="message">jbowen: yay!</span></div><div class="line" id="151833"><span class="nick" style="color:#2e2a4a"><a href="#151833" label="[15:18:33]">&lt;jackdk&gt;</a></span><span class="message"> <a rel="nofollow" href="https://discourse.haskell.org/t/what-s-needed-to-bootstrap-ghc-with-hugs/6205/83?u=jackdk">https://discourse.haskell.org/t/what-s-needed-to-bootstrap-ghc-with-hugs/6205/83?u=jackdk</a>  Hugs → MicroHs → GHC 6.2.2 → 6.6 → 6.10.4 → 6.12.3 → 7.4.2 → 7.8.4 → 8.0.2 → 8.4.4 → 8.8.4 → 9.0.2 → 9.4.8 → 9.8.4 → 9.12.4 → 9.14.1 c/o Andrea Bedini @ Tweag</span></div><div class="line" id="154720"><span class="nick" style="color:#6b8072"><a href="#154720" label="[15:47:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; jackdk: do you know if this uses some prebuilt files?</span></div><div class="line" id="154744"><span class="nick" style="color:#6b8072"><a href="#154744" label="[15:47:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; E.g. haskell preconverted to C?</span></div><div class="line" id="155206"><span class="nick" style="color:#2e2a4a"><a href="#155206" label="[15:52:06]">&lt;jackdk&gt;</a></span><span class="message">It seems to use the configure scripts as-is, which is a no-no under strict bootstrapping rules, but from my reading there's been a lot of work to not do that (e.g. it deletes 7.4.2's utils/ghc-pwd/dist-boot and 9.0.2's libraries/containers/.../dist-install. It patches Hugs to support pattern guards and then runs MicroHS on Hugs to generate C</span></div><div class="line" id="155308"><span class="nick" style="color:#80b1d3"><a href="#155308" label="[15:53:08]">&lt;roconnor&gt;</a></span><span class="message">jackdk: wow!</span></div><div class="line" id="155519"><span class="nick" style="color:#80b1d3"><a href="#155519" label="[15:55:19]">&lt;roconnor&gt;</a></span><span class="message">Though the patches seem to be computer generated. :)</span></div><div class="line" id="155744"><span class="nick" style="color:#2e2a4a"><a href="#155744" label="[15:57:44]">&lt;jackdk&gt;</a></span><span class="message">Yes, much of the nix code is too. So it get it over the line all those patches will need to be vetted and understood, and the build failure I'm hitting needs will need addressing</span></div><div class="line" id="160058"><span class="nick" style="color:#2e2a4a"><a href="#160058" label="[16:00:58]">&lt;jackdk&gt;</a></span><span class="message">There are also some places where it merely checks fixpoints, see decision D7</span></div><div class="line" id="160303"><span class="nick" style="color:#80b1d3"><a href="#160303" label="[16:03:03]">&lt;roconnor&gt;</a></span><span class="message">does microhs / hugs use happy?</span></div><div class="line" id="160508"><span class="nick" style="color:#80b1d3"><a href="#160508" label="[16:05:08]">&lt;roconnor&gt;</a></span><span class="message">oh this descision file is quite big. :)</span></div><div class="line" id="161933"><span class="nick" style="color:#2e2a4a"><a href="#161933" label="[16:19:33]">&lt;jackdk&gt;</a></span><span class="message">I haven't dug into all those details yet</span></div><div class="line" id="162432"><span class="nick" style="color:#2e2a4a"><a href="#162432" label="[16:24:32]">&lt;jackdk&gt;</a></span><span class="message">I think what's happening is that there's an external parser generated by happy but then it does a fixed-point check that the same parser comes out when it has microhs running over it? Again, not quite the strict bootstrapping gold star but still getting to even this point I thought was a few years away</span></div><div class="line" id="170944"><span class="nick" style="color:#6d2462"><a href="#170944" label="[17:09:44]">&lt;aggi&gt;</a></span><span class="message">jbowen&gt; Just saw Mes/MesCC was awarded an NGI Zero Commons Fund! <a rel="nofollow" href="https://nlnet.nl/project/MesCC/">https://nlnet.nl/project/MesCC/</a> </span></div><div class="line" id="171040"><span class="nick" style="color:#6d2462"><a href="#171040" label="[17:10:40]">&lt;aggi&gt;</a></span><span class="message">good! yet out of curiosity: does this funding suffice to sustain a living?</span></div><div class="line" id="171146"><span class="nick" style="color:#6d2462"><a href="#171146" label="[17:11:46]">&lt;aggi&gt;</a></span><span class="message">and, could the tiny-bootstrap fork (concerned with c-toolchain portability) qualify for such funding?</span></div><div class="line" id="171227"><span class="nick" style="color:#8dd3c7"><a href="#171227" label="[17:12:27]">&lt;ekaitz&gt;</a></span><span class="message">aggi: just read the website well</span></div><div class="line" id="171234"><span class="nick" style="color:#8dd3c7"><a href="#171234" label="[17:12:34]">&lt;ekaitz&gt;</a></span><span class="message">they have an open call</span></div><div class="line" id="171245"><span class="nick" style="color:#8dd3c7"><a href="#171245" label="[17:12:45]">&lt;ekaitz&gt;</a></span><span class="message">it ends November 3rd</span></div><div class="line" id="171415"><span class="nick" style="color:#6d2462"><a href="#171415" label="[17:14:15]">&lt;aggi&gt;</a></span><span class="message">thanks ekaitz, i did read it while ago, skimming nlnet's large project list, with a total funding of ~8million € reported</span></div><div class="line" id="171440"><span class="nick" style="color:#8dd3c7"><a href="#171440" label="[17:14:40]">&lt;ekaitz&gt;</a></span><span class="message">go to the &quot;apply for funding&quot; part</span></div><div class="line" id="171452"><span class="nick" style="color:#8dd3c7"><a href="#171452" label="[17:14:52]">&lt;ekaitz&gt;</a></span><span class="message">the explain how much money they give to people</span></div><div class="line" id="171455"><span class="nick" style="color:#8dd3c7"><a href="#171455" label="[17:14:55]">&lt;ekaitz&gt;</a></span><span class="message">they are very open about it</span></div><div class="line" id="171507"><span class="nick" style="color:#8dd3c7"><a href="#171507" label="[17:15:07]">&lt;ekaitz&gt;</a></span><span class="message">(i'm currently being funded by nlnet)</span></div><div class="line" id="171621"><span class="nick" style="color:#234e69"><a href="#171621" label="[17:16:21]">&lt;LaurentH48&gt;</a></span><span class="message">From my experience, they are very interested in funding work on reproducible builds. Pnut is also funded by Nlnet, to give you an idea :)</span></div><div class="line" id="171646"><span class="nick" style="color:#6d2462"><a href="#171646" label="[17:16:46]">&lt;aggi&gt;</a></span><span class="message">i see total grands in between 5000€ - 50000€; which would be decent if hiring into a university succeeded for example (i failed autumn last year)</span></div><div class="line" id="171910"><span class="nick" style="color:#6d2462"><a href="#171910" label="[17:19:10]">&lt;aggi&gt;</a></span><span class="message">*grants</span></div><div class="line" id="172029"><span class="nick" style="color:#8dd3c7"><a href="#172029" label="[17:20:29]">&lt;ekaitz&gt;</a></span><span class="message">i think it depends a lot on your context</span></div><div class="line" id="172046"><span class="nick" style="color:#8dd3c7"><a href="#172046" label="[17:20:46]">&lt;ekaitz&gt;</a></span><span class="message">if you have a stable tech job, it might be very bad</span></div><div class="line" id="172154"><span class="nick" style="color:#6d2462"><a href="#172154" label="[17:21:54]">&lt;aggi&gt;</a></span><span class="message">problem is, current UBI legislation in germany/EU doesn't permit monthly income, it's cut away 100% then effictively</span></div><div class="line" id="172319"><span class="nick" style="color:#6d2462"><a href="#172319" label="[17:23:19]">&lt;aggi&gt;</a></span><span class="message">hence when such surplus granting was available, this money would be routed into the city cashpot, not into any of the project work</span></div><div class="line" id="172350"><span class="nick" style="color:#6d2462"><a href="#172350" label="[17:23:50]">&lt;aggi&gt;</a></span><span class="message">so, i rather see nlnet funding arrive at mescc or pnut etc. than this city here soaking it away as taxation</span></div><div class="line" id="172506"><span class="nick" style="color:#8dd3c7"><a href="#172506" label="[17:25:06]">&lt;ekaitz&gt;</a></span><span class="message">idk what you are talking about UBI</span></div><div class="line" id="172618"><span class="nick" style="color:#6d2462"><a href="#172618" label="[17:26:18]">&lt;aggi&gt;</a></span><span class="message">if you haven't got any income at all, related restrictions apply in EU/germany, and those restrictions do not permit grants for project work</span></div><div class="line" id="172618"><span class="nick" style="color:#8dd3c7"><a href="#172618" label="[17:26:18]">&lt;ekaitz&gt;</a></span><span class="message">i'm located in europe</span></div><div class="line" id="172654"><span class="nick" style="color:#8dd3c7"><a href="#172654" label="[17:26:54]">&lt;ekaitz&gt;</a></span><span class="message">look at the prototype fund, it's for people living in germany and is very similar to nlnet</span></div><div class="line" id="172726"><span class="nick" style="color:#8dd3c7"><a href="#172726" label="[17:27:26]">&lt;ekaitz&gt;</a></span><span class="message">i think you just need to be self-employed</span></div><div class="line" id="172800"><span class="nick" style="color:#6d2462"><a href="#172800" label="[17:28:00]">&lt;aggi&gt;</a></span><span class="message">ekaitz: last time i did this in return i had to pay 800€/month for health insurance alone at a monthly income of 2000€</span></div><div class="line" id="172901"><span class="nick" style="color:#8dd3c7"><a href="#172901" label="[17:29:01]">&lt;ekaitz&gt;</a></span><span class="message">heh</span></div><div class="line" id="172905"><span class="nick" style="color:#8dd3c7"><a href="#172905" label="[17:29:05]">&lt;ekaitz&gt;</a></span><span class="message">don't blame it at EU then</span></div><div class="line" id="172922"><span class="nick" style="color:#6d2462"><a href="#172922" label="[17:29:22]">&lt;aggi&gt;</a></span><span class="message">well, i do, but this doesn't belong here</span></div><div class="line" id="172932"><span class="nick" style="color:#8dd3c7"><a href="#172932" label="[17:29:32]">&lt;ekaitz&gt;</a></span><span class="message">i pay around 300€ per month for (public) health insurance</span></div><div class="line" id="173006"><span class="nick" style="color:#8dd3c7"><a href="#173006" label="[17:30:06]">&lt;ekaitz&gt;</a></span><span class="message">i'm not saying its low or high. But I'm also in the EU</span></div><div class="line" id="173331"><span class="nick" style="color:#6d2462"><a href="#173331" label="[17:33:31]">&lt;aggi&gt;</a></span><span class="message">assuming nlnet funding would yield 5000€, and i wished to sustain a living from this for 6month project work</span></div><div class="line" id="173409"><span class="nick" style="color:#6d2462"><a href="#173409" label="[17:34:09]">&lt;aggi&gt;</a></span><span class="message">half of it would be cut away for health insurance, the other half for appartment rent and nothing remaining for anything else</span></div><div class="line" id="173437"><span class="nick" style="color:#6d2462"><a href="#173437" label="[17:34:37]">&lt;aggi&gt;</a></span><span class="message">then this would qualify for UBI again, which doesn't permit relevant amounts of EU funding</span></div><div class="line" id="173558"><span class="nick" style="color:#8dd3c7"><a href="#173558" label="[17:35:58]">&lt;ekaitz&gt;</a></span><span class="message">aggi: i don't understand what you are trying to say or why do you blame it on the EU, but I've been living from NlNet funding for a few years</span></div><div class="line" id="173630"><span class="nick" style="color:#8dd3c7"><a href="#173630" label="[17:36:30]">&lt;ekaitz&gt;</a></span><span class="message">it's not a perfect model, because it doesn't ensure you'll have a long term stability</span></div><div class="line" id="173645"><span class="nick" style="color:#8dd3c7"><a href="#173645" label="[17:36:45]">&lt;ekaitz&gt;</a></span><span class="message">but for me it has been great</span></div><div class="line" id="173712"><span class="nick" style="color:#6d2462"><a href="#173712" label="[17:37:12]">&lt;aggi&gt;</a></span><span class="message">ekaitz: ok, i wished to apply for nlnet funding myslef (even when that failed giving it a try wouldn't hurt</span></div><div class="line" id="173732"><span class="nick" style="color:#8dd3c7"><a href="#173732" label="[17:37:32]">&lt;ekaitz&gt;</a></span><span class="message">the initial form is very simple</span></div><div class="line" id="173736"><span class="nick" style="color:#6d2462"><a href="#173736" label="[17:37:36]">&lt;aggi&gt;</a></span><span class="message">but this had to get me out of the taxation rules of UBI, which nlnet funding probably won't</span></div><div class="line" id="173736"><span class="nick" style="color:#8dd3c7"><a href="#173736" label="[17:37:36]">&lt;ekaitz&gt;</a></span><span class="message">you should try</span></div><div class="line" id="173812"><span class="nick" style="color:#6d2462"><a href="#173812" label="[17:38:12]">&lt;aggi&gt;</a></span><span class="message">if however autumn last year some university had agreed to some contracting, this problem would be void, but it failed</span></div><div class="line" id="173847"><span class="nick" style="color:#6d2462"><a href="#173847" label="[17:38:47]">&lt;aggi&gt;</a></span><span class="message">yet now, just if nlnet agreed to funding, financial department of this city probably would tax away almost 100% of it</span></div><div class="line" id="204157"><span class="nick" style="color:#6c3d55"><a href="#204157" label="[20:41:57]">&lt;janus&gt;</a></span><span class="message">jackdk: do you know if they have bootstrapped the lexer as part of this?</span></div><div class="line" id="205750"><span class="nick" style="color:#d9d9d9"><a href="#205750" label="[20:57:50]">&lt;notgull&gt;</a></span><span class="message">Which lexer?</span></div><div class="line" id="211251"><span class="nick" style="color:#6c3d55"><a href="#211251" label="[21:12:51]">&lt;janus&gt;</a></span><span class="message">notgull: alex</span></div><div class="line" id="213823"><span class="nick" style="color:#6c3d55"><a href="#213823" label="[21:38:23]">&lt;janus&gt;</a></span><span class="message">or maybe i should distinguish 'lexer generator' from lexer</span></div><div class="line" id="213850"><span class="nick" style="color:#6c3d55"><a href="#213850" label="[21:38:50]">&lt;janus&gt;</a></span><span class="message">the problem is that the lexer generator contains a lexer that is generated by... itself</span></div><div class="line" id="213854"><span class="nick" style="color:#6c3d55"><a href="#213854" label="[21:38:54]">&lt;janus&gt;</a></span><span class="message">self-hosting lexer</span></div><div class="line" id="213914"><span class="nick" style="color:#6c3d55"><a href="#213914" label="[21:39:14]">&lt;janus&gt;</a></span><span class="message">and the compiler then contains a lexer that is the output of the lexer generator</span></div><div class="line" id="213943"><span class="nick" style="color:#6c3d55"><a href="#213943" label="[21:39:43]">&lt;janus&gt;</a></span><span class="message">so to make the compiler bootstrappable, you need to re-generate the lexer for the language the compiler handles</span></div><div class="line" id="213959"><span class="nick" style="color:#6c3d55"><a href="#213959" label="[21:39:59]">&lt;janus&gt;</a></span><span class="message">but to do that , you need to run the lexer. but to run the lexer, you don't want to compile generated files</span></div><div class="line" id="214039"><span class="nick" style="color:#6c3d55"><a href="#214039" label="[21:40:39]">&lt;janus&gt;</a></span><span class="message">now, you need a lexer for the lexer grammar, which describes the same format the compiler also uses to derive it's lexer (that it also ships as part of a 'source' tarball)</span></div><div class="line" id="215401"><span class="nick" style="color:#d9d9d9"><a href="#215401" label="[21:54:01]">&lt;notgull&gt;</a></span><span class="message">Yeah it’s the same problem as flex</span></div><div class="line" id="215808"><span class="nick" style="color:#6c3d55"><a href="#215808" label="[21:58:08]">&lt;janus&gt;</a></span><span class="message">notgull: is flex still not bootstrapped? i don't follow the community very closely</span></div><div class="line" id="220347"><span class="nick" style="color:#6b8072"><a href="#220347" label="[22:03:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; flex is bootstrapped</span></div><div class="line" id="220402"><span class="nick" style="color:#6b8072"><a href="#220402" label="[22:04:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; e.g. live-bootstrap fully integrated flex and bison bootstrap</span></div><div class="line" id="220440"><span class="nick" style="color:#bc80bd"><a href="#220440" label="[22:04:40]">&lt;stikonas&gt;</a></span><span class="message">(using <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/blob/master/parts.rst#49heirloom-devtools">https://github.com/fosslinux/live-bootstrap/blob/master/parts.rst#49heirloom-devtools</a>) </span></div><br /></div></body></html>

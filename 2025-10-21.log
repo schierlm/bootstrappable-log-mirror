@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-10-21.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="130230"><span class="nick" style="color:#389600"><a href="#130230" label="[13:02:30]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; The PE file header was for UEFI but yeah, no issues if someone wants M2Libc/M2-Planet ported</span></div><div class="line" id="130719"><span class="nick" style="color:#389600"><a href="#130719" label="[13:07:19]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; The separation is to cover not all M0 and hex2 implementations written in hex behaving exactly the same</span></div><div class="line" id="214913"><span class="nick" style="color:#389600"><a href="#214913" label="[21:49:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: probably easier to explain &quot;.&quot; here</span></div><div class="line" id="214931"><span class="nick" style="color:#389600"><a href="#214931" label="[21:49:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; &quot;.&quot; is not M1 itself. &quot;.&quot; is used in RISC-V version of hex2 and it is basically a &quot;xor&quot;.</span></div><div class="line" id="214947"><span class="nick" style="color:#389600"><a href="#214947" label="[21:49:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; So we can have something like &quot;.80080000 .00008003 13000000&quot;</span></div><div class="line" id="215021"><span class="nick" style="color:#389600"><a href="#215021" label="[21:50:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; so everything with . is xored until we hit the word without .</span></div><div class="line" id="215044"><span class="nick" style="color:#389600"><a href="#215044" label="[21:50:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; so the avove line becomes &quot;93088003&quot;</span></div><div class="line" id="215118"><span class="nick" style="color:#389600"><a href="#215118" label="[21:51:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; but then RISC-V M1 code can be like &quot;rd_a0 !-100 addi&quot;</span></div><div class="line" id="215147"><span class="nick" style="color:#389600"><a href="#215147" label="[21:51:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; so &quot;rd_a0&quot; is &quot;.80080000&quot;, &quot;addi&quot; is &quot;13000000&quot;</span></div><div class="line" id="215259"><span class="nick" style="color:#389600"><a href="#215259" label="[21:52:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; which means we can have a small number of risc-v defines</span></div><div class="line" id="215318"><span class="nick" style="color:#389600"><a href="#215318" label="[21:53:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; and don't need to add more to deal with new register/opcode/immediate combinations</span></div><div class="line" id="215335"><span class="nick" style="color:#389600"><a href="#215335" label="[21:53:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; slight disadvantage is that opcode has to go last</span></div><div class="line" id="215347"><span class="nick" style="color:#389600"><a href="#215347" label="[21:53:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; as it is the only guarantedd part of instruction</span></div><div class="line" id="215535"><span class="nick" style="color:#389600"><a href="#215535" label="[21:55:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; and also it makes hex2 code a bit more complicated</span></div><br /></div></body></html>

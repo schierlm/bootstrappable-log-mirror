@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-01-28.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="010650"><span class="nick" style="color:#389600"><a href="#010650" label="[01:06:50]">&lt;jackdk&gt;</a></span><span class="message">What's the state-of-the-art among language choices these days? If I want to write something that has a moderately short bootstrap chain, am I still best served with c99 or is something like <a rel="nofollow" href="https://codeberg.org/ziglang/zig-bootstrap">https://codeberg.org/ziglang/zig-bootstrap</a>  good enough that I can use it?</span></div><div class="line" id="013454"><span class="nick" style="color:#8dd3c7"><a href="#013454" label="[01:34:54]">&lt;mwette&gt;</a></span><span class="message">mes team: I think the new CPP for nyacc's c99 is working (i.e., works</span></div><div class="line" id="013535"><span class="nick" style="color:#8dd3c7"><a href="#013535" label="[01:35:35]">&lt;mwette&gt;</a></span><span class="message">with prev reported bugs and will parse gtk2 headers + dep's).   See branch dev-3.03 in my repo.</span></div><div class="line" id="064143"><span class="nick" style="color:#2e2a4a"><a href="#064143" label="[06:41:43]">&lt;janneke&gt;</a></span><span class="message">mwette: ooh, wow, very nice!</span></div><div class="line" id="072052"><span class="nick" style="color:#6b8072"><a href="#072052" label="[07:20:52]">&lt;lanodan&gt;</a></span><span class="message">Zig sadly does not bootstraps from full-source, they use a wasm binary of the compiler as a seed, see zig/stage1/zig1.wasm in zig-bootstrap</span></div><div class="line" id="073159"><span class="nick" style="color:#6b8072"><a href="#073159" label="[07:31:59]">&lt;lanodan&gt;</a></span><span class="message">Typical recommendation would be more like: C (any version, although C23 is rather recent and C99 is the most widely supported), Lua, Go, C++, …</span></div><div class="line" id="075226"><span class="nick" style="color:#2e2a4a"><a href="#075226" label="[07:52:26]">&lt;janneke&gt;</a></span><span class="message">lanodan: <a rel="nofollow" href="https://m.jakstys.lt/2024/zig-reproduced-without-binaries/">https://m.jakstys.lt/2024/zig-reproduced-without-binaries/</a> </span></div><div class="line" id="075744"><span class="nick" style="color:#2e2a4a"><a href="#075744" label="[07:57:44]">&lt;janneke&gt;</a></span><span class="message">mwette: and ack on the use-module/include-from path hint</span></div><div class="line" id="080446"><span class="nick" style="color:#80b1d3"><a href="#080446" label="[08:04:46]">&lt;aggi&gt;</a></span><span class="message">meanwhile thinking real hard, NPTL again</span></div><div class="line" id="080723"><span class="nick" style="color:#80b1d3"><a href="#080723" label="[08:07:23]">&lt;aggi&gt;</a></span><span class="message">it's a miracle almost musl-libc doesn't clash with fiwix and/or linux-2.4 abi</span></div><div class="line" id="080817"><span class="nick" style="color:#80b1d3"><a href="#080817" label="[08:08:17]">&lt;aggi&gt;</a></span><span class="message">by coincidence i guess, some related libc functions aren't called by anything required for bootstrapping and/or the self-hosting recompilation of the tinycc/linux system</span></div><div class="line" id="080857"><span class="nick" style="color:#80b1d3"><a href="#080857" label="[08:08:57]">&lt;aggi&gt;</a></span><span class="message">even extensive runtime testing passed, since i moved my main development host onto tinycc/linux-2.4 into production</span></div><div class="line" id="080945"><span class="nick" style="color:#80b1d3"><a href="#080945" label="[08:09:45]">&lt;aggi&gt;</a></span><span class="message">but, as soon as there is some pthread codepaths hit, sigh</span></div><div class="line" id="081030"><span class="nick" style="color:#80b1d3"><a href="#081030" label="[08:10:30]">&lt;aggi&gt;</a></span><span class="message">another miracle, some runtime testing with net-vpn/tor.static here which does rely upon nptl, it's fully functional still atop linux-2.4 sysv abi patched for nptl</span></div><div class="line" id="081108"><span class="nick" style="color:#80b1d3"><a href="#081108" label="[08:11:08]">&lt;aggi&gt;</a></span><span class="message">i don't know, how many places else some runtime ENOSYS or EINVAL are hiding</span></div><div class="line" id="081234"><span class="nick" style="color:#80b1d3"><a href="#081234" label="[08:12:34]">&lt;aggi&gt;</a></span><span class="message">since i've sanitized sys-libs/musl for linux-2.4 - removing headers etc. - to hit compile time errors instead of runtime ones</span></div><div class="line" id="081315"><span class="nick" style="color:#80b1d3"><a href="#081315" label="[08:13:15]">&lt;aggi&gt;</a></span><span class="message">i'm thinking real hard currently, if i did a test run with $ rm -f pthread.h then seeing which userspace parts actually pull this header</span></div><div class="line" id="081543"><span class="nick" style="color:#80b1d3"><a href="#081543" label="[08:15:43]">&lt;aggi&gt;</a></span><span class="message">because, with either fiwix or linux-2.4 musl-libc does expose pthread.h and/or syscalls which are either absent (fiwix) or unstable (linux2)</span></div><div class="line" id="081654"><span class="nick" style="color:#80b1d3"><a href="#081654" label="[08:16:54]">&lt;aggi&gt;</a></span><span class="message">compilation and linking pass, but inappropriate run-time behaviour must be expected, which is difficult to spot (runtime strace)</span></div><div class="line" id="081952"><span class="nick" style="color:#6b8072"><a href="#081952" label="[08:19:52]">&lt;lanodan&gt;</a></span><span class="message">Ah yeah forgot that one due to the horrible amount of steps required</span></div><div class="line" id="082016"><span class="nick" style="color:#6b8072"><a href="#082016" label="[08:20:16]">&lt;lanodan&gt;</a></span><span class="message">(Plus well… requires old LLVM)</span></div><div class="line" id="082233"><span class="nick" style="color:#2e2a4a"><a href="#082233" label="[08:22:33]">&lt;janneke&gt;</a></span><span class="message">lanodan: agreed, in the sense that the zig developers/community (still) haven't taken responsibility for their bootstrap story</span></div><div class="line" id="082401"><span class="nick" style="color:#2e2a4a"><a href="#082401" label="[08:24:01]">&lt;janneke&gt;</a></span><span class="message">although a similar thing can be said for gcc (think riscv, for example)</span></div><div class="line" id="083538"><span class="nick" style="color:#389600"><a href="#083538" label="[08:35:38]">&lt;jackdk&gt;</a></span><span class="message">I would love to use Zig but yeah that's tragic. Go is not at the right level for the sort of thing I'm targeting, and all the other &quot;systems languages&quot; seem even gnarlier</span></div><div class="line" id="083849"><span class="nick" style="color:#80b1d3"><a href="#083849" label="[08:38:49]">&lt;aggi&gt;</a></span><span class="message">sorry, didn't mean to interrupt the zig related conversation</span></div><div class="line" id="084233"><span class="nick" style="color:#80b1d3"><a href="#084233" label="[08:42:33]">&lt;aggi&gt;</a></span><span class="message">so far, with some more patching to musl-libc-1.1.24 ntpl seems to behave now (no more 100% cpu load anomalies for example)</span></div><div class="line" id="084308"><span class="nick" style="color:#80b1d3"><a href="#084308" label="[08:43:08]">&lt;aggi&gt;</a></span><span class="message">hence a bootstrappable linux2 kernel besides extended hardware support could provide just that too, sufficient nptl support</span></div><div class="line" id="085818"><span class="nick" style="color:#6b8072"><a href="#085818" label="[08:58:18]">&lt;lanodan&gt;</a></span><span class="message">Well at least gcc bootstrap on riscv there's few versions to care about so backporting/forking is realistic, while for zig (and even more due to LLVM) it's not</span></div><div class="line" id="090525"><span class="nick" style="color:#6d2462"><a href="#090525" label="[09:05:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; jackdk: for zig use <a rel="nofollow" href="https://codeberg.org/stikonas/zig-bootstrap">https://codeberg.org/stikonas/zig-bootstrap</a> </span></div><div class="line" id="090722"><span class="nick" style="color:#6d2462"><a href="#090722" label="[09:07:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; it's based on steps discovered by Motiejus Jakštys but goes further to newer zig (follows guix steps too)</span></div><div class="line" id="092102"><span class="nick" style="color:#389600"><a href="#092102" label="[09:21:02]">&lt;jackdk&gt;</a></span><span class="message">Andrius: Thanks for the tip. That's a bit more convoluted than I would've liked, because then you need old llvm etc. Hopefully once Zig's self-hosted codegen matures, someone makes a good direct bootstrap. I think I'll stick with C99 in the meantime</span></div><div class="line" id="092519"><span class="nick" style="color:#80b1d3"><a href="#092519" label="[09:25:19]">&lt;aggi&gt;</a></span><span class="message">out of curiosity, with any of the llvm-based language frontends (zig, rust) these rely on specific llvm backend versions too</span></div><div class="line" id="092632"><span class="nick" style="color:#80b1d3"><a href="#092632" label="[09:26:32]">&lt;aggi&gt;</a></span><span class="message">in case of rust that's an indefinit dependency chain for the rustc frontend: <a rel="nofollow" href="https://blog.rust-lang.org/inside-rust/2025/05/29/redesigning-the-initial-bootstrap-sequence">https://blog.rust-lang.org/inside-rust/2025/05/29/redesigning-the-initial-bootstrap-sequence</a> </span></div><div class="line" id="092648"><span class="nick" style="color:#234e69"><a href="#092648" label="[09:26:48]">&lt;stikonas&gt;</a></span><span class="message">well, usually they support a few llvm versions</span></div><div class="line" id="092838"><span class="nick" style="color:#234e69"><a href="#092838" label="[09:28:38]">&lt;stikonas&gt;</a></span><span class="message">that rustc redesign wouldn't change change much for our use of &quot;bootstrapping&quot; except that mrustc has to be used for std library too</span></div><div class="line" id="092901"><span class="nick" style="color:#234e69"><a href="#092901" label="[09:29:01]">&lt;stikonas&gt;</a></span><span class="message">but I think we already had to do that anyway</span></div><div class="line" id="092915"><span class="nick" style="color:#234e69"><a href="#092915" label="[09:29:15]">&lt;stikonas&gt;</a></span><span class="message">because rustc itself depends on std library too</span></div><div class="line" id="092959"><span class="nick" style="color:#234e69"><a href="#092959" label="[09:29:59]">&lt;stikonas&gt;</a></span><span class="message">llvm is trivially bootstrappable from GCC though</span></div><div class="line" id="093214"><span class="nick" style="color:#80b1d3"><a href="#093214" label="[09:32:14]">&lt;aggi&gt;</a></span><span class="message">it's probably no secret i'm praising the tinycc/linux/c-only system here almost each day, nonetheless i do admire your stamina and contenance</span></div><div class="line" id="093227"><span class="nick" style="color:#80b1d3"><a href="#093227" label="[09:32:27]">&lt;aggi&gt;</a></span><span class="message">all else i rather shout into the pillow on my bed</span></div><div class="line" id="160716"><span class="nick" style="color:#8dd3c7"><a href="#160716" label="[16:07:16]">&lt;mwette&gt;</a></span><span class="message">janneke, fossy : <a rel="nofollow" href="https://github.com/mwette/nyacc/blob/dev-3.03/module/nyacc/lang/c99/parser.scm#L702">https://github.com/mwette/nyacc/blob/dev-3.03/module/nyacc/lang/c99/parser.scm#L702</a> </span></div><div class="line" id="161836"><span class="nick" style="color:#2e2a4a"><a href="#161836" label="[16:18:36]">&lt;janneke&gt;</a></span><span class="message">mwette: ok, thanks!</span></div><div class="line" id="162041"><span class="nick" style="color:#234e69"><a href="#162041" label="[16:20:41]">&lt;stikonas&gt;</a></span><span class="message">thanks!</span></div><div class="line" id="162629"><span class="nick" style="color:#8dd3c7"><a href="#162629" label="[16:26:29]">&lt;mwette&gt;</a></span><span class="message">yw</span></div><div class="line" id="180047"><span class="nick" style="color:#6c3d55"><a href="#180047" label="[18:00:47]">&lt;Googulator&gt;</a></span><span class="message">mwette: does this mean we no longer need to regenerate tables when bootstrapping mes?</span></div><div class="line" id="180210"><span class="nick" style="color:#8dd3c7"><a href="#180210" label="[18:02:10]">&lt;mwette&gt;</a></span><span class="message">Googulator: Yes, no more mach.d/* files: you will be pulling in tables from compiled mach.scm via use-modules.</span></div><div class="line" id="181022"><span class="nick" style="color:#6c3d55"><a href="#181022" label="[18:10:22]">&lt;Googulator&gt;</a></span><span class="message">mwette: what about <a rel="nofollow" href="https://github.com/mwette/nyacc/blob/main/module/nyacc/lang/c99/cxeval.scm#L60">https://github.com/mwette/nyacc/blob/main/module/nyacc/lang/c99/cxeval.scm#L60</a>  :</span></div><div class="line" id="181024"><span class="nick" style="color:#6c3d55"><a href="#181024" label="[18:10:24]">&lt;Googulator&gt;</a></span><span class="message">?</span></div><div class="line" id="181057"><span class="nick" style="color:#6c3d55"><a href="#181057" label="[18:10:57]">&lt;Googulator&gt;</a></span><span class="message">This still unconditionally uses pregen tables.</span></div><div class="line" id="182222"><span class="nick" style="color:#8dd3c7"><a href="#182222" label="[18:22:22]">&lt;mwette&gt;</a></span><span class="message">Googulator: branch dev-3.03</span></div><div class="line" id="202845"><span class="nick" style="color:#6c3d55"><a href="#202845" label="[20:28:45]">&lt;Googulator&gt;</a></span><span class="message">mwette: <a rel="nofollow" href="https://github.com/mwette/nyacc/blob/dev-3.03/module/nyacc/lang/c99/cxeval.scm">https://github.com/mwette/nyacc/blob/dev-3.03/module/nyacc/lang/c99/cxeval.scm</a>  still has the same issue</span></div><div class="line" id="203412"><span class="nick" style="color:#8dd3c7"><a href="#203412" label="[20:34:12]">&lt;mwette&gt;</a></span><span class="message">Do you use cxeval?</span></div><div class="line" id="203556"><span class="nick" style="color:#8dd3c7"><a href="#203556" label="[20:35:56]">&lt;mwette&gt;</a></span><span class="message">I didn't know.  I can update that as well.</span></div><div class="line" id="203557"><span class="nick" style="color:#6c3d55"><a href="#203557" label="[20:35:57]">&lt;Googulator&gt;</a></span><span class="message">I don't know personally, as nyacc is used as a dependency of mescc</span></div><div class="line" id="203600"><span class="nick" style="color:#6c3d55"><a href="#203600" label="[20:36:00]">&lt;Googulator&gt;</a></span><span class="message">janneke ?</span></div><div class="line" id="204738"><span class="nick" style="color:#8dd3c7"><a href="#204738" label="[20:47:38]">&lt;mwette&gt;</a></span><span class="message">OK.  cxeval is covered as well now.  Thanks for catching that.</span></div><div class="line" id="204934"><span class="nick" style="color:#6c3d55"><a href="#204934" label="[20:49:34]">&lt;Googulator&gt;</a></span><span class="message">Thank you, looks fine now.</span></div><div class="line" id="213708"><span class="nick" style="color:#234e69"><a href="#213708" label="[21:37:08]">&lt;stikonas&gt;</a></span><span class="message">Googulator: so I guess now we can completely skip that regeneration step?</span></div><div class="line" id="213718"><span class="nick" style="color:#234e69"><a href="#213718" label="[21:37:18]">&lt;stikonas&gt;</a></span><span class="message">well, once we switch to new nyacc</span></div><div class="line" id="213731"><span class="nick" style="color:#6c3d55"><a href="#213731" label="[21:37:31]">&lt;Googulator&gt;</a></span><span class="message">yes, it seems - assuming Mes can handle this new version of nyacc</span></div><div class="line" id="213734"><span class="nick" style="color:#234e69"><a href="#213734" label="[21:37:34]">&lt;stikonas&gt;</a></span><span class="message">we might also need newer mescc</span></div><div class="line" id="213736"><span class="nick" style="color:#234e69"><a href="#213736" label="[21:37:36]">&lt;stikonas&gt;</a></span><span class="message">yeah...</span></div><div class="line" id="213754"><span class="nick" style="color:#234e69"><a href="#213754" label="[21:37:54]">&lt;stikonas&gt;</a></span><span class="message">janneke: do  you know if mes needs updating for nyacc 3.03?</span></div><div class="line" id="214043"><span class="nick" style="color:#2e2a4a"><a href="#214043" label="[21:40:43]">&lt;janneke&gt;</a></span><span class="message">stikonas: no, haven't looked yet</span></div><div class="line" id="214055"><span class="nick" style="color:#2e2a4a"><a href="#214055" label="[21:40:55]">&lt;janneke&gt;</a></span><span class="message">i'd hope 0.27.1 would be enough</span></div><div class="line" id="214121"><span class="nick" style="color:#2e2a4a"><a href="#214121" label="[21:41:21]">&lt;janneke&gt;</a></span><span class="message">for mes...but the cpp tree might just have minor changes, dunno</span></div><div class="line" id="214132"><span class="nick" style="color:#2e2a4a"><a href="#214132" label="[21:41:32]">&lt;janneke&gt;</a></span><span class="message">in that case, yes we'd need mescc patches</span></div><div class="line" id="214921"><span class="nick" style="color:#8dd3c7"><a href="#214921" label="[21:49:21]">&lt;mwette&gt;</a></span><span class="message">Just for kicks I'm seeing if I can code up a simple-match for the stuff that just uses define-macro.</span></div><div class="line" id="214942"><span class="nick" style="color:#8dd3c7"><a href="#214942" label="[21:49:42]">&lt;mwette&gt;</a></span><span class="message">s/the stuff/my nyacc stuff/</span></div><div class="line" id="215218"><span class="nick" style="color:#2e2a4a"><a href="#215218" label="[21:52:18]">&lt;janneke&gt;</a></span><span class="message">mwette: &lt;3</span></div><div class="line" id="234745"><span class="nick" style="color:#d9d9d9"><a href="#234745" label="[23:47:45]">&lt;FransFaase&gt;</a></span><span class="message">Yesterday, I succeeded in compiling the tcc-0.9.26 sources with the compiler I have developed into an executable that is equal (to the last bit) as the tcc-0.9.26 executable build by live-bootstrap using the GNU Mes compiler. For instruction see the Task 1 section in the readme with <a rel="nofollow" href="https://github.com/FransFaase/MES-replacement">https://github.com/FransFaase/MES-replacement</a> </span></div><div class="line" id="235613"><span class="nick" style="color:#d9d9d9"><a href="#235613" label="[23:56:13]">&lt;FransFaase&gt;</a></span><span class="message">On <a rel="nofollow" href="https://www.iwriteiam.nl/D2601.html#27">https://www.iwriteiam.nl/D2601.html#27</a>  I have published a T-diagram (based on the output of a strace commando) that shows the 57 processes needed to build tcc-boot0. This does not include all the additional executables that are build in stage0, which for example, are used to unpack the Tiny C Sources. The number of processes is substantial lower</span></div><div class="line" id="235614"><span class="nick" style="color:#d9d9d9"><a href="#235614" label="[23:56:14]">&lt;FransFaase&gt;</a></span><span class="message">than the 732 processes that are used in live-bootstrap to arrive at tcc-boot0.</span></div><div class="line" id="235614"><span class="nick" style="color:#d9d9d9"><a href="#235614" label="[23:56:14]">&lt;FransFaase&gt;</a></span><span class="message">These two tcc-boot0 executables are not the same, I guess because GNU Mes has support for 64-bit integers, where my compiler does not.</span></div><br /></div></body></html>

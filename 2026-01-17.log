@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-01-17.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="183141"><span class="nick" style="color:#389600"><a href="#183141" label="[18:31:41]">&lt;aleksih&gt;</a></span><span class="message">FYI nixpkgs is pretty close to integrating a hex0-to-hero (through stage0-posix-&gt;mes-&gt;tinycc-&gt;gcc) bootstrap into stdenv and thus the full package set (:</span></div><div class="line" id="183225"><span class="nick" style="color:#389600"><a href="#183225" label="[18:32:25]">&lt;aleksih&gt;</a></span><span class="message">I'm wondering, how is the AArch64 support in Mes? If I understood correctly, there's only an armv4 backend, though most AArch64 processors can run that, right?</span></div><div class="line" id="193528"><span class="nick" style="color:#8dd3c7"><a href="#193528" label="[19:35:28]">&lt;aggi&gt;</a></span><span class="message">aleksih: there's been a transition with aarch64 (armv8 -&gt; armv9 or however that's labeled), and the latest aarch64 systems phased out aarch32 compatibility</span></div><div class="line" id="193619"><span class="nick" style="color:#8dd3c7"><a href="#193619" label="[19:36:19]">&lt;aggi&gt;</a></span><span class="message">furthermore, aarch64-&gt;aarch32 required a compatibility layer with linux-kernel for example, aarch64 devices typically need an aarch64 kernel and uboot-firmare atop which aarch32 may userspace may or may not work</span></div><div class="line" id="193715"><span class="nick" style="color:#8dd3c7"><a href="#193715" label="[19:37:15]">&lt;aggi&gt;</a></span><span class="message">&quot;backwards compatibility&quot; with ARM is a little different compared to X86_64-&gt;32</span></div><div class="line" id="193842"><span class="nick" style="color:#8dd3c7"><a href="#193842" label="[19:38:42]">&lt;aggi&gt;</a></span><span class="message">i kept one system-profile/cross-compilation variant in maintenace with a GNU armv6 userspace spawn atop a linux-5/aarch64 kernel</span></div><div class="line" id="194030"><span class="nick" style="color:#8dd3c7"><a href="#194030" label="[19:40:30]">&lt;aggi&gt;</a></span><span class="message">aarch32 SBC (real hardware for practical daily use) are rarely available nowadays</span></div><div class="line" id="194238"><span class="nick" style="color:#8dd3c7"><a href="#194238" label="[19:42:38]">&lt;aggi&gt;</a></span><span class="message">then, with tinycc involved (which i'm using to drive a complete system integration with instead of bootstrapping)</span></div><div class="line" id="194332"><span class="nick" style="color:#8dd3c7"><a href="#194332" label="[19:43:32]">&lt;aggi&gt;</a></span><span class="message">tinycc support is mostly complete with x86_32 &quot;only&quot;; all other x86_64/aarch32/aarch64/riscv-4 inline assembly support is incomplete and/or absent for example</span></div><div class="line" id="194414"><span class="nick" style="color:#8dd3c7"><a href="#194414" label="[19:44:14]">&lt;aggi&gt;</a></span><span class="message">which implies for any other than x86_32 assembly support you would need to pull the gigantic dependency graph of binutils/as rather early</span></div><div class="line" id="194543"><span class="nick" style="color:#8dd3c7"><a href="#194543" label="[19:45:43]">&lt;aggi&gt;</a></span><span class="message">so, imo, for any other than x86_32 bootstrapping the proposed solution would be to bootstrap with x86_32 and then cross-compile towards any other ARCH</span></div><div class="line" id="194556"><span class="nick" style="color:#8dd3c7"><a href="#194556" label="[19:45:56]">&lt;aggi&gt;</a></span><span class="message">that's another reason why i've been working on this:</span></div><div class="line" id="194615"><span class="nick" style="color:#8dd3c7"><a href="#194615" label="[19:46:15]">&lt;aggi&gt;</a></span><span class="message"> <a rel="nofollow" href="http://tinyfront.mooo.com/docs.html">http://tinyfront.mooo.com/docs.html</a> </span></div><div class="line" id="194704"><span class="nick" style="color:#8dd3c7"><a href="#194704" label="[19:47:04]">&lt;aggi&gt;</a></span><span class="message">which relies upon bootstrapping x86_32 as acceptance criteria, but focuses on full c-toolchain portability with tinycc</span></div><div class="line" id="194722"><span class="nick" style="color:#8dd3c7"><a href="#194722" label="[19:47:22]">&lt;aggi&gt;</a></span><span class="message">to provide a complete and powerful development host with it, for mentioned cross-compilation scenarios</span></div><div class="line" id="194857"><span class="nick" style="color:#8dd3c7"><a href="#194857" label="[19:48:57]">&lt;aggi&gt;</a></span><span class="message">with various of those cross-compilation scenarios situation is complicated further, because GCC-versions up until gcc-4.X did NOT support aarch64/riscv</span></div><div class="line" id="195022"><span class="nick" style="color:#8dd3c7"><a href="#195022" label="[19:50:22]">&lt;aggi&gt;</a></span><span class="message">so, with a complete tinycc-driven distribution available, any gcc-4.x/binutils toolchain can be bootstrapped, then used to compile any later version supporting any desired ARCH, and finally cross-compile towards whatever aarch32/64 riscv/64 etc.</span></div><div class="line" id="195154"><span class="nick" style="color:#8dd3c7"><a href="#195154" label="[19:51:54]">&lt;aggi&gt;</a></span><span class="message">of cause, you may handle those cross-compilation scenarios with guix/nixpkg; it's dependency graph is just a tad bit bigger than a complete tinycc-driven distribution</span></div><div class="line" id="195305"><span class="nick" style="color:#8dd3c7"><a href="#195305" label="[19:53:05]">&lt;aggi&gt;</a></span><span class="message">long story short, current situation is bootstrapping is covered with x86_32, and this can be used as initial development host to cross-compile towards any other ARCH</span></div><div class="line" id="201338"><span class="nick" style="color:#8dd3c7"><a href="#201338" label="[20:13:38]">&lt;aggi&gt;</a></span><span class="message">and it's a complete bootstrapped tinycc-driven i586-tcc-linux2-musl.iso distribution i would recomend for this as a fallback option</span></div><div class="line" id="201437"><span class="nick" style="color:#8dd3c7"><a href="#201437" label="[20:14:37]">&lt;aggi&gt;</a></span><span class="message">that's why i forked and patched linux-2.4 kernel, backported drivers and security extensions to it, backported a complete userspace of most recent software versions onto</span></div><div class="line" id="201520"><span class="nick" style="color:#8dd3c7"><a href="#201520" label="[20:15:20]">&lt;aggi&gt;</a></span><span class="message">which is portable towards both linux2 and linux5 sysv kernel abi, got full cross-compilation support hacked, static linking</span></div><div class="line" id="201608"><span class="nick" style="color:#8dd3c7"><a href="#201608" label="[20:16:08]">&lt;aggi&gt;</a></span><span class="message">containing _all_ required development utilities (including gdb, strace, whatever else for example), driven by tinycc</span></div><div class="line" id="201749"><span class="nick" style="color:#8dd3c7"><a href="#201749" label="[20:17:49]">&lt;aggi&gt;</a></span><span class="message">tinycc-related regressions were coped with it's latest master/HEAD, it's published by tinycc-devel (which was a question raised few days ago if bootstrapping could or should rebase itself with it instead of several different tinycc versions/branches involved)</span></div><div class="line" id="201844"><span class="nick" style="color:#8dd3c7"><a href="#201844" label="[20:18:44]">&lt;aggi&gt;</a></span><span class="message">the linux-tcc kernel fork is uploaded with sufficient hardware support at latest HEAD too</span></div><div class="line" id="201918"><span class="nick" style="color:#8dd3c7"><a href="#201918" label="[20:19:18]">&lt;aggi&gt;</a></span><span class="message">it's all compile-time and run-time alpha-tested extensively, passing self-hosting compilation already</span></div><div class="line" id="201946"><span class="nick" style="color:#2e2a4a"><a href="#201946" label="[20:19:46]">&lt;stikonas&gt;</a></span><span class="message">aleksih: in general 64-bit support in mes is poor</span></div><div class="line" id="201953"><span class="nick" style="color:#2e2a4a"><a href="#201953" label="[20:19:53]">&lt;stikonas&gt;</a></span><span class="message">riscv64 has the best support so far there</span></div><div class="line" id="202023"><span class="nick" style="color:#2e2a4a"><a href="#202023" label="[20:20:23]">&lt;stikonas&gt;</a></span><span class="message">that's the only one that can reach tcc (and hence gcc) on 64-bits</span></div><div class="line" id="202037"><span class="nick" style="color:#2e2a4a"><a href="#202037" label="[20:20:37]">&lt;stikonas&gt;</a></span><span class="message">there is some recent work on improving amd64 I think</span></div><div class="line" id="202041"><span class="nick" style="color:#2e2a4a"><a href="#202041" label="[20:20:41]">&lt;stikonas&gt;</a></span><span class="message">but it's not released</span></div><div class="line" id="202100"><span class="nick" style="color:#2e2a4a"><a href="#202100" label="[20:21:00]">&lt;stikonas&gt;</a></span><span class="message">and probably not even all patches are cleaned up yet</span></div><div class="line" id="202108"><span class="nick" style="color:#2e2a4a"><a href="#202108" label="[20:21:08]">&lt;stikonas&gt;</a></span><span class="message">janneke might know its status better</span></div><div class="line" id="202535"><span class="nick" style="color:#6b8072"><a href="#202535" label="[20:25:35]">&lt;janneke&gt;</a></span><span class="message">aggi: yeah, arm support should be OK but was halted waiting for the risc-v bootstrap revamp in guix</span></div><div class="line" id="202543"><span class="nick" style="color:#6b8072"><a href="#202543" label="[20:25:43]">&lt;janneke&gt;</a></span><span class="message">that /msg chanserv deop #bootstrappable</span></div><div class="line" id="202556"><span class="nick" style="color:#6b8072"><a href="#202556" label="[20:25:56]">&lt;janneke&gt;</a></span><span class="message">that should also fix arm</span></div><div class="line" id="202623"><span class="nick" style="color:#6b8072"><a href="#202623" label="[20:26:23]">&lt;janneke&gt;</a></span><span class="message">ACTION hasn't seen any aarch64 efforts just yet</span></div><div class="line" id="202719"><span class="nick" style="color:#6b8072"><a href="#202719" label="[20:27:19]">&lt;janneke&gt;</a></span><span class="message">we're planning to fix the amd64/x86_64 bootstrap, yes; that's mainly work on mescc</span></div><div class="line" id="202734"><span class="nick" style="color:#6b8072"><a href="#202734" label="[20:27:34]">&lt;janneke&gt;</a></span><span class="message">aarch64 would probably also profit from that</span></div><div class="line" id="202854"><span class="nick" style="color:#8dd3c7"><a href="#202854" label="[20:28:54]">&lt;aggi&gt;</a></span><span class="message">i'm merely having a look at this form the perspective of c-toolchain portability re-confirmed with tinycc for x86_32 to drive a complete development host with it</span></div><div class="line" id="202940"><span class="nick" style="color:#8dd3c7"><a href="#202940" label="[20:29:40]">&lt;aggi&gt;</a></span><span class="message">and currently, i see no perspective for any other than x86_32/tcc as initial bootstrapped development to cross-compile towards any other</span></div><div class="line" id="203023"><span class="nick" style="color:#8dd3c7"><a href="#203023" label="[20:30:23]">&lt;aggi&gt;</a></span><span class="message">because, for various reasons i tried to summarize, i preferred to broaden the scope of tinycc involved</span></div><div class="line" id="203117"><span class="nick" style="color:#8dd3c7"><a href="#203117" label="[20:31:17]">&lt;aggi&gt;</a></span><span class="message">the question to begin with is, if a full bootsrapping dependency chain for any other than x86 was reasonable</span></div><div class="line" id="203200"><span class="nick" style="color:#6b8072"><a href="#203200" label="[20:32:00]">&lt;janneke&gt;</a></span><span class="message">we have riscv working, in prototype; it hasn't been upstreamed to guix just yet</span></div><div class="line" id="203209"><span class="nick" style="color:#8dd3c7"><a href="#203209" label="[20:32:09]">&lt;aggi&gt;</a></span><span class="message">although it is complete with x86_32/bootstrappable/guix, i would consider this a little unstable still</span></div><div class="line" id="203232"><span class="nick" style="color:#8dd3c7"><a href="#203232" label="[20:32:32]">&lt;aggi&gt;</a></span><span class="message">of cause, i am NOT opposed to any approach with riscv for example - who am i to tell anyway</span></div><div class="line" id="203236"><span class="nick" style="color:#6b8072"><a href="#203236" label="[20:32:36]">&lt;janneke&gt;</a></span><span class="message">yes, we'd like to improve that</span></div><div class="line" id="203258"><span class="nick" style="color:#8dd3c7"><a href="#203258" label="[20:32:58]">&lt;aggi&gt;</a></span><span class="message">but i am aware of the limitations with regards to c-toolchain portability with any other than ARCH=x86_32</span></div><div class="line" id="203311"><span class="nick" style="color:#6b8072"><a href="#203311" label="[20:33:11]">&lt;janneke&gt;</a></span><span class="message">also, performance is being worked on</span></div><div class="line" id="203330"><span class="nick" style="color:#8dd3c7"><a href="#203330" label="[20:33:30]">&lt;aggi&gt;</a></span><span class="message">kernel support will give you a painful bite, just to mention one &quot;minor&quot; issue, and all absent hardware support following with any kernel you may choose</span></div><br /></div></body></html>

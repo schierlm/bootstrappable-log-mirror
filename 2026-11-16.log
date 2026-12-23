@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-11-16.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="000201"><span class="nick" style="color:#389600"><a href="#000201" label="[00:02:01]">&lt;jackdk&gt;</a></span><span class="message">ludocode: I love the onramp logo</span></div><div class="line" id="002857"><span class="nick" style="color:#8dd3c7"><a href="#002857" label="[00:28:57]">&lt;ludocode&gt;</a></span><span class="message">lol thanks. The shitty drawing helps remind me not to take it too seriously. It's a compiler for aliens after all.</span></div><div class="line" id="003020"><span class="nick" style="color:#8dd3c7"><a href="#003020" label="[00:30:20]">&lt;ludocode&gt;</a></span><span class="message">It is machine generated though (via Inkscape), and I still need to remove every last bit of generated code from the repository</span></div><div class="line" id="003036"><span class="nick" style="color:#8dd3c7"><a href="#003036" label="[00:30:36]">&lt;ludocode&gt;</a></span><span class="message">So I will replace it with a handwritten SVG at some point. So it will get even worse</span></div><div class="line" id="003224"><span class="nick" style="color:#8dd3c7"><a href="#003224" label="[00:32:24]">&lt;ludocode&gt;</a></span><span class="message">The only other bits of generated code/data are the portability header for the debugger (it's an amalgamation of handwritten headers) and the test case results for the preprocessor. None used in the bootstrap of course, but still</span></div><div class="line" id="114653"><span class="nick" style="color:#2e2a4a"><a href="#114653" label="[11:46:53]">&lt;aggi&gt;</a></span><span class="message">thinking of BIOS and bootloader early bootstrapping, principle reasoning</span></div><div class="line" id="114730"><span class="nick" style="color:#2e2a4a"><a href="#114730" label="[11:47:30]">&lt;aggi&gt;</a></span><span class="message">with neither of such pieces a circular dependency can be avoided, firmware isn't bootstrapped at all (for any ARCH known)</span></div><div class="line" id="114815"><span class="nick" style="color:#2e2a4a"><a href="#114815" label="[11:48:15]">&lt;aggi&gt;</a></span><span class="message">there's a trivial tradeoff, to simplify development with non-bootstrapped tooling (some assembler, linker, running kernel)</span></div><div class="line" id="114846"><span class="nick" style="color:#2e2a4a"><a href="#114846" label="[11:48:46]">&lt;aggi&gt;</a></span><span class="message">or writing all bios/firmware and bootloader code in hex0 type machine-code</span></div><div class="line" id="114933"><span class="nick" style="color:#2e2a4a"><a href="#114933" label="[11:49:33]">&lt;aggi&gt;</a></span><span class="message">in the end, code written in higher-level assembly or some C even is much easier to inspect than hex0</span></div><div class="line" id="115031"><span class="nick" style="color:#2e2a4a"><a href="#115031" label="[11:50:31]">&lt;aggi&gt;</a></span><span class="message">however, such unavoidable circular dependency (assembler mainly) should be kept as small as possible</span></div><div class="line" id="115328"><span class="nick" style="color:#2e2a4a"><a href="#115328" label="[11:53:28]">&lt;aggi&gt;</a></span><span class="message">that's how the various options for as86, yasm, binutils/gas contradict the idea of bootstrapping</span></div><div class="line" id="115407"><span class="nick" style="color:#2e2a4a"><a href="#115407" label="[11:54:07]">&lt;aggi&gt;</a></span><span class="message">even the simplest among them (as86) does need a running posix-kernel as-is</span></div><div class="line" id="115559"><span class="nick" style="color:#2e2a4a"><a href="#115559" label="[11:55:59]">&lt;aggi&gt;</a></span><span class="message">and the historical pieces which could shrink the dependency graph surrounding BIOS, FreeDOS and assembler weren't bootstrapped</span></div><div class="line" id="115714"><span class="nick" style="color:#2e2a4a"><a href="#115714" label="[11:57:14]">&lt;aggi&gt;</a></span><span class="message">nowadays a practical approach could be firmware/bootloader development was done with stage0-posix cc_x86/asm to shrink the circular dependency</span></div><div class="line" id="115741"><span class="nick" style="color:#2e2a4a"><a href="#115741" label="[11:57:41]">&lt;aggi&gt;</a></span><span class="message">such as compiling a coreboot/SeaBIOS with cc_x86 (which won't happen i think, and i can't nor won't do it)</span></div><div class="line" id="120210"><span class="nick" style="color:#2e2a4a"><a href="#120210" label="[12:02:10]">&lt;aggi&gt;</a></span><span class="message">and that's another reason why i find ARCH=aarch32|64,riscv,x86_64_uefi etc less appealing than x86_32/bios</span></div><div class="line" id="120329"><span class="nick" style="color:#2e2a4a"><a href="#120329" label="[12:03:29]">&lt;aggi&gt;</a></span><span class="message">considering u-boot loader used with most, nowadays this got injected a c++-compiler and python dependency into earliest bootstrap-development stage even</span></div><div class="line" id="120528"><span class="nick" style="color:#2e2a4a"><a href="#120528" label="[12:05:28]">&lt;aggi&gt;</a></span><span class="message">free/opensource in this case, and i wouldn't want to know how proprietary legacy-BIOS or UEFI are developed nowadays</span></div><div class="line" id="120759"><span class="nick" style="color:#2e2a4a"><a href="#120759" label="[12:07:59]">&lt;aggi&gt;</a></span><span class="message">in the end question is which size and complexity of such circular-dependency is tolerated for early boostrapping stages of bios/bootloader</span></div><div class="line" id="121140"><span class="nick" style="color:#2e2a4a"><a href="#121140" label="[12:11:40]">&lt;aggi&gt;</a></span><span class="message">not directly related to a symptomatic security concern (trusting trust), but a principle engineering concern</span></div><div class="line" id="121407"><span class="nick" style="color:#2e2a4a"><a href="#121407" label="[12:14:07]">&lt;aggi&gt;</a></span><span class="message">which culminates in things like IntelME and AMD PSP for platform-init (on the aarch32/64 side it's the ATF)</span></div><div class="line" id="121542"><span class="nick" style="color:#2e2a4a"><a href="#121542" label="[12:15:42]">&lt;aggi&gt;</a></span><span class="message">those introduce yet another circular dependency an the hardware-side for this</span></div><div class="line" id="121600"><span class="nick" style="color:#2e2a4a"><a href="#121600" label="[12:16:00]">&lt;aggi&gt;</a></span><span class="message">increasing it's size and complexity further</span></div><div class="line" id="123037"><span class="nick" style="color:#2e2a4a"><a href="#123037" label="[12:30:37]">&lt;aggi&gt;</a></span><span class="message">even worse, since the industry never consented, various historical milestones never were archived to begin with a known-good base system later</span></div><div class="line" id="123204"><span class="nick" style="color:#2e2a4a"><a href="#123204" label="[12:32:04]">&lt;aggi&gt;</a></span><span class="message">such as, grabbing some FreeDOS knowing BIOS/bootloader/os/assembler were bootstrapped and related sources and scripts archived (it wasn't)</span></div><div class="line" id="123334"><span class="nick" style="color:#2e2a4a"><a href="#123334" label="[12:33:34]">&lt;aggi&gt;</a></span><span class="message">for several reasons, because over the course of decades, the bootstrapping dependency chain ever increases further to arrive at some linux5/gcc nowadays</span></div><div class="line" id="123424"><span class="nick" style="color:#2e2a4a"><a href="#123424" label="[12:34:24]">&lt;aggi&gt;</a></span><span class="message">and with it the potential circular-dependency for bios/firmware/bootloader development increases in size and complexity unseen before</span></div><div class="line" id="123625"><span class="nick" style="color:#2e2a4a"><a href="#123625" label="[12:36:25]">&lt;aggi&gt;</a></span><span class="message">and a FreeDOS/BIOS couldn't be fully trusted at least to begin there, even when all it's sources are free/open</span></div><div class="line" id="123940"><span class="nick" style="color:#2e2a4a"><a href="#123940" label="[12:39:40]">&lt;aggi&gt;</a></span><span class="message">next step, the industry surrounding Intel/AMD/etc. are phasing out support for intermediate boot-stages (real-mode BIOS)</span></div><div class="line" id="124607"><span class="nick" style="color:#2e2a4a"><a href="#124607" label="[12:46:07]">&lt;aggi&gt;</a></span><span class="message">to my understanding, most often real-mode platform init already is &quot;emulated&quot; (UEFI shim)</span></div><div class="line" id="125208"><span class="nick" style="color:#2e2a4a"><a href="#125208" label="[12:52:08]">&lt;aggi&gt;</a></span><span class="message">emulators involved (for development) is another hickup in this, since when i seek to bootstrap and archive another intermediate milestone with linux-tcc/2.4</span></div><div class="line" id="125259"><span class="nick" style="color:#6b8072"><a href="#125259" label="[12:52:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well the BIOS being written in higher languages as it added more is unsurprising. One can only do a few kilobytes in hex and once assembly programs exceed 1MB they become unmaintanable.</span></div><div class="line" id="125401"><span class="nick" style="color:#2e2a4a"><a href="#125401" label="[12:54:01]">&lt;aggi&gt;</a></span><span class="message">just some arbitrary demarcation line drawn in the sand, i did not yet succed with a portable qemu-0.14 (it's compiled and linked, but does not yet work with an old linux2 syscall abi)</span></div><div class="line" id="125540"><span class="nick" style="color:#2e2a4a"><a href="#125540" label="[12:55:40]">&lt;aggi&gt;</a></span><span class="message">well, in the end a circular dependency is unavoidable, but i got headache if a dozen GiB of sources are needed just to compile and deploy some firmware/bootloader</span></div><div class="line" id="125550"><span class="nick" style="color:#6b8072"><a href="#125550" label="[12:55:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Honestly, the BIOS should have gotten smaller and not larger once kernels stopped depending on BIOS calls for core functionality.</span></div><div class="line" id="125853"><span class="nick" style="color:#6b8072"><a href="#125853" label="[12:58:53]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; The handful of bios calls that builder-hex0 used are plenty sufficient</span></div><div class="line" id="130406"><span class="nick" style="color:#6b8072"><a href="#130406" label="[13:04:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Speaking of which alganet’s builder-hex0’s port has a rather interesting RISC-V design</span></div><div class="line" id="131332"><span class="nick" style="color:#6b8072"><a href="#131332" label="[13:13:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Just SBI putchar and disk via SPI</span></div><br /></div></body></html>

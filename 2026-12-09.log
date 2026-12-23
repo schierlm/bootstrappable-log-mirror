@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-12-09.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="120542"><span class="nick" style="color:#389600"><a href="#120542" label="[12:05:42]">&lt;acki&gt;</a></span><span class="message">pushed cdrtools and syslinux/isolinux to tiny-bootstrap</span></div><div class="line" id="120642"><span class="nick" style="color:#389600"><a href="#120642" label="[12:06:42]">&lt;acki&gt;</a></span><span class="message">thinking of kernel-bootstrap, replacing fiwix with linux-tcc directly got one disadvantage</span></div><div class="line" id="120733"><span class="nick" style="color:#389600"><a href="#120733" label="[12:07:33]">&lt;acki&gt;</a></span><span class="message">Kbuild.sh needs a capable shell, unavailable; fiwix is much simpler to write a kaem script for</span></div><div class="line" id="120805"><span class="nick" style="color:#389600"><a href="#120805" label="[12:08:05]">&lt;acki&gt;</a></span><span class="message">in case of a native kernel-bootstrap that is</span></div><div class="line" id="120926"><span class="nick" style="color:#389600"><a href="#120926" label="[12:09:26]">&lt;acki&gt;</a></span><span class="message">so either linux Kbuild.sh is re-written as kaem for extended early hardware support (ahci, usb, cd-rw)</span></div><div class="line" id="121026"><span class="nick" style="color:#389600"><a href="#121026" label="[12:10:26]">&lt;acki&gt;</a></span><span class="message">or a preceeding kexec-fiwix limits hardware support (too for whichever other ARCH that might be in the future)</span></div><div class="line" id="121152"><span class="nick" style="color:#389600"><a href="#121152" label="[12:11:52]">&lt;acki&gt;</a></span><span class="message">neither is a trivial</span></div><div class="line" id="122243"><span class="nick" style="color:#389600"><a href="#122243" label="[12:22:43]">&lt;acki&gt;</a></span><span class="message">side note: i consider porting fiwix to riscv/64, aarch64 very difficult, or not feasible even</span></div><div class="line" id="122414"><span class="nick" style="color:#389600"><a href="#122414" label="[12:24:14]">&lt;acki&gt;</a></span><span class="message">writing a Kbuild.kaem for linux-tcc/2.4 is feasible, x86_32, and then x86_64 too, maybe</span></div><div class="line" id="122541"><span class="nick" style="color:#389600"><a href="#122541" label="[12:25:41]">&lt;acki&gt;</a></span><span class="message">the recent linux-7.3/tcc proposal could help with riscv and arm, i won't take the pain, and keep it at linux-tcc/2.4 for a little while longer</span></div><div class="line" id="122837"><span class="nick" style="color:#389600"><a href="#122837" label="[12:28:37]">&lt;acki&gt;</a></span><span class="message">for tiny-bootstrap linux-tcc ported to kaem is the missing piece, and testing builder0 -&gt; kexec-linux</span></div><div class="line" id="122958"><span class="nick" style="color:#389600"><a href="#122958" label="[12:29:58]">&lt;acki&gt;</a></span><span class="message">i see, and the initrd/initramfs placed into RAM instead of block device so an early linux-tcc can access the early artifacts</span></div><div class="line" id="123039"><span class="nick" style="color:#389600"><a href="#123039" label="[12:30:39]">&lt;acki&gt;</a></span><span class="message">these parts can be skipped with /chroot, but i would not want to abandon the native kernel bootstrap</span></div><div class="line" id="123136"><span class="nick" style="color:#389600"><a href="#123136" label="[12:31:36]">&lt;acki&gt;</a></span><span class="message">on the contrary i wanted to offer a common development-baseline to tinycc-devel, which /chroot suffices for</span></div><div class="line" id="123159"><span class="nick" style="color:#389600"><a href="#123159" label="[12:31:59]">&lt;acki&gt;</a></span><span class="message">so development and testing can be done with a common bootable linux-tcc/busybox/i386-tcc ISO</span></div><div class="line" id="123227"><span class="nick" style="color:#389600"><a href="#123227" label="[12:32:27]">&lt;acki&gt;</a></span><span class="message">that's an hour or two scripting and testing for this remaining only</span></div><div class="line" id="123457"><span class="nick" style="color:#389600"><a href="#123457" label="[12:34:57]">&lt;acki&gt;</a></span><span class="message">there's several blockers for various ARCH remaining</span></div><div class="line" id="123522"><span class="nick" style="color:#389600"><a href="#123522" label="[12:35:22]">&lt;acki&gt;</a></span><span class="message">the blocker at tcc-0.9.26 since riscv is developed for at HEAD mainly</span></div><div class="line" id="123558"><span class="nick" style="color:#389600"><a href="#123558" label="[12:35:58]">&lt;acki&gt;</a></span><span class="message">too linux-7.3 would need a tcc-HEAD bootstrapped directly, plus 200 patches to tcc (assuming such a modern kernel version is needed for riscv)</span></div><div class="line" id="123628"><span class="nick" style="color:#389600"><a href="#123628" label="[12:36:28]">&lt;acki&gt;</a></span><span class="message">x86_64 can be done with linux-2.4</span></div><div class="line" id="123711"><span class="nick" style="color:#389600"><a href="#123711" label="[12:37:11]">&lt;acki&gt;</a></span><span class="message">in any case tcc-HEAD seems necessary, because the tcc asm backend received updates for this at HEAD (and autarkeia patch series)</span></div><div class="line" id="123805"><span class="nick" style="color:#389600"><a href="#123805" label="[12:38:05]">&lt;acki&gt;</a></span><span class="message">i am not certain yet, but any ARCH other than x86_32 may need an early kexec-linux</span></div><div class="line" id="123828"><span class="nick" style="color:#389600"><a href="#123828" label="[12:38:28]">&lt;acki&gt;</a></span><span class="message">and a Kbuild.kaem written</span></div><div class="line" id="124202"><span class="nick" style="color:#389600"><a href="#124202" label="[12:42:02]">&lt;acki&gt;</a></span><span class="message">i'll finalize tiny-bootstrap for /chroot only first, that does not need a Kbuild.kaem, and yields a fully bootstrapped system in a few minutes</span></div><div class="line" id="124232"><span class="nick" style="color:#389600"><a href="#124232" label="[12:42:32]">&lt;acki&gt;</a></span><span class="message">i think i haven't got the stamina to do linux-tcc and tiny-bootstrap for ARCH=x86_64</span></div><div class="line" id="124648"><span class="nick" style="color:#389600"><a href="#124648" label="[12:46:48]">&lt;acki&gt;</a></span><span class="message">to avoid a mis-understanding: i prefer fiwix over linux, but hardware support is a major burden even with x86_32</span></div><div class="line" id="124750"><span class="nick" style="color:#389600"><a href="#124750" label="[12:47:50]">&lt;acki&gt;</a></span><span class="message">and thats more practical with linux-2.4, and worth all the effort that was put into this</span></div><div class="line" id="124827"><span class="nick" style="color:#389600"><a href="#124827" label="[12:48:27]">&lt;acki&gt;</a></span><span class="message">same with the tcc userspace profile that doesn't need gcc/binutils complexity to arrive at a development host</span></div><div class="line" id="124845"><span class="nick" style="color:#389600"><a href="#124845" label="[12:48:45]">&lt;acki&gt;</a></span><span class="message">for what it's worth, i tried my best</span></div><div class="line" id="135326"><span class="nick" style="color:#389600"><a href="#135326" label="[13:53:26]">&lt;acki&gt;</a></span><span class="message">situation is this: to move tinycc foward for other ARCH and recent kernel versions this needs 200 patches made to it</span></div><div class="line" id="135434"><span class="nick" style="color:#389600"><a href="#135434" label="[13:54:34]">&lt;acki&gt;</a></span><span class="message">which are not yet merged at HEAD, and current HEAD isn't bootstrappable without contradiction 0.9.26 blocker</span></div><div class="line" id="135502"><span class="nick" style="color:#389600"><a href="#135502" label="[13:55:02]">&lt;acki&gt;</a></span><span class="message">either this, or mes-cc can cope with Kbuild</span></div><div class="line" id="135817"><span class="nick" style="color:#389600"><a href="#135817" label="[13:58:17]">&lt;acki&gt;</a></span><span class="message">too i think, a fully capable alternative to gcc (or llvm) is needed to yield a complete development host</span></div><div class="line" id="135830"><span class="nick" style="color:#389600"><a href="#135830" label="[13:58:30]">&lt;acki&gt;</a></span><span class="message">currently that is tinycc available for this only</span></div><div class="line" id="135939"><span class="nick" style="color:#389600"><a href="#135939" label="[13:59:39]">&lt;acki&gt;</a></span><span class="message">i'll stay at tinycc, although that one too evolved beyond complexity and size to compile this with M2 (or whatever else written in ASM)</span></div><div class="line" id="140040"><span class="nick" style="color:#389600"><a href="#140040" label="[14:00:40]">&lt;acki&gt;</a></span><span class="message">extending mes-cc to fully replace tinycc is rather ambitious (lurking at the recent tcc patchset)</span></div><div class="line" id="140124"><span class="nick" style="color:#389600"><a href="#140124" label="[14:01:24]">&lt;acki&gt;</a></span><span class="message">*contradicting</span></div><div class="line" id="140400"><span class="nick" style="color:#389600"><a href="#140400" label="[14:04:00]">&lt;acki&gt;</a></span><span class="message">currently it's two questions:</span></div><div class="line" id="140426"><span class="nick" style="color:#389600"><a href="#140426" label="[14:04:26]">&lt;acki&gt;</a></span><span class="message">shall linux-tcc Kbuild.kaem be implemented and early kexec-linux introduced?</span></div><div class="line" id="140447"><span class="nick" style="color:#389600"><a href="#140447" label="[14:04:47]">&lt;acki&gt;</a></span><span class="message">shall the linux-7.3/tcc patchset be merged at mob/HEAD?</span></div><div class="line" id="140952"><span class="nick" style="color:#389600"><a href="#140952" label="[14:09:52]">&lt;acki&gt;</a></span><span class="message">third question: can the tcc-0.9.26 blocker be removed with either mes-cc or pnut-cc to unleash x86_64 and other ARCH?</span></div><div class="line" id="141644"><span class="nick" style="color:#389600"><a href="#141644" label="[14:16:44]">&lt;acki&gt;</a></span><span class="message">assuming if fiwix cannot easily target riscv64 or x86_64 with sufficient hardware support (usb, emmc, whatever), can any such ARCH become fully bootstrappable towards linux/posix?</span></div><div class="line" id="142128"><span class="nick" style="color:#389600"><a href="#142128" label="[14:21:28]">&lt;acki&gt;</a></span><span class="message">replacing kexec-fiwix with kexec-linux remains blocked at 200 unmerged patches and the missing direct tcc-HEAD bootstrap</span></div><div class="line" id="142353"><span class="nick" style="color:#389600"><a href="#142353" label="[14:23:53]">&lt;acki&gt;</a></span><span class="message">keeping it at x86_32 has one minor consequence: for posix 32bit such bootstrap won't support timestamps made beyond year2038</span></div><div class="line" id="142549"><span class="nick" style="color:#389600"><a href="#142549" label="[14:25:49]">&lt;acki&gt;</a></span><span class="message">linux-5.10 series is the LTS to pick for this, which tcc doesn't support yet</span></div><div class="line" id="143149"><span class="nick" style="color:#8dd3c7"><a href="#143149" label="[14:31:49]">&lt;acki_&gt;</a></span><span class="message">inside /chroot it's easily done</span></div><div class="line" id="143834"><span class="nick" style="color:#389600"><a href="#143834" label="[14:38:34]">&lt;acki&gt;</a></span><span class="message">the twist surrounding ARCH=X86_32, in fact it's multiple ARCH sold with the same branding</span></div><div class="line" id="143938"><span class="nick" style="color:#389600"><a href="#143938" label="[14:39:38]">&lt;acki&gt;</a></span><span class="message">with current live-bootstrap, there should be a make_bootable fiwix for a legacy x86_32 development host</span></div><div class="line" id="144045"><span class="nick" style="color:#389600"><a href="#144045" label="[14:40:45]">&lt;acki&gt;</a></span><span class="message">such fiwix should ship tcc</span></div><div class="line" id="144224"><span class="nick" style="color:#389600"><a href="#144224" label="[14:42:24]">&lt;acki&gt;</a></span><span class="message">linux-tcc/2.4 targets modern x86_32, and can be bootstrapped on HOST=fiwix</span></div><div class="line" id="144318"><span class="nick" style="color:#389600"><a href="#144318" label="[14:43:18]">&lt;acki&gt;</a></span><span class="message">linux-tcc/2.4 too can target x86_64, but that's irelevant at this point</span></div><div class="line" id="144423"><span class="nick" style="color:#389600"><a href="#144423" label="[14:44:23]">&lt;acki&gt;</a></span><span class="message">preceeding fiwix ARCH=x86_16 it could have been some DOS with c-compiler bootstrapped and archived, which it wasn't</span></div><div class="line" id="145257"><span class="nick" style="color:#389600"><a href="#145257" label="[14:52:57]">&lt;acki&gt;</a></span><span class="message">in the end the situation surrounding gcc is less relevant, because the toolchain stack detonates far earlier already with the simple/tiny c compilers involved</span></div><div class="line" id="163517"><span class="nick" style="color:#2e2a4a"><a href="#163517" label="[16:35:17]">&lt;cnx&gt;</a></span><span class="message">hi, anyone know where i can find the advertised 2.5-KiB germ0?</span></div><div class="line" id="173414"><span class="nick" style="color:#6b8072"><a href="#173414" label="[17:34:14]">&lt;ekaitz&gt;</a></span><span class="message">cnx: <a rel="nofollow" href="https://git.ngyro.com/germ">https://git.ngyro.com/germ</a> </span></div><br /></div></body></html>

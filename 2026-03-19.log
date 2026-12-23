@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-03-19.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="024224"><span class="nick" style="color:#389600"><a href="#024224" label="[02:42:24]">&lt;aggi&gt;</a></span><span class="message"> <a rel="nofollow" href="https://codeberg.org/aggi/tiny-bootstrap/src/branch/master/steps-tiny/yasm-1.3.0">https://codeberg.org/aggi/tiny-bootstrap/src/branch/master/steps-tiny/yasm-1.3.0</a> </span></div><div class="line" id="024316"><span class="nick" style="color:#389600"><a href="#024316" label="[02:43:16]">&lt;aggi&gt;</a></span><span class="message">^ this provides an x86 assembler (gas syntax) very early in the live-bootstrap dependency chain</span></div><div class="line" id="024419"><span class="nick" style="color:#389600"><a href="#024419" label="[02:44:19]">&lt;aggi&gt;</a></span><span class="message">in particular for 16bit real-mode pieces to compile/link/assemble a kernel long before python/perl/autotools were available</span></div><div class="line" id="024524"><span class="nick" style="color:#389600"><a href="#024524" label="[02:45:24]">&lt;aggi&gt;</a></span><span class="message">i'll do the intel syntax AS86 one next, although that's not needed, just another option if anytime anyone sneaks into with intel syntax asm</span></div><div class="line" id="032531"><span class="nick" style="color:#8dd3c7"><a href="#032531" label="[03:25:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; aggi: Stupid question: What is genperf?</span></div><div class="line" id="032749"><span class="nick" style="color:#389600"><a href="#032749" label="[03:27:49]">&lt;aggi&gt;</a></span><span class="message">wildwestrom: i've not reviewed all of this yet</span></div><div class="line" id="032758"><span class="nick" style="color:#389600"><a href="#032758" label="[03:27:58]">&lt;aggi&gt;</a></span><span class="message">tools/genperf/genperf.c: Generate Minimal Perfect Hash (genperf)</span></div><div class="line" id="032850"><span class="nick" style="color:#8dd3c7"><a href="#032850" label="[03:28:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; This assembler is written in C. I guess you still need a better assembler even after reaching tcc in the chain?</span></div><div class="line" id="032852"><span class="nick" style="color:#389600"><a href="#032852" label="[03:28:52]">&lt;aggi&gt;</a></span><span class="message">only ensured most files yasm needs are re-generated (except those three which need modules/arch/x86/gen_x86_insn.py</span></div><div class="line" id="032926"><span class="nick" style="color:#389600"><a href="#032926" label="[03:29:26]">&lt;aggi&gt;</a></span><span class="message">wildwestrom: NO, so far i managed to maintain a complete no-c++/tcc-toolchain system profile including 500 ebuilds here</span></div><div class="line" id="032954"><span class="nick" style="color:#389600"><a href="#032954" label="[03:29:54]">&lt;aggi&gt;</a></span><span class="message">including linux-tcc kernel, syslinux bootloader etc. which need both 16bit asm and 32bit</span></div><div class="line" id="033006"><span class="nick" style="color:#8dd3c7"><a href="#033006" label="[03:30:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; How did you compile yasm then?</span></div><div class="line" id="033008"><span class="nick" style="color:#389600"><a href="#033008" label="[03:30:08]">&lt;aggi&gt;</a></span><span class="message">and tcc assembler togethwer with yasm (for the 16bit pieces) did suffice for ALL of this</span></div><div class="line" id="033037"><span class="nick" style="color:#389600"><a href="#033037" label="[03:30:37]">&lt;aggi&gt;</a></span><span class="message">wildwestrom: i've created mentioned steps-tiny/yasm-1.3.0/pass1.sh with three pre-generated files added only</span></div><div class="line" id="033614"><span class="nick" style="color:#389600"><a href="#033614" label="[03:36:14]">&lt;aggi&gt;</a></span><span class="message">for that matter, if tcc did support x86 16bit asm (which it doesn't) then yasm would not be needed at all</span></div><div class="line" id="033749"><span class="nick" style="color:#8dd3c7"><a href="#033749" label="[03:37:49]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; aggi It looks to me like yasm is indeed built with tcc from C source. Before I looked I thought yasm was going to be an asssembler written in assembly like fasm. Not experienced enough to know how early in the chain it is.</span></div><div class="line" id="033940"><span class="nick" style="color:#389600"><a href="#033940" label="[03:39:40]">&lt;aggi&gt;</a></span><span class="message">good point wildwestrom, i would prefer a capable assembler available even earlier in the dependency chain (currently yasm links against musl-libc)</span></div><div class="line" id="034038"><span class="nick" style="color:#389600"><a href="#034038" label="[03:40:38]">&lt;aggi&gt;</a></span><span class="message">i've not tried fasm before, and fear it may have it's own macro syntax incompatible with GNU gas or intel/as86</span></div><div class="line" id="034225"><span class="nick" style="color:#8dd3c7"><a href="#034225" label="[03:42:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; aggi: Me neither. Fasm does indeed has its own unique macro syntax though. I mostly watched tsoding work with fasm.</span></div><div class="line" id="034236"><span class="nick" style="color:#8dd3c7"><a href="#034236" label="[03:42:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; * have</span></div><div class="line" id="063632"><span class="nick" style="color:#389600"><a href="#063632" label="[06:36:32]">&lt;aggi&gt;</a></span><span class="message">uhm, syslinux contains a few *.bin; isolinux.bin mainly</span></div><div class="line" id="063956"><span class="nick" style="color:#389600"><a href="#063956" label="[06:39:56]">&lt;aggi&gt;</a></span><span class="message">to my knowledge any bootable ISO may need one or another variant of this</span></div><div class="line" id="064045"><span class="nick" style="color:#2e2a4a"><a href="#064045" label="[06:40:45]">&lt;luke-jr&gt;</a></span><span class="message">Andrius Štikonas: it looks like a real piece of work :(  the original Prolog compiler was never released open source afaik</span></div><div class="line" id="064127"><span class="nick" style="color:#2e2a4a"><a href="#064127" label="[06:41:27]">&lt;luke-jr&gt;</a></span><span class="message">and apparently erlc doesn't just run a straightforward process, it sets up a compile server and then uses that</span></div><div class="line" id="070304"><span class="nick" style="color:#389600"><a href="#070304" label="[07:03:04]">&lt;aggi&gt;</a></span><span class="message">seems gentoo syslinux.ebuild hasn't rebuild core/isolinux.asm with nasm assembler for 10years and shipped a prebuild .bin ever since</span></div><div class="line" id="070414"><span class="nick" style="color:#389600"><a href="#070414" label="[07:04:14]">&lt;aggi&gt;</a></span><span class="message">now that's interesting, to produce some iso bootcode that builds up a gigantic dependency graph (in particular for GRUB), or it's not been assembled from source</span></div><div class="line" id="071739"><span class="nick" style="color:#2e2a4a"><a href="#071739" label="[07:17:39]">&lt;luke-jr&gt;</a></span><span class="message">aggi: GRUB doesn't normally depend on syslinux ebuild?</span></div><div class="line" id="071911"><span class="nick" style="color:#389600"><a href="#071911" label="[07:19:11]">&lt;aggi&gt;</a></span><span class="message">no luke-jr, of cause not, it's different issues with either GRUB or syslinux/isolinux, both got problems</span></div><div class="line" id="072209"><span class="nick" style="color:#389600"><a href="#072209" label="[07:22:09]">&lt;aggi&gt;</a></span><span class="message">it seems not possible to integrate GRUB early into live-bootstrap where it belongs, and syslinux/isolinux.asm is difficult to rebuild from source</span></div><div class="line" id="072228"><span class="nick" style="color:#389600"><a href="#072228" label="[07:22:28]">&lt;aggi&gt;</a></span><span class="message">and of cause, some bootloader is needed, so there's no way around these</span></div><div class="line" id="072316"><span class="nick" style="color:#389600"><a href="#072316" label="[07:23:16]">&lt;aggi&gt;</a></span><span class="message">maybe lilo is an option, didn't try that one yet - i'll probably not touch GRUB</span></div><div class="line" id="072532"><span class="nick" style="color:#389600"><a href="#072532" label="[07:25:32]">&lt;aggi&gt;</a></span><span class="message">it's remarkable too, although GRUB bootloader is the first thing loaded during start, with live-bootstrap it's the last one build in the dependency chain</span></div><div class="line" id="072537"><span class="nick" style="color:#2e2a4a"><a href="#072537" label="[07:25:37]">&lt;luke-jr&gt;</a></span><span class="message">on x86, there's often UEFI which would not require a bootloader?</span></div><div class="line" id="072620"><span class="nick" style="color:#2e2a4a"><a href="#072620" label="[07:26:20]">&lt;luke-jr&gt;</a></span><span class="message">though I don't recall any issues with GRUB</span></div><div class="line" id="072635"><span class="nick" style="color:#389600"><a href="#072635" label="[07:26:35]">&lt;aggi&gt;</a></span><span class="message">now you know</span></div><div class="line" id="072756"><span class="nick" style="color:#389600"><a href="#072756" label="[07:27:56]">&lt;aggi&gt;</a></span><span class="message">with current live-bootstrap, you have to compile a hundred million lines of code before GRUB is compiled</span></div><div class="line" id="072940"><span class="nick" style="color:#2e2a4a"><a href="#072940" label="[07:29:40]">&lt;luke-jr&gt;</a></span><span class="message">when Coreboot? :P</span></div><div class="line" id="073014"><span class="nick" style="color:#8dd3c7"><a href="#073014" label="[07:30:14]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; When someone bootstraps ada or rewrites the graphics stack of coreboot in something other than ada. _sigh_</span></div><div class="line" id="073032"><span class="nick" style="color:#2e2a4a"><a href="#073032" label="[07:30:32]">&lt;luke-jr&gt;</a></span><span class="message">O.o</span></div><div class="line" id="073054"><span class="nick" style="color:#8dd3c7"><a href="#073054" label="[07:30:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; Ada is the last known blocker for coreboot that I am aware of.</span></div><div class="line" id="073106"><span class="nick" style="color:#2e2a4a"><a href="#073106" label="[07:31:06]">&lt;luke-jr&gt;</a></span><span class="message">isn't that just a GCC compile flag?</span></div><div class="line" id="073131"><span class="nick" style="color:#8dd3c7"><a href="#073131" label="[07:31:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; Yes but you need gnat to build gcc-ada</span></div><div class="line" id="073134"><span class="nick" style="color:#8dd3c7"><a href="#073134" label="[07:31:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; and gnat is written in ada</span></div><div class="line" id="073137"><span class="nick" style="color:#2e2a4a"><a href="#073137" label="[07:31:37]">&lt;luke-jr&gt;</a></span><span class="message">doh</span></div><div class="line" id="073143"><span class="nick" style="color:#8dd3c7"><a href="#073143" label="[07:31:43]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; there is no bootstap path for ada today</span></div><div class="line" id="073144"><span class="nick" style="color:#2e2a4a"><a href="#073144" label="[07:31:44]">&lt;luke-jr&gt;</a></span><span class="message">I guess Talos II would be a better target? ;)</span></div><div class="line" id="073158"><span class="nick" style="color:#8dd3c7"><a href="#073158" label="[07:31:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; I do have one of those...</span></div><div class="line" id="073222"><span class="nick" style="color:#8dd3c7"><a href="#073222" label="[07:32:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; currently laying on the floor disconnected. a true crime against humantiy</span></div><div class="line" id="073239"><span class="nick" style="color:#2e2a4a"><a href="#073239" label="[07:32:39]">&lt;luke-jr&gt;</a></span><span class="message">mine was manhandled by the FBI, so idk that I'll ever trust it</span></div><div class="line" id="073308"><span class="nick" style="color:#2e2a4a"><a href="#073308" label="[07:33:08]">&lt;luke-jr&gt;</a></span><span class="message">I suppose on Talos II, you'd need to bootstrap on the BNC first?</span></div><div class="line" id="073314"><span class="nick" style="color:#8dd3c7"><a href="#073314" label="[07:33:14]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; <a rel="nofollow" href="https://nlnet.nl/project/Ada-bootstrap/">https://nlnet.nl/project/Ada-bootstrap/</a>  btw.</span></div><div class="line" id="073321"><span class="nick" style="color:#8dd3c7"><a href="#073321" label="[07:33:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; no one has claimed this and it has sat stalled for a year</span></div><div class="line" id="073327"><span class="nick" style="color:#2e2a4a"><a href="#073327" label="[07:33:27]">&lt;luke-jr&gt;</a></span><span class="message">or maybe there's a way to get a minimal BNC that just launches the host, so you can cross-compile from there</span></div><div class="line" id="073334"><span class="nick" style="color:#389600"><a href="#073334" label="[07:33:34]">&lt;aggi&gt;</a></span><span class="message">for the lols, i'm currently watching X-files... which is the kind of mood i'm in when reviewing bootstrapping</span></div><div class="line" id="073355"><span class="nick" style="color:#389600"><a href="#073355" label="[07:33:55]">&lt;aggi&gt;</a></span><span class="message">paranormal activity, CIA conspiracy</span></div><div class="line" id="073527"><span class="nick" style="color:#2e2a4a"><a href="#073527" label="[07:35:27]">&lt;luke-jr&gt;</a></span><span class="message">for that level of paranoia, we'll need a build-your-own-punchcard book</span></div><div class="line" id="073548"><span class="nick" style="color:#2e2a4a"><a href="#073548" label="[07:35:48]">&lt;luke-jr&gt;</a></span><span class="message">and design a punchcard circuit that writes a bootable USB stick</span></div><div class="line" id="073610"><span class="nick" style="color:#389600"><a href="#073610" label="[07:36:10]">&lt;aggi&gt;</a></span><span class="message">it's not paranoia, because there is evidence the whole thing got clusterf**d</span></div><div class="line" id="073624"><span class="nick" style="color:#2e2a4a"><a href="#073624" label="[07:36:24]">&lt;luke-jr&gt;</a></span><span class="message">?</span></div><div class="line" id="073642"><span class="nick" style="color:#389600"><a href="#073642" label="[07:36:42]">&lt;aggi&gt;</a></span><span class="message">paranoia is a psychological condition of imagining things which no evidence exists for</span></div><div class="line" id="073645"><span class="nick" style="color:#2e2a4a"><a href="#073645" label="[07:36:45]">&lt;luke-jr&gt;</a></span><span class="message">X-Files is fiction</span></div><div class="line" id="073849"><span class="nick" style="color:#389600"><a href="#073849" label="[07:38:49]">&lt;aggi&gt;</a></span><span class="message">F-35 UFO and it's dozens of PPC chips with proprietary blobs isn't fiction - it's the reason why this flaying saucer is critized for remote-control kill-switch</span></div><div class="line" id="073931"><span class="nick" style="color:#389600"><a href="#073931" label="[07:39:31]">&lt;aggi&gt;</a></span><span class="message">Eurofighter had a track-record of vendor-insanity too</span></div><div class="line" id="073950"><span class="nick" style="color:#389600"><a href="#073950" label="[07:39:50]">&lt;aggi&gt;</a></span><span class="message">for that matter, i'm not in the mood for any SPARC nor Motorola bootstrap either</span></div><div class="line" id="074030"><span class="nick" style="color:#389600"><a href="#074030" label="[07:40:30]">&lt;aggi&gt;</a></span><span class="message">*flying saucer</span></div><div class="line" id="074814"><span class="nick" style="color:#8dd3c7"><a href="#074814" label="[07:48:14]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Lance Vick&gt; luke-jr: that is what they want you to think 😉</span></div><div class="line" id="123302"><span class="nick" style="color:#6b8072"><a href="#123302" label="[12:33:02]">&lt;fossy&gt;</a></span><span class="message">stikonas, Googulator: thoughts on an ai-generated contribution policy for live-bootstrap?</span></div><div class="line" id="123310"><span class="nick" style="color:#6b8072"><a href="#123310" label="[12:33:10]">&lt;fossy&gt;</a></span><span class="message">at least one of vxtls' documents is certainly ai-assisted</span></div><div class="line" id="123321"><span class="nick" style="color:#6b8072"><a href="#123321" label="[12:33:21]">&lt;fossy&gt;</a></span><span class="message">and i think it might be time for a clearer contribution policy</span></div><div class="line" id="123352"><span class="nick" style="color:#6b8072"><a href="#123352" label="[12:33:52]">&lt;fossy&gt;</a></span><span class="message">my rough opinion is that it's probably silly to try to totally ban it, because people will do it anyways</span></div><div class="line" id="123408"><span class="nick" style="color:#6b8072"><a href="#123408" label="[12:34:08]">&lt;fossy&gt;</a></span><span class="message">and it's increasingly difficult to decide whether they wrote it or not</span></div><div class="line" id="123522"><span class="nick" style="color:#6b8072"><a href="#123522" label="[12:35:22]">&lt;fossy&gt;</a></span><span class="message">i'll suggest that A) all LLM-assisted commits should have a Co-Authored-By line in the commit log, B) it is made totally clear that any code you PR against the repository is code you are taking responsibility for (no deferring to LLMs, e.g. &quot;I did it this way because Claude told me so&quot;)</span></div><div class="line" id="123543"><span class="nick" style="color:#6b8072"><a href="#123543" label="[12:35:43]">&lt;fossy&gt;</a></span><span class="message">C) there will be a lower tolerance for low effort commits that are LLM-assisted</span></div><div class="line" id="150603"><span class="nick" style="color:#80b1d3"><a href="#150603" label="[15:06:03]">&lt;Googulator&gt;</a></span><span class="message">fossy: I'd suggest the REUSE headers, rather than the commit log</span></div><div class="line" id="160512"><span class="nick" style="color:#6d2462"><a href="#160512" label="[16:05:12]">&lt;lanodan&gt;</a></span><span class="message">I think it should be banned out similarly to Gentoo, sure people will do it anyway, but that's also true for stuff like enforcing against using work that's proprietary or under a non-compatible license (plus like since when are rules only for stuff everyone will follow?)</span></div><div class="line" id="204845"><span class="nick" style="color:#8dd3c7"><a href="#204845" label="[20:48:45]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; the line between what is assisted and what is not might be a bit fuzzy though. For example, what if one uses LLM to &quot;explain this codebase&quot; but not to write code. Or perhaps explain some topic</span></div><div class="line" id="204938"><span class="nick" style="color:#8dd3c7"><a href="#204938" label="[20:49:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; though the line between what is pregenerated and human written file is also somewhat fuzzy, with some files partially generated, partially human written, some were originally generated, then mostly rewritten by human</span></div><br /></div></body></html>

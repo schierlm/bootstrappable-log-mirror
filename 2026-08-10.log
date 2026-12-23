@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-08-10.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="000408"><span class="nick" style="color:#389600"><a href="#000408" label="[00:04:08]">&lt;stikonas&gt;</a></span><span class="message">it turns out its not easy to build other shells</span></div><div class="line" id="000425"><span class="nick" style="color:#389600"><a href="#000425" label="[00:04:25]">&lt;stikonas&gt;</a></span><span class="message">s/its/it's/</span></div><div class="line" id="004142"><span class="nick" style="color:#8dd3c7"><a href="#004142" label="[00:41:42]">&lt;lanodan&gt;</a></span><span class="message">Well oksh seems trivial to build (at least can just be built with a single tcc invocation, no specific buildsystem needed) but yeah the other shells are a pain</span></div><div class="line" id="115444"><span class="nick" style="color:#2e2a4a"><a href="#115444" label="[11:54:44]">&lt;aggi&gt;</a></span><span class="message">lanodan: oksh too was much easier to backport onto linux-tcc/musl than bash-5.x</span></div><div class="line" id="115510"><span class="nick" style="color:#2e2a4a"><a href="#115510" label="[11:55:10]">&lt;aggi&gt;</a></span><span class="message">i did not succeed however to swap bash with oksh for gentoo-portage</span></div><div class="line" id="115532"><span class="nick" style="color:#2e2a4a"><a href="#115532" label="[11:55:32]">&lt;aggi&gt;</a></span><span class="message">a whole other story, since i used portage for dependency-tracking when hacking tcc-toolchain support</span></div><div class="line" id="115537"><span class="nick" style="color:#8dd3c7"><a href="#115537" label="[11:55:37]">&lt;lanodan&gt;</a></span><span class="message">Yeah, after all the packaging spec depends on bash.</span></div><div class="line" id="115625"><span class="nick" style="color:#2e2a4a"><a href="#115625" label="[11:56:25]">&lt;aggi&gt;</a></span><span class="message">yep, with live-bootstrap configurator, but i think this one is not plagued by bashism like gentoo-portage is</span></div><div class="line" id="115646"><span class="nick" style="color:#2e2a4a"><a href="#115646" label="[11:56:46]">&lt;aggi&gt;</a></span><span class="message">so, from that perspective, swapping bash for any other shell such as oksh is much less troublesome</span></div><div class="line" id="115710"><span class="nick" style="color:#2e2a4a"><a href="#115710" label="[11:57:10]">&lt;aggi&gt;</a></span><span class="message">and, just as said, back-porting oksh succeeded here... it's my main system shell</span></div><div class="line" id="115721"><span class="nick" style="color:#2e2a4a"><a href="#115721" label="[11:57:21]">&lt;aggi&gt;</a></span><span class="message">on linux-2.4.37.11-tcc</span></div><div class="line" id="115726"><span class="nick" style="color:#8dd3c7"><a href="#115726" label="[11:57:26]">&lt;lanodan&gt;</a></span><span class="message">By packaging spec I mean the gentoo one that portage, pkgcore, paludis, … implements</span></div><div class="line" id="115802"><span class="nick" style="color:#2e2a4a"><a href="#115802" label="[11:58:02]">&lt;aggi&gt;</a></span><span class="message">yes, that's the major burden, and the reason why i want to re-write ALL gentoo-portage/ebuild packaging</span></div><div class="line" id="115820"><span class="nick" style="color:#2e2a4a"><a href="#115820" label="[11:58:20]">&lt;aggi&gt;</a></span><span class="message">for the live-bootstrap configurator steps/ system</span></div><div class="line" id="115847"><span class="nick" style="color:#2e2a4a"><a href="#115847" label="[11:58:47]">&lt;aggi&gt;</a></span><span class="message">for all ebuilds that passed compile/run-time with tcc-toolchain</span></div><div class="line" id="115851"><span class="nick" style="color:#2e2a4a"><a href="#115851" label="[11:58:51]">&lt;aggi&gt;</a></span><span class="message">~500 total</span></div><div class="line" id="174633"><span class="nick" style="color:#6b8072"><a href="#174633" label="[17:46:33]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, perhaps oksh would be a good match for early bootstrap</span></div><div class="line" id="174646"><span class="nick" style="color:#6b8072"><a href="#174646" label="[17:46:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But of course somebody has to try and test</span></div><div class="line" id="182530"><span class="nick" style="color:#8dd3c7"><a href="#182530" label="[18:25:30]">&lt;lanodan&gt;</a></span><span class="message">Yeah, plus like there's probably quite few bashisms here and there in upstream code, specially stuff required to regenerate files / bootstrap</span></div><div class="line" id="182839"><span class="nick" style="color:#8dd3c7"><a href="#182839" label="[18:28:39]">&lt;lanodan&gt;</a></span><span class="message">Although interestingly only one I hit in my pretty minimal bootstrap-initrd is iproute2 depending on GNU Make, which so far I replaced with a muon-compatible meson.build (but muon's rather big and complex to review so thought about replacing the Makefiles instead)</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-10-10.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="003829"><span class="nick" style="color:#389600"><a href="#003829" label="[00:38:29]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Nice to see progress with pnut</span></div><div class="line" id="170143"><span class="nick" style="color:#8dd3c7"><a href="#170143" label="[17:01:43]">&lt;siraben&gt;</a></span><span class="message">trying to get qfitzach to bootstrap mes, but regenerating nyacc tables is the most expensive part</span></div><div class="line" id="170155"><span class="nick" style="color:#8dd3c7"><a href="#170155" label="[17:01:55]">&lt;siraben&gt;</a></span><span class="message">so I might just have to target blynn-bootstrap</span></div><div class="line" id="170158"><span class="nick" style="color:#8dd3c7"><a href="#170158" label="[17:01:58]">&lt;siraben&gt;</a></span><span class="message">qfitzah*</span></div><div class="line" id="214117"><span class="nick" style="color:#2e2a4a"><a href="#214117" label="[21:41:17]">&lt;stabbles&gt;</a></span><span class="message">Has anyone ever played with the idea of reducing the total amount of source code in the bootstrap chain? The size of trusted binaries is pretty much minimal already, but you easily get GBs of sources. I've been thinking vaguely about something like creduce to trim the intermediate GCCs while maintaining a certain property like reproducibility of</span></div><div class="line" id="214117"><span class="nick" style="color:#2e2a4a"><a href="#214117" label="[21:41:17]">&lt;stabbles&gt;</a></span><span class="message">the final GCC. Of course that's not entirely trivial, cause it's slow, there's a risk of introducing UB by deleting code, and you'd have to prevent deleting code redundant for one target but necessary for another.</span></div><div class="line" id="214326"><span class="nick" style="color:#6b8072"><a href="#214326" label="[21:43:26]">&lt;stikonas&gt;</a></span><span class="message">stabbles: I think if you want to reduce amount of source code, you need to improve early compilers, not reduce GCC</span></div><div class="line" id="214408"><span class="nick" style="color:#6b8072"><a href="#214408" label="[21:44:08]">&lt;stikonas&gt;</a></span><span class="message">but then again, depends on your bootstrap criteria</span></div><div class="line" id="214414"><span class="nick" style="color:#6b8072"><a href="#214414" label="[21:44:14]">&lt;stikonas&gt;</a></span><span class="message">if you want to avoid pregenerated files</span></div><div class="line" id="214428"><span class="nick" style="color:#6b8072"><a href="#214428" label="[21:44:28]">&lt;stikonas&gt;</a></span><span class="message">it becomes quite hard to reduce amount of source code</span></div><div class="line" id="214524"><span class="nick" style="color:#6b8072"><a href="#214524" label="[21:45:24]">&lt;stikonas&gt;</a></span><span class="message">and in the end, modern systems are quite big...</span></div><div class="line" id="214824"><span class="nick" style="color:#2e2a4a"><a href="#214824" label="[21:48:24]">&lt;stabbles&gt;</a></span><span class="message">I'm mostly thinking about C/C++/Fortran compiler bootstrapping while trusting the kernel, so just the sequence of ~3 GCCs. I think even if you bootstrap various autotools and other build tools, the sum of intermedaite GCCs will be the dominant set of sources.</span></div><div class="line" id="214953"><span class="nick" style="color:#2e2a4a"><a href="#214953" label="[21:49:53]">&lt;stabbles&gt;</a></span><span class="message">but yeah, retiring the need for an intermediate GCC by writing a more feature rich C/C++ compiler with a shorter bootstrap chain is another way</span></div><br /></div></body></html>

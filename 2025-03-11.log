@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-11.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="003352"><span class="nick" style="color:#389600"><a href="#003352" label="[00:33:52]">&lt;stikonas&gt;</a></span><span class="message">yeah, endianess was my worry too</span></div><div class="line" id="003415"><span class="nick" style="color:#389600"><a href="#003415" label="[00:34:15]">&lt;stikonas&gt;</a></span><span class="message">I haven't tested it yet but yes, % is little endian</span></div><div class="line" id="003529"><span class="nick" style="color:#389600"><a href="#003529" label="[00:35:29]">&lt;stikonas&gt;</a></span><span class="message">well, for NULL's it doesn't matter</span></div><div class="line" id="003534"><span class="nick" style="color:#389600"><a href="#003534" label="[00:35:34]">&lt;stikonas&gt;</a></span><span class="message">it's filled with zeroes anyway</span></div><div class="line" id="085201"><span class="nick" style="color:#8dd3c7"><a href="#085201" label="[08:52:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: (Regarding outputting 'DE AD BE EF' as raw bytes) That makes sense. I'll probably change it to that in the future. I've realized that if I want a single function for parsing initializer lists I can't just output a byte array since some structures can be initialized from e.g. pointers or expressions containing non-constant values. It'll probably be a gradual process where I figure out exactly how to...</span></div><div class="line" id="085206"><span class="nick" style="color:#8dd3c7"><a href="#085206" label="[08:52:06]">&lt;matrix_bridge&gt;</a></span><span class="message">... do things</span></div><div class="line" id="085515"><span class="nick" style="color:#8dd3c7"><a href="#085515" label="[08:55:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: (Regarding endianness) I don't think M2 supports big endian archs right now but I also very much doubt that much software further down the chain supports BE archs</span></div><div class="line" id="085844"><span class="nick" style="color:#8dd3c7"><a href="#085844" label="[08:58:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; IMO supporting BE when we don't have an arch that explicitly requires it is a waste of time and complexity. Worst case I don't think retrofitting it if a relevant arch shows up will be that difficult</span></div><div class="line" id="093400"><span class="nick" style="color:#2e2a4a"><a href="#093400" label="[09:34:00]">&lt;fossy&gt;</a></span><span class="message">imo, depends on the complexity added</span></div><div class="line" id="093429"><span class="nick" style="color:#2e2a4a"><a href="#093429" label="[09:34:29]">&lt;fossy&gt;</a></span><span class="message">if it is significant, then agreed</span></div><div class="line" id="093450"><span class="nick" style="color:#2e2a4a"><a href="#093450" label="[09:34:50]">&lt;fossy&gt;</a></span><span class="message">i suspect mes &amp; tcc have no/minimal BE support though</span></div><div class="line" id="093725"><span class="nick" style="color:#2e2a4a"><a href="#093725" label="[09:37:25]">&lt;fossy&gt;</a></span><span class="message">but anyways, i think the main relevant archs in 2025 are x86, amd64, riscv64, amd64, and perhaps ppc64 and loongarch</span></div><div class="line" id="093731"><span class="nick" style="color:#2e2a4a"><a href="#093731" label="[09:37:31]">&lt;fossy&gt;</a></span><span class="message">none of which are big-endian</span></div><div class="line" id="093756"><span class="nick" style="color:#2e2a4a"><a href="#093756" label="[09:37:56]">&lt;fossy&gt;</a></span><span class="message">(technically, ppc64 is typically biendian)</span></div><div class="line" id="102611"><span class="nick" style="color:#6b8072"><a href="#102611" label="[10:26:11]">&lt;lanodan&gt;</a></span><span class="message">Yeah even as one that has sparc64 (bi-endian but IIRC still big-endian for instructions) and ppc32 (biendian, typically set to LE though) machines, it's pretty reasonable to exclude big-endian from M2 / live-bootstrap.</span></div><div class="line" id="111618"><span class="nick" style="color:#2e2a4a"><a href="#111618" label="[11:16:18]">&lt;fossy&gt;</a></span><span class="message">sparc64 machines are not very important for bootstrapping imho, and ppc32 only interesting hardware is the old macs, which are problematic for other reasons</span></div><div class="line" id="124716"><span class="nick" style="color:#6b8072"><a href="#124716" label="[12:47:16]">&lt;lanodan&gt;</a></span><span class="message">That and probably more interesting to support machines you can still easily buy either first hand or second hand, sparc64 machines are rare and ppc32 is well… probably considered retro and so can get expensive to get.</span></div><div class="line" id="230524"><span class="nick" style="color:#2e2a4a"><a href="#230524" label="[23:05:24]">&lt;fossy&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/microsoft/typescript-go">https://github.com/microsoft/typescript-go</a>  -- typescript effectively becoming bootstrappable :)</span></div><div class="line" id="234142"><span class="nick" style="color:#389600"><a href="#234142" label="[23:41:42]">&lt;stikonas&gt;</a></span><span class="message">nice</span></div><div class="line" id="234156"><span class="nick" style="color:#389600"><a href="#234156" label="[23:41:56]">&lt;stikonas&gt;</a></span><span class="message">well, typescript is not that dissimilar to javascript anyway</span></div><div class="line" id="234204"><span class="nick" style="color:#389600"><a href="#234204" label="[23:42:04]">&lt;stikonas&gt;</a></span><span class="message">so bootstrapping shouldn't be too hard</span></div><div class="line" id="234213"><span class="nick" style="color:#389600"><a href="#234213" label="[23:42:13]">&lt;stikonas&gt;</a></span><span class="message">given that we have a lot of javascript engines</span></div><div class="line" id="235252"><span class="nick" style="color:#2e2a4a"><a href="#235252" label="[23:52:52]">&lt;fossy&gt;</a></span><span class="message">hmm, typescript is a superset of javascript, typescript compiles to javascript....</span></div><div class="line" id="235317"><span class="nick" style="color:#2e2a4a"><a href="#235317" label="[23:53:17]">&lt;fossy&gt;</a></span><span class="message">previous typescript compiler was written in typescript</span></div><div class="line" id="235441"><span class="nick" style="color:#80b1d3"><a href="#235441" label="[23:54:41]">&lt;jackdk&gt;</a></span><span class="message">Didn't Fabrice write a tiny JS engine at one point? <a rel="nofollow" href="https://www.bellard.org/quickjs/">https://www.bellard.org/quickjs/</a>  ts-&gt;js via go</span></div><div class="line" id="235454"><span class="nick" style="color:#80b1d3"><a href="#235454" label="[23:54:54]">&lt;jackdk&gt;</a></span><span class="message">+ js on quickjs is probably quite bootstrappable</span></div><br /></div></body></html>

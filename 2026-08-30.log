@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-08-30.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="031808"><span class="nick" style="color:#389600"><a href="#031808" label="[03:18:08]">&lt;aggi&gt;</a></span><span class="message">attila_lendvai: it is two known use cases assembly language is critical to bootstrapping</span></div><div class="line" id="031842"><span class="nick" style="color:#389600"><a href="#031842" label="[03:18:42]">&lt;aggi&gt;</a></span><span class="message">1) the early stage0/M2/macro-assembly to spawn a C-compiler with</span></div><div class="line" id="031917"><span class="nick" style="color:#389600"><a href="#031917" label="[03:19:17]">&lt;aggi&gt;</a></span><span class="message">2) the necessity of any assembler to process GRUB/syslinux/kernel-bootcode.S pieces to make any system bootable (on x86_32|16)</span></div><div class="line" id="031953"><span class="nick" style="color:#389600"><a href="#031953" label="[03:19:53]">&lt;aggi&gt;</a></span><span class="message">those two use-cases are not directly related, hence different assemblers/sytax is involved with either</span></div><div class="line" id="032013"><span class="nick" style="color:#389600"><a href="#032013" label="[03:20:13]">&lt;aggi&gt;</a></span><span class="message">however, it might be an interesting peculiarity of current live-bootstrap</span></div><div class="line" id="032038"><span class="nick" style="color:#389600"><a href="#032038" label="[03:20:38]">&lt;aggi&gt;</a></span><span class="message">components such as bootloader/GRUB/syslinux and kernel which are required first during system boot</span></div><div class="line" id="032106"><span class="nick" style="color:#389600"><a href="#032106" label="[03:21:06]">&lt;aggi&gt;</a></span><span class="message">ironically those components are bootstrapped last with live-bootstrap because GNU binutils/gas is rather complicated</span></div><div class="line" id="032204"><span class="nick" style="color:#389600"><a href="#032204" label="[03:22:04]">&lt;aggi&gt;</a></span><span class="message">hence binutils cannot be bootstrapped early in live-bootstrap as it should be similar to the stage0/M2 macro-assembly</span></div><div class="line" id="032347"><span class="nick" style="color:#389600"><a href="#032347" label="[03:23:47]">&lt;aggi&gt;</a></span><span class="message">bin86/as86 or yasm seem a little less troublesome, but can't break the circular dependency either</span></div><div class="line" id="032451"><span class="nick" style="color:#389600"><a href="#032451" label="[03:24:51]">&lt;aggi&gt;</a></span><span class="message">yasm at least supports gas-syntax, bin86/as86 doesn't -  so whichever assembler was chosen, syntax and mnemonics must match</span></div><div class="line" id="032554"><span class="nick" style="color:#389600"><a href="#032554" label="[03:25:54]">&lt;aggi&gt;</a></span><span class="message">there's a chance syslinux might pass with yasm to choke isolinux.bin (which is the preferred target with tiny-bootstrap to cdrecord the bootstrap output early)</span></div><div class="line" id="032755"><span class="nick" style="color:#389600"><a href="#032755" label="[03:27:55]">&lt;aggi&gt;</a></span><span class="message">no clue about RISC-V and kernel/bootloader related pieces; in the end there seems no way around binutils/gas to support multiple ARCH</span></div><div class="line" id="053900"><span class="nick" style="color:#8dd3c7"><a href="#053900" label="[05:39:00]">&lt;attila_lendvai&gt;</a></span><span class="message">aggi, interesting, thanks!</span></div><div class="line" id="053904"><span class="nick" style="color:#8dd3c7"><a href="#053904" label="[05:39:04]">&lt;attila_lendvai&gt;</a></span><span class="message">my impression is that there are two bird's eye view use-cases here: one of them is the trusting trust story, and the other is the CollapseOS story. the former allows capturing compiled output if it's small and auditable, e.g. for an assembler. the latter doesn't, because it wants to be able to redo the bootstrap with a &quot;reasonable&quot; effort when we need to bootstrap civilization itself... does</span></div><div class="line" id="053904"><span class="nick" style="color:#8dd3c7"><a href="#053904" label="[05:39:04]">&lt;attila_lendvai&gt;</a></span><span class="message">this make sense?</span></div><div class="line" id="083418"><span class="nick" style="color:#2e2a4a"><a href="#083418" label="[08:34:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Very much so.</span></div><div class="line" id="170815"><span class="nick" style="color:#389600"><a href="#170815" label="[17:08:15]">&lt;aggi&gt;</a></span><span class="message">attila_lendvai: it's noteworthy too even nowadays when supply chains remained mostly intact a sufficiently complete system-bootstrap for RISC-V was not yet fully established</span></div><div class="line" id="170900"><span class="nick" style="color:#389600"><a href="#170900" label="[17:09:00]">&lt;aggi&gt;</a></span><span class="message">meanwhile nvidia reports a trillion on their accounts</span></div><div class="line" id="171034"><span class="nick" style="color:#8dd3c7"><a href="#171034" label="[17:10:34]">&lt;attila_lendvai&gt;</a></span><span class="message">aggi, that implies that the bootstrap is fully RISC-V, right? i.e. no other arch is allowed to be involved. i guess so, because that (cross-compilation) is what enables a functional RISC-V linux today...</span></div><div class="line" id="172113"><span class="nick" style="color:#2e2a4a"><a href="#172113" label="[17:21:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; The minimal RISC-V firmware is a good bit larger than should be required to bootstrap (but I can see why they adopted the standard UEFI)</span></div><div class="line" id="173908"><span class="nick" style="color:#389600"><a href="#173908" label="[17:39:08]">&lt;aggi&gt;</a></span><span class="message">attila_lendvai: not necessarily; say a decent bootstrap avoids circular dependencies (compile-time)</span></div><div class="line" id="173928"><span class="nick" style="color:#389600"><a href="#173928" label="[17:39:28]">&lt;aggi&gt;</a></span><span class="message">such as, not relying upon a POSIX development host before that got fully bootstrapped itself</span></div><div class="line" id="174119"><span class="nick" style="color:#389600"><a href="#174119" label="[17:41:19]">&lt;aggi&gt;</a></span><span class="message">nowadays it's been merely coincidence you rather avoid any typical x86 *nix and cross-compilation from there</span></div><div class="line" id="174258"><span class="nick" style="color:#389600"><a href="#174258" label="[17:42:58]">&lt;aggi&gt;</a></span><span class="message">RISC-V by itself did not yet significantly improve upon x86, even when it's free/open/royalty-free</span></div><div class="line" id="174432"><span class="nick" style="color:#389600"><a href="#174432" label="[17:44:32]">&lt;aggi&gt;</a></span><span class="message">if anytime a CollapseOS type system was desired, it's probably some calculator type system (TI-84 or much simpler even)</span></div><div class="line" id="174456"><span class="nick" style="color:#389600"><a href="#174456" label="[17:44:56]">&lt;aggi&gt;</a></span><span class="message">and i doubt at least this could be manufactured nowadays in compliance with various acceptance criteria of bootstrapping</span></div><div class="line" id="174734"><span class="nick" style="color:#6b8072"><a href="#174734" label="[17:47:34]">&lt;roconnor&gt;</a></span><span class="message">what would signficant improvement upon x86 entail?</span></div><div class="line" id="175356"><span class="nick" style="color:#8dd3c7"><a href="#175356" label="[17:53:56]">&lt;attila_lendvai&gt;</a></span><span class="message">not sure i totally follow... with that in mind: my friend made a Forth-like (<a rel="nofollow" href="https://github.com/nagydani/seedling/">https://github.com/nagydani/seedling/</a>)  that he intentionally designed so that he (!) must be able to bootstrap the Z80 binary with pen and paper. and he did it... :)</span></div><div class="line" id="181608"><span class="nick" style="color:#389600"><a href="#181608" label="[18:16:08]">&lt;aggi&gt;</a></span><span class="message">ok, i mean, if X86 was a reference platform which got fully bootstrapped down to hardware/firmware and appeased free/open developers</span></div><div class="line" id="181622"><span class="nick" style="color:#389600"><a href="#181622" label="[18:16:22]">&lt;aggi&gt;</a></span><span class="message">it would be less critical to cross-compile for any ARCH from there</span></div><div class="line" id="181740"><span class="nick" style="color:#389600"><a href="#181740" label="[18:17:40]">&lt;aggi&gt;</a></span><span class="message">to improve upon X86_32|16 (which reached obsolescence meanwhile), requires a separate discussion and systematic approach</span></div><div class="line" id="181804"><span class="nick" style="color:#389600"><a href="#181804" label="[18:18:04]">&lt;aggi&gt;</a></span><span class="message">and, i doubt it's feasible even nowadays when global supply chains remained intact</span></div><div class="line" id="181843"><span class="nick" style="color:#389600"><a href="#181843" label="[18:18:43]">&lt;aggi&gt;</a></span><span class="message">best we've got is ao486 FPGA deployment, and i'm not in the mood to fiddle with Altera Quartus and similar</span></div><div class="line" id="181921"><span class="nick" style="color:#389600"><a href="#181921" label="[18:19:21]">&lt;aggi&gt;</a></span><span class="message">for that matter i doubt we've had such a workstation to develop and deploy any Z80 SoC at least during a CollapseOS scenario</span></div><div class="line" id="182014"><span class="nick" style="color:#389600"><a href="#182014" label="[18:20:14]">&lt;aggi&gt;</a></span><span class="message">and, i tend to think it won't be some solar eclipse doomsday type collapse, but a civilizational decline over several decades</span></div><div class="line" id="182116"><span class="nick" style="color:#389600"><a href="#182116" label="[18:21:16]">&lt;aggi&gt;</a></span><span class="message">barely noticable, each day a little more science and knowledge is lost</span></div><div class="line" id="182256"><span class="nick" style="color:#389600"><a href="#182256" label="[18:22:56]">&lt;aggi&gt;</a></span><span class="message">meanwhile nvidia is bragging over their trillion budget and high-res space telescopes broadcast 4K bitmaps from the skies</span></div><div class="line" id="182336"><span class="nick" style="color:#389600"><a href="#182336" label="[18:23:36]">&lt;aggi&gt;</a></span><span class="message">but if you look behind the glamorous facade of it, it's far less impressive than apollo era or forth type systems (which predate my birth)</span></div><div class="line" id="201622"><span class="nick" style="color:#8dd3c7"><a href="#201622" label="[20:16:22]">&lt;attila_lendvai&gt;</a></span><span class="message">yeah. reading some very old IT papers makes one wonder whether we are in another dark age...</span></div><br /></div></body></html>

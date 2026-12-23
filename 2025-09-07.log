@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-09-07.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="034543"><span class="nick" style="color:#389600"><a href="#034543" label="[03:45:43]">&lt;Googulator&gt;</a></span><span class="message">vasi: just letting you know, I have somehow managed to get the same dependency error with the azurelinux-repos packages included in the build, so it may actually be something else</span></div><div class="line" id="034614"><span class="nick" style="color:#389600"><a href="#034614" label="[03:46:14]">&lt;Googulator&gt;</a></span><span class="message">an error in the core-container image definition possibly</span></div><div class="line" id="041114"><span class="nick" style="color:#8dd3c7"><a href="#041114" label="[04:11:14]">&lt;vasi&gt;</a></span><span class="message">Hmm fascinating, I guess we'll see!</span></div><div class="line" id="041202"><span class="nick" style="color:#8dd3c7"><a href="#041202" label="[04:12:02]">&lt;vasi&gt;</a></span><span class="message">I really should start doing these builds on EC2 or something, my poor laptop gets so hot</span></div><div class="line" id="042002"><span class="nick" style="color:#389600"><a href="#042002" label="[04:20:02]">&lt;Googulator&gt;</a></span><span class="message">I'm doing them on a Core 2 Quad-based machine with a policy of &quot;no part newer than 15 years old&quot; (I made an exception for storage after I had several period-accurate HDDs fail on me, so I now use a modern SATA SSD there) - imagine how hot that gets :)</span></div><div class="line" id="042038"><span class="nick" style="color:#389600"><a href="#042038" label="[04:20:38]">&lt;Googulator&gt;</a></span><span class="message">I'm avoiding recent hardware as a precaution against hardware-based Trusting Trust backdoors</span></div><div class="line" id="042212"><span class="nick" style="color:#389600"><a href="#042212" label="[04:22:12]">&lt;Googulator&gt;</a></span><span class="message">eventually, the goal is to replicate a bootstrap on all sealed, New Old Stock hardware, to guarantee nothing has been sneakily modified to add a backdoor</span></div><div class="line" id="053728"><span class="nick" style="color:#8dd3c7"><a href="#053728" label="[05:37:28]">&lt;vasi&gt;</a></span><span class="message">hmm i just had a build fail with a few hundred missing dependencies, i really am not sure why</span></div><div class="line" id="053747"><span class="nick" style="color:#8dd3c7"><a href="#053747" label="[05:37:47]">&lt;vasi&gt;</a></span><span class="message">let me know next time you have a build run thru ok, and i'll give repro a shot then</span></div><div class="line" id="055216"><span class="nick" style="color:#389600"><a href="#055216" label="[05:52:16]">&lt;Googulator&gt;</a></span><span class="message">ran a full ISO build just now with 3.0-bootstrap-dependency-resolution (which has the upstream repo references removed), failed the same way, so it's not the core-container image definition - now trying a full ISO with 3.0-bootstrap</span></div><div class="line" id="180303"><span class="nick" style="color:#389600"><a href="#180303" label="[18:03:03]">&lt;Googulator&gt;</a></span><span class="message">vasi: turns out, something related to the wrong dependency resolution result got cached during the no-official-repos run; did a full &quot;make clean&quot;, and the build is running fine (with the official repo definitions included, of course)</span></div><div class="line" id="180337"><span class="nick" style="color:#389600"><a href="#180337" label="[18:03:37]">&lt;Googulator&gt;</a></span><span class="message">unfortunately that means, we are in fact relying on a previous build's dependency data</span></div><div class="line" id="221353"><span class="nick" style="color:#389600"><a href="#221353" label="[22:13:53]">&lt;Googulator&gt;</a></span><span class="message">vasi: found the actual root cause of the slow tdnf operations...</span></div><div class="line" id="221419"><span class="nick" style="color:#389600"><a href="#221419" label="[22:14:19]">&lt;Googulator&gt;</a></span><span class="message">live-bootstrap doesn't enable the loopback interface by default, so requests to 127.0.0.1 are never responded to</span></div><div class="line" id="221447"><span class="nick" style="color:#389600"><a href="#221447" label="[22:14:47]">&lt;Googulator&gt;</a></span><span class="message">glibc (and apparently also musl) love to fall back to querying a DNS server on localhost if resolv.conf is missing</span></div><div class="line" id="222209"><span class="nick" style="color:#389600"><a href="#222209" label="[22:22:09]">&lt;Googulator&gt;</a></span><span class="message">so, added iproute2 to the bootstrap sequence, and suddenly tdnf no longer needs to wait for timeouts</span></div><br /></div></body></html>

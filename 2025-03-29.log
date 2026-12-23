@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-29.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="001113"><span class="nick" style="color:#389600"><a href="#001113" label="[00:11:13]">&lt;LaurentH&gt;</a></span><span class="message">stikonas: Thanks, it seems to be working!</span></div><div class="line" id="120155"><span class="nick" style="color:#8dd3c7"><a href="#120155" label="[12:01:55]">&lt;fossy&gt;</a></span><span class="message">LaurentH: ah, thanks, an upgrade messed up my crontab just a few days ago</span></div><div class="line" id="125900"><span class="nick" style="color:#2e2a4a"><a href="#125900" label="[12:59:00]">&lt;aggi&gt;</a></span><span class="message">fyi: <a rel="nofollow" href="https://lists.nongnu.org/archive/html/tinycc-devel/2025-03/msg00029.html">https://lists.nongnu.org/archive/html/tinycc-devel/2025-03/msg00029.html</a> </span></div><div class="line" id="125909"><span class="nick" style="color:#2e2a4a"><a href="#125909" label="[12:59:09]">&lt;aggi&gt;</a></span><span class="message">^ status of compiling a complete system with just tinycc</span></div><div class="line" id="130538"><span class="nick" style="color:#6b8072"><a href="#130538" label="[13:05:38]">&lt;blockhead&gt;</a></span><span class="message">neat</span></div><div class="line" id="145315"><span class="nick" style="color:#80b1d3"><a href="#145315" label="[14:53:15]">&lt;oriansj&gt;</a></span><span class="message">aggi: thank you for your great work.</span></div><div class="line" id="153733"><span class="nick" style="color:#389600"><a href="#153733" label="[15:37:33]">&lt;LaurentH&gt;</a></span><span class="message">fossy: I've been trying to get the checksums to match for tcc-0.9.26 using pnut and I'm curious to know how the expected hashes were determined in live-boostrap. I reach a fixed point at tcc-boot2 but the differences in paths (CONFIG_TCC_* macros and the C source path that TCC inscribes in .o files) means I can't know for sure I'm doing the right</span></div><div class="line" id="153733"><span class="nick" style="color:#389600"><a href="#153733" label="[15:37:33]">&lt;LaurentH&gt;</a></span><span class="message">thing</span></div><div class="line" id="154001"><span class="nick" style="color:#389600"><a href="#154001" label="[15:40:01]">&lt;LaurentH&gt;</a></span><span class="message">Bootstrapping from gcc gives me the same fixed point at least, but ideally I'd reproduce the exact same TCC-0.9.26 binary as live-boostrap</span></div><div class="line" id="161437"><span class="nick" style="color:#6d2462"><a href="#161437" label="[16:14:37]">&lt;stikonas&gt;</a></span><span class="message">LaurentH: checksums are determined by running it twice, first you obtain checksum, make a commit</span></div><div class="line" id="161443"><span class="nick" style="color:#6d2462"><a href="#161443" label="[16:14:43]">&lt;stikonas&gt;</a></span><span class="message">next run will have the same checksum</span></div><div class="line" id="161511"><span class="nick" style="color:#6d2462"><a href="#161511" label="[16:15:11]">&lt;stikonas&gt;</a></span><span class="message">and it indeed depends on paths....</span></div><div class="line" id="161531"><span class="nick" style="color:#6d2462"><a href="#161531" label="[16:15:31]">&lt;stikonas&gt;</a></span><span class="message">diffoscope might help you find differences between binaries</span></div><div class="line" id="164314"><span class="nick" style="color:#234e69"><a href="#164314" label="[16:43:14]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; LaurentH: I did manage to get identical versions of tcc-0.9.26 when integrating my tcc_bootstrap_alt project into live-bootstrap. The hashes of the earlier intermediate versions of tcc-0.9.26 did not match, but the final version did. My code did not get merged upstream, it is in my fork:...</span></div><div class="line" id="164318"><span class="nick" style="color:#234e69"><a href="#164318" label="[16:43:18]">&lt;matrix_bridge&gt;</a></span><span class="message">... <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/compare/master...cosinusoidally:live-bootstrap:tcc_bootstrap_alt-refactor_nov24">https://github.com/fosslinux/live-bootstrap/compare/master...cosinusoidally:live-bootstrap:tcc_bootstrap_alt-refactor_nov24</a> </span></div><div class="line" id="164515"><span class="nick" style="color:#234e69"><a href="#164515" label="[16:45:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; iirc source filename relative to cwd will leak into the o files</span></div><div class="line" id="165200"><span class="nick" style="color:#234e69"><a href="#165200" label="[16:52:00]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; As you've probably also noticed, tcc is a tangle of ifdefs that can also change the built in macro definitions in the compiler itself. I hit that when I managed to build a self hosted version of tcc that would hit a fixed point that was different depending. If I started from my tcc fork it would converge to one hash, if I started from gcc it would converge to a different hash. Turned out in my tcc...</span></div><div class="line" id="165205"><span class="nick" style="color:#234e69"><a href="#165205" label="[16:52:05]">&lt;matrix_bridge&gt;</a></span><span class="message">... fork *linux* was not being set. When I built starting from gcc, but added -U__linux__ the hashes were then identical.</span></div><div class="line" id="165222"><span class="nick" style="color:#234e69"><a href="#165222" label="[16:52:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; As you've probably also noticed, tcc is a tangle of ifdefs that can also change the built in macro definitions in the compiler itself. I hit that when I managed to build a self hosted version of tcc that would hit a fixed point that was different depending. If I started from my tcc fork it would converge to one hash, if I started from gcc it would converge to a different hash. Turned out in my tcc...</span></div><div class="line" id="165227"><span class="nick" style="color:#234e69"><a href="#165227" label="[16:52:27]">&lt;matrix_bridge&gt;</a></span><span class="message">... fork *linux* was not being set. When I built starting from gcc, but added -U__linux__ the hashes were then identical.</span></div><div class="line" id="165231"><span class="nick" style="color:#234e69"><a href="#165231" label="[16:52:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; * &quot;__linux__&quot;</span></div><div class="line" id="165416"><span class="nick" style="color:#234e69"><a href="#165416" label="[16:54:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, hopefully though your code will be a good stepping stone for improving M2-Planet</span></div><div class="line" id="170425"><span class="nick" style="color:#234e69"><a href="#170425" label="[17:04:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; At least that's gtker's plan</span></div><div class="line" id="203209"><span class="nick" style="color:#6d2462"><a href="#203209" label="[20:32:09]">&lt;stikonas&gt;</a></span><span class="message">LaurentH: ok, I've spent a bit of time and added automatic updates too to my mirror</span></div><div class="line" id="203223"><span class="nick" style="color:#6d2462"><a href="#203223" label="[20:32:23]">&lt;stikonas&gt;</a></span><span class="message">(rather than pulling manually from time to time)</span></div><br /></div></body></html>

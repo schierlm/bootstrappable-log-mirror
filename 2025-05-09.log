@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-05-09.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="152716"><span class="nick" style="color:#389600"><a href="#152716" label="[15:27:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: I've now removed // CONSTANT from mescc-tools</span></div><div class="line" id="152721"><span class="nick" style="color:#389600"><a href="#152721" label="[15:27:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; so only M2libc stuff left</span></div><div class="line" id="152733"><span class="nick" style="color:#389600"><a href="#152733" label="[15:27:33]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I won't look at it today though</span></div><div class="line" id="153136"><span class="nick" style="color:#8dd3c7"><a href="#153136" label="[15:31:36]">&lt;aggi&gt;</a></span><span class="message">minor notice: finally, dev-lang/python passed static compile/linking with TinyCC</span></div><div class="line" id="153701"><span class="nick" style="color:#8dd3c7"><a href="#153701" label="[15:37:01]">&lt;aggi&gt;</a></span><span class="message">will do some run-time testing with sys-apps/portage next</span></div><div class="line" id="153814"><span class="nick" style="color:#8dd3c7"><a href="#153814" label="[15:38:14]">&lt;aggi&gt;</a></span><span class="message">if this passes, then 1) python can be bootstrapped with tinycc and 2) gentoo-tooling can remain self-hosting with tinycc too</span></div><div class="line" id="154014"><span class="nick" style="color:#8dd3c7"><a href="#154014" label="[15:40:14]">&lt;aggi&gt;</a></span><span class="message">managed to salvage a recent perl-5.36.0 version besides the older perl-5.8.6; the latter supported with tcc, the former supported with tcc _and_ cross-compilation beyond different ARCH; and with it autotools/autoreconf are available with tinycc</span></div><div class="line" id="154127"><span class="nick" style="color:#8dd3c7"><a href="#154127" label="[15:41:27]">&lt;aggi&gt;</a></span><span class="message">major system-integration tooling would be available, both bootstrappable and self-hosting, with tinycc</span></div><div class="line" id="154331"><span class="nick" style="color:#8dd3c7"><a href="#154331" label="[15:43:31]">&lt;aggi&gt;</a></span><span class="message">runtime-testing of statically linked perl passed already, hopefully runtime testing of python/portage will too</span></div><div class="line" id="155443"><span class="nick" style="color:#2e2a4a"><a href="#155443" label="[15:54:43]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">aggi: Do you think the modifications you made could be sent to the upstream projects? It might be integrated as a supported option</span></div><div class="line" id="155544"><span class="nick" style="color:#6b8072"><a href="#155544" label="[15:55:44]">&lt;agg1&gt;</a></span><span class="message">AwesomeAdam54321: good question</span></div><div class="line" id="155630"><span class="nick" style="color:#6b8072"><a href="#155630" label="[15:56:30]">&lt;agg1&gt;</a></span><span class="message">first, i want to publish all this</span></div><div class="line" id="155733"><span class="nick" style="color:#6b8072"><a href="#155733" label="[15:57:33]">&lt;agg1&gt;</a></span><span class="message">with regards to gentoo, merging with their main portage tree is not feasible since neither #gentoo-toolchain nor #gentoo-releng would consider tinycc support</span></div><div class="line" id="155804"><span class="nick" style="color:#6b8072"><a href="#155804" label="[15:58:04]">&lt;agg1&gt;</a></span><span class="message">myself would wan't to hit regressions with an overlay, hence i fully forked a _complete_ portage tree for tinycc support already</span></div><div class="line" id="155858"><span class="nick" style="color:#6b8072"><a href="#155858" label="[15:58:58]">&lt;agg1&gt;</a></span><span class="message">furthermore, i've fully forked kernel linux-2.4 and musl-libc; and ~500ebuilds patched all over the place</span></div><div class="line" id="155944"><span class="nick" style="color:#6b8072"><a href="#155944" label="[15:59:44]">&lt;agg1&gt;</a></span><span class="message">kernel fork is public already; all else isn't, because 1) python/portage support isn't ready that's required for the crossdev hackjob i did</span></div><div class="line" id="160000"><span class="nick" style="color:#6b8072"><a href="#160000" label="[16:00:00]">&lt;agg1&gt;</a></span><span class="message">2) #gentoo ban-hammered me for mentioning tinycc support</span></div><div class="line" id="160040"><span class="nick" style="color:#6b8072"><a href="#160040" label="[16:00:40]">&lt;agg1&gt;</a></span><span class="message">3) i haven't got any resources at all for hosting, and uploading a 500MiB sized ISO with a tinycc driven OS release</span></div><div class="line" id="160219"><span class="nick" style="color:#6b8072"><a href="#160219" label="[16:02:19]">&lt;agg1&gt;</a></span><span class="message">and 4) any inquiry at local university and various employers in germany was hit by a brickwall of denial and ignorance, so i'm running out of options with regards to other real-life problems</span></div><div class="line" id="160244"><span class="nick" style="color:#6b8072"><a href="#160244" label="[16:02:44]">&lt;agg1&gt;</a></span><span class="message">*wouldn't wan</span></div><div class="line" id="160246"><span class="nick" style="color:#6b8072"><a href="#160246" label="[16:02:46]">&lt;agg1&gt;</a></span><span class="message">t</span></div><div class="line" id="160302"><span class="nick" style="color:#6b8072"><a href="#160302" label="[16:03:02]">&lt;agg1&gt;</a></span><span class="message">AwesomeAdam54321: which upstream project besides?</span></div><div class="line" id="160329"><span class="nick" style="color:#6b8072"><a href="#160329" label="[16:03:29]">&lt;agg1&gt;</a></span><span class="message">a tinycc driven OS release doesn't exist</span></div><div class="line" id="160445"><span class="nick" style="color:#2e2a4a"><a href="#160445" label="[16:04:45]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">aggi: I meant e.g. the Python and Perl patches could be sent upstream to their developers</span></div><div class="line" id="160537"><span class="nick" style="color:#6b8072"><a href="#160537" label="[16:05:37]">&lt;agg1&gt;</a></span><span class="message">AwesomeAdam54321: i maintain those with ebuilds and patch-folders each</span></div><div class="line" id="160552"><span class="nick" style="color:#2e2a4a"><a href="#160552" label="[16:05:52]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">Oh, right</span></div><div class="line" id="160606"><span class="nick" style="color:#6b8072"><a href="#160606" label="[16:06:06]">&lt;agg1&gt;</a></span><span class="message">i can't coordinate all details for ~500 ebuilds (+kernel fork +libc fork)</span></div><div class="line" id="160633"><span class="nick" style="color:#2e2a4a"><a href="#160633" label="[16:06:33]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">If you just kept the ebuilds in a repo, others could build the tinycc Gentoo from scratch right?</span></div><div class="line" id="160644"><span class="nick" style="color:#6b8072"><a href="#160644" label="[16:06:44]">&lt;agg1&gt;</a></span><span class="message">that's why, the python/portage remaining bootstrappable and self-hosting with tinycc were important</span></div><div class="line" id="160700"><span class="nick" style="color:#6b8072"><a href="#160700" label="[16:07:00]">&lt;agg1&gt;</a></span><span class="message">AwesomeAdam54321: yes; but for that matter, it's NOT a gentoo project</span></div><div class="line" id="160745"><span class="nick" style="color:#6b8072"><a href="#160745" label="[16:07:45]">&lt;agg1&gt;</a></span><span class="message">which, as another side-note, was a mistake i made to fork portage tree instead of using some other packaging system to begin with</span></div><div class="line" id="160814"><span class="nick" style="color:#6b8072"><a href="#160814" label="[16:08:14]">&lt;agg1&gt;</a></span><span class="message">but now i've got those ~500builds patched and hacked already, and want to avoid re-writing this, as an intermediate solution</span></div><div class="line" id="162740"><span class="nick" style="color:#80b1d3"><a href="#162740" label="[16:27:40]">&lt;lanodan&gt;</a></span><span class="message">Well could still push the branch somewhere, like I have an overlay but also some stuff in <a rel="nofollow" href="https://github.com/lanodan/gentoo">https://github.com/lanodan/gentoo</a> </span></div><div class="line" id="162829"><span class="nick" style="color:#6b8072"><a href="#162829" label="[16:28:29]">&lt;agg1&gt;</a></span><span class="message">lanodan: i'll not push to m$ sh**hub</span></div><div class="line" id="162855"><span class="nick" style="color:#80b1d3"><a href="#162855" label="[16:28:55]">&lt;lanodan&gt;</a></span><span class="message">Well *somewhere* it doesn't matters where</span></div><div class="line" id="162920"><span class="nick" style="color:#80b1d3"><a href="#162920" label="[16:29:20]">&lt;lanodan&gt;</a></span><span class="message">Just picked github for this one since I already have that for contributing to gentoo</span></div><div class="line" id="163056"><span class="nick" style="color:#6b8072"><a href="#163056" label="[16:30:56]">&lt;agg1&gt;</a></span><span class="message">this project deserves a dedicated domain, which i can't afford, simple as that</span></div><div class="line" id="171545"><span class="nick" style="color:#6d2462"><a href="#171545" label="[17:15:45]">&lt;deesix&gt;</a></span><span class="message">Sorry, but that's a very poor excuse; something like that should not prevent publishing (there're /lots/ of options) if you really want to (which it's your call but... let's be serious, those details could be arranged later).</span></div><div class="line" id="171613"><span class="nick" style="color:#6d2462"><a href="#171613" label="[17:16:13]">&lt;deesix&gt;</a></span><span class="message">Again, it's your call, no doubt about it.</span></div><div class="line" id="191108"><span class="nick" style="color:#6b8072"><a href="#191108" label="[19:11:08]">&lt;agg1&gt;</a></span><span class="message">anyway, a bunch of runtime segfaults with python/portage; back to gdb :(</span></div><div class="line" id="192006"><span class="nick" style="color:#6b8072"><a href="#192006" label="[19:20:06]">&lt;agg1&gt;</a></span><span class="message">perl passed runtime-testing, python doesn't yet</span></div><br /></div></body></html>

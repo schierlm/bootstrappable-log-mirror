@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-10-28.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="024929"><span class="nick" style="color:#389600"><a href="#024929" label="[02:49:29]">&lt;laurenth&gt;</a></span><span class="message">cosinusoidally: This PR replaces mmap syscalls with brk: <a rel="nofollow" href="https://github.com/udem-dlteam/pnut/pull/209.">https://github.com/udem-dlteam/pnut/pull/209.</a>  Pnut-exe now only needs the brk, open, close, read, write and exit syscalls</span></div><div class="line" id="155821"><span class="nick" style="color:#8dd3c7"><a href="#155821" label="[15:58:21]">&lt;Googulator&gt;</a></span><span class="message">Besides builder-hex0, is there any other kernel (that matters today) that doesn't support Linux's anonymous MMAP in a compatible way?</span></div><div class="line" id="155938"><span class="nick" style="color:#8dd3c7"><a href="#155938" label="[15:59:38]">&lt;Googulator&gt;</a></span><span class="message">I'd much rather have the bootstrap standardize on mmap-anon than on brk, given that brk is considered completely obsolete by POSIX</span></div><div class="line" id="160125"><span class="nick" style="color:#8dd3c7"><a href="#160125" label="[16:01:25]">&lt;Googulator&gt;</a></span><span class="message">OTOH mmap-anon is just plain absent from POSIX standards, which instead say that the memory allocation interface is standardized at libc level only</span></div><div class="line" id="160310"><span class="nick" style="color:#8dd3c7"><a href="#160310" label="[16:03:10]">&lt;Googulator&gt;</a></span><span class="message">but IMO it seems easier to lobby for standardizing the anonymous argument to mmap than for undeprecating brk, which was actually deprecated for a very good reason (to allow POSIX compliance of systems that can't physically have a flat memory map in user mode)</span></div><div class="line" id="173651"><span class="nick" style="color:#2e2a4a"><a href="#173651" label="[17:36:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Googulator: posix runner possibly</span></div><div class="line" id="173655"><span class="nick" style="color:#2e2a4a"><a href="#173655" label="[17:36:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; On uefi</span></div><div class="line" id="173745"><span class="nick" style="color:#8dd3c7"><a href="#173745" label="[17:37:45]">&lt;Googulator&gt;</a></span><span class="message">didn't we have the opposite issue with posix-runner, i.e. that UEFI can only implement the equivalent of mmap, not brk?</span></div><div class="line" id="173822"><span class="nick" style="color:#2e2a4a"><a href="#173822" label="[17:38:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Uefi itself yes</span></div><div class="line" id="173906"><span class="nick" style="color:#2e2a4a"><a href="#173906" label="[17:39:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Anyway, probably mmap can be implemented but we would need to set up paging</span></div><div class="line" id="174316"><span class="nick" style="color:#2e2a4a"><a href="#174316" label="[17:43:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Right now it pre-reserves huge chunk of memory from uefi and then uses it as brk region</span></div><div class="line" id="174324"><span class="nick" style="color:#2e2a4a"><a href="#174324" label="[17:43:24]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; <a rel="nofollow" href="https://git.stikonas.eu/andrius/stage0-uefi/src/commit/8a3c3b6b009fe53fea8b847e8dc667e390164e59/posix-runner/posix-runner.c#L221">https://git.stikonas.eu/andrius/stage0-uefi/src/commit/8a3c3b6b009fe53fea8b847e8dc667e390164e59/posix-runner/posix-runner.c#L221</a> </span></div><br /></div></body></html>

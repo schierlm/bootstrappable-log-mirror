@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-15.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="100253"><span class="nick" style="color:#389600"><a href="#100253" label="[10:02:53]">&lt;aleksih&gt;</a></span><span class="message">Ok, I was able to build a working upstream tinycc with mes (branch wip-aarch64). I had to use nyacc dev-3.03, I had to replace all character literal escapes (e.g. '\\') with integer equivalents, and I had to make a few macro expansion-related patches. And I also had to iteratively build tinycc and musl 3 times. But it did work, targeting x86_64. I'm testing other platforms right now.</span></div><div class="line" id="130232"><span class="nick" style="color:#8dd3c7"><a href="#130232" label="[13:02:32]">&lt;aggi&gt;</a></span><span class="message">next one: bootstrapping/compiling QEMU.static with i386-tcc atop a linux2 sysv ABI</span></div><div class="line" id="180146"><span class="nick" style="color:#8dd3c7"><a href="#180146" label="[18:01:46]">&lt;aggi&gt;</a></span><span class="message">having a glimpse at qemu sources, some 2.x version to begin with</span></div><div class="line" id="180231"><span class="nick" style="color:#8dd3c7"><a href="#180231" label="[18:02:31]">&lt;aggi&gt;</a></span><span class="message">there's only few *.cc files, most irelevant extensions</span></div><div class="line" id="180242"><span class="nick" style="color:#8dd3c7"><a href="#180242" label="[18:02:42]">&lt;aggi&gt;</a></span><span class="message">but some of them point to SeaBIOS</span></div><div class="line" id="180321"><span class="nick" style="color:#8dd3c7"><a href="#180321" label="[18:03:21]">&lt;aggi&gt;</a></span><span class="message">fear for the worst, qemu itself is 100% C sources</span></div><div class="line" id="180537"><span class="nick" style="color:#8dd3c7"><a href="#180537" label="[18:05:37]">&lt;aggi&gt;</a></span><span class="message">SeaBIOS too is C, again with one or two .cc files only</span></div><div class="line" id="180648"><span class="nick" style="color:#8dd3c7"><a href="#180648" label="[18:06:48]">&lt;aggi&gt;</a></span><span class="message">i think qemu-2 should suffice (it supports optional binding to GTK2 and libsd1.2 still, which is the ones i could support with i386-tcc here)</span></div><div class="line" id="180709"><span class="nick" style="color:#8dd3c7"><a href="#180709" label="[18:07:09]">&lt;aggi&gt;</a></span><span class="message">and, it got riscv64 and aarch64 already</span></div><div class="line" id="180852"><span class="nick" style="color:#8dd3c7"><a href="#180852" label="[18:08:52]">&lt;aggi&gt;</a></span><span class="message">i think it is worth the effort to give it a try with tinycc</span></div><div class="line" id="181057"><span class="nick" style="color:#8dd3c7"><a href="#181057" label="[18:10:57]">&lt;aggi&gt;</a></span><span class="message">with a bootstrapping chain outlined such as live-bootstrap -&gt; tinycc/x86_32 TinyCC/Linux2.4 -&gt; qemu-&lt;aarch32/64|riscv64|...&gt;</span></div><div class="line" id="181603"><span class="nick" style="color:#8dd3c7"><a href="#181603" label="[18:16:03]">&lt;aggi&gt;</a></span><span class="message">it will be too interesting to see if SeaBIOS passes with i386-tcc (except 16bit real-mode assembly pieces if any which binutils-as is available for still)</span></div><div class="line" id="181810"><span class="nick" style="color:#8dd3c7"><a href="#181810" label="[18:18:10]">&lt;aggi&gt;</a></span><span class="message">another aspect, is absent UEFI support with qemu-2 i think, but i'm not in the mood to pull in some giant edk2-bin-firmware.bin anyway</span></div><div class="line" id="182312"><span class="nick" style="color:#2e2a4a"><a href="#182312" label="[18:23:12]">&lt;Googulator&gt;</a></span><span class="message">qemu's UEFI implementation is OVMF, which is open source</span></div><div class="line" id="182353"><span class="nick" style="color:#2e2a4a"><a href="#182353" label="[18:23:53]">&lt;Googulator&gt;</a></span><span class="message">probably with lots of complex build dependencies, but certainly not a blob</span></div><div class="line" id="182357"><span class="nick" style="color:#6b8072"><a href="#182357" label="[18:23:57]">&lt;deesix&gt;</a></span><span class="message">I expect riscv64 and aarch64 support on old qemu to be quite buggy.</span></div><div class="line" id="182702"><span class="nick" style="color:#8dd3c7"><a href="#182702" label="[18:27:02]">&lt;aggi&gt;</a></span><span class="message">don't know yet, qemu-2 was maintained until year-2018</span></div><div class="line" id="182727"><span class="nick" style="color:#8dd3c7"><a href="#182727" label="[18:27:27]">&lt;aggi&gt;</a></span><span class="message">i'll first have to see at least one version pass with i386-tcc</span></div><div class="line" id="183012"><span class="nick" style="color:#8dd3c7"><a href="#183012" label="[18:30:12]">&lt;aggi&gt;</a></span><span class="message">another obvious difference, qemu-2.x that was ~32MiB for it's tar.gz bundle (rather big already), most recent qemu-10.x ships 140MiB</span></div><div class="line" id="183225"><span class="nick" style="color:#8dd3c7"><a href="#183225" label="[18:32:25]">&lt;aggi&gt;</a></span><span class="message">other than edk2 for uefi, the qemu ebuilds point to rather many dependencies, in particular firmware.bin</span></div><div class="line" id="193427"><span class="nick" style="color:#8dd3c7"><a href="#193427" label="[19:34:27]">&lt;aggi&gt;</a></span><span class="message">qemu-2.x ./configure: ERROR: Your compiler does not support the __thread specifier</span></div><div class="line" id="193509"><span class="nick" style="color:#8dd3c7"><a href="#193509" label="[19:35:09]">&lt;aggi&gt;</a></span><span class="message">maybe there's an earlier version which was sane</span></div><div class="line" id="193547"><span class="nick" style="color:#8dd3c7"><a href="#193547" label="[19:35:47]">&lt;aggi&gt;</a></span><span class="message">by coincidence i was chatting a little about this on tinycc-devel, yesterday</span></div><div class="line" id="193655"><span class="nick" style="color:#8dd3c7"><a href="#193655" label="[19:36:55]">&lt;aggi&gt;</a></span><span class="message">and this is remarkable, because i wasn't hit by __thread anywhere else yet (except bind9 which i could pick an earlier version then)</span></div><div class="line" id="193833"><span class="nick" style="color:#8dd3c7"><a href="#193833" label="[19:38:33]">&lt;aggi&gt;</a></span><span class="message">and i think C11/__thread are non-orthogonal language features to C</span></div><div class="line" id="193919"><span class="nick" style="color:#8dd3c7"><a href="#193919" label="[19:39:19]">&lt;aggi&gt;</a></span><span class="message">then it's remarkable for another reason, because both QEMU and TinyCC originated from the same developer and mindset involved</span></div><div class="line" id="194024"><span class="nick" style="color:#8dd3c7"><a href="#194024" label="[19:40:24]">&lt;aggi&gt;</a></span><span class="message">even when remaining rather conservative with a QEMU version chosen, tinycc cannot compile it</span></div><div class="line" id="194827"><span class="nick" style="color:#8dd3c7"><a href="#194827" label="[19:48:27]">&lt;aggi&gt;</a></span><span class="message">so, picked an even older qemu-2.3 ... python seems mandatory... what? list goes on:</span></div><div class="line" id="194830"><span class="nick" style="color:#8dd3c7"><a href="#194830" label="[19:48:30]">&lt;aggi&gt;</a></span><span class="message">ERROR: glib-2.12 gthread-2.0 is required to compile QEMU</span></div><div class="line" id="194916"><span class="nick" style="color:#8dd3c7"><a href="#194916" label="[19:49:16]">&lt;aggi&gt;</a></span><span class="message">i think that's not worth any more discussion</span></div><div class="line" id="194928"><span class="nick" style="color:#8dd3c7"><a href="#194928" label="[19:49:28]">&lt;aggi&gt;</a></span><span class="message">except, there's a qemu-1.x too...</span></div><div class="line" id="195336"><span class="nick" style="color:#8dd3c7"><a href="#195336" label="[19:53:36]">&lt;aggi&gt;</a></span><span class="message">i'll NOT upgrade glib to 2.x (having seen it's ebuild, i won't) - hence qemu-1.7 is out too</span></div><div class="line" id="200454"><span class="nick" style="color:#8dd3c7"><a href="#200454" label="[20:04:54]">&lt;aggi&gt;</a></span><span class="message">the last relevant seems qemu-0.9.1 it seems, this could work</span></div><div class="line" id="200555"><span class="nick" style="color:#8dd3c7"><a href="#200555" label="[20:05:55]">&lt;aggi&gt;</a></span><span class="message">maybe there's another one, qemu-0.15 is out</span></div><div class="line" id="201153"><span class="nick" style="color:#8dd3c7"><a href="#201153" label="[20:11:53]">&lt;aggi&gt;</a></span><span class="message">so that's confirmed, any qemu version relevant to bootstrapping concerns (imo), that's &gt;=0.9.1 ..&lt;0.1x?, NONE of them support aarch64|riscv64</span></div><br /></div></body></html>

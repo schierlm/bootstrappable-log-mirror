@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-05-16.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="023730"><span class="nick" style="color:#389600"><a href="#023730" label="[02:37:30]">&lt;siraben&gt;</a></span><span class="message">stikonas: running some tests to ensure the m2-planet pr isn't going to change stuff downstream</span></div><div class="line" id="023740"><span class="nick" style="color:#389600"><a href="#023740" label="[02:37:40]">&lt;siraben&gt;</a></span><span class="message">we really should have CI for all this tbh</span></div><div class="line" id="114312"><span class="nick" style="color:#8dd3c7"><a href="#114312" label="[11:43:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; siraben, yeah thanks</span></div><div class="line" id="114328"><span class="nick" style="color:#8dd3c7"><a href="#114328" label="[11:43:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; it is very helpful if you can test it with some downstream stuff</span></div><div class="line" id="114413"><span class="nick" style="color:#8dd3c7"><a href="#114413" label="[11:44:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; yeah, something that clones stage0-posix, replaces submodules with PR and checks it completes</span></div><div class="line" id="225807"><span class="nick" style="color:#389600"><a href="#225807" label="[22:58:07]">&lt;siraben&gt;</a></span><span class="message">Looks like removing IR optimizations help the overall time-to-first-tcc metric</span></div><div class="line" id="225811"><span class="nick" style="color:#389600"><a href="#225811" label="[22:58:11]">&lt;siraben&gt;</a></span><span class="message">while barely making a difference on the performance of the first tcc compiled by hcc, and 470 lines removed too</span></div><div class="line" id="225922"><span class="nick" style="color:#2e2a4a"><a href="#225922" label="[22:59:22]">&lt;xentrac&gt;</a></span><span class="message">awesome</span></div><div class="line" id="233744"><span class="nick" style="color:#6b8072"><a href="#233744" label="[23:37:44]">&lt;roconnor&gt;</a></span><span class="message">Is time-to-first-tcc the best thing to optimize?</span></div><div class="line" id="233756"><span class="nick" style="color:#6b8072"><a href="#233756" label="[23:37:56]">&lt;roconnor&gt;</a></span><span class="message">I guess removing lines of code is good.</span></div><div class="line" id="233837"><span class="nick" style="color:#389600"><a href="#233837" label="[23:38:37]">&lt;siraben&gt;</a></span><span class="message">roconnor: it's one of the things to optimize. I'm trying to balance: simplicity of implementation, LOC, time to first tcc</span></div><div class="line" id="235424"><span class="nick" style="color:#80b1d3"><a href="#235424" label="[23:54:24]">&lt;stikonas&gt;</a></span><span class="message">ability to port to other architectures is even more important</span></div><div class="line" id="235435"><span class="nick" style="color:#80b1d3"><a href="#235435" label="[23:54:35]">&lt;stikonas&gt;</a></span><span class="message">we have some very fast builds to tcc</span></div><div class="line" id="235439"><span class="nick" style="color:#80b1d3"><a href="#235439" label="[23:54:39]">&lt;stikonas&gt;</a></span><span class="message">but x86 only</span></div><div class="line" id="235521"><span class="nick" style="color:#80b1d3"><a href="#235521" label="[23:55:21]">&lt;stikonas&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/cosinusoidally/tcc_bootstrap_alt">https://github.com/cosinusoidally/tcc_bootstrap_alt</a> </span></div><div class="line" id="235553"><span class="nick" style="color:#80b1d3"><a href="#235553" label="[23:55:53]">&lt;stikonas&gt;</a></span><span class="message">time is also hard to measure, depends a lot on the system</span></div><div class="line" id="235609"><span class="nick" style="color:#80b1d3"><a href="#235609" label="[23:56:09]">&lt;stikonas&gt;</a></span><span class="message">e.g. on riscv board that I have it is maybe 2 weeks to tcc</span></div><div class="line" id="235616"><span class="nick" style="color:#389600"><a href="#235616" label="[23:56:16]">&lt;siraben&gt;</a></span><span class="message">Yeah I'm only doing relative timings of course, some things are clearly linear wrt. source code</span></div><div class="line" id="235638"><span class="nick" style="color:#389600"><a href="#235638" label="[23:56:38]">&lt;siraben&gt;</a></span><span class="message">I've only ever run riscv in qemu heh</span></div><br /></div></body></html>

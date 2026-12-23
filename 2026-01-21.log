@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-01-21.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="200453"><span class="nick" style="color:#389600"><a href="#200453" label="[20:04:53]">&lt;aleksih&gt;</a></span><span class="message">Hi! In mescc 0.27.1, is it expected that scaffold/16-cast.c from the test suite fails on riscv64?</span></div><div class="line" id="200709"><span class="nick" style="color:#389600"><a href="#200709" label="[20:07:09]">&lt;aleksih&gt;</a></span><span class="message">To me, the output asm seems to be doing a 64-bit comparison of a signext'd -1 (in .c, integer literal) and zeroext'd -1 (in .c, a local var of type &quot;unsigned&quot;)</span></div><div class="line" id="203133"><span class="nick" style="color:#8dd3c7"><a href="#203133" label="[20:31:33]">&lt;stikonas&gt;</a></span><span class="message">ekaitz: do yo remember?</span></div><div class="line" id="203151"><span class="nick" style="color:#8dd3c7"><a href="#203151" label="[20:31:51]">&lt;stikonas&gt;</a></span><span class="message">aleksih: I wouldn't be surprised if it does fail. I seem to remember some issues with it</span></div><div class="line" id="203157"><span class="nick" style="color:#8dd3c7"><a href="#203157" label="[20:31:57]">&lt;stikonas&gt;</a></span><span class="message">but not 100% sure now</span></div><div class="line" id="203216"><span class="nick" style="color:#2e2a4a"><a href="#203216" label="[20:32:16]">&lt;ekaitz&gt;</a></span><span class="message">I don't remember that either</span></div><div class="line" id="203228"><span class="nick" style="color:#2e2a4a"><a href="#203228" label="[20:32:28]">&lt;ekaitz&gt;</a></span><span class="message">let me take a look aleksih</span></div><div class="line" id="203251"><span class="nick" style="color:#8dd3c7"><a href="#203251" label="[20:32:51]">&lt;stikonas&gt;</a></span><span class="message">I think we were mostly focusing on building tinycc with it</span></div><div class="line" id="203257"><span class="nick" style="color:#8dd3c7"><a href="#203257" label="[20:32:57]">&lt;stikonas&gt;</a></span><span class="message">and didn't look too much at tests</span></div><div class="line" id="203342"><span class="nick" style="color:#2e2a4a"><a href="#203342" label="[20:33:42]">&lt;ekaitz&gt;</a></span><span class="message">well I wrote that file actually</span></div><div class="line" id="203437"><span class="nick" style="color:#2e2a4a"><a href="#203437" label="[20:34:37]">&lt;ekaitz&gt;</a></span><span class="message">aleksih: it might be that one commit is missing</span></div><div class="line" id="203447"><span class="nick" style="color:#8dd3c7"><a href="#203447" label="[20:34:47]">&lt;stikonas&gt;</a></span><span class="message">and if you want to build tcc, I think you need ot revert one commit in tcc</span></div><div class="line" id="203450"><span class="nick" style="color:#2e2a4a"><a href="#203450" label="[20:34:50]">&lt;ekaitz&gt;</a></span><span class="message">52dcdc77b1dcf488f1fe76ff88961ce81ceb52ea was added later</span></div><div class="line" id="203501"><span class="nick" style="color:#8dd3c7"><a href="#203501" label="[20:35:01]">&lt;stikonas&gt;</a></span><span class="message">need to revert this revert: <a rel="nofollow" href="https://gitlab.com/janneke/tinycc/-/commit/ea3900f6d5e71776c5cfabcabee317652e3a19ee">https://gitlab.com/janneke/tinycc/-/commit/ea3900f6d5e71776c5cfabcabee317652e3a19ee</a> </span></div><div class="line" id="203903"><span class="nick" style="color:#2e2a4a"><a href="#203903" label="[20:39:03]">&lt;ekaitz&gt;</a></span><span class="message">but this test issue we should check janneke and I</span></div><div class="line" id="205455"><span class="nick" style="color:#389600"><a href="#205455" label="[20:54:55]">&lt;aleksih&gt;</a></span><span class="message">Thanks :)</span></div><div class="line" id="205633"><span class="nick" style="color:#2e2a4a"><a href="#205633" label="[20:56:33]">&lt;ekaitz&gt;</a></span><span class="message">aleksih: you can also fix it yourself if you want. Feel free to send us patches!</span></div><div class="line" id="210149"><span class="nick" style="color:#389600"><a href="#210149" label="[21:01:49]">&lt;aleksih&gt;</a></span><span class="message">Sure! I have been looking at the mescc codebase for a while and I'm a little lost on how mescc could tell (once it starts to compile the &quot;ne&quot; expression) what type of integer is stored in a temporary register</span></div><div class="line" id="210410"><span class="nick" style="color:#389600"><a href="#210410" label="[21:04:10]">&lt;aleksih&gt;</a></span><span class="message">As far as I can tell, integer literals are parsed and go into r0, but any U/UL/L/LL/etc is erased, which would limit the ability to correctly compile e.g. `(unsigned int)-1 != -1LL` as opposed `(int)-1 != -1LL`</span></div><div class="line" id="210443"><span class="nick" style="color:#389600"><a href="#210443" label="[21:04:43]">&lt;aleksih&gt;</a></span><span class="message">(or as opposed to `(unsigned int)-1 != -1`)</span></div><div class="line" id="210523"><span class="nick" style="color:#389600"><a href="#210523" label="[21:05:23]">&lt;aleksih&gt;</a></span><span class="message">These are all edge cases of course, but I think if I can understand how this type logic could be handled in mescc in general, then I might be able to work toward a patch</span></div><div class="line" id="210532"><span class="nick" style="color:#2e2a4a"><a href="#210532" label="[21:05:32]">&lt;ekaitz&gt;</a></span><span class="message">hmm... i am working more on mes than in mescc so I don't remember how that works :)</span></div><div class="line" id="210653"><span class="nick" style="color:#2e2a4a"><a href="#210653" label="[21:06:53]">&lt;ekaitz&gt;</a></span><span class="message">i made the test case you mentioned, so... maybe there are few extra commits that affect it</span></div><div class="line" id="210911"><span class="nick" style="color:#389600"><a href="#210911" label="[21:09:11]">&lt;aleksih&gt;</a></span><span class="message">Thanks, I will be checking the history as well</span></div><div class="line" id="211627"><span class="nick" style="color:#389600"><a href="#211627" label="[21:16:27]">&lt;aleksih&gt;</a></span><span class="message">Oh and btw, is Codeberg the preferred place to send patches?</span></div><div class="line" id="215039"><span class="nick" style="color:#2e2a4a"><a href="#215039" label="[21:50:39]">&lt;ekaitz&gt;</a></span><span class="message">aleksih: in fact you should use the mailing list as described in GNU's website. The gnu mes codeberg is my personal clone</span></div><div class="line" id="215138"><span class="nick" style="color:#2e2a4a"><a href="#215138" label="[21:51:38]">&lt;ekaitz&gt;</a></span><span class="message">aleksih: if you do it in codeberg i'll deal with the patch, no problem</span></div><div class="line" id="215143"><span class="nick" style="color:#6b8072"><a href="#215143" label="[21:51:43]">&lt;janneke&gt;</a></span><span class="message">aleksih: have you looked at my gitlab's wip-bootstrap-x86_64 branch?</span></div><div class="line" id="215230"><span class="nick" style="color:#6b8072"><a href="#215230" label="[21:52:30]">&lt;janneke&gt;</a></span><span class="message">it's not ready for release, but if you're looking/working at x86_64, you'll probably want to take a look at it</span></div><div class="line" id="215253"><span class="nick" style="color:#8dd3c7"><a href="#215253" label="[21:52:53]">&lt;stikonas&gt;</a></span><span class="message">what's the state of that branch these days?</span></div><div class="line" id="215307"><span class="nick" style="color:#8dd3c7"><a href="#215307" label="[21:53:07]">&lt;stikonas&gt;</a></span><span class="message">I guess the goal is to build upstream  tcc directly?</span></div><div class="line" id="215328"><span class="nick" style="color:#8dd3c7"><a href="#215328" label="[21:53:28]">&lt;stikonas&gt;</a></span><span class="message">skipping that older pre 0.9.27 fork?</span></div><div class="line" id="215349"><span class="nick" style="color:#6b8072"><a href="#215349" label="[21:53:49]">&lt;janneke&gt;</a></span><span class="message">stikonas, thats'th goal and is has already many x86_64 fixes</span></div><div class="line" id="215424"><span class="nick" style="color:#8dd3c7"><a href="#215424" label="[21:54:24]">&lt;stikonas&gt;</a></span><span class="message">I should try it at some point though recently didn't have much spare time for bootstrapping work...</span></div><div class="line" id="215506"><span class="nick" style="color:#6b8072"><a href="#215506" label="[21:55:06]">&lt;janneke&gt;</a></span><span class="message">me neither, i'm planning this work for some time in spring</span></div><div class="line" id="215540"><span class="nick" style="color:#6b8072"><a href="#215540" label="[21:55:40]">&lt;janneke&gt;</a></span><span class="message">but i don't want aleksih to be stalled for that or re-figure things out that might be fixed</span></div><br /></div></body></html>

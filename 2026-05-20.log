@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-05-20.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="005527"><span class="nick" style="color:#389600"><a href="#005527" label="[00:55:27]">&lt;stikonas&gt;</a></span><span class="message">hmm, I've observed this assembly pane scrolling only downwards on early binaries from stage0-posix</span></div><div class="line" id="005535"><span class="nick" style="color:#389600"><a href="#005535" label="[00:55:35]">&lt;stikonas&gt;</a></span><span class="message">though doesn't happen with proper binaries</span></div><div class="line" id="005550"><span class="nick" style="color:#389600"><a href="#005550" label="[00:55:50]">&lt;stikonas&gt;</a></span><span class="message">perhaps something in a minimal elf header confuses gdb</span></div><div class="line" id="013655"><span class="nick" style="color:#8dd3c7"><a href="#013655" label="[01:36:55]">&lt;xentrac&gt;</a></span><span class="message">roconnor: oh, there are a variety of TUI things for GDB, but some of them are external (Emacs GDB-mode being in some sense the officially blessed GNU one which has been around since almost Turbo Pascal) and others are turned off by default for compatibility</span></div><div class="line" id="013716"><span class="nick" style="color:#8dd3c7"><a href="#013716" label="[01:37:16]">&lt;xentrac&gt;</a></span><span class="message">also there are some GUIs</span></div><div class="line" id="014053"><span class="nick" style="color:#8dd3c7"><a href="#014053" label="[01:40:53]">&lt;xentrac&gt;</a></span><span class="message">greg Law gave a talk a few years ago at CppCon called &quot;give me 15 minutes and I'll change your view of GDB&quot;</span></div><div class="line" id="014217"><span class="nick" style="color:#8dd3c7"><a href="#014217" label="[01:42:17]">&lt;xentrac&gt;</a></span><span class="message">where he talks a bit about how to get better UI in GDB</span></div><div class="line" id="014543"><span class="nick" style="color:#8dd3c7"><a href="#014543" label="[01:45:43]">&lt;xentrac&gt;</a></span><span class="message">in Emacs GDB-mode there's a thing called M-x gdb-display-memory-buffer but it seems to also be worse than Turbo Pascal</span></div><div class="line" id="014610"><span class="nick" style="color:#8dd3c7"><a href="#014610" label="[01:46:10]">&lt;xentrac&gt;</a></span><span class="message">I think people who do this kind of thing in earnest on Linux often use radare2 or Ghidra instead of GDB</span></div><div class="line" id="202232"><span class="nick" style="color:#2e2a4a"><a href="#202232" label="[20:22:32]">&lt;roconnor&gt;</a></span><span class="message">Tail calls seem nice on RiscV</span></div><div class="line" id="203626"><span class="nick" style="color:#8dd3c7"><a href="#203626" label="[20:36:26]">&lt;xentrac&gt;</a></span><span class="message">what do you mean?</span></div><div class="line" id="203921"><span class="nick" style="color:#2e2a4a"><a href="#203921" label="[20:39:21]">&lt;roconnor&gt;</a></span><span class="message">You just  don't set ra and jump.</span></div><div class="line" id="203945"><span class="nick" style="color:#2e2a4a"><a href="#203945" label="[20:39:45]">&lt;roconnor&gt;</a></span><span class="message">Maybe tail calls were always easy if you aren't using C.</span></div><div class="line" id="204540"><span class="nick" style="color:#8dd3c7"><a href="#204540" label="[20:45:40]">&lt;xentrac&gt;</a></span><span class="message">I think that's usually right.  In a compiler you may have to apply a little bit of cleverness to ensure that you don't clobber your existing arguments before you use them to construct the tail-call arguments</span></div><div class="line" id="204618"><span class="nick" style="color:#8dd3c7"><a href="#204618" label="[20:46:18]">&lt;xentrac&gt;</a></span><span class="message">but if you're already doing some kind of register allocation (linear-scan, graph-coloring, puzzle-solving, whatever) that's nothing special</span></div><br /></div></body></html>

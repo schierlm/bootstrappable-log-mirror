@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-09-26.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="011220"><span class="nick" style="color:#389600"><a href="#011220" label="[01:12:20]">&lt;notgull&gt;</a></span><span class="message">The issue with C isn’t the pointers, the issue is the context sensitive syntax and weird sensitive rules</span></div><div class="line" id="011325"><span class="nick" style="color:#389600"><a href="#011325" label="[01:13:25]">&lt;notgull&gt;</a></span><span class="message">What you really need is a syntax that can be lexed from Assembly easily as well as a non-pathological assembler</span></div><div class="line" id="011344"><span class="nick" style="color:#389600"><a href="#011344" label="[01:13:44]">&lt;notgull&gt;</a></span><span class="message">Forth and LISP fit these criteria but fail later on</span></div><div class="line" id="011438"><span class="nick" style="color:#389600"><a href="#011438" label="[01:14:38]">&lt;notgull&gt;</a></span><span class="message">Although if it were up to me I’d be looking for ways to avoid builder-stage0.</span></div><div class="line" id="020345"><span class="nick" style="color:#8dd3c7"><a href="#020345" label="[02:03:45]">&lt;mwette&gt;</a></span><span class="message">Without `typedef' C is context free.</span></div><div class="line" id="033046"><span class="nick" style="color:#2e2a4a"><a href="#033046" label="[03:30:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well the core of C has a pretty simple lexer (not as simple as s-expressions but still relatively small as seen in cc_reader.c. <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/blob/master/cc_reader.c#L239">https://github.com/oriansj/M2-Planet/blob/master/cc_reader.c#L239</a> </span></div><div class="line" id="033313"><span class="nick" style="color:#2e2a4a"><a href="#033313" label="[03:33:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; But once you start adding bits to support C preprocessing it starts getting ugly <a rel="nofollow" href="https://github.com/oriansj/stage0/blob/master/stage2/High_level_prototypes/cc_x86/cc_reader.c#L123">https://github.com/oriansj/stage0/blob/master/stage2/High_level_prototypes/cc_x86/cc_reader.c#L123</a> </span></div><div class="line" id="033817"><span class="nick" style="color:#2e2a4a"><a href="#033817" label="[03:38:17]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; mwette: a rusty C might be a nice idea to explore.</span></div><div class="line" id="033958"><span class="nick" style="color:#2e2a4a"><a href="#033958" label="[03:39:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Have 4 stacks: function call stack; base/bound stack; variable stack; exception stack.</span></div><div class="line" id="034211"><span class="nick" style="color:#2e2a4a"><a href="#034211" label="[03:42:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; As closures are a poor man’s objects and objects are a poor man’s closure. We can skip both by having structs and function pointers.</span></div><div class="line" id="034418"><span class="nick" style="color:#2e2a4a"><a href="#034418" label="[03:44:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Have explicit allocation (instead of malloc/calloc; have HEAP_ALLOC, STACK_ALLOC and GC_ALLOC)</span></div><div class="line" id="034508"><span class="nick" style="color:#2e2a4a"><a href="#034508" label="[03:45:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Algol 68 style tagged unions</span></div><div class="line" id="034904"><span class="nick" style="color:#2e2a4a"><a href="#034904" label="[03:49:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Vectors could be defined as struct {TYPE _TYPE; uint64_t length; uint64_t capacity; pointer DATA} (and similarly for arrays and strings)</span></div><div class="line" id="035155"><span class="nick" style="color:#2e2a4a"><a href="#035155" label="[03:51:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; (Or type[capacity] DATA instead of a pointer)</span></div><div class="line" id="101402"><span class="nick" style="color:#6b8072"><a href="#101402" label="[10:14:02]">&lt;aleksi&gt;</a></span><span class="message">Hey, I'm hitting an interesting bug in M2 on aarch64. It seems that with two 32-bit signed values a, b in local variables, computing `a &lt; b` works wrong. It seems to be a combination of two things: the values are loaded from the stack frame with `ldr w&lt;r&gt;`, which is technically right, but performs zero-extension. But then the comparison is computed with `cmp x&lt;a&gt;, x&lt;b&gt;`, which is basically the same as doing an unsigned co</span></div><div class="line" id="101402"><span class="nick" style="color:#6b8072"><a href="#101402" label="[10:14:02]">&lt;aleksi&gt;</a></span><span class="message">mparison in the end, due to zero-extension.</span></div><div class="line" id="101518"><span class="nick" style="color:#6b8072"><a href="#101518" label="[10:15:18]">&lt;aleksi&gt;</a></span><span class="message">A guess the quickest fix for this would be to have `ldrsw` in place of `ldr` for signed loads on aarch64, but I'm not sure if that would have implications elsewhere, since it goes against the ABI convention</span></div><br /></div></body></html>

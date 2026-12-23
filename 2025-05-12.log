@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-05-12.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="201120"><span class="nick" style="color:#389600"><a href="#201120" label="[20:11:20]">&lt;stikonas&gt;</a></span><span class="message">mihi: indeed. And posix-runner does already disable interrupts, I had to do that in order to emulate &quot;syscalls&quot;</span></div><div class="line" id="201138"><span class="nick" style="color:#389600"><a href="#201138" label="[20:11:38]">&lt;stikonas&gt;</a></span><span class="message">and anything pre posix-runner wouldn't care about paging</span></div><div class="line" id="201946"><span class="nick" style="color:#8dd3c7"><a href="#201946" label="[20:19:46]">&lt;nikolar&gt;</a></span><span class="message">I have a silly question, does anyone know of an easily retargetabble c compiler</span></div><div class="line" id="202006"><span class="nick" style="color:#8dd3c7"><a href="#202006" label="[20:20:06]">&lt;nikolar&gt;</a></span><span class="message">I'd like to mess with implementing a CPU on an FPGA and it would be handy to have a c compiler</span></div><div class="line" id="211710"><span class="nick" style="color:#389600"><a href="#211710" label="[21:17:10]">&lt;stikonas&gt;</a></span><span class="message">nikolar: well, we have M2-Planet...</span></div><div class="line" id="211800"><span class="nick" style="color:#389600"><a href="#211800" label="[21:18:00]">&lt;stikonas&gt;</a></span><span class="message">in the machine code -&gt; GCC chain that's the first (subset of) C compiler written in (even smaller subset of) C</span></div><div class="line" id="211818"><span class="nick" style="color:#8dd3c7"><a href="#211818" label="[21:18:18]">&lt;nikolar&gt;</a></span><span class="message">Interesting</span></div><div class="line" id="211821"><span class="nick" style="color:#389600"><a href="#211821" label="[21:18:21]">&lt;stikonas&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/">https://github.com/oriansj/M2-Planet/</a> </span></div><div class="line" id="211822"><span class="nick" style="color:#8dd3c7"><a href="#211822" label="[21:18:22]">&lt;nikolar&gt;</a></span><span class="message">I'll have to take a look</span></div><div class="line" id="211838"><span class="nick" style="color:#389600"><a href="#211838" label="[21:18:38]">&lt;stikonas&gt;</a></span><span class="message">recently it gained quite a few features mostly thanks to gtker</span></div><div class="line" id="211915"><span class="nick" style="color:#8dd3c7"><a href="#211915" label="[21:19:15]">&lt;nikolar&gt;</a></span><span class="message">Oh it just has bit ifs for arch selection, simple enough</span></div><div class="line" id="212014"><span class="nick" style="color:#8dd3c7"><a href="#212014" label="[21:20:14]">&lt;nikolar&gt;</a></span><span class="message">Thanks!</span></div><div class="line" id="212035"><span class="nick" style="color:#389600"><a href="#212035" label="[21:20:35]">&lt;stikonas&gt;</a></span><span class="message">though with current optimizations it needs at least 8 registers</span></div><div class="line" id="212124"><span class="nick" style="color:#389600"><a href="#212124" label="[21:21:24]">&lt;stikonas&gt;</a></span><span class="message">the downside is that it emits M1 assembly and not GAS compatible...</span></div><div class="line" id="212306"><span class="nick" style="color:#389600"><a href="#212306" label="[21:23:06]">&lt;stikonas&gt;</a></span><span class="message"> (<a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/blob/master/parts.rst">https://github.com/fosslinux/live-bootstrap/blob/master/parts.rst</a>  might provide some more context to it)</span></div><div class="line" id="212501"><span class="nick" style="color:#8dd3c7"><a href="#212501" label="[21:25:01]">&lt;nikolar&gt;</a></span><span class="message">Interesting, how does it handle different classes of registers</span></div><div class="line" id="212514"><span class="nick" style="color:#8dd3c7"><a href="#212514" label="[21:25:14]">&lt;nikolar&gt;</a></span><span class="message">(like n68k's address and data registers)</span></div><div class="line" id="212610"><span class="nick" style="color:#8dd3c7"><a href="#212610" label="[21:26:10]">&lt;nikolar&gt;</a></span><span class="message">And I imagine I can make it output whatever assembly I want, I don't necessarily target bootstrappability</span></div><div class="line" id="213612"><span class="nick" style="color:#389600"><a href="#213612" label="[21:36:12]">&lt;stikonas&gt;</a></span><span class="message">how are they different in practice?</span></div><div class="line" id="213648"><span class="nick" style="color:#389600"><a href="#213648" label="[21:36:48]">&lt;stikonas&gt;</a></span><span class="message">at least on other arches, registers don't really differ, we just picked some for specific roles</span></div><div class="line" id="213714"><span class="nick" style="color:#389600"><a href="#213714" label="[21:37:14]">&lt;stikonas&gt;</a></span><span class="message">not necesserily matching ABI's used by GCC/Linux, etc...</span></div><div class="line" id="213750"><span class="nick" style="color:#389600"><a href="#213750" label="[21:37:50]">&lt;stikonas&gt;</a></span><span class="message">though for most arches at least base and stack registers are conventional</span></div><div class="line" id="213918"><span class="nick" style="color:#8dd3c7"><a href="#213918" label="[21:39:18]">&lt;nikolar&gt;</a></span><span class="message">On m68k, some instructions only accept either data or address registers</span></div><div class="line" id="213927"><span class="nick" style="color:#8dd3c7"><a href="#213927" label="[21:39:27]">&lt;nikolar&gt;</a></span><span class="message">And some addressing modes can only use address registers</span></div><div class="line" id="213929"><span class="nick" style="color:#8dd3c7"><a href="#213929" label="[21:39:29]">&lt;nikolar&gt;</a></span><span class="message">And such</span></div><div class="line" id="214109"><span class="nick" style="color:#389600"><a href="#214109" label="[21:41:09]">&lt;stikonas&gt;</a></span><span class="message">I see...</span></div><div class="line" id="214950"><span class="nick" style="color:#389600"><a href="#214950" label="[21:49:50]">&lt;stikonas&gt;</a></span><span class="message">well, you could see if in those new emit functions (in cc_emit.c) you could somehow match registers / instructions to the ones that n68k needs</span></div><div class="line" id="215017"><span class="nick" style="color:#389600"><a href="#215017" label="[21:50:17]">&lt;stikonas&gt;</a></span><span class="message">presumably you can move data between registers?</span></div><div class="line" id="215033"><span class="nick" style="color:#389600"><a href="#215033" label="[21:50:33]">&lt;stikonas&gt;</a></span><span class="message">that's another option (if that works)</span></div><div class="line" id="215101"><span class="nick" style="color:#8dd3c7"><a href="#215101" label="[21:51:01]">&lt;nikolar&gt;</a></span><span class="message">Yeah, you can</span></div><div class="line" id="215135"><span class="nick" style="color:#8dd3c7"><a href="#215135" label="[21:51:35]">&lt;nikolar&gt;</a></span><span class="message">And a few addressing modes work with both types, etc</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-11-14.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="151041"><span class="nick" style="color:#389600"><a href="#151041" label="[15:10:41]">&lt;aggi&gt;</a></span><span class="message">got a working bootstrappable isolinux.asm|bin tested now</span></div><div class="line" id="151110"><span class="nick" style="color:#389600"><a href="#151110" label="[15:11:10]">&lt;aggi&gt;</a></span><span class="message">it does not yet support isohybrid boot from usb-flash hence final CD iso must be burned with this</span></div><div class="line" id="151407"><span class="nick" style="color:#389600"><a href="#151407" label="[15:14:07]">&lt;aggi&gt;</a></span><span class="message">the benefit so far, it's supported with tcc/yasm and a much smaller bootstrapping dependency chain</span></div><div class="line" id="151602"><span class="nick" style="color:#389600"><a href="#151602" label="[15:16:02]">&lt;aggi&gt;</a></span><span class="message">moving app-cdr/cdrtools-3.02_alpha09-r5 into tiny-bootstrap steps/ for this</span></div><div class="line" id="151742"><span class="nick" style="color:#389600"><a href="#151742" label="[15:17:42]">&lt;aggi&gt;</a></span><span class="message">that's ported to for tcc/static already and tested good, re-packaging with kaem-script is notable efforts</span></div><div class="line" id="151754"><span class="nick" style="color:#389600"><a href="#151754" label="[15:17:54]">&lt;aggi&gt;</a></span><span class="message">otherwise manually burning some ISO is possible alike, of cause</span></div><div class="line" id="152525"><span class="nick" style="color:#389600"><a href="#152525" label="[15:25:25]">&lt;aggi&gt;</a></span><span class="message">usb-flash boot too will be possible, but i cannot yet move this into an EARLY step/ with tcc/yasm</span></div><div class="line" id="152723"><span class="nick" style="color:#389600"><a href="#152723" label="[15:27:23]">&lt;aggi&gt;</a></span><span class="message">seeing all the trouble with as86/nasm/yasm/gas and various bootloader, then GNU binutils/as/ld and GRUB do appeal</span></div><div class="line" id="152826"><span class="nick" style="color:#389600"><a href="#152826" label="[15:28:26]">&lt;aggi&gt;</a></span><span class="message">it's merely a little ironic most complicated GNU software that binutils represent are needed for the tiniest bootstrapping piece that a bootloader is</span></div><div class="line" id="152931"><span class="nick" style="color:#389600"><a href="#152931" label="[15:29:31]">&lt;aggi&gt;</a></span><span class="message">Oasis Linux did re-package binutils for that reason, maybe with this binutils can be moved into an EARLY step/ with simple kaem-script too</span></div><div class="line" id="154212"><span class="nick" style="color:#389600"><a href="#154212" label="[15:42:12]">&lt;aggi&gt;</a></span><span class="message">this type of workflow is intruiging for another reason, that is BSD-style maintenance of base-system components _without_ autotools, and Makefile instead</span></div><div class="line" id="154331"><span class="nick" style="color:#389600"><a href="#154331" label="[15:43:31]">&lt;aggi&gt;</a></span><span class="message">most work for this is done among the various *BSD because these ship a base-system, but those aren't bootstrappable, nowhere near what's feasible with live-bootstrap or the linux-tcc variant</span></div><div class="line" id="154716"><span class="nick" style="color:#389600"><a href="#154716" label="[15:47:16]">&lt;aggi&gt;</a></span><span class="message">bottom line, with tiny-bootstrap early bootstrap support for CD ISO boot is unleashed, for ARCH=x86_32 real-mode BIOS</span></div><div class="line" id="154806"><span class="nick" style="color:#389600"><a href="#154806" label="[15:48:06]">&lt;aggi&gt;</a></span><span class="message">which touches another concern, that is Intel(R) is gradually phasing out x86_32/BIOS and most major distributions do too</span></div><div class="line" id="155117"><span class="nick" style="color:#389600"><a href="#155117" label="[15:51:17]">&lt;aggi&gt;</a></span><span class="message">... which touches another concern, that is Intel(R) is gradually phasing out x86_32/BIOS and most major distributions do too</span></div><div class="line" id="155157"><span class="nick" style="color:#389600"><a href="#155157" label="[15:51:57]">&lt;aggi&gt;</a></span><span class="message">meanwhile myself would NOT yet touch any other than ARCH=x86_32 for bootstrapping</span></div><div class="line" id="155224"><span class="nick" style="color:#389600"><a href="#155224" label="[15:52:24]">&lt;aggi&gt;</a></span><span class="message">because, i could not move any bootloader (such as GRUB) into an EARLY step/</span></div><div class="line" id="155238"><span class="nick" style="color:#389600"><a href="#155238" label="[15:52:38]">&lt;aggi&gt;</a></span><span class="message">with a reasonably small dependency chain</span></div><div class="line" id="172538"><span class="nick" style="color:#389600"><a href="#172538" label="[17:25:38]">&lt;aggi&gt;</a></span><span class="message">bootstrappable isolinux ported to tcc/yasm: <a rel="nofollow" href="https://codeberg.org/aggi/linux-tcc/commit/491633e398a1f830867ce40ed7722f1618208fb1">https://codeberg.org/aggi/linux-tcc/commit/491633e398a1f830867ce40ed7722f1618208fb1</a> </span></div><div class="line" id="172617"><span class="nick" style="color:#389600"><a href="#172617" label="[17:26:17]">&lt;aggi&gt;</a></span><span class="message">tiny-bootstrap contains the steps/yasm and steps/tcc</span></div><div class="line" id="173833"><span class="nick" style="color:#389600"><a href="#173833" label="[17:38:33]">&lt;aggi&gt;</a></span><span class="message">i've too added the old *.as86 compatible bootcode pieces to linux-tcc/2.4, which does work for non-SMP configuration variants</span></div><div class="line" id="173917"><span class="nick" style="color:#389600"><a href="#173917" label="[17:39:17]">&lt;aggi&gt;</a></span><span class="message">so it's possible to get away with an even simpler assembler that as86/ld86 is, if anyone wishes to port LILO</span></div><div class="line" id="174038"><span class="nick" style="color:#389600"><a href="#174038" label="[17:40:38]">&lt;aggi&gt;</a></span><span class="message">nasm would be easier to integrate as a configurator step/ than yasm, but yasm got both -p gas and -p nasm syntax support</span></div><div class="line" id="215837"><span class="nick" style="color:#8dd3c7"><a href="#215837" label="[21:58:37]">&lt;protvin&gt;</a></span><span class="message">For now I have full chain for bootstrap e2k to gcc 10</span></div><div class="line" id="215918"><span class="nick" style="color:#8dd3c7"><a href="#215918" label="[21:59:18]">&lt;protvin&gt;</a></span><span class="message">But not tested on guix, because server with real hardware today mostly is down</span></div><div class="line" id="222019"><span class="nick" style="color:#2e2a4a"><a href="#222019" label="[22:20:19]">&lt;ekaitz&gt;</a></span><span class="message">protvin: do you have it integrated on gnu/packages/commencement.scm</span></div><div class="line" id="222022"><span class="nick" style="color:#2e2a4a"><a href="#222022" label="[22:20:22]">&lt;ekaitz&gt;</a></span><span class="message">??</span></div><div class="line" id="222106"><span class="nick" style="color:#8dd3c7"><a href="#222106" label="[22:21:06]">&lt;protvin&gt;</a></span><span class="message">I try today, but on e2k server and his down for some reason (I do not know why)</span></div><div class="line" id="222129"><span class="nick" style="color:#8dd3c7"><a href="#222129" label="[22:21:29]">&lt;protvin&gt;</a></span><span class="message">Firstly I am rebuild new guile 3.0.9</span></div><div class="line" id="222140"><span class="nick" style="color:#8dd3c7"><a href="#222140" label="[22:21:40]">&lt;protvin&gt;</a></span><span class="message">Because Elbrus OS have 3.0.7</span></div><div class="line" id="222204"><span class="nick" style="color:#2e2a4a"><a href="#222204" label="[22:22:04]">&lt;ekaitz&gt;</a></span><span class="message">protvin: if you want another sidequest, guile's jit library does not support elbrus yet</span></div><div class="line" id="222231"><span class="nick" style="color:#8dd3c7"><a href="#222231" label="[22:22:31]">&lt;protvin&gt;</a></span><span class="message">And connections sometimes is broken. Looks like server is high usage today</span></div><div class="line" id="222335"><span class="nick" style="color:#8dd3c7"><a href="#222335" label="[22:23:35]">&lt;protvin&gt;</a></span><span class="message">I think to continue tommow, I think server restored. But I can using qemu-e2k for commencement ekaitz:l?</span></div><div class="line" id="222404"><span class="nick" style="color:#2e2a4a"><a href="#222404" label="[22:24:04]">&lt;ekaitz&gt;</a></span><span class="message">protvin: you can, you have to configure binfmt in your system and then guix build ... --system=...</span></div><div class="line" id="222405"><span class="nick" style="color:#8dd3c7"><a href="#222405" label="[22:24:05]">&lt;protvin&gt;</a></span><span class="message">qemu-e2k limited, but can build tcc</span></div><div class="line" id="222416"><span class="nick" style="color:#2e2a4a"><a href="#222416" label="[22:24:16]">&lt;ekaitz&gt;</a></span><span class="message">but! i don't think guix supports that system yet</span></div><div class="line" id="222422"><span class="nick" style="color:#2e2a4a"><a href="#222422" label="[22:24:22]">&lt;ekaitz&gt;</a></span><span class="message">you might need to add it</span></div><div class="line" id="222503"><span class="nick" style="color:#2e2a4a"><a href="#222503" label="[22:25:03]">&lt;ekaitz&gt;</a></span><span class="message">protvin: also, is the elbrus available for purchase or anything?</span></div><div class="line" id="222506"><span class="nick" style="color:#8dd3c7"><a href="#222506" label="[22:25:06]">&lt;protvin&gt;</a></span><span class="message">I am not try build binutils by tcc in qemu-e2k. This is slowly, I think. But cross-build with qemu-e2k give valid binaries</span></div><div class="line" id="222619"><span class="nick" style="color:#8dd3c7"><a href="#222619" label="[22:26:19]">&lt;protvin&gt;</a></span><span class="message">ekaitz: Available, but have high prices. Currently this arch have limited production. Many years production been freezed by sanctions</span></div><div class="line" id="222654"><span class="nick" style="color:#8dd3c7"><a href="#222654" label="[22:26:54]">&lt;protvin&gt;</a></span><span class="message">I have access on server, that free as price</span></div><div class="line" id="222744"><span class="nick" style="color:#8dd3c7"><a href="#222744" label="[22:27:44]">&lt;protvin&gt;</a></span><span class="message">Russia not have factories that able to produce this processors.</span></div><div class="line" id="222817"><span class="nick" style="color:#8dd3c7"><a href="#222817" label="[22:28:17]">&lt;protvin&gt;</a></span><span class="message">Processors produced in Taiwan</span></div><div class="line" id="222832"><span class="nick" style="color:#2e2a4a"><a href="#222832" label="[22:28:32]">&lt;ekaitz&gt;</a></span><span class="message">i see</span></div><div class="line" id="223310"><span class="nick" style="color:#8dd3c7"><a href="#223310" label="[22:33:10]">&lt;protvin&gt;</a></span><span class="message">ekaitz: <a rel="nofollow" href="https://frontierindia.com/mystery-surrounds-reported-return-of-russian-made-elbrus-chips/">https://frontierindia.com/mystery-surrounds-reported-return-of-russian-made-elbrus-chips/</a> </span></div><div class="line" id="223419"><span class="nick" style="color:#2e2a4a"><a href="#223419" label="[22:34:19]">&lt;ekaitz&gt;</a></span><span class="message">back a few years back, I would love to see it happening and probably put some effort on it... now after all that happened I'm uninterested</span></div><div class="line" id="223424"><span class="nick" style="color:#2e2a4a"><a href="#223424" label="[22:34:24]">&lt;ekaitz&gt;</a></span><span class="message">to say the least</span></div><div class="line" id="223551"><span class="nick" style="color:#2e2a4a"><a href="#223551" label="[22:35:51]">&lt;ekaitz&gt;</a></span><span class="message">what a shame, really</span></div><div class="line" id="224327"><span class="nick" style="color:#389600"><a href="#224327" label="[22:43:27]">&lt;aggi&gt;</a></span><span class="message">out of curiosity: how closely related were Itanium (IA-64) and Elbrus on the compiler side?</span></div><div class="line" id="224352"><span class="nick" style="color:#389600"><a href="#224352" label="[22:43:52]">&lt;aggi&gt;</a></span><span class="message">and who knows what, Kernel, since linux phased out IA64 while ago.</span></div><div class="line" id="225003"><span class="nick" style="color:#8dd3c7"><a href="#225003" label="[22:50:03]">&lt;protvin&gt;</a></span><span class="message">aggi: I do not know IA64. Many required software for E2K alreadt present on the web. Whats about IA64?</span></div><div class="line" id="225034"><span class="nick" style="color:#8dd3c7"><a href="#225034" label="[22:50:34]">&lt;protvin&gt;</a></span><span class="message">One missing is free software compiler. But for now, we have it (:</span></div><div class="line" id="225051"><span class="nick" style="color:#8dd3c7"><a href="#225051" label="[22:50:51]">&lt;protvin&gt;</a></span><span class="message">But my gcc port is not full</span></div><div class="line" id="225512"><span class="nick" style="color:#389600"><a href="#225512" label="[22:55:12]">&lt;aggi&gt;</a></span><span class="message">just reading a little myself, many Elbrus developers went to Intel year 2004</span></div><div class="line" id="225621"><span class="nick" style="color:#389600"><a href="#225621" label="[22:56:21]">&lt;aggi&gt;</a></span><span class="message">and the common hearsay is this, Itanium is dead, wiped from Linux</span></div><div class="line" id="225701"><span class="nick" style="color:#389600"><a href="#225701" label="[22:57:01]">&lt;aggi&gt;</a></span><span class="message">protvin: maybe you could explain a little, how Intel couldn't manage in this case?</span></div><div class="line" id="230322"><span class="nick" style="color:#8dd3c7"><a href="#230322" label="[23:03:22]">&lt;protvin&gt;</a></span><span class="message">aggi: I hear that Elbrus developers worked on Intel too. But I do not know details</span></div><div class="line" id="230452"><span class="nick" style="color:#389600"><a href="#230452" label="[23:04:52]">&lt;aggi&gt;</a></span><span class="message">me neither: &quot;Linux Deleted a $10 Billion Intel Chip in One Commit&quot; few days ago</span></div><div class="line" id="230540"><span class="nick" style="color:#389600"><a href="#230540" label="[23:05:40]">&lt;aggi&gt;</a></span><span class="message">i've never played with IA64 myself though</span></div><div class="line" id="230812"><span class="nick" style="color:#389600"><a href="#230812" label="[23:08:12]">&lt;aggi&gt;</a></span><span class="message"> <a rel="nofollow" href="https://www.extremetech.com/computing/205463-shadows-of-itanium-russian-firm-debuts-vliw-elbrus-4-cpu-with-onboard-x86-emulation">https://www.extremetech.com/computing/205463-shadows-of-itanium-russian-firm-debuts-vliw-elbrus-4-cpu-with-onboard-x86-emulation</a> </span></div><br /></div></body></html>

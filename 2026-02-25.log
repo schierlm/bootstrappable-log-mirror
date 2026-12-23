@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-25.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="114743"><span class="nick" style="color:#389600"><a href="#114743" label="[11:47:43]">&lt;aggi&gt;</a></span><span class="message">ok, it's been only a handfull of builds that were hit by AR=ar (and no other binutils utility), which was easily fixed</span></div><div class="line" id="114843"><span class="nick" style="color:#389600"><a href="#114843" label="[11:48:43]">&lt;aggi&gt;</a></span><span class="message">this only leaves perlcross-5.36 remaining locked against elfutils-readelf (which too can be fixed by manually defining target type sizes)</span></div><div class="line" id="114907"><span class="nick" style="color:#389600"><a href="#114907" label="[11:49:07]">&lt;aggi&gt;</a></span><span class="message">which means tcc-toolchain support is complete and confirmed</span></div><div class="line" id="115030"><span class="nick" style="color:#389600"><a href="#115030" label="[11:50:30]">&lt;aggi&gt;</a></span><span class="message">for linux-tcc kernel (and maybe tccboot) build that leaves only a hundred lines of 16bit x86 assembly locked against binutils-as</span></div><div class="line" id="120352"><span class="nick" style="color:#389600"><a href="#120352" label="[12:03:52]">&lt;aggi&gt;</a></span><span class="message">with regards to a tccboot/JiT approach, this could be integrated into live-bootstrap early (as soon as mes-cc i think could compile this plus an assembler to digest the boot code)</span></div><div class="line" id="120516"><span class="nick" style="color:#389600"><a href="#120516" label="[12:05:16]">&lt;aggi&gt;</a></span><span class="message">by default tccboot can handle romfs to place linux-tcc kernel sources into, for JiT compile of kernel during boot</span></div><div class="line" id="120654"><span class="nick" style="color:#389600"><a href="#120654" label="[12:06:54]">&lt;aggi&gt;</a></span><span class="message">however, this approach did not yet consider a JiT compile of busybox with a tcc-toolchain to spawn a shell with compiler available</span></div><div class="line" id="142627"><span class="nick" style="color:#389600"><a href="#142627" label="[14:26:27]">&lt;aggi&gt;</a></span><span class="message">i think there is a few limitations with any approach, related to build-time circular dependencies</span></div><div class="line" id="142750"><span class="nick" style="color:#389600"><a href="#142750" label="[14:27:50]">&lt;aggi&gt;</a></span><span class="message">if i am not mistaken, not sure if the live-bootstrap tcc-build (or the tccboot one i kept in mind) already does/would need a musl-libc and/or fiwix-kernel</span></div><div class="line" id="142952"><span class="nick" style="color:#389600"><a href="#142952" label="[14:29:52]">&lt;aggi&gt;</a></span><span class="message">and unrelated to this, in principle live-bootstrap itself is spawn on a development host with python involved (although that's merely a pragmatic approach easily justified to do so, it does imply a circular dependency)</span></div><div class="line" id="143102"><span class="nick" style="color:#389600"><a href="#143102" label="[14:31:02]">&lt;aggi&gt;</a></span><span class="message">and i recall the argument, creating and transferring any root.ext2fs was problematic in this regard too</span></div><div class="line" id="143516"><span class="nick" style="color:#389600"><a href="#143516" label="[14:35:16]">&lt;aggi&gt;</a></span><span class="message">next i'll try to hack the linux-tcc bootcode.S pieces for support with as86 and/or yasm/nasm</span></div><div class="line" id="143634"><span class="nick" style="color:#389600"><a href="#143634" label="[14:36:34]">&lt;aggi&gt;</a></span><span class="message">then, i'll try to get going live-bootstrap up until the point where it got a fully functional musl/tinycc available, and from there re-integrate pieces of my TinyCC/OS fork, without coreutils/binutils/gcc/linux-4.x and a busybox/tinycc/linux-2.4 instead</span></div><div class="line" id="143804"><span class="nick" style="color:#389600"><a href="#143804" label="[14:38:04]">&lt;aggi&gt;</a></span><span class="message">which got another benefit, since i considered a separate minified TinyCC/OS variant for release (without mplayer/ffmpeg/tetex, 500builds since this is of no interest to neither tinycc-devel nor bootstrappable)</span></div><div class="line" id="144007"><span class="nick" style="color:#389600"><a href="#144007" label="[14:40:07]">&lt;aggi&gt;</a></span><span class="message">such a minified fully bootstrappable tinycc/os release will be much smaller hence easier to cope with for release (instead of pushing gigabites of git-repos, distfiles and a big portage-tree fork)</span></div><div class="line" id="144022"><span class="nick" style="color:#389600"><a href="#144022" label="[14:40:22]">&lt;aggi&gt;</a></span><span class="message">*gigabytes</span></div><div class="line" id="144331"><span class="nick" style="color:#389600"><a href="#144331" label="[14:43:31]">&lt;aggi&gt;</a></span><span class="message">atop of such a minified tinycc/linux2/os release the gentoo-portage/tcc fork bootstrap will be re-confirmed - at this point that's all optional to proceed with anything desired (portage,gcc,llvm)</span></div><div class="line" id="144406"><span class="nick" style="color:#389600"><a href="#144406" label="[14:44:06]">&lt;aggi&gt;</a></span><span class="message">ideally i could keep autotools/perl optional for separate bootstrapping of those with a minified release too</span></div><br /></div></body></html>

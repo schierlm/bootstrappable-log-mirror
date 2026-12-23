@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-13.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="021119"><span class="nick" style="color:#389600"><a href="#021119" label="[02:11:19]">&lt;hl&gt;</a></span><span class="message">Hello there</span></div><div class="line" id="021234"><span class="nick" style="color:#389600"><a href="#021234" label="[02:12:34]">&lt;hl&gt;</a></span><span class="message">1</span></div><div class="line" id="032822"><span class="nick" style="color:#8dd3c7"><a href="#032822" label="[03:28:22]">&lt;deesix&gt;</a></span><span class="message">:)</span></div><div class="line" id="050721"><span class="nick" style="color:#2e2a4a"><a href="#050721" label="[05:07:21]">&lt;Googulator&gt;</a></span><span class="message">deesix, lanodan: dismissing x86 seems excessive, given that AFAIK Socket AM5 CPUs can boot unsigned firmware from a USB mass storage drive (also, we have good RISC-V and ARM64 boards with the same capability, which should be much easier to target with modern tooling than POWER)</span></div><div class="line" id="051028"><span class="nick" style="color:#2e2a4a"><a href="#051028" label="[05:10:28]">&lt;Googulator&gt;</a></span><span class="message">But overall, it's very close to the &quot;trusted flash bootstrap&quot; idea I proposed for live-bootstrap a while ago - except, I treated new-old-stock, still sealed x86 parts older than 15 years as trustworthy, because it's exceedingly unlikely even for an APT to anticipate bootstrapping techniques 15 years into the future</span></div><div class="line" id="053540"><span class="nick" style="color:#6b8072"><a href="#053540" label="[05:35:40]">&lt;lanodan&gt;</a></span><span class="message">By sealed do you mean like &quot;only had trusted data in&quot; similar to like an air-gapped setup? Because I doubt there's 15+ years old part that have never been used.</span></div><div class="line" id="054155"><span class="nick" style="color:#6b8072"><a href="#054155" label="[05:41:55]">&lt;lanodan&gt;</a></span><span class="message">At least I have some ARM boards that haven't been powered on in 10+ years, but well 10+ years arm doesn't have any form of generic boot so pretty much a non-starter for bootstrapping.</span></div><div class="line" id="054412"><span class="nick" style="color:#6b8072"><a href="#054412" label="[05:44:12]">&lt;lanodan&gt;</a></span><span class="message">I think VM approach across different machines could be more interesting as a way of reproducing things out, specially as that allows hosts of different architectures and eras more easily.</span></div><div class="line" id="055757"><span class="nick" style="color:#2e2a4a"><a href="#055757" label="[05:57:57]">&lt;Googulator&gt;</a></span><span class="message">No, I mean actual new-old-stock parts still in their original packaging. They are rare, but they do exist.</span></div><div class="line" id="065739"><span class="nick" style="color:#6b8072"><a href="#065739" label="[06:57:39]">&lt;lanodan&gt;</a></span><span class="message">Yeah not impossible but still kind of implausible to me for such a long time, like it would typically end up passing hands after such a long time, so I guess a long search</span></div><div class="line" id="103104"><span class="nick" style="color:#80b1d3"><a href="#103104" label="[10:31:04]">&lt;aggi&gt;</a></span><span class="message">lanodan: ARM devices relying on uboot-loader are problematic</span></div><div class="line" id="103131"><span class="nick" style="color:#80b1d3"><a href="#103131" label="[10:31:31]">&lt;aggi&gt;</a></span><span class="message">because, to compile uboot that needs swig utility nowadays, which is c++</span></div><div class="line" id="103222"><span class="nick" style="color:#80b1d3"><a href="#103222" label="[10:32:22]">&lt;aggi&gt;</a></span><span class="message">so, for some tiny boot-loader with a few hundred lines of code it is a hundred million lines of code in the toolchain pulled in to compile this</span></div><div class="line" id="103440"><span class="nick" style="color:#80b1d3"><a href="#103440" label="[10:34:40]">&lt;aggi&gt;</a></span><span class="message">that is similar to x86_32 with af few lines of 16 bit real-mode boot-code written in GNU gas syntax - which pulls in dozens of millions of lines of code for binutils</span></div><div class="line" id="103518"><span class="nick" style="color:#80b1d3"><a href="#103518" label="[10:35:18]">&lt;aggi&gt;</a></span><span class="message">earlier linux-2.2 kernels had implemented their bootcode with Intel syntax instead, so there is a chance to compile/assemble those with bin86/as86 utility</span></div><div class="line" id="103647"><span class="nick" style="color:#80b1d3"><a href="#103647" label="[10:36:47]">&lt;aggi&gt;</a></span><span class="message">i've had no time yet to rewrite/port linux-2.4 bootcode for as86/bin86, but it's feasible</span></div><div class="line" id="103750"><span class="nick" style="color:#80b1d3"><a href="#103750" label="[10:37:50]">&lt;aggi&gt;</a></span><span class="message">there was reasons NASA dumpster dived for 8086 era parts: <a rel="nofollow" href="http://tinyfront.mooo.com/docs.html#fn:10">http://tinyfront.mooo.com/docs.html#fn:10</a> </span></div><div class="line" id="103815"><span class="nick" style="color:#80b1d3"><a href="#103815" label="[10:38:15]">&lt;aggi&gt;</a></span><span class="message"> <a rel="nofollow" href="http://tinyfront.mooo.com/docs.html#fn:11">http://tinyfront.mooo.com/docs.html#fn:11</a> </span></div><div class="line" id="104359"><span class="nick" style="color:#80b1d3"><a href="#104359" label="[10:43:59]">&lt;aggi&gt;</a></span><span class="message">nowadays, for some kernel/userspace to retain C-toolchain portability i dumpster dived into RedHat and Gentoo archives backtracking software over 20years of development for some missing pieces</span></div><div class="line" id="104505"><span class="nick" style="color:#80b1d3"><a href="#104505" label="[10:45:05]">&lt;aggi&gt;</a></span><span class="message">recently, that's been some TeX &quot;only&quot;</span></div><div class="line" id="142328"><span class="nick" style="color:#6d2462"><a href="#142328" label="[14:23:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; if somebody is capable of doing binary level propagating attack, surely they can manufacture 15 year old looking packaging</span></div><div class="line" id="143411"><span class="nick" style="color:#80b1d3"><a href="#143411" label="[14:34:11]">&lt;aggi&gt;</a></span><span class="message">other than the fact with the gigantic size of toolchains of a hundred million lines of code it's not feasible to review all of this</span></div><div class="line" id="193619"><span class="nick" style="color:#234e69"><a href="#193619" label="[19:36:19]">&lt;aleksih&gt;</a></span><span class="message">stikonas: That's great! I'm trying out building tinycc, and it seems nyacc preprocessor is not working right. I see the dev branch for 3.03 seems to have a test case for the exact issue re: ELFW macros</span></div><div class="line" id="201046"><span class="nick" style="color:#80b1d3"><a href="#201046" label="[20:10:46]">&lt;aggi&gt;</a></span><span class="message">teTeX-3 bootstrapping/compile with tinycc passed: autoreconf, compile, link, install... done.</span></div><div class="line" id="201132"><span class="nick" style="color:#80b1d3"><a href="#201132" label="[20:11:32]">&lt;aggi&gt;</a></span><span class="message">i've deactivated the c++/xpdf codepath for this, don't know what that was good for, and there is some other c-codepaths related to pdf output still</span></div><div class="line" id="201344"><span class="nick" style="color:#80b1d3"><a href="#201344" label="[20:13:44]">&lt;aggi&gt;</a></span><span class="message">so now, there's TeX and pdf support with a bootstrappable tinycc/linux system available</span></div><br /></div></body></html>

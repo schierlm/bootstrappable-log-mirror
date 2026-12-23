@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-12-07.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="013913"><span class="nick" style="color:#389600"><a href="#013913" label="[01:39:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Never understood why people keep insisting on using pointer arithmetic as it is the bit where you are most likely to write a bug. You don’t need it for garbage collection or compilation or interpretation</span></div><div class="line" id="032807"><span class="nick" style="color:#8dd3c7"><a href="#032807" label="[03:28:07]">&lt;acki&gt;</a></span><span class="message">finally, got a steps-tiny/cdrecord for mkisofs and burning a bootable cd-rw with during bootstrapping</span></div><div class="line" id="033037"><span class="nick" style="color:#8dd3c7"><a href="#033037" label="[03:30:37]">&lt;acki&gt;</a></span><span class="message">fully bootstrapped isolinux.bin is ready too (which is missing isohybrid for the moment)</span></div><div class="line" id="033312"><span class="nick" style="color:#8dd3c7"><a href="#033312" label="[03:33:12]">&lt;acki&gt;</a></span><span class="message">have to move linux-tcc/Kbuild.sh into the tiny-bootstrap scripting</span></div><div class="line" id="033400"><span class="nick" style="color:#8dd3c7"><a href="#033400" label="[03:34:00]">&lt;acki&gt;</a></span><span class="message">compilation time is cut short significantly, it's ~5minutes round about to yield a fully bootstrapped linux-tcc/busybox/i386-tcc system</span></div><div class="line" id="033459"><span class="nick" style="color:#8dd3c7"><a href="#033459" label="[03:34:59]">&lt;acki&gt;</a></span><span class="message">tested inside /chroot only, not sure about the kexec-fiwix and/or kexec-linux yet (full kernel bootstrap beginning at builder0)</span></div><div class="line" id="033525"><span class="nick" style="color:#8dd3c7"><a href="#033525" label="[03:35:25]">&lt;acki&gt;</a></span><span class="message">i'm optimistic this too will work</span></div><div class="line" id="033627"><span class="nick" style="color:#8dd3c7"><a href="#033627" label="[03:36:27]">&lt;acki&gt;</a></span><span class="message">in the future, there's the linux-7.3/tcc support on the horizon already, for support of various ARCH with it, such as x86_64 and who knows</span></div><div class="line" id="033816"><span class="nick" style="color:#8dd3c7"><a href="#033816" label="[03:38:16]">&lt;acki&gt;</a></span><span class="message">the linux-7.3/tcc patchset too might help with GRUB in the future, but i'm not yet in the mood to review/test 200 patches to tcc for this</span></div><div class="line" id="034056"><span class="nick" style="color:#8dd3c7"><a href="#034056" label="[03:40:56]">&lt;acki&gt;</a></span><span class="message">latest steps-tiny/tcc-head passed, although the intermediate 0.9.26 does remain, not relevant for x86_32</span></div><div class="line" id="034246"><span class="nick" style="color:#8dd3c7"><a href="#034246" label="[03:42:46]">&lt;acki&gt;</a></span><span class="message">i enjoy the idea most the bootstrapping dependency chain can be cut short yielding a bootable ISO including c-toolchain in a few minutes only</span></div><div class="line" id="034324"><span class="nick" style="color:#8dd3c7"><a href="#034324" label="[03:43:24]">&lt;acki&gt;</a></span><span class="message">and from there all else can be bootstrapped at a fully capable interactive shell with decent hardware support from linux kernel</span></div><div class="line" id="034933"><span class="nick" style="color:#8dd3c7"><a href="#034933" label="[03:49:33]">&lt;acki&gt;</a></span><span class="message">live-bootstrap got alot more important steps/ on board than tiny-bootstrap does</span></div><div class="line" id="035031"><span class="nick" style="color:#8dd3c7"><a href="#035031" label="[03:50:31]">&lt;acki&gt;</a></span><span class="message">the twist is tiny-bootstrap keeps those optional and arrives at a useful *nix host in ~5minutes compilation time</span></div><div class="line" id="035201"><span class="nick" style="color:#8dd3c7"><a href="#035201" label="[03:52:01]">&lt;acki&gt;</a></span><span class="message">and with the experimental linux-7.3/tcc patchset there is a good chance to do this for other ARCH in the future too</span></div><div class="line" id="035631"><span class="nick" style="color:#8dd3c7"><a href="#035631" label="[03:56:31]">&lt;acki&gt;</a></span><span class="message">the major dis-advantage with this: only tinycc can do it currently, and it's support for various ARCH for complete system bootstrapping is limited</span></div><div class="line" id="035917"><span class="nick" style="color:#8dd3c7"><a href="#035917" label="[03:59:17]">&lt;acki&gt;</a></span><span class="message">so this cannot yet improve upon gcc/binutils/cross-compilation needed for riscv64|</span></div><div class="line" id="035921"><span class="nick" style="color:#8dd3c7"><a href="#035921" label="[03:59:21]">&lt;acki&gt;</a></span><span class="message">aarch32|64</span></div><div class="line" id="040242"><span class="nick" style="color:#8dd3c7"><a href="#040242" label="[04:02:42]">&lt;acki&gt;</a></span><span class="message">at least tiny-bootstrap shows it can be done, and this does not block cross-compilation anyway to arrive at other ARCH</span></div><div class="line" id="040400"><span class="nick" style="color:#8dd3c7"><a href="#040400" label="[04:04:00]">&lt;acki&gt;</a></span><span class="message">the most important aspect, the tiny linux-tcc/i386-tcc bootstrapping path should be kept stable as the basis for any other cross-compiler/bootstrap</span></div><div class="line" id="040509"><span class="nick" style="color:#8dd3c7"><a href="#040509" label="[04:05:09]">&lt;acki&gt;</a></span><span class="message">currently tiny-bootstrap contains a dozen steps/ only, which simplifies maintenance of crucial base-system components</span></div><div class="line" id="040641"><span class="nick" style="color:#8dd3c7"><a href="#040641" label="[04:06:41]">&lt;acki&gt;</a></span><span class="message">crunching compilation time down to ~5minutes too yields some headrom to bootstrap on various embedded hardware natively</span></div><div class="line" id="040810"><span class="nick" style="color:#8dd3c7"><a href="#040810" label="[04:08:10]">&lt;acki&gt;</a></span><span class="message">thinking of some tiny embedded riscv64 systems the size of a usb-stick, which got hdmi and usb peripheral I/O</span></div><div class="line" id="040922"><span class="nick" style="color:#8dd3c7"><a href="#040922" label="[04:09:22]">&lt;acki&gt;</a></span><span class="message">i'll too see to making tiny-bootstrap self-hosting, so it can always kick-start itself</span></div><div class="line" id="101058"><span class="nick" style="color:#2e2a4a"><a href="#101058" label="[10:10:58]">&lt;Googulator&gt;</a></span><span class="message">acki: &quot;recently tcc has seen a PoC for linux-7.3 support even&quot; - how? Masquerading as GCC?</span></div><div class="line" id="101124"><span class="nick" style="color:#2e2a4a"><a href="#101124" label="[10:11:24]">&lt;Googulator&gt;</a></span><span class="message">Or with a patch to remove explicit GCC checks from the kernel?</span></div><div class="line" id="160624"><span class="nick" style="color:#6b8072"><a href="#160624" label="[16:06:24]">&lt;daddy&gt;</a></span><span class="message">I thought you could build Linux w clang now.</span></div><div class="line" id="160634"><span class="nick" style="color:#6b8072"><a href="#160634" label="[16:06:34]">&lt;daddy&gt;</a></span><span class="message">So it isn't explicitly checking for gcc</span></div><div class="line" id="160653"><span class="nick" style="color:#6b8072"><a href="#160653" label="[16:06:53]">&lt;daddy&gt;</a></span><span class="message"> <a rel="nofollow" href="https://stagex.tools/packages/user/linux-guest/">https://stagex.tools/packages/user/linux-guest/</a> </span></div><div class="line" id="175339"><span class="nick" style="color:#8dd3c7"><a href="#175339" label="[17:53:39]">&lt;acki&gt;</a></span><span class="message">Googulator: it's a gigantic patchset in testing currently</span></div><div class="line" id="175352"><span class="nick" style="color:#8dd3c7"><a href="#175352" label="[17:53:52]">&lt;acki&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/endotermic/tinycc-os-kernel">https://github.com/endotermic/tinycc-os-kernel</a> </span></div><div class="line" id="175923"><span class="nick" style="color:#8dd3c7"><a href="#175923" label="[17:59:23]">&lt;acki&gt;</a></span><span class="message"> <a rel="nofollow" href="https://lists.nongnu.org/archive/html/tinycc-devel/2026-11/msg00071.html">https://lists.nongnu.org/archive/html/tinycc-devel/2026-11/msg00071.html</a> </span></div><br /></div></body></html>

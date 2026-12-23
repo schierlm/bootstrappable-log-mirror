@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-02-15.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="002126"><span class="nick" style="color:#389600"><a href="#002126" label="[00:21:26]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: I've now merged pointer arithmetic fix for riscv32 and riscv64 (and also x86/amd64 was working before)</span></div><div class="line" id="002141"><span class="nick" style="color:#389600"><a href="#002141" label="[00:21:41]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; unfortunately aarch64 is also broken</span></div><div class="line" id="002220"><span class="nick" style="color:#389600"><a href="#002220" label="[00:22:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; and I wouldn't be surprised if arm7a and knight also need some fixes...</span></div><div class="line" id="014727"><span class="nick" style="color:#8dd3c7"><a href="#014727" label="[01:47:27]">&lt;stikonas&gt;</a></span><span class="message">ok, M2-Planet for aarch64 is now fixed too...</span></div><div class="line" id="014915"><span class="nick" style="color:#8dd3c7"><a href="#014915" label="[01:49:15]">&lt;stikonas&gt;</a></span><span class="message">hmm, arm and knight might be fine from what I can see without testing</span></div><div class="line" id="021417"><span class="nick" style="color:#8dd3c7"><a href="#021417" label="[02:14:17]">&lt;stikonas&gt;</a></span><span class="message">oriansj: I know why unxz crashes on RISC-V...</span></div><div class="line" id="021531"><span class="nick" style="color:#8dd3c7"><a href="#021531" label="[02:15:31]">&lt;stikonas&gt;</a></span><span class="message">(write-up is here <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/issues/56">https://github.com/oriansj/M2-Planet/issues/56</a>) </span></div><div class="line" id="024353"><span class="nick" style="color:#8dd3c7"><a href="#024353" label="[02:43:53]">&lt;stikonas&gt;</a></span><span class="message">unxz on riscv32 fixed, there is unforunately another crash on riscv64 (<a rel="nofollow" href="https://github.com/oriansj/M2-Planet/commit/ba2bb4843ee36a2e173fb3231cb0d376c27587e9">https://github.com/oriansj/M2-Planet/commit/ba2bb4843ee36a2e173fb3231cb0d376c27587e9</a>) </span></div><div class="line" id="025230"><span class="nick" style="color:#2e2a4a"><a href="#025230" label="[02:52:30]">&lt;oriansj&gt;</a></span><span class="message">stikonas: hmmm, M1 and hex2 should both throw an error if !number or !label exceeds the limits of the prefix size type</span></div><div class="line" id="025506"><span class="nick" style="color:#2e2a4a"><a href="#025506" label="[02:55:06]">&lt;oriansj&gt;</a></span><span class="message">oh most architectures use express_number and risc-v uses express_word which doesn't bounds check</span></div><div class="line" id="025605"><span class="nick" style="color:#8dd3c7"><a href="#025605" label="[02:56:05]">&lt;stikonas&gt;</a></span><span class="message">yeah, it should have bounds check</span></div><div class="line" id="025613"><span class="nick" style="color:#8dd3c7"><a href="#025613" label="[02:56:13]">&lt;stikonas&gt;</a></span><span class="message">that's one of the things we forgot...</span></div><div class="line" id="025623"><span class="nick" style="color:#2e2a4a"><a href="#025623" label="[02:56:23]">&lt;oriansj&gt;</a></span><span class="message">which is probably the root cause for most of the RISC-V bugs in M2-Planet</span></div><div class="line" id="025628"><span class="nick" style="color:#8dd3c7"><a href="#025628" label="[02:56:28]">&lt;stikonas&gt;</a></span><span class="message">we could have founds this crash (and possibly other crashes ) much earlier</span></div><div class="line" id="025651"><span class="nick" style="color:#8dd3c7"><a href="#025651" label="[02:56:51]">&lt;stikonas&gt;</a></span><span class="message">yeah, though we don't have that many of them</span></div><div class="line" id="025655"><span class="nick" style="color:#8dd3c7"><a href="#025655" label="[02:56:55]">&lt;stikonas&gt;</a></span><span class="message">since we can bootstrap mes...</span></div><div class="line" id="025706"><span class="nick" style="color:#8dd3c7"><a href="#025706" label="[02:57:06]">&lt;stikonas&gt;</a></span><span class="message">well, there is another riscv64 crash</span></div><div class="line" id="025709"><span class="nick" style="color:#8dd3c7"><a href="#025709" label="[02:57:09]">&lt;stikonas&gt;</a></span><span class="message">not sure what causes it yet</span></div><div class="line" id="025719"><span class="nick" style="color:#8dd3c7"><a href="#025719" label="[02:57:19]">&lt;stikonas&gt;</a></span><span class="message">and it's getting late today, so I won't look further</span></div><div class="line" id="025857"><span class="nick" style="color:#2e2a4a"><a href="#025857" label="[02:58:57]">&lt;oriansj&gt;</a></span><span class="message">and I guess I need to look up the RISC-V integer ranges for the different encoding types</span></div><div class="line" id="025923"><span class="nick" style="color:#8dd3c7"><a href="#025923" label="[02:59:23]">&lt;stikonas&gt;</a></span><span class="message">well, ! (I instruction) is 12 bits</span></div><div class="line" id="025925"><span class="nick" style="color:#2e2a4a"><a href="#025925" label="[02:59:25]">&lt;oriansj&gt;</a></span><span class="message">(this may break a great many RISC-V programs in the the short term)</span></div><div class="line" id="025929"><span class="nick" style="color:#8dd3c7"><a href="#025929" label="[02:59:29]">&lt;stikonas&gt;</a></span><span class="message">but only 11 bits are good for unsigned</span></div><div class="line" id="025952"><span class="nick" style="color:#8dd3c7"><a href="#025952" label="[02:59:52]">&lt;stikonas&gt;</a></span><span class="message">that's the main limitation that is worth checking</span></div><div class="line" id="025959"><span class="nick" style="color:#2e2a4a"><a href="#025959" label="[02:59:59]">&lt;oriansj&gt;</a></span><span class="message">I was going to use bound_values(displacement, number_of_bytes, -129, 256); sort of thing</span></div><div class="line" id="030053"><span class="nick" style="color:#8dd3c7"><a href="#030053" label="[03:00:53]">&lt;stikonas&gt;</a></span><span class="message">so I instructions (! token) is from -2048 to 2047</span></div><div class="line" id="030306"><span class="nick" style="color:#2e2a4a"><a href="#030306" label="[03:03:06]">&lt;oriansj&gt;</a></span><span class="message">added to M1</span></div><div class="line" id="030449"><span class="nick" style="color:#8dd3c7"><a href="#030449" label="[03:04:49]">&lt;stikonas&gt;</a></span><span class="message">thanks</span></div><div class="line" id="031016"><span class="nick" style="color:#8dd3c7"><a href="#031016" label="[03:10:16]">&lt;stikonas&gt;</a></span><span class="message">hmm, just noticed somebody is complaining about powerpc test <a rel="nofollow" href="https://github.com/oriansj/mescc-tools/issues/47">https://github.com/oriansj/mescc-tools/issues/47</a> </span></div><div class="line" id="031056"><span class="nick" style="color:#2e2a4a"><a href="#031056" label="[03:10:56]">&lt;oriansj&gt;</a></span><span class="message">that is fine, I was planning to redo powerpc using word instead of byte</span></div><div class="line" id="031124"><span class="nick" style="color:#8dd3c7"><a href="#031124" label="[03:11:24]">&lt;stikonas&gt;</a></span><span class="message">oh yeah, that would be nice</span></div><div class="line" id="031202"><span class="nick" style="color:#8dd3c7"><a href="#031202" label="[03:12:02]">&lt;stikonas&gt;</a></span><span class="message">anyway, I'll be going to sleep now. Did quite a bit this evening. Plus gtker is also doing even more work recently</span></div><div class="line" id="031223"><span class="nick" style="color:#2e2a4a"><a href="#031223" label="[03:12:23]">&lt;oriansj&gt;</a></span><span class="message">hmm U-format seems to drop the bottom 12bits of the immediate</span></div><div class="line" id="031247"><span class="nick" style="color:#8dd3c7"><a href="#031247" label="[03:12:47]">&lt;stikonas&gt;</a></span><span class="message">I think that's because you are supposed to load high bits with U instruction</span></div><div class="line" id="031252"><span class="nick" style="color:#8dd3c7"><a href="#031252" label="[03:12:52]">&lt;stikonas&gt;</a></span><span class="message">and low bits with I</span></div><div class="line" id="031344"><span class="nick" style="color:#8dd3c7"><a href="#031344" label="[03:13:44]">&lt;stikonas&gt;</a></span><span class="message">see this constant_load function <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/blob/ba2bb4843ee36a2e173fb3231cb0d376c27587e9/cc_core.c#L407">https://github.com/oriansj/M2-Planet/blob/ba2bb4843ee36a2e173fb3231cb0d376c27587e9/cc_core.c#L407</a> </span></div><div class="line" id="031522"><span class="nick" style="color:#2e2a4a"><a href="#031522" label="[03:15:22]">&lt;oriansj&gt;</a></span><span class="message">we may have to change that to not conflict with bounds checking</span></div><div class="line" id="031556"><span class="nick" style="color:#389600"><a href="#031556" label="[03:15:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Hmm, this is used a lot I think</span></div><div class="line" id="031613"><span class="nick" style="color:#2e2a4a"><a href="#031613" label="[03:16:13]">&lt;oriansj&gt;</a></span><span class="message">yeah and probably why we skipped bounds checking previously</span></div><div class="line" id="031634"><span class="nick" style="color:#389600"><a href="#031634" label="[03:16:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Can we check just high bits then?</span></div><div class="line" id="031645"><span class="nick" style="color:#389600"><a href="#031645" label="[03:16:45]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; A bit incomplete...</span></div><div class="line" id="031729"><span class="nick" style="color:#389600"><a href="#031729" label="[03:17:29]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But otherwise all codegen code in M2-planet and cc_* would be much longer</span></div><div class="line" id="031749"><span class="nick" style="color:#389600"><a href="#031749" label="[03:17:49]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Oh and sometimes it is a label</span></div><div class="line" id="031802"><span class="nick" style="color:#389600"><a href="#031802" label="[03:18:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; So displacement will contain low bits</span></div><div class="line" id="031837"><span class="nick" style="color:#2e2a4a"><a href="#031837" label="[03:18:37]">&lt;oriansj&gt;</a></span><span class="message">yeah but M1 doesn't touch the labels</span></div><div class="line" id="031853"><span class="nick" style="color:#2e2a4a"><a href="#031853" label="[03:18:53]">&lt;oriansj&gt;</a></span><span class="message">only the ~1234 looking things</span></div><div class="line" id="032020"><span class="nick" style="color:#2e2a4a"><a href="#032020" label="[03:20:20]">&lt;oriansj&gt;</a></span><span class="message">we also could be slightly less optimal and leverage the same trick we used with armv7l and aarch64 and knight</span></div><div class="line" id="032049"><span class="nick" style="color:#2e2a4a"><a href="#032049" label="[03:20:49]">&lt;oriansj&gt;</a></span><span class="message">then it'll be %01234567</span></div><div class="line" id="032108"><span class="nick" style="color:#2e2a4a"><a href="#032108" label="[03:21:08]">&lt;oriansj&gt;</a></span><span class="message">and will fix the 31bit arithmetic bugs in RISC-V as well</span></div><div class="line" id="032258"><span class="nick" style="color:#389600"><a href="#032258" label="[03:22:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Yeah, that could work too...</span></div><div class="line" id="032327"><span class="nick" style="color:#389600"><a href="#032327" label="[03:23:27]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; We have similar bug everywhere where we load constants...</span></div><div class="line" id="032354"><span class="nick" style="color:#389600"><a href="#032354" label="[03:23:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; New riscv pointer arithmetic also breaks with 12 bit sized types</span></div><div class="line" id="032412"><span class="nick" style="color:#389600"><a href="#032412" label="[03:24:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Though that is probably less of a problem in practice</span></div><div class="line" id="032534"><span class="nick" style="color:#2e2a4a"><a href="#032534" label="[03:25:34]">&lt;oriansj&gt;</a></span><span class="message">hmmm, we don't have J format support</span></div><div class="line" id="033015"><span class="nick" style="color:#2e2a4a"><a href="#033015" label="[03:30:15]">&lt;oriansj&gt;</a></span><span class="message">so we may need a single hard-coded instruction for the jump-over; also RISC-V doesn't support efficient PC relative loading. So we might need to save the link register in a register, do a jump and link, use the link register to do the relative load, then restore the old link register value.</span></div><div class="line" id="033351"><span class="nick" style="color:#389600"><a href="#033351" label="[03:33:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; J is obsolete isn't it?</span></div><div class="line" id="033422"><span class="nick" style="color:#389600"><a href="#033422" label="[03:34:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Oh actually no</span></div><div class="line" id="033425"><span class="nick" style="color:#389600"><a href="#033425" label="[03:34:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; J are jumps</span></div><div class="line" id="033457"><span class="nick" style="color:#389600"><a href="#033457" label="[03:34:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; That is mostly needed for labels</span></div><div class="line" id="033521"><span class="nick" style="color:#389600"><a href="#033521" label="[03:35:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I think I used @ as a workaround for short numeric jumps</span></div><div class="line" id="033637"><span class="nick" style="color:#2e2a4a"><a href="#033637" label="[03:36:37]">&lt;oriansj&gt;</a></span><span class="message">yeah B format (formorly SB)</span></div><div class="line" id="033817"><span class="nick" style="color:#2e2a4a"><a href="#033817" label="[03:38:17]">&lt;oriansj&gt;</a></span><span class="message">we have UJ format with $ (which might just be the old name for J)</span></div><div class="line" id="033850"><span class="nick" style="color:#2e2a4a"><a href="#033850" label="[03:38:50]">&lt;oriansj&gt;</a></span><span class="message">but that is hex2 only and not in M1</span></div><div class="line" id="033917"><span class="nick" style="color:#389600"><a href="#033917" label="[03:39:17]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But is that useful in M1?</span></div><div class="line" id="034005"><span class="nick" style="color:#2e2a4a"><a href="#034005" label="[03:40:05]">&lt;oriansj&gt;</a></span><span class="message">well, we would be trying to encode approximately jal 4</span></div><div class="line" id="034024"><span class="nick" style="color:#389600"><a href="#034024" label="[03:40:24]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Oh for storing 32 bit constants</span></div><div class="line" id="034033"><span class="nick" style="color:#389600"><a href="#034033" label="[03:40:33]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Hmm</span></div><div class="line" id="034115"><span class="nick" style="color:#389600"><a href="#034115" label="[03:41:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; rs1_x0 @4 bnez?</span></div><div class="line" id="034145"><span class="nick" style="color:#389600"><a href="#034145" label="[03:41:45]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, register is zero...so maybe just</span></div><div class="line" id="034150"><span class="nick" style="color:#389600"><a href="#034150" label="[03:41:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; @4 bnez</span></div><div class="line" id="034227"><span class="nick" style="color:#389600"><a href="#034227" label="[03:42:27]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Probably slower in cpu</span></div><div class="line" id="034245"><span class="nick" style="color:#2e2a4a"><a href="#034245" label="[03:42:45]">&lt;oriansj&gt;</a></span><span class="message">I'd rather slow and correct over fast and buggy</span></div><div class="line" id="034304"><span class="nick" style="color:#389600"><a href="#034304" label="[03:43:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; (Without branch prediction)</span></div><div class="line" id="034323"><span class="nick" style="color:#389600"><a href="#034323" label="[03:43:23]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Yeah, I don't worry too much about speed</span></div><div class="line" id="034354"><span class="nick" style="color:#2e2a4a"><a href="#034354" label="[03:43:54]">&lt;oriansj&gt;</a></span><span class="message">we can also do something more complex where we look at the immediate and if it fits in 12 bits we just do a direct load of the immediate and otherwise do the slower route</span></div><div class="line" id="205400"><span class="nick" style="color:#2e2a4a"><a href="#205400" label="[20:54:00]">&lt;oriansj&gt;</a></span><span class="message">looks like erc eventually runs out of RAM and crashes</span></div><div class="line" id="212534"><span class="nick" style="color:#8dd3c7"><a href="#212534" label="[21:25:34]">&lt;stikonas&gt;</a></span><span class="message">oriansj: erc?</span></div><div class="line" id="212633"><span class="nick" style="color:#2e2a4a"><a href="#212633" label="[21:26:33]">&lt;oriansj&gt;</a></span><span class="message">irc client that runs in emacs that I use to talk here</span></div><div class="line" id="212725"><span class="nick" style="color:#8dd3c7"><a href="#212725" label="[21:27:25]">&lt;stikonas&gt;</a></span><span class="message">oh I see</span></div><div class="line" id="212739"><span class="nick" style="color:#8dd3c7"><a href="#212739" label="[21:27:39]">&lt;stikonas&gt;</a></span><span class="message">anyway, I don't think there was much said here while you were away</span></div><div class="line" id="212756"><span class="nick" style="color:#8dd3c7"><a href="#212756" label="[21:27:56]">&lt;stikonas&gt;</a></span><span class="message">I've merged a couple of PRs from gtker...</span></div><div class="line" id="212901"><span class="nick" style="color:#8dd3c7"><a href="#212901" label="[21:29:01]">&lt;stikonas&gt;</a></span><span class="message">as for those addi bounds, I've checked which functions could cause problems <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/issues/77">https://github.com/oriansj/M2-Planet/issues/77</a>  with large objects</span></div><div class="line" id="212912"><span class="nick" style="color:#8dd3c7"><a href="#212912" label="[21:29:12]">&lt;stikonas&gt;</a></span><span class="message">perhaps one of them is causing the remaining unxz crash</span></div><div class="line" id="213021"><span class="nick" style="color:#2e2a4a"><a href="#213021" label="[21:30:21]">&lt;oriansj&gt;</a></span><span class="message">hopefully</span></div><div class="line" id="213041"><span class="nick" style="color:#8dd3c7"><a href="#213041" label="[21:30:41]">&lt;stikonas&gt;</a></span><span class="message">well, it doesn't crash on riscv32</span></div><div class="line" id="213049"><span class="nick" style="color:#8dd3c7"><a href="#213049" label="[21:30:49]">&lt;stikonas&gt;</a></span><span class="message">and those two assemblies are really similar</span></div><div class="line" id="213106"><span class="nick" style="color:#8dd3c7"><a href="#213106" label="[21:31:06]">&lt;stikonas&gt;</a></span><span class="message">(but rv32 has smaller pointers, so probably still fit in the bound)</span></div><div class="line" id="213335"><span class="nick" style="color:#2e2a4a"><a href="#213335" label="[21:33:35]">&lt;oriansj&gt;</a></span><span class="message">or the sign extension behavior of riscv64 is causing the problem</span></div><div class="line" id="213508"><span class="nick" style="color:#2e2a4a"><a href="#213508" label="[21:35:08]">&lt;oriansj&gt;</a></span><span class="message">as 32bit wouldn't hit any sign extension behaviors on 4byte values</span></div><div class="line" id="213541"><span class="nick" style="color:#8dd3c7"><a href="#213541" label="[21:35:41]">&lt;stikonas&gt;</a></span><span class="message">yeah, addi vs addiw I guess</span></div><br /></div></body></html>

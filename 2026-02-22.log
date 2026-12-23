@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-22.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="161010"><span class="nick" style="color:#389600"><a href="#161010" label="[16:10:10]">&lt;aggi&gt;</a></span><span class="message">sigh, qemu-0.14 does not yet work with linux-tcc</span></div><div class="line" id="161042"><span class="nick" style="color:#389600"><a href="#161042" label="[16:10:42]">&lt;aggi&gt;</a></span><span class="message">i think it is not related to posix-timer.c subsystem - which btw. i gave up backporting for the moment</span></div><div class="line" id="161131"><span class="nick" style="color:#389600"><a href="#161131" label="[16:11:31]">&lt;aggi&gt;</a></span><span class="message">either $ qemu -curses or $ qemu -sdl do launch</span></div><div class="line" id="161140"><span class="nick" style="color:#389600"><a href="#161140" label="[16:11:40]">&lt;aggi&gt;</a></span><span class="message">sdl output works on framebuffer too for that matter</span></div><div class="line" id="161204"><span class="nick" style="color:#389600"><a href="#161204" label="[16:12:04]">&lt;aggi&gt;</a></span><span class="message">but then screen remains blank and/or sdl -curses shows &quot;VGA Blank Mode&quot;...</span></div><div class="line" id="161230"><span class="nick" style="color:#389600"><a href="#161230" label="[16:12:30]">&lt;aggi&gt;</a></span><span class="message">sorry, had to tell because it's been a little time invested already</span></div><div class="line" id="161337"><span class="nick" style="color:#389600"><a href="#161337" label="[16:13:37]">&lt;aggi&gt;</a></span><span class="message">i'll try re-compiling an older qemu-0.9.1 next</span></div><div class="line" id="175538"><span class="nick" style="color:#389600"><a href="#175538" label="[17:55:38]">&lt;aggi&gt;</a></span><span class="message">compilation of qemu-0.9 is worse, with qemu-0.14 i got running ELF binaries already</span></div><div class="line" id="203517"><span class="nick" style="color:#389600"><a href="#203517" label="[20:35:17]">&lt;aggi&gt;</a></span><span class="message">i'll postpone qemu; qemu-system-i386 get's stuck already with loading bios.bin for an unknown reason (no terminal i/o on curses/sdl/serial, at least qemu monitor works), and qemu-user segfaults</span></div><div class="line" id="203620"><span class="nick" style="color:#389600"><a href="#203620" label="[20:36:20]">&lt;aggi&gt;</a></span><span class="message">it's not related to posix-timer subsystem either i think</span></div><div class="line" id="203721"><span class="nick" style="color:#389600"><a href="#203721" label="[20:37:21]">&lt;aggi&gt;</a></span><span class="message">qemu probably never was ported for a linux-2.4 host-os - if it was it must have been a rather old version &lt;0.9.1 even</span></div><div class="line" id="203756"><span class="nick" style="color:#8dd3c7"><a href="#203756" label="[20:37:56]">&lt;sh4&gt;</a></span><span class="message">could try to strace and grep for ENOSYS</span></div><div class="line" id="203842"><span class="nick" style="color:#389600"><a href="#203842" label="[20:38:42]">&lt;aggi&gt;</a></span><span class="message">i did strace, it's stuck in a loop... moment..</span></div><div class="line" id="204215"><span class="nick" style="color:#389600"><a href="#204215" label="[20:42:15]">&lt;aggi&gt;</a></span><span class="message">nope</span></div><div class="line" id="204656"><span class="nick" style="color:#389600"><a href="#204656" label="[20:46:56]">&lt;aggi&gt;</a></span><span class="message">after all, that's the route taken nowadays tcc -&gt; gcc -&gt; &gt;=linux-2.6 -&gt; qemu - and this works, even when it pulls in a 100million lines of code</span></div><div class="line" id="204734"><span class="nick" style="color:#389600"><a href="#204734" label="[20:47:34]">&lt;aggi&gt;</a></span><span class="message">and qemu itself isn't crucial for bootstrapping either - even when it's a very-nice to have</span></div><div class="line" id="204845"><span class="nick" style="color:#389600"><a href="#204845" label="[20:48:45]">&lt;aggi&gt;</a></span><span class="message">if qemu-0.14.1 was working, even then it would be missing aarch64 and/or riscv64, and i doubt anyone would backport this - i won't</span></div><br /></div></body></html>

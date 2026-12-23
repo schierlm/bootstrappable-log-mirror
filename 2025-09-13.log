@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-09-13.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="002243"><span class="nick" style="color:#389600"><a href="#002243" label="[00:22:43]">&lt;Googulator&gt;</a></span><span class="message">vasi: is the GUI installer also not working for you in official MS Azure Linux ISOs?</span></div><div class="line" id="002655"><span class="nick" style="color:#389600"><a href="#002655" label="[00:26:55]">&lt;Googulator&gt;</a></span><span class="message">also, the rebootstrap is just something I did for validating that the generated Azure Linux image is fully functional - you can actually rely on the bootstrapped repo in your LB VM to build additional packages from source in the Azure Linux VM</span></div><div class="line" id="002938"><span class="nick" style="color:#389600"><a href="#002938" label="[00:29:38]">&lt;Googulator&gt;</a></span><span class="message">by setting REPO_LIST to the .repo file pointing to the LB VM, it's gonna trust packages already built on LB, and use them to satisfy dependencies</span></div><div class="line" id="003010"><span class="nick" style="color:#389600"><a href="#003010" label="[00:30:10]">&lt;Googulator&gt;</a></span><span class="message">those packages, of course, are bootstrapped, and therefore can be assumed free of binary taint / Karger-Thompson retroviruses</span></div><div class="line" id="003626"><span class="nick" style="color:#389600"><a href="#003626" label="[00:36:26]">&lt;Googulator&gt;</a></span><span class="message">also, when using REPO_LIST, you will need to change DISABLE_UPSTREAM_REPOS to DISABLE_DEFAULT_REPOS, otherwise REPO_LIST will be ignored</span></div><br /></div></body></html>

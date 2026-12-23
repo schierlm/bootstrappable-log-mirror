@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-05-15.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="001749"><span class="nick" style="color:#389600"><a href="#001749" label="[00:17:49]">&lt;siraben&gt;</a></span><span class="message">it's just recursive descent should be able to handle all those</span></div><div class="line" id="002933"><span class="nick" style="color:#389600"><a href="#002933" label="[00:29:33]">&lt;siraben&gt;</a></span><span class="message">I found out that I can shave another 111s off the bootstrap if I use the second-to-last compiler in the blynn chain with no source changes</span></div><div class="line" id="043844"><span class="nick" style="color:#8dd3c7"><a href="#043844" label="[04:38:44]">&lt;janus&gt;</a></span><span class="message">siraben: when you work on hcc, do you use GHC until it works and then check to see if blynn matches? Or do you work exclusively in blynn?</span></div><div class="line" id="043928"><span class="nick" style="color:#389600"><a href="#043928" label="[04:39:28]">&lt;siraben&gt;</a></span><span class="message">janus: I work in ghc generally for iteration speed, but always checked with blynn (it's CI gated so I can't merge into master if it doesn't pass full faithful diverse double compilation)</span></div><div class="line" id="044012"><span class="nick" style="color:#389600"><a href="#044012" label="[04:40:12]">&lt;siraben&gt;</a></span><span class="message">Right now the concern is more performance and getting that up. I think over the weekend I will just fork blynn and adjust its behavior to my liking</span></div><div class="line" id="044023"><span class="nick" style="color:#389600"><a href="#044023" label="[04:40:23]">&lt;siraben&gt;</a></span><span class="message">Considering doing supercombinators</span></div><div class="line" id="044115"><span class="nick" style="color:#8dd3c7"><a href="#044115" label="[04:41:15]">&lt;janus&gt;</a></span><span class="message">why is it important to have perforamnce? if the point of bootstrapping is to gain confidence, isn't it good enough if it is slow and simple?</span></div><div class="line" id="044251"><span class="nick" style="color:#389600"><a href="#044251" label="[04:42:51]">&lt;siraben&gt;</a></span><span class="message"> <a rel="nofollow" href="https://thma.github.io/posts/2023-10-08-Optimizing-bracket-abstraction-for-combinator-reduction.html">https://thma.github.io/posts/2023-10-08-Optimizing-bracket-abstraction-for-combinator-reduction.html</a> </span></div><div class="line" id="044254"><span class="nick" style="color:#389600"><a href="#044254" label="[04:42:54]">&lt;siraben&gt;</a></span><span class="message">bulk combinators</span></div><div class="line" id="044317"><span class="nick" style="color:#389600"><a href="#044317" label="[04:43:17]">&lt;siraben&gt;</a></span><span class="message">janus: It won't be overly optimized to be fast, I just think it's possible to be fast and auditable at the same time</span></div><div class="line" id="044348"><span class="nick" style="color:#389600"><a href="#044348" label="[04:43:48]">&lt;siraben&gt;</a></span><span class="message">I like working with blynn stuff because everything passes through the VM eventually, and there are a finite set of combinators. The VM could even be implemented in M1 or some macro language</span></div><div class="line" id="054841"><span class="nick" style="color:#8dd3c7"><a href="#054841" label="[05:48:41]">&lt;janus&gt;</a></span><span class="message">sounds great. i will spend more time understanding blynn's prose and code</span></div><div class="line" id="075353"><span class="nick" style="color:#389600"><a href="#075353" label="[07:53:53]">&lt;siraben&gt;</a></span><span class="message">with some configure flags managed to get tcc to compile 17% faster (so we can get to self-hosting faster)</span></div><div class="line" id="075356"><span class="nick" style="color:#389600"><a href="#075356" label="[07:53:56]">&lt;siraben&gt;</a></span><span class="message">amd64 stage1 tcc binary: 461,681 → 367,552 bytes (−17.2%). HCC compiling tcc.c on the faithful M2-Planet path: 5:46 → 4:46 (−17.3%).</span></div><div class="line" id="075428"><span class="nick" style="color:#389600"><a href="#075428" label="[07:54:28]">&lt;siraben&gt;</a></span><span class="message">hcc's time is mostly spent in I/O, not sure how to address this, haskell isn't exactly the fastest language for I/O heh</span></div><div class="line" id="081826"><span class="nick" style="color:#389600"><a href="#081826" label="[08:18:26]">&lt;siraben&gt;</a></span><span class="message">oh but then I have to do some small asm files anyway...</span></div><div class="line" id="081833"><span class="nick" style="color:#389600"><a href="#081833" label="[08:18:33]">&lt;siraben&gt;</a></span><span class="message">Reverting for now</span></div><div class="line" id="135028"><span class="nick" style="color:#2e2a4a"><a href="#135028" label="[13:50:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; I know nothing about Haskell, but surely buffered io is the solution? I've definitely seen massive performance improvements in my bootstrapping code by using io buffering.</span></div><div class="line" id="165353"><span class="nick" style="color:#389600"><a href="#165353" label="[16:53:53]">&lt;siraben&gt;</a></span><span class="message">cosinussoidally: yeah I added various buffered writes to the FFI to bring it down</span></div><div class="line" id="185523"><span class="nick" style="color:#389600"><a href="#185523" label="[18:55:23]">&lt;siraben&gt;</a></span><span class="message">ACTION starts disabling a bunch of stuff in tcc for initial bootstrapping</span></div><div class="line" id="203336"><span class="nick" style="color:#6b8072"><a href="#203336" label="[20:33:36]">&lt;roconnor&gt;</a></span><span class="message">siraben: how did you add buffered writes?</span></div><div class="line" id="203436"><span class="nick" style="color:#6b8072"><a href="#203436" label="[20:34:36]">&lt;roconnor&gt;</a></span><span class="message">I'm thinking of writing my own blynn-style compiler. Likely aiming for the same source language though.</span></div><div class="line" id="205306"><span class="nick" style="color:#389600"><a href="#205306" label="[20:53:06]">&lt;siraben&gt;</a></span><span class="message">roconnor: <a rel="nofollow" href="https://github.com/siraben/blynn-bootstrap/blob/cb58d2412dba0ff7ce85e7993a32ec6d4a87ebe7/hcc/src/Hcc/HccSystem.hs">https://github.com/siraben/blynn-bootstrap/blob/cb58d2412dba0ff7ce85e7993a32ec6d4a87ebe7/hcc/src/Hcc/HccSystem.hs</a> </span></div><br /></div></body></html>

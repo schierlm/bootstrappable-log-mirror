@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-04-28.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="134313"><span class="nick" style="color:#389600"><a href="#134313" label="[13:43:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; ah the CI also sets up a local mirror in the get sources phase <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/blob/master/.github/workflows/bwrap.yml#L40-L42">https://github.com/fosslinux/live-bootstrap/blob/master/.github/workflows/bwrap.yml#L40-L42</a>  . That's where my CI run was failing. Is there a reason you don't point it at the preexisting mirrors? eg is bandwidth a concern? If so, would it be frowned upon by github if someone just checked the tarballs into a repo and used that as a mirror?</span></div><div class="line" id="134424"><span class="nick" style="color:#389600"><a href="#134424" label="[13:44:24]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; I suppose the current CI has the benefit that it will also test the &quot;mirror.sh&quot; script periodically (when the cache expires).</span></div><div class="line" id="134440"><span class="nick" style="color:#389600"><a href="#134440" label="[13:44:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; or when a new tarball is added.</span></div><div class="line" id="142000"><span class="nick" style="color:#8dd3c7"><a href="#142000" label="[14:20:00]">&lt;fossy&gt;</a></span><span class="message">reason #1 is we want to test the mirror workflow as well</span></div><div class="line" id="142030"><span class="nick" style="color:#8dd3c7"><a href="#142030" label="[14:20:30]">&lt;fossy&gt;</a></span><span class="message">reason #2 is (especially since stikonas and I are both developers of live-bootstrap) it's trivially easy for us to backdoor CI if we use our mirrors</span></div><div class="line" id="142044"><span class="nick" style="color:#8dd3c7"><a href="#142044" label="[14:20:44]">&lt;fossy&gt;</a></span><span class="message">reason #3 is i don't want my mirror getting hammered bandwidth wise :D</span></div><div class="line" id="142116"><span class="nick" style="color:#8dd3c7"><a href="#142116" label="[14:21:16]">&lt;fossy&gt;</a></span><span class="message">&quot;would it be frowned upon by github if someone just checked the tarballs into a repo and used that as a mirror?&quot; &lt;-- probably not, but that runs into reasons #1 and #2 as well</span></div><div class="line" id="165657"><span class="nick" style="color:#389600"><a href="#165657" label="[16:56:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; fair enough, that makes sense. Presumably not every tarball has an upstream gpg signature from the original developers? eg iirc your gnulib checkouts don't? If everything was signed by an upstream then in theory we wouldn't have to trust that you have not backdoored the tarballs on your mirror.</span></div><div class="line" id="165916"><span class="nick" style="color:#2e2a4a"><a href="#165916" label="[16:59:16]">&lt;lanodan&gt;</a></span><span class="message">Yeah upstream signatures are sadly still pretty rare, but I guess it could make sense to add support for gpg (and maybe signify, at least OpenBSD software typically uses it)</span></div><div class="line" id="173840"><span class="nick" style="color:#6b8072"><a href="#173840" label="[17:38:40]">&lt;aggi&gt;</a></span><span class="message">in the meantime, it's possible to compile/link perl-5.36.0 with tinycc too, glady, because autotools</span></div><div class="line" id="173922"><span class="nick" style="color:#6b8072"><a href="#173922" label="[17:39:22]">&lt;aggi&gt;</a></span><span class="message">so it's two versions verified, perl-5.8.6 which could be hooked into the bootstrappable dependency chain early, but does not support cross-compile</span></div><div class="line" id="173942"><span class="nick" style="color:#6b8072"><a href="#173942" label="[17:39:42]">&lt;aggi&gt;</a></span><span class="message">and perl-5.36, which supports cross-compile</span></div><div class="line" id="174023"><span class="nick" style="color:#6b8072"><a href="#174023" label="[17:40:23]">&lt;aggi&gt;</a></span><span class="message">since a complete posix base sytem profile passed with tinycc already on BUILD=TARGET=x86 with i386-tcc</span></div><div class="line" id="174042"><span class="nick" style="color:#6b8072"><a href="#174042" label="[17:40:42]">&lt;aggi&gt;</a></span><span class="message">currently, i try to push this profile from some BUILDHOST=aarch32 towards x86 with tinycc</span></div><div class="line" id="174118"><span class="nick" style="color:#6b8072"><a href="#174118" label="[17:41:18]">&lt;aggi&gt;</a></span><span class="message">would like to talk a little more about this, but don'w want to flood this channel</span></div><div class="line" id="174301"><span class="nick" style="color:#6b8072"><a href="#174301" label="[17:43:01]">&lt;aggi&gt;</a></span><span class="message">idea with this, any system on any ARCH which got a tinycc-toolchain ready could cross-compile a complete posix development host with it</span></div><br /></div></body></html>

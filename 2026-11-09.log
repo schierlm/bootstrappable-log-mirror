@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-11-09.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="100747"><span class="nick" style="color:#389600"><a href="#100747" label="[10:07:47]">&lt;protvin&gt;</a></span><span class="message">jaradef ourc can reduce bootstraping of rust?</span></div><div class="line" id="102540"><span class="nick" style="color:#8dd3c7"><a href="#102540" label="[10:25:40]">&lt;stikonas&gt;</a></span><span class="message">protvin: define &quot;reduce&quot;, If you start with g++, you can already bootstrap rust with 1 intermediate step (mrustc)</span></div><div class="line" id="102657"><span class="nick" style="color:#389600"><a href="#102657" label="[10:26:57]">&lt;protvin&gt;</a></span><span class="message">stikonas but guix not using mrustc</span></div><div class="line" id="102704"><span class="nick" style="color:#8dd3c7"><a href="#102704" label="[10:27:04]">&lt;stikonas&gt;</a></span><span class="message">it is</span></div><div class="line" id="102712"><span class="nick" style="color:#8dd3c7"><a href="#102712" label="[10:27:12]">&lt;stikonas&gt;</a></span><span class="message">though it is using an old version of mrustc</span></div><div class="line" id="102726"><span class="nick" style="color:#8dd3c7"><a href="#102726" label="[10:27:26]">&lt;stikonas&gt;</a></span><span class="message">so it ends up with rustc 1.54 or so</span></div><div class="line" id="102815"><span class="nick" style="color:#8dd3c7"><a href="#102815" label="[10:28:15]">&lt;stikonas&gt;</a></span><span class="message">newer mrustc can bootstrap 1.90</span></div><div class="line" id="102827"><span class="nick" style="color:#8dd3c7"><a href="#102827" label="[10:28:27]">&lt;stikonas&gt;</a></span><span class="message">and it gets updated from time to time to newer rusts</span></div><div class="line" id="102858"><span class="nick" style="color:#8dd3c7"><a href="#102858" label="[10:28:58]">&lt;stikonas&gt;</a></span><span class="message">e.g. Gentoo bootstraps directly to rustc 1.90</span></div><div class="line" id="124336"><span class="nick" style="color:#389600"><a href="#124336" label="[12:43:36]">&lt;protvin&gt;</a></span><span class="message">I have many progress with my e2k bootstraping. I will publish my results soon.</span></div><div class="line" id="172810"><span class="nick" style="color:#2e2a4a"><a href="#172810" label="[17:28:10]">&lt;aggi&gt;</a></span><span class="message">re-iterating over syslinux/isolinux.bin if that could be compiled and used to deploy a bootloader early</span></div><div class="line" id="172821"><span class="nick" style="color:#6b8072"><a href="#172821" label="[17:28:21]">&lt;jaredef&gt;</a></span><span class="message">protvin: currently ourc can’t compile rustc; but when it can compile it, the goal is to also have behavioral parity with rustc. That means its borrow checker will be functionally equivalent, etc.</span></div><div class="line" id="172824"><span class="nick" style="color:#6b8072"><a href="#172824" label="[17:28:24]">&lt;jaredef&gt;</a></span><span class="message">My goal is to make it a speedrun to rustc, so you can start from hex0 and have rustc compiled within about an hour on a framework desktop or equivalent machine.</span></div><div class="line" id="173311"><span class="nick" style="color:#2e2a4a"><a href="#173311" label="[17:33:11]">&lt;aggi&gt;</a></span><span class="message">anyway, it's trivial to assemble isolinux.asm with yasm into an elf-object file, which is what the Makefile does</span></div><div class="line" id="173329"><span class="nick" style="color:#2e2a4a"><a href="#173329" label="[17:33:29]">&lt;aggi&gt;</a></span><span class="message">yasm is integrated into tiny-bootstrap already too</span></div><div class="line" id="173359"><span class="nick" style="color:#2e2a4a"><a href="#173359" label="[17:33:59]">&lt;aggi&gt;</a></span><span class="message">but this isolinux-elf.o must be process with objecdump and then gnu-ld with a linker script arranged some sections</span></div><div class="line" id="173457"><span class="nick" style="color:#2e2a4a"><a href="#173457" label="[17:34:57]">&lt;aggi&gt;</a></span><span class="message">which i can't do with i386-tcc linker, hence binutils-ld would be needed for isolinux.bin :(</span></div><div class="line" id="173601"><span class="nick" style="color:#2e2a4a"><a href="#173601" label="[17:36:01]">&lt;aggi&gt;</a></span><span class="message">sigh, will have a look at linux-loader (lilo) next, if that can be used for booting from CD/ISO</span></div><div class="line" id="173623"><span class="nick" style="color:#2e2a4a"><a href="#173623" label="[17:36:23]">&lt;aggi&gt;</a></span><span class="message">that would need as86/bin86 intel assembler, which too is integrated into tiny-bootstrap already</span></div><div class="line" id="173755"><span class="nick" style="color:#2e2a4a"><a href="#173755" label="[17:37:55]">&lt;aggi&gt;</a></span><span class="message">only disadvantage then, isohybrid, which permits dumping some bootable.iso onto usb-flash, but that needs perl anyway unavailable with the desired tiny-bootstrap path to deploy a bootloader early</span></div><div class="line" id="173859"><span class="nick" style="color:#2e2a4a"><a href="#173859" label="[17:38:59]">&lt;aggi&gt;</a></span><span class="message">so bootable.iso must be burned onto CD-RW for booting, which i can live with</span></div><div class="line" id="173918"><span class="nick" style="color:#2e2a4a"><a href="#173918" label="[17:39:18]">&lt;aggi&gt;</a></span><span class="message">if, and only if all required pieces are fully bootstrappable</span></div><div class="line" id="174208"><span class="nick" style="color:#2e2a4a"><a href="#174208" label="[17:42:08]">&lt;aggi&gt;</a></span><span class="message">it's more than once i stumbled upon binutils-ld specific linker scripts (bootloader, kernel) which excludes various components with i386-tcc/bin86/yasm</span></div><div class="line" id="174257"><span class="nick" style="color:#2e2a4a"><a href="#174257" label="[17:42:57]">&lt;aggi&gt;</a></span><span class="message">absent linker script support was the main reason to fork and backport for linux-tcc/2.4 because this could be linked without binutils-ld</span></div><div class="line" id="180718"><span class="nick" style="color:#2e2a4a"><a href="#180718" label="[18:07:18]">&lt;aggi&gt;</a></span><span class="message">seems lilo isn't a desirable choice either, maybe i can port GRUB into an early step/ _without_ autotools/binutils/gcc dependencies</span></div><div class="line" id="180751"><span class="nick" style="color:#2e2a4a"><a href="#180751" label="[18:07:51]">&lt;aggi&gt;</a></span><span class="message">if that doesn't need binutils-ld linker scripts for it's bootcode piece</span></div><div class="line" id="180921"><span class="nick" style="color:#2e2a4a"><a href="#180921" label="[18:09:21]">&lt;aggi&gt;</a></span><span class="message">for some weird reason i would prefer ISO instead of deployment onto hard-disk</span></div><div class="line" id="180957"><span class="nick" style="color:#2e2a4a"><a href="#180957" label="[18:09:57]">&lt;aggi&gt;</a></span><span class="message">which isn't trivial</span></div><div class="line" id="230030"><span class="nick" style="color:#2e2a4a"><a href="#230030" label="[23:00:30]">&lt;aggi&gt;</a></span><span class="message">so, had a glimpse at grub-0.97, that one does NOT need binutils-ld linker-script magic</span></div><div class="line" id="230104"><span class="nick" style="color:#2e2a4a"><a href="#230104" label="[23:01:04]">&lt;aggi&gt;</a></span><span class="message">and can probably be compiled/linked/deployed _before_ binutils/gcc/autotools are bootstrapped</span></div><div class="line" id="230214"><span class="nick" style="color:#2e2a4a"><a href="#230214" label="[23:02:14]">&lt;aggi&gt;</a></span><span class="message">too it's known to work with cd-boot</span></div><div class="line" id="230246"><span class="nick" style="color:#2e2a4a"><a href="#230246" label="[23:02:46]">&lt;aggi&gt;</a></span><span class="message">chances are this can be moved into an early bootstrapping step/ with i386-tcc/yasm available only</span></div><br /></div></body></html>

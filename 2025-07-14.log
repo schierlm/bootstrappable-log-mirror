@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-07-14.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="031041"><span class="nick" style="color:#389600"><a href="#031041" label="[03:10:41]">&lt;jackdk&gt;</a></span><span class="message">Is anyone else having trouble acquiring gnulib? I'm trying the `live-bootstrap/rootfs.py` script and getting `requests.exceptions.RequestException: [Errno Unable to download _ from ] any mirror or original` when trying to fetch gnulib-8e128r.tar.gz</span></div><div class="line" id="032951"><span class="nick" style="color:#8dd3c7"><a href="#032951" label="[03:29:51]">&lt;fossy&gt;</a></span><span class="message">stikonas: earlier</span></div><div class="line" id="033020"><span class="nick" style="color:#8dd3c7"><a href="#033020" label="[03:30:20]">&lt;fossy&gt;</a></span><span class="message">stikonas: the new chain I am trying is 5.6 -&gt; 5.8 -&gt; 5.16 -&gt; 5.32 -&gt; 5.40 or something like that</span></div><div class="line" id="033031"><span class="nick" style="color:#8dd3c7"><a href="#033031" label="[03:30:31]">&lt;fossy&gt;</a></span><span class="message">lanodan: no :-\</span></div><div class="line" id="033155"><span class="nick" style="color:#8dd3c7"><a href="#033155" label="[03:31:55]">&lt;fossy&gt;</a></span><span class="message">lanodan: it is very tedious work unfortunately, a centralized effort would be good, but we are still a ways from that</span></div><div class="line" id="033318"><span class="nick" style="color:#8dd3c7"><a href="#033318" label="[03:33:18]">&lt;fossy&gt;</a></span><span class="message">stikonas: will revisit mpfr in the near future hopefully. i think there is something wrong with my regenerated strtofr.c. it is definitely not identical with the original table, i remember that much</span></div><div class="line" id="033332"><span class="nick" style="color:#8dd3c7"><a href="#033332" label="[03:33:32]">&lt;fossy&gt;</a></span><span class="message">but it was fairly similar, and tests were passing iirc</span></div><div class="line" id="033429"><span class="nick" style="color:#2e2a4a"><a href="#033429" label="[03:34:29]">&lt;lanodan&gt;</a></span><span class="message">Well I think only way it could be centralised is upstream and otherwise something which can carry patches, and I think that would end up being a duplicate of live-bootstrap</span></div><div class="line" id="033455"><span class="nick" style="color:#8dd3c7"><a href="#033455" label="[03:34:55]">&lt;fossy&gt;</a></span><span class="message">jackdk: ah, i will update the README. this was introduced a little while ago, you need to use a mirror or repackage git repositories yourself. there are a few ways to do this <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/issues/519#issuecomment-2746486189">https://github.com/fosslinux/live-bootstrap/issues/519#issuecomment-2746486189</a> </span></div><div class="line" id="033629"><span class="nick" style="color:#8dd3c7"><a href="#033629" label="[03:36:29]">&lt;fossy&gt;</a></span><span class="message">lanodan: for sure, but live-bootstrap is (a lot) more limited in scope than a distro is</span></div><div class="line" id="033647"><span class="nick" style="color:#8dd3c7"><a href="#033647" label="[03:36:47]">&lt;fossy&gt;</a></span><span class="message">i think a lot of the regeneration work can be pushed upstream</span></div><div class="line" id="033655"><span class="nick" style="color:#8dd3c7"><a href="#033655" label="[03:36:55]">&lt;fossy&gt;</a></span><span class="message">(for sufficiently new versions)</span></div><div class="line" id="033754"><span class="nick" style="color:#8dd3c7"><a href="#033754" label="[03:37:54]">&lt;fossy&gt;</a></span><span class="message">but actually a lot of the story of regeneration has improved materially in the last decade or so, e.g. with perl you have to call a ton of random scripts in the older versions, but in the new versions it's just one regen.pl script</span></div><div class="line" id="033807"><span class="nick" style="color:#8dd3c7"><a href="#033807" label="[03:38:07]">&lt;fossy&gt;</a></span><span class="message">same with python</span></div><div class="line" id="033810"><span class="nick" style="color:#2e2a4a"><a href="#033810" label="[03:38:10]">&lt;lanodan&gt;</a></span><span class="message">true, which then is like a cross-distro effort which is stuck to being decentralised due to how different they can be (like having carried patches for musl compatibility from gentoo to alpine and vice-versa, and had to tweak them few times)</span></div><div class="line" id="033907"><span class="nick" style="color:#2e2a4a"><a href="#033907" label="[03:39:07]">&lt;lanodan&gt;</a></span><span class="message">Oh nice to hear, even though there's still bootstrapping issues with both</span></div><div class="line" id="033940"><span class="nick" style="color:#8dd3c7"><a href="#033940" label="[03:39:40]">&lt;fossy&gt;</a></span><span class="message">yeah, _bootstrapping_ work in particular is not improved much, but the actual &quot;pregenerated files in repositories&quot; has become a bit easier to deal with</span></div><div class="line" id="034037"><span class="nick" style="color:#8dd3c7"><a href="#034037" label="[03:40:37]">&lt;fossy&gt;</a></span><span class="message">perhaps decentralised is inevitable... but the part that would be pretty similar is any steps of recreating pregenerated files</span></div><div class="line" id="111634"><span class="nick" style="color:#6b8072"><a href="#111634" label="[11:16:34]">&lt;vasi&gt;</a></span><span class="message">actually, what's the status of the wiki? The one at bootstrapping.miraheze.org is marked as inactive, and I see that oriansj's wiki on man.sr.ht has more Google-juice right now. Should I be sending merge requests against that repo, instead of editing the wiki?</span></div><div class="line" id="115234"><span class="nick" style="color:#2e2a4a"><a href="#115234" label="[11:52:34]">&lt;lanodan&gt;</a></span><span class="message">Oh, <a rel="nofollow" href="https://man.sr.ht/~oriansj/bootstrappable">https://man.sr.ht/~oriansj/bootstrappable</a>  which I guess could be preferable as it's easier to clone (and depending on familiarity with git send-email could be easier or harder to do modifications)</span></div><div class="line" id="133955"><span class="nick" style="color:#80b1d3"><a href="#133955" label="[13:39:55]">&lt;blockhead&gt;</a></span><span class="message"> &quot;google-juice?&quot;</span></div><div class="line" id="221423"><span class="nick" style="color:#6b8072"><a href="#221423" label="[22:14:23]">&lt;vasi&gt;</a></span><span class="message">blockhead: it appears higher in search results, is more discoverable</span></div><br /></div></body></html>

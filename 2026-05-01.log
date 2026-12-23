@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-05-01.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="023358"><span class="nick" style="color:#389600"><a href="#023358" label="[02:33:58]">&lt;aggi&gt;</a></span><span class="message">acpi sucks</span></div><div class="line" id="023454"><span class="nick" style="color:#389600"><a href="#023454" label="[02:34:54]">&lt;aggi&gt;</a></span><span class="message">at least i managed to make tinycc/linux-2.4 bootable atop coreboot with an &quot;unsupported&quot; board here, which even the original ASUS failed with</span></div><div class="line" id="023521"><span class="nick" style="color:#389600"><a href="#023521" label="[02:35:21]">&lt;aggi&gt;</a></span><span class="message">*original ASUS vendor bios... coreboot works better in this case even</span></div><div class="line" id="023548"><span class="nick" style="color:#389600"><a href="#023548" label="[02:35:48]">&lt;aggi&gt;</a></span><span class="message">but, it's a total mess, the whole AGESA/ACPI and DDR memory init codebase is</span></div><div class="line" id="023634"><span class="nick" style="color:#389600"><a href="#023634" label="[02:36:34]">&lt;aggi&gt;</a></span><span class="message">nowadays AMD implemented their PSP, which is some additional fully-featured ARM board soldered onto mainboards</span></div><div class="line" id="023702"><span class="nick" style="color:#389600"><a href="#023702" label="[02:37:02]">&lt;aggi&gt;</a></span><span class="message">which makes it even worse, because neither x86 nor aarch ISA are fully bootstrappable including firmware anyway</span></div><div class="line" id="023808"><span class="nick" style="color:#389600"><a href="#023808" label="[02:38:08]">&lt;aggi&gt;</a></span><span class="message">need to bughunt a little more, the AMD USB ohci-pci and ehci-pci controller need some QUIRK which linux-2.4 did not implement</span></div><div class="line" id="023900"><span class="nick" style="color:#389600"><a href="#023900" label="[02:39:00]">&lt;aggi&gt;</a></span><span class="message">usb atop linux-2.4 is the only missing piece for linux-tcc kernel atop this coreboot configuration, all else seems working just fine with other os/kernel versions (win7, linux5, linux6)</span></div><div class="line" id="023957"><span class="nick" style="color:#389600"><a href="#023957" label="[02:39:57]">&lt;aggi&gt;</a></span><span class="message">i've too had to heavily patch coreboot-4.18 branch so i could at least compile this with gcc-4.7 instead of some latest gcc-version which was needed before</span></div><div class="line" id="024127"><span class="nick" style="color:#389600"><a href="#024127" label="[02:41:27]">&lt;aggi&gt;</a></span><span class="message">also i could re-confirm besides usb-ethernet asix dongle (which is stable fully only at 10Mbps on linux-tcc 2.4), the realtek PCI/e Gigabit i've backported to that kernel seem rock-solid</span></div><div class="line" id="024241"><span class="nick" style="color:#389600"><a href="#024241" label="[02:42:41]">&lt;aggi&gt;</a></span><span class="message">another irony of this, such kernel, coreboot-firmware and hardware available are deprecated already, and weren't never stabilized in a barely half-way acceptable &quot;libre&quot; setup</span></div><div class="line" id="024342"><span class="nick" style="color:#389600"><a href="#024342" label="[02:43:42]">&lt;aggi&gt;</a></span><span class="message">at least there's no more upgrades and updates for this 10year old stuff now, and a quadcore at 3.5GHz with 32GiB RAM max and gigabit ethernet is decent equipment still</span></div><div class="line" id="024447"><span class="nick" style="color:#389600"><a href="#024447" label="[02:44:47]">&lt;aggi&gt;</a></span><span class="message">sata/ahci ports too are working with the driver backport to linux-tcc 2.4</span></div><div class="line" id="060754"><span class="nick" style="color:#389600"><a href="#060754" label="[06:07:54]">&lt;aggi&gt;</a></span><span class="message"> <a rel="nofollow" href="https://copy.fail">https://copy.fail</a>  with ALL major distributions (and linux kernels?) since 2017</span></div><div class="line" id="215854"><span class="nick" style="color:#8dd3c7"><a href="#215854" label="[21:58:54]">&lt;stikonas&gt;</a></span><span class="message">yeah, but that's local privilege escalation...</span></div><div class="line" id="215910"><span class="nick" style="color:#8dd3c7"><a href="#215910" label="[21:59:10]">&lt;stikonas&gt;</a></span><span class="message">so arguably not something super critical for home users</span></div><div class="line" id="215930"><span class="nick" style="color:#8dd3c7"><a href="#215930" label="[21:59:30]">&lt;stikonas&gt;</a></span><span class="message">more of a problem on bigger shared machines</span></div><div class="line" id="215952"><span class="nick" style="color:#8dd3c7"><a href="#215952" label="[21:59:52]">&lt;stikonas&gt;</a></span><span class="message">at home if somebody has local non-root access to your machine, it's already too late...</span></div><div class="line" id="220227"><span class="nick" style="color:#2e2a4a"><a href="#220227" label="[22:02:27]">&lt;ekaitz&gt;</a></span><span class="message">stikonas: just pull the cable</span></div><div class="line" id="220245"><span class="nick" style="color:#8dd3c7"><a href="#220245" label="[22:02:45]">&lt;stikonas&gt;</a></span><span class="message">and turn off power button?</span></div><div class="line" id="220423"><span class="nick" style="color:#2e2a4a"><a href="#220423" label="[22:04:23]">&lt;ekaitz&gt;</a></span><span class="message">nah, who can trust that?</span></div><div class="line" id="220431"><span class="nick" style="color:#2e2a4a"><a href="#220431" label="[22:04:31]">&lt;ekaitz&gt;</a></span><span class="message">those are managed in software</span></div><div class="line" id="220850"><span class="nick" style="color:#6b8072"><a href="#220850" label="[22:08:50]">&lt;nimaje&gt;</a></span><span class="message">well, you could be running software you don't fully trust as a separate user or using some containerisation stuff, then you find LPEs critical too</span></div><br /></div></body></html>

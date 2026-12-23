@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-04.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="035517"><span class="nick" style="color:#389600"><a href="#035517" label="[03:55:17]">&lt;wildwestrom&gt;</a></span><span class="message">stikonas: So yeah, that's a problem. I don't know the extent to which it's hardware specific other than the UART IO addresses.</span></div><div class="line" id="073915"><span class="nick" style="color:#8dd3c7"><a href="#073915" label="[07:39:15]">&lt;janneke&gt;</a></span><span class="message">mwette: thanks, will do!</span></div><div class="line" id="090121"><span class="nick" style="color:#389600"><a href="#090121" label="[09:01:21]">&lt;wildwestrom&gt;</a></span><span class="message">I hear the hardware incompatibility is a big constraint with RISC-V in the context of bootstrapping. For now I'm literally just using QEMU. I wish I could answer your question about SRAM. I don't really know the details yet.</span></div><div class="line" id="090427"><span class="nick" style="color:#389600"><a href="#090427" label="[09:04:27]">&lt;wildwestrom&gt;</a></span><span class="message">How big of a project is it to abstract RISC-V hardware?</span></div><div class="line" id="092928"><span class="nick" style="color:#2e2a4a"><a href="#092928" label="[09:29:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; wildwestrom: well, an intermediate step would be to use UEFI</span></div><div class="line" id="092952"><span class="nick" style="color:#2e2a4a"><a href="#092952" label="[09:29:52]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And assume that e.g. U-boot is installed</span></div><div class="line" id="093131"><span class="nick" style="color:#2e2a4a"><a href="#093131" label="[09:31:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I played with UEFI on amd64: <a rel="nofollow" href="https://codeberg.org/stikonas/stage0-uefi">https://codeberg.org/stikonas/stage0-uefi</a> </span></div><div class="line" id="093154"><span class="nick" style="color:#2e2a4a"><a href="#093154" label="[09:31:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But yes, it's not fully baremetal</span></div><div class="line" id="093307"><span class="nick" style="color:#6b8072"><a href="#093307" label="[09:33:07]">&lt;aggi&gt;</a></span><span class="message">reminds me, i've been complaining x86 16bit real-mode boot is gradually phased out by UEFI systems</span></div><div class="line" id="093325"><span class="nick" style="color:#6b8072"><a href="#093325" label="[09:33:25]">&lt;aggi&gt;</a></span><span class="message">can the complete bootstrapping chain be spawn from stage0-uefi already?</span></div><div class="line" id="093907"><span class="nick" style="color:#2e2a4a"><a href="#093907" label="[09:39:07]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; No, I have only managed to run POSIX version of mes there, haven't reached tcc</span></div><div class="line" id="093927"><span class="nick" style="color:#2e2a4a"><a href="#093927" label="[09:39:27]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But there were no progress on uefi for a year</span></div><div class="line" id="094007"><span class="nick" style="color:#2e2a4a"><a href="#094007" label="[09:40:07]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; To run tcc you need to configure MMU</span></div><div class="line" id="094321"><span class="nick" style="color:#6b8072"><a href="#094321" label="[09:43:21]">&lt;aggi&gt;</a></span><span class="message">Andrius, no need to excuse yourself. it's a miracle almost the x86 real mode one succeeded</span></div><div class="line" id="094356"><span class="nick" style="color:#6b8072"><a href="#094356" label="[09:43:56]">&lt;aggi&gt;</a></span><span class="message">and it's not your fault Intel(R) is phasing out their systems which offered the only known complete bootstrapping dependency chain (software side at least)</span></div><div class="line" id="094956"><span class="nick" style="color:#2e2a4a"><a href="#094956" label="[09:49:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; UEFI is not really that hard to work with either and memory mapping is usually the basic element of any OS</span></div><div class="line" id="095046"><span class="nick" style="color:#2e2a4a"><a href="#095046" label="[09:50:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I just didn't find enough time or motivation to finish it</span></div><div class="line" id="095100"><span class="nick" style="color:#2e2a4a"><a href="#095100" label="[09:51:00]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And nobody else stepped in either</span></div><div class="line" id="095317"><span class="nick" style="color:#6b8072"><a href="#095317" label="[09:53:17]">&lt;aggi&gt;</a></span><span class="message">sigh, if memory mappings were the only issue with UEFI and bootstrapping</span></div><br /></div></body></html>

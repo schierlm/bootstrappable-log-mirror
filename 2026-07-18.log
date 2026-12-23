@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-07-18.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="165059"><span class="nick" style="color:#389600"><a href="#165059" label="[16:50:59]">&lt;LaurentH&gt;</a></span><span class="message">Just got the TCC-0.9.27 bootstrap on pnut-exe working: <a rel="nofollow" href="https://github.com/udem-dlteam/pnut/pull/249">https://github.com/udem-dlteam/pnut/pull/249</a> </span></div><div class="line" id="165316"><span class="nick" style="color:#389600"><a href="#165316" label="[16:53:16]">&lt;LaurentH&gt;</a></span><span class="message">Implementing 64-bit arithmetic on 32-bit pnut-exe simplified the bootstrap process quite a bit. It now only requires 8 patches (floats, bitfields and a few other things)</span></div><div class="line" id="172137"><span class="nick" style="color:#8dd3c7"><a href="#172137" label="[17:21:37]">&lt;aggi&gt;</a></span><span class="message">amazing, this is what i've been missing, now there is a good chance to make tcc mob/HEAD compilable by pnut-cc too</span></div><div class="line" id="172514"><span class="nick" style="color:#8dd3c7"><a href="#172514" label="[17:25:14]">&lt;aggi&gt;</a></span><span class="message">the non-critical implications of this, hashes may not match anymore if tcc-0.9.26 can be dropped from the bootstrap chain</span></div><div class="line" id="172553"><span class="nick" style="color:#8dd3c7"><a href="#172553" label="[17:25:53]">&lt;aggi&gt;</a></span><span class="message">and it is pnut-cc only which can do it, hence mes-cc isn't a drop-in replacement with matching hashes</span></div><div class="line" id="172642"><span class="nick" style="color:#8dd3c7"><a href="#172642" label="[17:26:42]">&lt;aggi&gt;</a></span><span class="message">recently i've been whining a bit on tinycc-devel mob/HEAD didn't receive a patch rebase to keep it bootstrappable</span></div><div class="line" id="172724"><span class="nick" style="color:#8dd3c7"><a href="#172724" label="[17:27:24]">&lt;aggi&gt;</a></span><span class="message">there's a good chance this problem is obsolete with latest pnut-cc if it can compile 0.9.27 or HEAD even</span></div><div class="line" id="172810"><span class="nick" style="color:#8dd3c7"><a href="#172810" label="[17:28:10]">&lt;aggi&gt;</a></span><span class="message">in any case, thanks alot already because the work on pnut can greatly benefit the tiny-bootstrap fork</span></div><div class="line" id="172843"><span class="nick" style="color:#8dd3c7"><a href="#172843" label="[17:28:43]">&lt;aggi&gt;</a></span><span class="message">for a full system-bootstrap nightly build setup of tinycc</span></div><div class="line" id="174356"><span class="nick" style="color:#8dd3c7"><a href="#174356" label="[17:43:56]">&lt;aggi&gt;</a></span><span class="message">seems those changes are not yet fully merged onto pnut main branch</span></div><div class="line" id="190938"><span class="nick" style="color:#8dd3c7"><a href="#190938" label="[19:09:38]">&lt;aggi&gt;</a></span><span class="message">LaurentH: i'll too try to re-integrate the latest pnut-cc changeset into tiny-bootstrap some time and will try rebase those onto tinycc mob/HEAD directly there</span></div><div class="line" id="191033"><span class="nick" style="color:#8dd3c7"><a href="#191033" label="[19:10:33]">&lt;aggi&gt;</a></span><span class="message">in the meantime i allowed for notifying tinycc-devel mailing-list this highly relevant topic (imo) is kept in mind there too:</span></div><div class="line" id="191036"><span class="nick" style="color:#8dd3c7"><a href="#191036" label="[19:10:36]">&lt;aggi&gt;</a></span><span class="message"> <a rel="nofollow" href="https://lists.gnu.org/archive/html/tinycc-devel/2026-07/msg00046.html">https://lists.gnu.org/archive/html/tinycc-devel/2026-07/msg00046.html</a> </span></div><br /></div></body></html>

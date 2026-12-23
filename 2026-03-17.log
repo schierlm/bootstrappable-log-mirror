@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-03-17.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="032124"><span class="nick" style="color:#389600"><a href="#032124" label="[03:21:24]">&lt;aggi&gt;</a></span><span class="message">ok, got a tcc-head (0.9.28rc) linked against a live-bootstrap musl libc.a - and it seems to be self-hosting and working _without_ those extra passes involving 0.9.26</span></div><div class="line" id="032233"><span class="nick" style="color:#389600"><a href="#032233" label="[03:22:33]">&lt;aggi&gt;</a></span><span class="message">other than problems which tcc-head might have had preventing a patch-rebase for the pnut-exe|mes-cc transition, this could help a bit to clear things up in the future</span></div><div class="line" id="032334"><span class="nick" style="color:#389600"><a href="#032334" label="[03:23:34]">&lt;aggi&gt;</a></span><span class="message">ideally, there was one version of tcc involved (regardless of various steps/ and transitions), instead of two versions</span></div><div class="line" id="032437"><span class="nick" style="color:#389600"><a href="#032437" label="[03:24:37]">&lt;aggi&gt;</a></span><span class="message">for tiny-bootstrap now there's is only one occurence of tcc-0.9.26 remaining, that's the one for pnut-exe|mes-cc -&gt; tcc-0.9.26 -&gt; tcc-head</span></div><div class="line" id="032614"><span class="nick" style="color:#389600"><a href="#032614" label="[03:26:14]">&lt;aggi&gt;</a></span><span class="message">i'll reconfirm and zip all those tcc/musl-libc related passes, and then git push a few more tiny-bootstrap/steps-tiny to codeberg</span></div><div class="line" id="032658"><span class="nick" style="color:#389600"><a href="#032658" label="[03:26:58]">&lt;aggi&gt;</a></span><span class="message">will take a little while longer to review all this</span></div><div class="line" id="134429"><span class="nick" style="color:#389600"><a href="#134429" label="[13:44:29]">&lt;aggi&gt;</a></span><span class="message">busybox-1.2.2.1: build successful</span></div><div class="line" id="134509"><span class="nick" style="color:#389600"><a href="#134509" label="[13:45:09]">&lt;aggi&gt;</a></span><span class="message">for simplicity it's linked against tcc-head (instead of mes-libc which i had preferred)</span></div><div class="line" id="134647"><span class="nick" style="color:#389600"><a href="#134647" label="[13:46:47]">&lt;aggi&gt;</a></span><span class="message">have to clean-up a little chaos, then do the yasm/as86 steps/, then linux-tcc 2.4 kernel</span></div><div class="line" id="134903"><span class="nick" style="color:#389600"><a href="#134903" label="[13:49:03]">&lt;aggi&gt;</a></span><span class="message">need some sleep before git-push</span></div><div class="line" id="135201"><span class="nick" style="color:#389600"><a href="#135201" label="[13:52:01]">&lt;aggi&gt;</a></span><span class="message">*linked against musl-libc with tcc-head</span></div><div class="line" id="135852"><span class="nick" style="color:#389600"><a href="#135852" label="[13:58:52]">&lt;aggi&gt;</a></span><span class="message">neat thing with linux-tcc/busybox, this got the crucial pieces for networking,sata,usb,smp ready far earlier with MUCH less lines of code</span></div><div class="line" id="140419"><span class="nick" style="color:#389600"><a href="#140419" label="[14:04:19]">&lt;aggi&gt;</a></span><span class="message">i'll too review and test the _complete_ live-bootstrap with python/gcc/binutils once only againt tcc-head, then tag this, and then won't bother with this anymore for myself</span></div><div class="line" id="140703"><span class="nick" style="color:#389600"><a href="#140703" label="[14:07:03]">&lt;aggi&gt;</a></span><span class="message">the real problem remaining then, i've got another 500ebuilds forked for tcc, which are deeply entangled into gentooism/bashism/git-9999 builds</span></div><div class="line" id="140743"><span class="nick" style="color:#389600"><a href="#140743" label="[14:07:43]">&lt;aggi&gt;</a></span><span class="message">apropos, git, that's missing completely with live-bootstrap, but a must-have with tiny-bootstrap</span></div><div class="line" id="140832"><span class="nick" style="color:#389600"><a href="#140832" label="[14:08:32]">&lt;aggi&gt;</a></span><span class="message">and this pulls many pieces, such as curl,libressl and a few more, lots of work</span></div><div class="line" id="140924"><span class="nick" style="color:#389600"><a href="#140924" label="[14:09:24]">&lt;aggi&gt;</a></span><span class="message">nowadays, i think live-bootstrap is the only sane option remaining of rolling a &quot;distro&quot;</span></div><div class="line" id="141153"><span class="nick" style="color:#389600"><a href="#141153" label="[14:11:53]">&lt;aggi&gt;</a></span><span class="message">i was thinking about cross-compile scenarios again, that's related to the QEMU issue when backporting this to linux-tcc 2.4 kernel</span></div><div class="line" id="141213"><span class="nick" style="color:#389600"><a href="#141213" label="[14:12:13]">&lt;aggi&gt;</a></span><span class="message">for practical reasons, if that was the development host to test for foreign ARCH such as riscv64</span></div><div class="line" id="141314"><span class="nick" style="color:#389600"><a href="#141314" label="[14:13:14]">&lt;aggi&gt;</a></span><span class="message">currently it is impossible to pull in QEMU as dependency early with a small dependency graph (an old version 0.14 passed compile-time against linux-tcc 2.4 only)</span></div><div class="line" id="141416"><span class="nick" style="color:#389600"><a href="#141416" label="[14:14:16]">&lt;aggi&gt;</a></span><span class="message">which means, bootstrapping such, for testing inside chroot, ALWAYS needs a gigantic beast of dependencies pulled into for linux5/g++/etc. to use qemu-binfmt</span></div><div class="line" id="141751"><span class="nick" style="color:#389600"><a href="#141751" label="[14:17:51]">&lt;aggi&gt;</a></span><span class="message">there won't be steps-tiny/qemu-0.14 for a while (because i'm not using qemu myself, and gave up on any other ARCH than x86_32 anyway)</span></div><div class="line" id="141903"><span class="nick" style="color:#389600"><a href="#141903" label="[14:19:03]">&lt;aggi&gt;</a></span><span class="message">for historical reasons i've sent the qemu ebuild/patches for this to tinycc-devel few days ago</span></div><div class="line" id="152850"><span class="nick" style="color:#8dd3c7"><a href="#152850" label="[15:28:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; I just had a crazy fucking idea. Hear me out.</span></div><div class="line" id="152850"><span class="nick" style="color:#8dd3c7"><a href="#152850" label="[15:28:50]">&lt;matrix_bridge&gt;</a></span><span class="message">Hex seeds are written in ASCII and then decoded. What if I just committed binaries into source control, but the tooling around the binaries allows for adding comments to express intent? Imagine, in git you see clean diffs that look like commented assembly with labels and everything, but underneath it's just binaries with some structured comments.</span></div><div class="line" id="152854"><span class="nick" style="color:#8dd3c7"><a href="#152854" label="[15:28:54]">&lt;matrix_bridge&gt;</a></span><span class="message">The idea that we need a &quot;hex monitor&quot; in the first place might be a flawed assumption. I dunno, I'd love to hear y'all's thoughts.</span></div><div class="line" id="153219"><span class="nick" style="color:#8dd3c7"><a href="#153219" label="[15:32:19]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; Git diff drivers solve the problem of Jupyter notebooks having unreadable diffs, so why not do the same for machine code?</span></div><div class="line" id="153221"><span class="nick" style="color:#8dd3c7"><a href="#153221" label="[15:32:21]">&lt;matrix_bridge&gt;</a></span><span class="message">Is this due to trust boundary issues?</span></div><div class="line" id="160635"><span class="nick" style="color:#2e2a4a"><a href="#160635" label="[16:06:35]">&lt;Googulator&gt;</a></span><span class="message">wildwestrom: how do you know the tooling isn't compromised?</span></div><div class="line" id="160731"><span class="nick" style="color:#2e2a4a"><a href="#160731" label="[16:07:31]">&lt;Googulator&gt;</a></span><span class="message">A tool for rendering a commented binary could have hidden code to detect compromised binaries and show their innocent versions instead.</span></div><div class="line" id="160812"><span class="nick" style="color:#8dd3c7"><a href="#160812" label="[16:08:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; Googulator: Here's the thing. We rely on tooling in order to author hex code. Text editors, the default git diff. They too can be compromised.</span></div><div class="line" id="160817"><span class="nick" style="color:#8dd3c7"><a href="#160817" label="[16:08:17]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; I suppose it does beg the question, what comes next?</span></div><div class="line" id="160817"><span class="nick" style="color:#8dd3c7"><a href="#160817" label="[16:08:17]">&lt;matrix_bridge&gt;</a></span><span class="message">Like, what's the first binary you load onto bare metal if not a hex monitor? I haven't thought that far.</span></div><div class="line" id="160851"><span class="nick" style="color:#8dd3c7"><a href="#160851" label="[16:08:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; Here's the thing. We rely on tooling in order to author hex code. Text editors, the default git diff, xxd. They too can be compromised.</span></div><div class="line" id="161026"><span class="nick" style="color:#8dd3c7"><a href="#161026" label="[16:10:26]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; With &quot;hex0&quot; you can in theory type machine code via a keyboard very carefully and without an actual monitor. I don't have an answer for an alternative.</span></div><div class="line" id="171447"><span class="nick" style="color:#8dd3c7"><a href="#171447" label="[17:14:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; wildwestrom: hex0 code can be written with pen and paper. In theory you could then get the initial code into the computer via an eprom (that has been programmed by a panel of toggle switches). Easier said than done with modern machines, but in theory possible.</span></div><div class="line" id="171636"><span class="nick" style="color:#8dd3c7"><a href="#171636" label="[17:16:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; In practice at the moment stuff like live-bootstrap assume you have the ability to write the initial code onto a hard disk directly (and assume you can trust the bios).</span></div><div class="line" id="171648"><span class="nick" style="color:#8dd3c7"><a href="#171648" label="[17:16:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; hard disk/usb stick</span></div><div class="line" id="172146"><span class="nick" style="color:#8dd3c7"><a href="#172146" label="[17:21:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; Just thought, older chromebooks might actually be a good candidate for bootstrapping all the way down to the bios. I remember my old chromebook (asus C720) had an open source bios, and was easy to reflash with a spi flash programmer that clipped onto the bios eprom chip.</span></div><div class="line" id="172150"><span class="nick" style="color:#8dd3c7"><a href="#172150" label="[17:21:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; cosinusoidally: Right, that all makes sense.</span></div><div class="line" id="172256"><span class="nick" style="color:#8dd3c7"><a href="#172256" label="[17:22:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; Open source BIOS on an x86_64 machine? That's huge!</span></div><div class="line" id="172416"><span class="nick" style="color:#8dd3c7"><a href="#172416" label="[17:24:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; iirc it was just seabios (<a rel="nofollow" href="https://en.wikipedia.org/wiki/SeaBIOS">https://en.wikipedia.org/wiki/SeaBIOS</a>)  which has been around for years. I think qemu uses it too.</span></div><div class="line" id="172800"><span class="nick" style="color:#8dd3c7"><a href="#172800" label="[17:28:00]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; You don’t need a full bios, just a handful of bios interrupts used by builder-hex0 at the upper end or if you wanted to really reduce the size, just 2 interrupts but 4 would be easy enough</span></div><div class="line" id="172858"><span class="nick" style="color:#8dd3c7"><a href="#172858" label="[17:28:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Also one could bootstrap from a 6502 or any 8bit architecture of their choosing.</span></div><div class="line" id="173135"><span class="nick" style="color:#8dd3c7"><a href="#173135" label="[17:31:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Hex0 to M0 can be done directly on bare metal on a TTL or computer made of individual transistors if one wanted and M0 is a pretty good assembler that can build a BIOS with just a couple KB of memory</span></div><div class="line" id="173355"><span class="nick" style="color:#8dd3c7"><a href="#173355" label="[17:33:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; At which point you need only build a Ben Eater 8bit computer and use punched paper tape or magnetic cassette tape to store your source files and built binaries and then you can build a full x86 bios to complete the chain</span></div><div class="line" id="183452"><span class="nick" style="color:#2e2a4a"><a href="#183452" label="[18:34:52]">&lt;Googulator&gt;</a></span><span class="message">Also, a while back I wrote a PoC of a modified builder-hex0 where the stage 1 binary (boot sector) printed out the text of stage 2 as it compiled it. It's similarly possible to add printouts to stage 2 as it loads srcfs (skipping over any tarballs, which would instead be printed to screen during extraction by mescc-tools untar), and then the</span></div><div class="line" id="183452"><span class="nick" style="color:#2e2a4a"><a href="#183452" label="[18:34:52]">&lt;Googulator&gt;</a></span><span class="message">printed output can be recorded in an analog way, e.g. via an actual printer/TTY, or by recording RS-232 or VGA to analog tape, guaranteeing that the record is faithful to what was actually executed.</span></div><div class="line" id="183521"><span class="nick" style="color:#8dd3c7"><a href="#183521" label="[18:35:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; Jeremiah Orians: Using a computer you built yourself is a pretty good way to get to rock bottom in terms of trust.</span></div><div class="line" id="183631"><span class="nick" style="color:#2e2a4a"><a href="#183631" label="[18:36:31]">&lt;Googulator&gt;</a></span><span class="message">This way, the only thing you need to trust is builder-hex0 stage 1 - any backdoor there would need to fit in 512 bytes, assuming you defend against a compromised host computer writing more than 512 bytes of binary, e.g. by storing builder-hex0 on media that physically can't store more.</span></div><div class="line" id="183732"><span class="nick" style="color:#8dd3c7"><a href="#183732" label="[18:37:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; My plan was to use a RISC-V microcontroller and do I/O via UART. Right now I have tests running through QEMU this way.</span></div><div class="line" id="183758"><span class="nick" style="color:#8dd3c7"><a href="#183758" label="[18:37:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; Googulator: This is a good idea. Printing back the output.</span></div><div class="line" id="183849"><span class="nick" style="color:#2e2a4a"><a href="#183849" label="[18:38:49]">&lt;Googulator&gt;</a></span><span class="message">Once Bash is built, all of this automatic printing can stop, as Bash can spawn an interactive terminal where you can review code before it runs.</span></div><div class="line" id="184004"><span class="nick" style="color:#2e2a4a"><a href="#184004" label="[18:40:04]">&lt;Googulator&gt;</a></span><span class="message">The key part is that you can only trust printouts of code that has not run yet - otherwise, compromised code could interfere with the printing functionality to print its own innocent version, Trusting Trust-style.</span></div><div class="line" id="184159"><span class="nick" style="color:#8dd3c7"><a href="#184159" label="[18:41:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; My whole idea/hunch right now is that lexing and parsing plaintext kinda sucks. Ultimately any format your serialize into will have to be deserialized in some way, but ASCII text? And at each stage? I think structured editing is the way to go, but that's another story.</span></div><div class="line" id="184336"><span class="nick" style="color:#8dd3c7"><a href="#184336" label="[18:43:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;wildwestrom&gt; * you</span></div><div class="line" id="231045"><span class="nick" style="color:#389600"><a href="#231045" label="[23:10:45]">&lt;aggi&gt;</a></span><span class="message">3.5&quot; floppy disks had one great feature: READ-ONLY switch for the boot-medium</span></div><div class="line" id="231126"><span class="nick" style="color:#389600"><a href="#231126" label="[23:11:26]">&lt;aggi&gt;</a></span><span class="message">CD-ROM is an option too, live-bootstrap is missing app-cdr/cdrtools</span></div><div class="line" id="231454"><span class="nick" style="color:#389600"><a href="#231454" label="[23:14:54]">&lt;aggi&gt;</a></span><span class="message">mkisofs does NOT need Perl nor autotools (isohybrid is a perl script, but if you skip usb-flash and burn onto cd-r or dvd-r that's a non-issue)</span></div><div class="line" id="231725"><span class="nick" style="color:#389600"><a href="#231725" label="[23:17:25]">&lt;aggi&gt;</a></span><span class="message">i'll probably tailor tiny-bootstrap for dvd/cd-r to bundle all distfiles and the bootable system</span></div><div class="line" id="231838"><span class="nick" style="color:#389600"><a href="#231838" label="[23:18:38]">&lt;aggi&gt;</a></span><span class="message">builder0 probably can't handle iso9660, fiwix can (don't know yet)</span></div><br /></div></body></html>

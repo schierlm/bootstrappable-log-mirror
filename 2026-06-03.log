@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-06-03.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="110938"><span class="nick" style="color:#389600"><a href="#110938" label="[11:09:38]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">PICK and ROLL for stage0 Forth library: <a rel="nofollow" href="https://github.com/oriansj/stage0/pull/49">https://github.com/oriansj/stage0/pull/49</a> </span></div><div class="line" id="113839"><span class="nick" style="color:#8dd3c7"><a href="#113839" label="[11:38:39]">&lt;FransFaase&gt;</a></span><span class="message">Last weekend someone send some pull request for my MES-replacement project for stage0 (made with the help of Claude Code). He want to incorporate it into spack.io (a package manager for supercomputers, Linux, macOS, and Windows) together with the rest of live-bootstrap. The reason is that some people within HPC do want to use bootstrapping as part</span></div><div class="line" id="113840"><span class="nick" style="color:#8dd3c7"><a href="#113840" label="[11:38:40]">&lt;FransFaase&gt;</a></span><span class="message">of their process to not having to reply on certain compilers.</span></div><div class="line" id="113840"><span class="nick" style="color:#8dd3c7"><a href="#113840" label="[11:38:40]">&lt;FransFaase&gt;</a></span><span class="message">He got as far as having tcc-0.9.26 self compile for x86_64/amd64 and arm64/AArch64 with some patches to the tcc-0.9.26. He also found some bug in my compiler related to continue appearing inside a switch statements not jumping to the right location.</span></div><div class="line" id="113841"><span class="nick" style="color:#8dd3c7"><a href="#113841" label="[11:38:41]">&lt;FransFaase&gt;</a></span><span class="message">However, when tcc-0.9.26 is used to compile tcc-0.9.27 it returns errors, which are different for both targets. I also understand that some of the older GCC versions do not support code generation for arm64 and that the code generation needs to be back-ported from a version that does.</span></div><div class="line" id="113841"><span class="nick" style="color:#8dd3c7"><a href="#113841" label="[11:38:41]">&lt;FransFaase&gt;</a></span><span class="message">The current state can be found at <a rel="nofollow" href="https://github.com/FransFaase/MES-replacement">https://github.com/FransFaase/MES-replacement</a> </span></div><div class="line" id="113842"><span class="nick" style="color:#8dd3c7"><a href="#113842" label="[11:38:42]">&lt;FransFaase&gt;</a></span><span class="message">We are looking for advice and cooperation on supporting 64 bit targets for live-bootstrap.</span></div><div class="line" id="142046"><span class="nick" style="color:#2e2a4a"><a href="#142046" label="[14:20:46]">&lt;Googulator&gt;</a></span><span class="message">FransFaase: was that user &quot;stabbles&quot; from here on #bootstrappable?</span></div><div class="line" id="142624"><span class="nick" style="color:#8dd3c7"><a href="#142624" label="[14:26:24]">&lt;FransFaase&gt;</a></span><span class="message">As can be seen in the repository, they were from the github user <a rel="nofollow" href="https://github.com/haampie">https://github.com/haampie</a>  . I am not aware that he is active here and if he uses the username stabbles.</span></div><div class="line" id="152506"><span class="nick" style="color:#6b8072"><a href="#152506" label="[15:25:06]">&lt;alganet&gt;</a></span><span class="message">FransFaase: I'm doing some work on 64bit support (riscv64, aarch64). Currently working with GNU mes, but once I finish I'm interested in exploring the Mes-Replacement path as well.</span></div><div class="line" id="152654"><span class="nick" style="color:#6b8072"><a href="#152654" label="[15:26:54]">&lt;alganet&gt;</a></span><span class="message">I also got riscv64 support running on stage0-uefi (up to posix-runner.c compiling mes-m2), still polishing it though.</span></div><div class="line" id="152721"><span class="nick" style="color:#6b8072"><a href="#152721" label="[15:27:21]">&lt;alganet&gt;</a></span><span class="message">I'm using AI assistance, and it's all public. If anything sounds like it could help you, let me know.</span></div><div class="line" id="153729"><span class="nick" style="color:#80b1d3"><a href="#153729" label="[15:37:29]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; AwesomeAdam54321: neat</span></div><div class="line" id="154901"><span class="nick" style="color:#8dd3c7"><a href="#154901" label="[15:49:01]">&lt;FransFaase&gt;</a></span><span class="message">alganet: The pull request also contain patches for tcc-0.9.26 to support aarch64 code generation. There is a adapted pass1.kaem to apply the simple patches and include some extra files. The resulting tcc-0.9.26 can be used to compile itself. However, it does return an error message when used to compile tcc-0.9.27, which I have not investigated yet.</span></div><div class="line" id="155020"><span class="nick" style="color:#8dd3c7"><a href="#155020" label="[15:50:20]">&lt;FransFaase&gt;</a></span><span class="message">alganet: Where can I find your work on riscv64? The Mes-replacement does not have support for riscv64 yet.</span></div><div class="line" id="160435"><span class="nick" style="color:#6b8072"><a href="#160435" label="[16:04:35]">&lt;alganet&gt;</a></span><span class="message">FransFaase: stage0-uefi with riscv64 support is being developed as a fork of stage0-uefi here: <a rel="nofollow" href="https://github.com/alganet/stage0-uefi/pull/1">https://github.com/alganet/stage0-uefi/pull/1</a> </span></div><div class="line" id="160653"><span class="nick" style="color:#6b8072"><a href="#160653" label="[16:06:53]">&lt;alganet&gt;</a></span><span class="message">FransFaase: it requires also a modified m2libc for uefi stuff: <a rel="nofollow" href="https://github.com/alganet/M2libc/pull/1">https://github.com/alganet/M2libc/pull/1</a> </span></div><div class="line" id="160738"><span class="nick" style="color:#6b8072"><a href="#160738" label="[16:07:38]">&lt;alganet&gt;</a></span><span class="message">Maybe it will not be directly useful, since uefi is so different, but might provide some references or ideas.</span></div><div class="line" id="160937"><span class="nick" style="color:#8dd3c7"><a href="#160937" label="[16:09:37]">&lt;FransFaase&gt;</a></span><span class="message">I see that the reason for the error I am getting when trying to build tcc-0.9.26 might be because in steps/tcc-0.9.27/pass1.kaem is uses: '-D TCC_TARGET_I386=1'</span></div><div class="line" id="162518"><span class="nick" style="color:#8dd3c7"><a href="#162518" label="[16:25:18]">&lt;FransFaase&gt;</a></span><span class="message">alganet: I understand that you are writing assembly versions for a number of the initial steps. In my MES-replacement, I all compile these from C sources.</span></div><div class="line" id="163331"><span class="nick" style="color:#6b8072"><a href="#163331" label="[16:33:31]">&lt;alganet&gt;</a></span><span class="message">FransFaase: regarding the tcc loops, they're kind of sensitive. In previous tests of mine, sometimes an earlier tcc build would seem to compile fine but fail in a much later step (musl, for example). It's finnecky. Good catch on I386 flag though!</span></div><div class="line" id="163409"><span class="nick" style="color:#6b8072"><a href="#163409" label="[16:34:09]">&lt;alganet&gt;</a></span><span class="message">FransFaase: I'm aware that you have some sort of emulator project as well, is your idea to overcome some arch limitations by using it at some point?</span></div><div class="line" id="163554"><span class="nick" style="color:#6b8072"><a href="#163554" label="[16:35:54]">&lt;alganet&gt;</a></span><span class="message">FransFaase: the assembly stuff can't be avoided up to M2-Planet, so, yes. I'm not very good at it :D learning a lot while I do this. What I'm doing is mostly following existing stuff for x86 but filling incomplete archs on the full kernel bootstrap from bottom-up (I started with builder-hex0)</span></div><div class="line" id="163803"><span class="nick" style="color:#6b8072"><a href="#163803" label="[16:38:03]">&lt;alganet&gt;</a></span><span class="message">FransFaase: I'm not at tcc yet, so perhaps at some point we can meet in the middle, with me offering the builder-hex0 kernels that boot from firmware only and provide an usable stage0 environment for all architectures. My work might not be exactly useful for the supercomputer supply chain guy you mentioned though.</span></div><div class="line" id="164240"><span class="nick" style="color:#6d2462"><a href="#164240" label="[16:42:40]">&lt;aggi&gt;</a></span><span class="message">alganet: an important apsect of MES-replacement had been dependency-tracing during compilation which Frans explained in one of his presentations online (youtube)</span></div><div class="line" id="165252"><span class="nick" style="color:#6b8072"><a href="#165252" label="[16:52:52]">&lt;alganet&gt;</a></span><span class="message">aggi: Thanks, I need to watch the presentation and get my hands dirty with mes-replacement at some point. I'm almost done with self-hosting mes (I'm too far ahead to give up now), so it's my priority for now, but I'll definitely take a deeper look before jumping to the tcc steps.</span></div><div class="line" id="165306"><span class="nick" style="color:#8dd3c7"><a href="#165306" label="[16:53:06]">&lt;FransFaase&gt;</a></span><span class="message">alganet: The Emulator project was my second attempt in reviewing/verifying stage0 for x86. See: <a rel="nofollow" href="https://www.iwriteiam.nl/Hackfest_2024.html">https://www.iwriteiam.nl/Hackfest_2024.html</a>  and search for Emulator and click on the show button to see some more details and links to all the blog posts (which sometimes do not give much information).</span></div><div class="line" id="172050"><span class="nick" style="color:#234e69"><a href="#172050" label="[17:20:50]">&lt;mwette&gt;</a></span><span class="message">mes team: I'm looking into extracting mes dep's (w/ conversion to define-macro) as a small number of files, which could conceivably be rolled into mescc.</span></div><div class="line" id="174534"><span class="nick" style="color:#6c3d55"><a href="#174534" label="[17:45:34]">&lt;janneke&gt;</a></span><span class="message">mwette: sure, thanks for the headsup!</span></div><div class="line" id="180324"><span class="nick" style="color:#234e69"><a href="#180324" label="[18:03:24]">&lt;mwette&gt;</a></span><span class="message">janneke: yw</span></div><div class="line" id="180507"><span class="nick" style="color:#234e69"><a href="#180507" label="[18:05:07]">&lt;mwette&gt;</a></span><span class="message">janneke: it would be useful to know if you use any extras like cxeval or munge.</span></div><div class="line" id="182215"><span class="nick" style="color:#6c3d55"><a href="#182215" label="[18:22:15]">&lt;janneke&gt;</a></span><span class="message">mwette: we don't, we only use parse-c99; but possibly live-bootstrap?</span></div><div class="line" id="182241"><span class="nick" style="color:#6c3d55"><a href="#182241" label="[18:22:41]">&lt;janneke&gt;</a></span><span class="message">i believe they generate some things, stikonas or flossy should know</span></div><div class="line" id="183332"><span class="nick" style="color:#80b1d3"><a href="#183332" label="[18:33:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Live-bootstrap builds those mach.d files on top of what mes build in fuix does</span></div><div class="line" id="184539"><span class="nick" style="color:#234e69"><a href="#184539" label="[18:45:39]">&lt;mwette&gt;</a></span><span class="message">OK. So I assume mes does not use any post-parse tools like cxeval or munge.</span></div><div class="line" id="203850"><span class="nick" style="color:#6d2462"><a href="#203850" label="[20:38:50]">&lt;aggi&gt;</a></span><span class="message">2026-03-14 18:09:50 &lt;aggi&gt; janneke&gt; and also, imho, we should, in our long term planning, have a way to remove tinycc from the full-source bootstrap</span></div><div class="line" id="203852"><span class="nick" style="color:#6d2462"><a href="#203852" label="[20:38:52]">&lt;aggi&gt;</a></span><span class="message">2026-03-14 18:10:38 &lt;aggi&gt; to clarify, it's the transition from M2 towards any fully capable C compiler which is critical</span></div><div class="line" id="203852"><span class="nick" style="color:#6d2462"><a href="#203852" label="[20:38:52]">&lt;aggi&gt;</a></span><span class="message">2026-03-14 18:11:57 &lt;aggi&gt; the latter seeking &quot;self-hosting&quot;, and in this regard GNU/g++/binutils are a _worse_ liability than tinycc</span></div><div class="line" id="204802"><span class="nick" style="color:#d9d9d9"><a href="#204802" label="[20:48:02]">&lt;xentrac&gt;</a></span><span class="message">tinycc can probably run on smaller computers than any recent GCC</span></div><div class="line" id="205801"><span class="nick" style="color:#2e2a4a"><a href="#205801" label="[20:58:01]">&lt;Googulator&gt;</a></span><span class="message">AFAIK the problem is more the poor code quality of tinycc</span></div><div class="line" id="205810"><span class="nick" style="color:#2e2a4a"><a href="#205810" label="[20:58:10]">&lt;Googulator&gt;</a></span><span class="message">coupled with the attitude of current maintainers</span></div><div class="line" id="210001"><span class="nick" style="color:#d9d9d9"><a href="#210001" label="[21:00:01]">&lt;xentrac&gt;</a></span><span class="message">poor code quality in the sense of the inefficiency of generated code, which is probably inherent to being a very minimal non-optimizing compiler, or in the sense of correctness?</span></div><div class="line" id="210028"><span class="nick" style="color:#6d2462"><a href="#210028" label="[21:00:28]">&lt;aggi&gt;</a></span><span class="message">the machine code produced by tinycc yields decent performance</span></div><div class="line" id="210104"><span class="nick" style="color:#6d2462"><a href="#210104" label="[21:01:04]">&lt;aggi&gt;</a></span><span class="message">i've succeded with re-integrating almost _everything_ that was written in C for compilation linking with tinycc</span></div><div class="line" id="210151"><span class="nick" style="color:#6d2462"><a href="#210151" label="[21:01:51]">&lt;aggi&gt;</a></span><span class="message">up until things like ffmpeg/mplayer-1.4, prboom - which i haven't got benchmarks for, but those multimedia pieces which often do benefit from &quot;optimization&quot; run just fine with what tinycc does</span></div><div class="line" id="210228"><span class="nick" style="color:#6d2462"><a href="#210228" label="[21:02:28]">&lt;aggi&gt;</a></span><span class="message">and, which maintainers? there's probably not many, with whatever attitude towards whom?</span></div><div class="line" id="210504"><span class="nick" style="color:#6d2462"><a href="#210504" label="[21:05:04]">&lt;aggi&gt;</a></span><span class="message">a long term perspective could be this: M2 -&gt; tinycc; or M2 -&gt; any other compiler such as pnut; or M2 -&gt; GCC/binutils</span></div><div class="line" id="210633"><span class="nick" style="color:#6d2462"><a href="#210633" label="[21:06:33]">&lt;aggi&gt;</a></span><span class="message">a criteria being, any compiler should at least be capable to compile what tinycc already does, including any kernel and a few other things</span></div><div class="line" id="210808"><span class="nick" style="color:#6d2462"><a href="#210808" label="[21:08:08]">&lt;aggi&gt;</a></span><span class="message">for the record, even a gcc4.x cannot, officially, compile any linux5/6 anymore, it's a total mess what they've done</span></div><div class="line" id="210813"><span class="nick" style="color:#d9d9d9"><a href="#210813" label="[21:08:13]">&lt;xentrac&gt;</a></span><span class="message">things like ffmpeg generally run their inner loops in assembly</span></div><div class="line" id="210846"><span class="nick" style="color:#6d2462"><a href="#210846" label="[21:08:46]">&lt;aggi&gt;</a></span><span class="message">xentrac: i've not activated the optimized assembly routines because tinycc assembler couldn't digest everything there iirc</span></div><div class="line" id="210916"><span class="nick" style="color:#d9d9d9"><a href="#210916" label="[21:09:16]">&lt;xentrac&gt;</a></span><span class="message">oh, they have pure-C versions?</span></div><div class="line" id="210920"><span class="nick" style="color:#6d2462"><a href="#210920" label="[21:09:20]">&lt;aggi&gt;</a></span><span class="message">but tinycc assembler sufficed for syslinux pieces, for all else i've pulled into yasm already, to avoid binutils</span></div><div class="line" id="210946"><span class="nick" style="color:#6d2462"><a href="#210946" label="[21:09:46]">&lt;aggi&gt;</a></span><span class="message">xentrac: recently i've begun moving all builds from gentoo-portage into the steps/configurator packaging</span></div><div class="line" id="211002"><span class="nick" style="color:#6d2462"><a href="#211002" label="[21:10:02]">&lt;aggi&gt;</a></span><span class="message">it's another 400ebuilds to go until i'll arrive at mplayer/ffmpeg again</span></div><div class="line" id="211027"><span class="nick" style="color:#6d2462"><a href="#211027" label="[21:10:27]">&lt;aggi&gt;</a></span><span class="message">just as said, i detangled almost everything possible from gcc/binutils/clang</span></div><div class="line" id="211053"><span class="nick" style="color:#d9d9d9"><a href="#211053" label="[21:10:53]">&lt;xentrac&gt;</a></span><span class="message">ACTION sprays detangler on the source tree</span></div><div class="line" id="211059"><span class="nick" style="color:#6d2462"><a href="#211059" label="[21:10:59]">&lt;aggi&gt;</a></span><span class="message">plus the backport onto linux-2.4 syscall abi</span></div><div class="line" id="211138"><span class="nick" style="color:#6d2462"><a href="#211138" label="[21:11:38]">&lt;aggi&gt;</a></span><span class="message">anyway, back to tinycc</span></div><div class="line" id="211200"><span class="nick" style="color:#6d2462"><a href="#211200" label="[21:12:00]">&lt;aggi&gt;</a></span><span class="message">i've had a glimpse at it's source myself already, and hell yes am i scared from what i've seen</span></div><div class="line" id="211249"><span class="nick" style="color:#6d2462"><a href="#211249" label="[21:12:49]">&lt;aggi&gt;</a></span><span class="message">but looking at it from the system-integration perspective, at least i could demonstrate free software can be detangled for maintenance with a C-toolchain</span></div><div class="line" id="211312"><span class="nick" style="color:#6d2462"><a href="#211312" label="[21:13:12]">&lt;aggi&gt;</a></span><span class="message">for any other future one, which wasn't GNU/gcc/binutils or llvm/clang</span></div><div class="line" id="211412"><span class="nick" style="color:#6d2462"><a href="#211412" label="[21:14:12]">&lt;aggi&gt;</a></span><span class="message">i would even be willing to give mes-cc a try, if that suffices to compile/link linux-tcc kernel fork</span></div><div class="line" id="211443"><span class="nick" style="color:#d9d9d9"><a href="#211443" label="[21:14:43]">&lt;xentrac&gt;</a></span><span class="message">I think I've only ever looked at the original tinycc source that was written as an entry for the International Obfuscated C Code Contest</span></div><div class="line" id="211445"><span class="nick" style="color:#6d2462"><a href="#211445" label="[21:14:45]">&lt;aggi&gt;</a></span><span class="message">to kick out gcc/binutils and with it GNU buildsystem</span></div><div class="line" id="211509"><span class="nick" style="color:#6d2462"><a href="#211509" label="[21:15:09]">&lt;aggi&gt;</a></span><span class="message">&quot;in our long term planning&quot;</span></div><div class="line" id="215729"><span class="nick" style="color:#234e69"><a href="#215729" label="[21:57:29]">&lt;mwette&gt;</a></span><span class="message">stikonas, janneke: Do you care about c99 comments included in the parser output?</span></div><div class="line" id="220017"><span class="nick" style="color:#bc80bd"><a href="#220017" label="[22:00:17]">&lt;stikonas&gt;</a></span><span class="message">I don't think I do but janneke would know better</span></div><div class="line" id="220020"><span class="nick" style="color:#234e69"><a href="#220020" label="[22:00:20]">&lt;mwette&gt;</a></span><span class="message">We can do this later, once the initial cut is working.</span></div><div class="line" id="220043"><span class="nick" style="color:#234e69"><a href="#220043" label="[22:00:43]">&lt;mwette&gt;</a></span><span class="message">There are other time-saving items that could be cut also (e.g., source properties).</span></div><div class="line" id="220359"><span class="nick" style="color:#6c3d55"><a href="#220359" label="[22:03:59]">&lt;janneke&gt;</a></span><span class="message">yeah, currently having comments is not our concern ;)</span></div><br /></div></body></html>

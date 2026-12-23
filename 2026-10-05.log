@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-10-05.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="042056"><span class="nick" style="color:#389600"><a href="#042056" label="[04:20:56]">&lt;siraben&gt;</a></span><span class="message">dotted lists prove to be useful in qfitzah <a rel="nofollow" href="https://github.com/siraben/qfitzah">https://github.com/siraben/qfitzah</a> </span></div><div class="line" id="042102"><span class="nick" style="color:#389600"><a href="#042102" label="[04:21:02]">&lt;siraben&gt;</a></span><span class="message">did a bunch of restructuring and cleanup today</span></div><div class="line" id="144754"><span class="nick" style="color:#8dd3c7"><a href="#144754" label="[14:47:54]">&lt;fossy&gt;</a></span><span class="message">(sorry, i have been away for a month, i have been catching up with my pings!)</span></div><div class="line" id="144811"><span class="nick" style="color:#8dd3c7"><a href="#144811" label="[14:48:11]">&lt;fossy&gt;</a></span><span class="message">re fiwix networking: yes, this is quite nice, (although it doesn't have good driver support now, of course)</span></div><div class="line" id="144911"><span class="nick" style="color:#8dd3c7"><a href="#144911" label="[14:49:11]">&lt;fossy&gt;</a></span><span class="message">i have thought for a while fiwix-mini is something that makes sense in the long term. i think there should be another kernel between builder-hex0 and fiwix</span></div><div class="line" id="144918"><span class="nick" style="color:#8dd3c7"><a href="#144918" label="[14:49:18]">&lt;fossy&gt;</a></span><span class="message">especially as fiwix expands in features</span></div><div class="line" id="145344"><span class="nick" style="color:#8dd3c7"><a href="#145344" label="[14:53:44]">&lt;fossy&gt;</a></span><span class="message">to get the bootstrap working on more hardware, we need to parse the E820 map, and I really would rather not do that in hex0 :D</span></div><div class="line" id="145502"><span class="nick" style="color:#8dd3c7"><a href="#145502" label="[14:55:02]">&lt;fossy&gt;</a></span><span class="message">ideally, i think builder-hex0 is a bit more minimal, only uses x86 low memory, gets us to assembly (i think you can get to M1 in &lt;1MiB memory?), where we have a more-featured kernel that can parse E820 etc, and that gets us to fiwix, or fiwix-mini</span></div><div class="line" id="151123"><span class="nick" style="color:#2e2a4a"><a href="#151123" label="[15:11:23]">&lt;Googulator&gt;</a></span><span class="message">Currently, builder-hex0 captures the E820 map, doesn't really use it</span></div><div class="line" id="151321"><span class="nick" style="color:#2e2a4a"><a href="#151321" label="[15:13:21]">&lt;Googulator&gt;</a></span><span class="message">IMO the best handover point to a new kernel would be right before Mes</span></div><div class="line" id="151347"><span class="nick" style="color:#2e2a4a"><a href="#151347" label="[15:13:47]">&lt;Googulator&gt;</a></span><span class="message">as AFAIK Mes is the first thing to actually need a substantial amount of memory</span></div><div class="line" id="151511"><span class="nick" style="color:#2e2a4a"><a href="#151511" label="[15:15:11]">&lt;Googulator&gt;</a></span><span class="message">The handover could happen in the same address space too, i.e. builder-hex0 executes a binary compiled from C, which then replaces builder-hex0's code with its own, and then sets up a better memory map</span></div><div class="line" id="151541"><span class="nick" style="color:#2e2a4a"><a href="#151541" label="[15:15:41]">&lt;Googulator&gt;</a></span><span class="message">But keeps the existing in-memory FS</span></div><div class="line" id="151626"><span class="nick" style="color:#2e2a4a"><a href="#151626" label="[15:16:26]">&lt;Googulator&gt;</a></span><span class="message">The question is, can we pass a discontiguous (in physical address space) initrd to Fiwix?</span></div><div class="line" id="152250"><span class="nick" style="color:#2e2a4a"><a href="#152250" label="[15:22:50]">&lt;Googulator&gt;</a></span><span class="message">As the biggest limiting factor right now is Fiwix's initrd</span></div><div class="line" id="152514"><span class="nick" style="color:#2e2a4a"><a href="#152514" label="[15:25:14]">&lt;Googulator&gt;</a></span><span class="message">aggi's TCC-s compatible Linux unfortunately is too old to support initramfs, but it does support tmpfs, which is sufficient for a workaround (i.e. pass a &quot;shrink-wrapped&quot; initrd that includes a script to mount a tmpfs, copy everything to it, then switch to that tmpfs as root)</span></div><div class="line" id="152555"><span class="nick" style="color:#2e2a4a"><a href="#152555" label="[15:25:55]">&lt;Googulator&gt;</a></span><span class="message">The other limiting factor is having to reserve enough process memory space for Mes</span></div><div class="line" id="175422"><span class="nick" style="color:#6b8072"><a href="#175422" label="[17:54:22]">&lt;aggi&gt;</a></span><span class="message">minor note: it was tcc-devs themselves (Bellard tccboot/JiT and seyko2 AoT compile) who introduced support for linux-tcc 20 years ago</span></div><div class="line" id="175522"><span class="nick" style="color:#6b8072"><a href="#175522" label="[17:55:22]">&lt;aggi&gt;</a></span><span class="message">i merely picked up maintenance 20years later again, rebased for tcc mob/HEAD and latest linux-2.4 version, re-based NPTL support, driver support for sqfs, sata/ahci, usb-ethernet, gigabit, a little grsecurity etc.</span></div><div class="line" id="175538"><span class="nick" style="color:#6b8072"><a href="#175538" label="[17:55:38]">&lt;aggi&gt;</a></span><span class="message">and then finally, mentioned userspace backport</span></div><div class="line" id="175642"><span class="nick" style="color:#6b8072"><a href="#175642" label="[17:56:42]">&lt;aggi&gt;</a></span><span class="message">this tinycc/os system is precious for the sake of it's own, but i too want to re-integrate this for a full system bootstrap (chroot which is trivial and builder-hex0/native)</span></div><div class="line" id="180050"><span class="nick" style="color:#6b8072"><a href="#180050" label="[18:00:50]">&lt;aggi&gt;</a></span><span class="message">latest linux-tcc versions is far more capable then the original (including NFS, iptables, SMP, sata/ahci), and it's fully tested with a complete userspace and development utilties (including gdb, strace, etc. etc)</span></div><div class="line" id="180134"><span class="nick" style="color:#6b8072"><a href="#180134" label="[18:01:34]">&lt;aggi&gt;</a></span><span class="message">it is mostly recent software-versions backported onto the old linux2 sysv ABI</span></div><div class="line" id="180351"><span class="nick" style="color:#6b8072"><a href="#180351" label="[18:03:51]">&lt;aggi&gt;</a></span><span class="message">and driven by tcc only (without gcc/binutils/llvm/clang), plus a few other extras such as red-hat elfutils and yasm which allow for easier bootstrapping (without python/perl/autotools if desired)</span></div><div class="line" id="185951"><span class="nick" style="color:#2e2a4a"><a href="#185951" label="[18:59:51]">&lt;Googulator&gt;</a></span><span class="message">aggi: would it be feasible to backport initramfs?</span></div><div class="line" id="190412"><span class="nick" style="color:#2e2a4a"><a href="#190412" label="[19:04:12]">&lt;Googulator&gt;</a></span><span class="message">also, is kexec available in linux-tcc?</span></div><div class="line" id="193011"><span class="nick" style="color:#6b8072"><a href="#193011" label="[19:30:11]">&lt;aggi&gt;</a></span><span class="message">Googulator: to my knowledge kexec_linux is a userspace-utility, which needs testing (historically too some loadlin.exe was known to kexec linux2 from DOS, so chances are some of this works)</span></div><div class="line" id="193115"><span class="nick" style="color:#6b8072"><a href="#193115" label="[19:31:15]">&lt;aggi&gt;</a></span><span class="message">then, i am not yet aware of the peculiariaties of initramfs in comparison to initrd/tmpfs/ramfs, nor what initramfs would be necessary for when initrd/tmpfs/ramfs are available</span></div><div class="line" id="193158"><span class="nick" style="color:#6b8072"><a href="#193158" label="[19:31:58]">&lt;aggi&gt;</a></span><span class="message">but linux-2.5 and 2.4 are rather close, so it could be possible to backport/rebase initramfs from 2.5 to 2.4 (i've done so before for sqfs for example, and some usb-ethernet dongle)</span></div><div class="line" id="193446"><span class="nick" style="color:#6b8072"><a href="#193446" label="[19:34:46]">&lt;aggi&gt;</a></span><span class="message">in any case, latest version of linux-tcc is uploaded to codeberg.org/aggi/linux-tcc for easy testing if anyone wishes to do so</span></div><div class="line" id="193531"><span class="nick" style="color:#6b8072"><a href="#193531" label="[19:35:31]">&lt;aggi&gt;</a></span><span class="message">it's working just fine up and running 24/7 for several month including a huge pile userspace goodies</span></div><div class="line" id="193634"><span class="nick" style="color:#6b8072"><a href="#193634" label="[19:36:34]">&lt;aggi&gt;</a></span><span class="message">i've just not yet finished re-integration of it into the configurator steps/ build-system (it's entangled into a dedicated gentoo portage-fork for support with tcc, far too complicated in comparison to live-bootstrap steps/ configurator)</span></div><div class="line" id="205505"><span class="nick" style="color:#80b1d3"><a href="#205505" label="[20:55:05]">&lt;FransFaase&gt;</a></span><span class="message">Saturday, October 10 at 14:15 CET I will give a talk at Hackfest in Enschede, The Netherlands with the title: 'Fast Linux bootstrapping'. It will be recorded and maybe there will be a live-stream on YouTube channel HackFestNL</span></div><div class="line" id="210128"><span class="nick" style="color:#80b1d3"><a href="#210128" label="[21:01:28]">&lt;FransFaase&gt;</a></span><span class="message">For more information see the website of Hackfest Enschede.</span></div><div class="line" id="214221"><span class="nick" style="color:#6d2462"><a href="#214221" label="[21:42:21]">&lt;notgull&gt;</a></span><span class="message">aggi: Can TCC not compile the master branch of Fiwix?</span></div><div class="line" id="220146"><span class="nick" style="color:#234e69"><a href="#220146" label="[22:01:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; tcc can compile at least stable Fiwix</span></div><div class="line" id="220155"><span class="nick" style="color:#234e69"><a href="#220155" label="[22:01:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I would be surprised if it can't compile master branch</span></div><div class="line" id="222059"><span class="nick" style="color:#6b8072"><a href="#222059" label="[22:20:59]">&lt;aggi&gt;</a></span><span class="message">notgull: it can compile almost everything written in C (except latest linux versions for example and a few C99/C11 extensions)</span></div><br /></div></body></html>

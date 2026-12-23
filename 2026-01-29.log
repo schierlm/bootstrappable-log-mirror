@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-01-29.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="015106"><span class="nick" style="color:#389600"><a href="#015106" label="[01:51:06]">&lt;jackdk&gt;</a></span><span class="message">That's exciting work. And in further excitement, someone submitted a Bachelor's thesis that bootstraps an i686 Nix from live-bootstrap, by bootstrapping Nix and building nixpkgs' bootstrap-tools from Aux Foundation. Future work in this space will be much easier because nixpkgs recently merged a hex0-based stdenv bootstrap to `staging`.</span></div><div class="line" id="015107"><span class="nick" style="color:#389600"><a href="#015107" label="[01:51:07]">&lt;jackdk&gt;</a></span><span class="message"> <a rel="nofollow" href="https://chaos.social/@nzbr/115973847897716839">https://chaos.social/@nzbr/115973847897716839</a> </span></div><div class="line" id="032846"><span class="nick" style="color:#8dd3c7"><a href="#032846" label="[03:28:46]">&lt;aggi&gt;</a></span><span class="message">i guess none of those bootstrapping final targets would consider a _complete_ tinycc/linux2 driven system integration as trusted bootstrapping/development-host</span></div><div class="line" id="033152"><span class="nick" style="color:#8dd3c7"><a href="#033152" label="[03:31:52]">&lt;aggi&gt;</a></span><span class="message">because, tinycc/linux2 can both: significantly shrink the dependency-graph for a _complete_ development host if gcc/binutils remain fully optional</span></div><div class="line" id="033237"><span class="nick" style="color:#8dd3c7"><a href="#033237" label="[03:32:37]">&lt;aggi&gt;</a></span><span class="message">and, furthermore, provide far more hardware-support, nptl, and offer many more optional software-components far earlier _before_ gcc/binutils were bootstrapped</span></div><div class="line" id="033405"><span class="nick" style="color:#8dd3c7"><a href="#033405" label="[03:34:05]">&lt;aggi&gt;</a></span><span class="message">besides another side-effect, extended portability is confirmed for a real C-toolchain with it</span></div><div class="line" id="033529"><span class="nick" style="color:#8dd3c7"><a href="#033529" label="[03:35:29]">&lt;aggi&gt;</a></span><span class="message">well, ok, those various ideas do not conflict with each other, it's just a matter of priorities set</span></div><div class="line" id="033630"><span class="nick" style="color:#8dd3c7"><a href="#033630" label="[03:36:30]">&lt;aggi&gt;</a></span><span class="message">and of cause GNU rather head towards a full GNU-toolchain system immediately, while i considered full vendor-neutral portability mandatory</span></div><div class="line" id="033840"><span class="nick" style="color:#8dd3c7"><a href="#033840" label="[03:38:40]">&lt;aggi&gt;</a></span><span class="message">interestingly, fiwix and bootstrappable thankfully did cope with important portability issues for a tinycc/linyx2 sysv abi, but do not capitalize upon it finally</span></div><div class="line" id="034252"><span class="nick" style="color:#8dd3c7"><a href="#034252" label="[03:42:52]">&lt;aggi&gt;</a></span><span class="message">i mean, with regards to portability, the linux-tcc/2.4 fork got slightly modernized, and it is latest software versions backported for it</span></div><div class="line" id="034421"><span class="nick" style="color:#8dd3c7"><a href="#034421" label="[03:44:21]">&lt;aggi&gt;</a></span><span class="message">in this regard, there's no need to bother with any latest kernel version almost</span></div><div class="line" id="034809"><span class="nick" style="color:#8dd3c7"><a href="#034809" label="[03:48:09]">&lt;aggi&gt;</a></span><span class="message">and it was/is latest kernel-versions for example which do vendor-lock gnu-toolchain and with it a significantly increased dependency graph</span></div><div class="line" id="034913"><span class="nick" style="color:#8dd3c7"><a href="#034913" label="[03:49:13]">&lt;aggi&gt;</a></span><span class="message">and finally, for any other than ARCH=x86_32 the pragmatic approach is cross-compiling anyway i guess</span></div><div class="line" id="035005"><span class="nick" style="color:#8dd3c7"><a href="#035005" label="[03:50:05]">&lt;aggi&gt;</a></span><span class="message">a tinycc/linux trusted development host can do this just fine, given bootstrappable did confirm the tinycc-&gt;gcc transitiion anyway</span></div><div class="line" id="035333"><span class="nick" style="color:#8dd3c7"><a href="#035333" label="[03:53:33]">&lt;aggi&gt;</a></span><span class="message">it's been a nightmare to keep perl.static and python.static portable, for GNU/autotools and gentoo/portage here</span></div><div class="line" id="035420"><span class="nick" style="color:#8dd3c7"><a href="#035420" label="[03:54:20]">&lt;aggi&gt;</a></span><span class="message">which is the tooling full cross-compile/static-linking was confirmed with here</span></div><div class="line" id="035501"><span class="nick" style="color:#8dd3c7"><a href="#035501" label="[03:55:01]">&lt;aggi&gt;</a></span><span class="message">myself is thinking real hard, to avoid gentoo/portage, and re-writing packaging for some other system</span></div><div class="line" id="035544"><span class="nick" style="color:#8dd3c7"><a href="#035544" label="[03:55:44]">&lt;aggi&gt;</a></span><span class="message">because, i could not merge with upstream due to various blockers, and i guess the same would happen at the Guid/Nix front for the mentioned tinycc/linux2 system profile</span></div><div class="line" id="035703"><span class="nick" style="color:#8dd3c7"><a href="#035703" label="[03:57:03]">&lt;aggi&gt;</a></span><span class="message">if there had been some cooperation, the C-toolchain portability for and with tinycc/linux had been coped with already, for everyone to benefit from</span></div><div class="line" id="035750"><span class="nick" style="color:#8dd3c7"><a href="#035750" label="[03:57:50]">&lt;aggi&gt;</a></span><span class="message">but i'm maintaining a kernel fork, libc fork, tinycc patches, and 500ebuilds already, hundreds of patches and hacks</span></div><div class="line" id="035834"><span class="nick" style="color:#8dd3c7"><a href="#035834" label="[03:58:34]">&lt;aggi&gt;</a></span><span class="message">and any merge with anyone would be desirable only if there was some mutual benefit</span></div><div class="line" id="035924"><span class="nick" style="color:#8dd3c7"><a href="#035924" label="[03:59:24]">&lt;aggi&gt;</a></span><span class="message">because, the tinycc/linux fork is fully operational here, all else to re-integrate with upstream is additional efforts</span></div><div class="line" id="040040"><span class="nick" style="color:#8dd3c7"><a href="#040040" label="[04:00:40]">&lt;aggi&gt;</a></span><span class="message">i would consider this fork the candidate for a common bootstrappable development host</span></div><div class="line" id="040124"><span class="nick" style="color:#8dd3c7"><a href="#040124" label="[04:01:24]">&lt;aggi&gt;</a></span><span class="message">of cause, Nix, or void, or sabotage-linux packaging, that's all options to be considered, if full cross-compilation/static-linking support can remain covered</span></div><div class="line" id="040556"><span class="nick" style="color:#8dd3c7"><a href="#040556" label="[04:05:56]">&lt;aggi&gt;</a></span><span class="message">with regards to licensing, both linux2 and tinycc are GPL, if that was a concern or motivation to prefer any variant</span></div><div class="line" id="040711"><span class="nick" style="color:#8dd3c7"><a href="#040711" label="[04:07:11]">&lt;aggi&gt;</a></span><span class="message">regardless of licensing, i think, my opionion, such a _complete_ bootstrappable development host should keep gcc/binutils/g++ _optional_</span></div><div class="line" id="040805"><span class="nick" style="color:#8dd3c7"><a href="#040805" label="[04:08:05]">&lt;aggi&gt;</a></span><span class="message">for technical reasons, such as the gigantic dependency graph that is with latest kernel versions and gnu-toolchain otherwise</span></div><div class="line" id="040934"><span class="nick" style="color:#8dd3c7"><a href="#040934" label="[04:09:34]">&lt;aggi&gt;</a></span><span class="message">furthermore, a tinycc/linux development host establishes a baseline for any other approach, such as fiwix/minux/hurd and the various toolchains that are/were developed (scc, pcc, kefer, cproc, qbe)</span></div><div class="line" id="041046"><span class="nick" style="color:#8dd3c7"><a href="#041046" label="[04:10:46]">&lt;aggi&gt;</a></span><span class="message">*minix</span></div><div class="line" id="041303"><span class="nick" style="color:#8dd3c7"><a href="#041303" label="[04:13:03]">&lt;aggi&gt;</a></span><span class="message">since it's such an interesting cornercase: could any Guix/Nix/whatever be fully driven with TinyCC as it's main system-toolchain?</span></div><div class="line" id="041712"><span class="nick" style="color:#8dd3c7"><a href="#041712" label="[04:17:12]">&lt;aggi&gt;</a></span><span class="message">if not, and this affects all other hundreds of variants/distributions/versions i could recall; why is that none of those systems could confirm C-toolchain portability?</span></div><div class="line" id="060231"><span class="nick" style="color:#389600"><a href="#060231" label="[06:02:31]">&lt;jackdk&gt;</a></span><span class="message">I don't think nixos could, since Nix is built out of fairly modern C++. That forces you into either a GNU or clang toolchain I guess</span></div><div class="line" id="063349"><span class="nick" style="color:#8dd3c7"><a href="#063349" label="[06:33:49]">&lt;aggi&gt;</a></span><span class="message">to avoid a misunderstanding: i do appreciate bootstrappable.org covers the transition from tinycc to gcc/g++ llvm/clang/c++ etc.</span></div><div class="line" id="063431"><span class="nick" style="color:#8dd3c7"><a href="#063431" label="[06:34:31]">&lt;aggi&gt;</a></span><span class="message">but, i am opposed to the idea GNU-toolchain/c++ etc. became a _mandatory_/non-optional dependency far too early within the bootstrapping chain</span></div><div class="line" id="063519"><span class="nick" style="color:#8dd3c7"><a href="#063519" label="[06:35:19]">&lt;aggi&gt;</a></span><span class="message">i too prefer a _complete_ development host can be driven with c-toolchain portability remaining intact</span></div><div class="line" id="063646"><span class="nick" style="color:#8dd3c7"><a href="#063646" label="[06:36:46]">&lt;aggi&gt;</a></span><span class="message">furthermore, this problem is solved already, but merely blocked for political reasons if you will</span></div><div class="line" id="074404"><span class="nick" style="color:#389600"><a href="#074404" label="[07:44:04]">&lt;jackdk&gt;</a></span><span class="message">I think it would be great in the medium term to have a stable baseline that is &quot;known-bootstrappable&quot; from which people can build up to higher-level things. I don't know enough to discuss the relative merits of Fiwix vs Linux2 as the kernel for that baseline</span></div><div class="line" id="074439"><span class="nick" style="color:#389600"><a href="#074439" label="[07:44:39]">&lt;jackdk&gt;</a></span><span class="message">My current heuristic, reinforced from yesterday's discussion, is C99+autotools+libraries I can get via pkg-config (and are also bootstrappable)</span></div><div class="line" id="075108"><span class="nick" style="color:#8dd3c7"><a href="#075108" label="[07:51:08]">&lt;aggi&gt;</a></span><span class="message">maybe that's the irony, linux2/fiwix are &quot;higher-level&quot; things, in case of fiwix kernel that is achieved with 50000 lines of code</span></div><div class="line" id="075203"><span class="nick" style="color:#8dd3c7"><a href="#075203" label="[07:52:03]">&lt;aggi&gt;</a></span><span class="message">both linux2 and fiwix offer a sysv abi, with a few less features (i've re-iterated over the linux-2.4 one only)</span></div><div class="line" id="075225"><span class="nick" style="color:#8dd3c7"><a href="#075225" label="[07:52:25]">&lt;aggi&gt;</a></span><span class="message">interestingly, such a linux2/fiwix kernel abi is sufficient for almost all higher-level things</span></div><div class="line" id="075326"><span class="nick" style="color:#8dd3c7"><a href="#075326" label="[07:53:26]">&lt;aggi&gt;</a></span><span class="message">a key difference between linux2 and fiwix concering kernel ABI, is optional NPTL support which RedHat never mainlined, but it is available/feasible and tested succesfully with the linux-tcc fork</span></div><div class="line" id="075401"><span class="nick" style="color:#8dd3c7"><a href="#075401" label="[07:54:01]">&lt;aggi&gt;</a></span><span class="message">so, linux2.4 can drive a notable amount of software with multi-threading (which i've tested recently with a tinycc compiled tor.static proxy recently, just one example, it's working)</span></div><div class="line" id="075430"><span class="nick" style="color:#8dd3c7"><a href="#075430" label="[07:54:30]">&lt;aggi&gt;</a></span><span class="message">fiwix, for good reason, rather may avoid NPTL alltogether</span></div><div class="line" id="075505"><span class="nick" style="color:#2e2a4a"><a href="#075505" label="[07:55:05]">&lt;janneke&gt;</a></span><span class="message">politics can be terrible, if they're not aligned your goals</span></div><div class="line" id="075540"><span class="nick" style="color:#2e2a4a"><a href="#075540" label="[07:55:40]">&lt;janneke&gt;</a></span><span class="message">ACTION is a strong supporter of freedom, alas, that comes with politics</span></div><div class="line" id="075603"><span class="nick" style="color:#8dd3c7"><a href="#075603" label="[07:56:03]">&lt;aggi&gt;</a></span><span class="message">another difference, linux-tcc/2.4 in essence got full hardware support, which is very practical</span></div><div class="line" id="075637"><span class="nick" style="color:#8dd3c7"><a href="#075637" label="[07:56:37]">&lt;aggi&gt;</a></span><span class="message">and again something, which fiwix rather may avoid (USB stack is terrible), so i took the pain to rebase/patch/modernize linux-tcc</span></div><div class="line" id="075811"><span class="nick" style="color:#8dd3c7"><a href="#075811" label="[07:58:11]">&lt;aggi&gt;</a></span><span class="message">then i've backported almost everything i could back onto linux-tcc, some of which could be a candidate for fiwix too (since it's both linux2 sysv abi kernels)</span></div><div class="line" id="083305"><span class="nick" style="color:#8dd3c7"><a href="#083305" label="[08:33:05]">&lt;aggi&gt;</a></span><span class="message">another difference, fiwix uses gnu/gcc as it's main system-toolchain still, although it was feasible to run fiwinx with tinycc (shown by bootstrappeble)</span></div><div class="line" id="083415"><span class="nick" style="color:#8dd3c7"><a href="#083415" label="[08:34:15]">&lt;aggi&gt;</a></span><span class="message">for linux-tcc instead a system integration with tcc was confirmed for a complete development host already - not in theory, it's up and running</span></div><div class="line" id="083426"><span class="nick" style="color:#8dd3c7"><a href="#083426" label="[08:34:26]">&lt;aggi&gt;</a></span><span class="message">anyway, thanks for listening</span></div><div class="line" id="130504"><span class="nick" style="color:#6b8072"><a href="#130504" label="[13:05:04]">&lt;fossy&gt;</a></span><span class="message">ah, we missed another pre-generated code in nyacc? :(</span></div><div class="line" id="130550"><span class="nick" style="color:#6b8072"><a href="#130550" label="[13:05:50]">&lt;fossy&gt;</a></span><span class="message">jackdk: thanks for that link, that is exciting :D</span></div><div class="line" id="130635"><span class="nick" style="color:#6b8072"><a href="#130635" label="[13:06:35]">&lt;fossy&gt;</a></span><span class="message">Ooh, if i understand correctly, we can get rid of those file regeneration scripts for nyacc that take forever?</span></div><div class="line" id="133422"><span class="nick" style="color:#80b1d3"><a href="#133422" label="[13:34:22]">&lt;stikonas&gt;</a></span><span class="message">fossy: I think so</span></div><div class="line" id="133430"><span class="nick" style="color:#80b1d3"><a href="#133430" label="[13:34:30]">&lt;stikonas&gt;</a></span><span class="message">no more patching either...</span></div><div class="line" id="133531"><span class="nick" style="color:#80b1d3"><a href="#133531" label="[13:35:31]">&lt;stikonas&gt;</a></span><span class="message">fossy: was it really another regeneration code that we missed?</span></div><div class="line" id="133543"><span class="nick" style="color:#80b1d3"><a href="#133543" label="[13:35:43]">&lt;stikonas&gt;</a></span><span class="message">I've got an impression that it was just another place in the code that used the same files</span></div><div class="line" id="133627"><span class="nick" style="color:#80b1d3"><a href="#133627" label="[13:36:27]">&lt;stikonas&gt;</a></span><span class="message">fossy: see  <a rel="nofollow" href="https://github.com/mwette/nyacc/commit/0ce346c3bab900b1d62e07a21388f3894fef21e3">https://github.com/mwette/nyacc/commit/0ce346c3bab900b1d62e07a21388f3894fef21e3</a> </span></div><div class="line" id="161315"><span class="nick" style="color:#6d2462"><a href="#161315" label="[16:13:15]">&lt;Googulator&gt;</a></span><span class="message">fossy: we did regen the CX tables</span></div><div class="line" id="161344"><span class="nick" style="color:#6d2462"><a href="#161344" label="[16:13:44]">&lt;Googulator&gt;</a></span><span class="message">it was only missed in mwette's first commit</span></div><br /></div></body></html>

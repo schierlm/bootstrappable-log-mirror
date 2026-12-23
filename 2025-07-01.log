@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-07-01.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="004417"><span class="nick" style="color:#389600"><a href="#004417" label="[00:44:17]">&lt;lrvick&gt;</a></span><span class="message"> <a rel="nofollow" href="https://wiki.musl-libc.org/building-llvm.html">https://wiki.musl-libc.org/building-llvm.html</a>  was the last time a documented path to do this existed</span></div><div class="line" id="004441"><span class="nick" style="color:#389600"><a href="#004441" label="[00:44:41]">&lt;lrvick&gt;</a></span><span class="message">And I mean, worst case, I could go back and build that version with those hacks and then build up to a modern version</span></div><div class="line" id="004443"><span class="nick" style="color:#389600"><a href="#004443" label="[00:44:43]">&lt;lrvick&gt;</a></span><span class="message">last resort</span></div><div class="line" id="005558"><span class="nick" style="color:#8dd3c7"><a href="#005558" label="[00:55:58]">&lt;stikonas&gt;</a></span><span class="message">lrvick: but does it have to be built from musl?\</span></div><div class="line" id="005606"><span class="nick" style="color:#8dd3c7"><a href="#005606" label="[00:56:06]">&lt;stikonas&gt;</a></span><span class="message">i.e. what if you first build glibc</span></div><div class="line" id="005809"><span class="nick" style="color:#389600"><a href="#005809" label="[00:58:09]">&lt;lrvick&gt;</a></span><span class="message">You mean try to first get a fully non-libgcc-dependent llvm toolchain based on glibc to bootstrap, then pivot to musl based llvm toolchain, at that point with the libgcc dependency long gone and compiler-rt already working</span></div><div class="line" id="005851"><span class="nick" style="color:#389600"><a href="#005851" label="[00:58:51]">&lt;lrvick&gt;</a></span><span class="message">I have no idea why I never considered that, but that is potentially another path.</span></div><div class="line" id="010010"><span class="nick" style="color:#389600"><a href="#010010" label="[01:00:10]">&lt;lrvick&gt;</a></span><span class="message">once compiler-rt is bootstrapped and llvm is dependent on it, then we broke the libgcc link, and then building llvm-musl with llvm-glibc should be ndb.</span></div><div class="line" id="010244"><span class="nick" style="color:#8dd3c7"><a href="#010244" label="[01:02:44]">&lt;stikonas&gt;</a></span><span class="message">well, I wasn't specific about order, but yes, this could be one option</span></div><div class="line" id="010417"><span class="nick" style="color:#8dd3c7"><a href="#010417" label="[01:04:17]">&lt;stikonas&gt;</a></span><span class="message">I guess what I had in mind is gcc[musl] -&gt; gcc[glibc] -&gt; llvm[glibc, libgcc] -&gt; llvm[glibc,libstdc++]</span></div><div class="line" id="010441"><span class="nick" style="color:#8dd3c7"><a href="#010441" label="[01:04:41]">&lt;stikonas&gt;</a></span><span class="message">which I think is the same you wrote</span></div><div class="line" id="010713"><span class="nick" style="color:#389600"><a href="#010713" label="[01:07:13]">&lt;lrvick&gt;</a></span><span class="message">stagex is a musl distro so we would have to go back to llvm[musl,libstdc++] in the end, but yeah</span></div><div class="line" id="010726"><span class="nick" style="color:#389600"><a href="#010726" label="[01:07:26]">&lt;lrvick&gt;</a></span><span class="message">would be a very awkward path, but an awkward path is better than no path</span></div><div class="line" id="010832"><span class="nick" style="color:#8dd3c7"><a href="#010832" label="[01:08:32]">&lt;stikonas&gt;</a></span><span class="message">well, in the bootstrap you often have to compromise in the intermediate steps...</span></div><div class="line" id="010846"><span class="nick" style="color:#8dd3c7"><a href="#010846" label="[01:08:46]">&lt;stikonas&gt;</a></span><span class="message">due to various bugs, etc...</span></div><div class="line" id="010906"><span class="nick" style="color:#389600"><a href="#010906" label="[01:09:06]">&lt;lrvick&gt;</a></span><span class="message">but the good news is with a pile of hacks and patches I was able to bootstrap llvm w/ libunwind, libcxx/libcxxabi against musl so compiler-rt is really the last bossfight and I can do all of this in one pass</span></div><div class="line" id="010945"><span class="nick" style="color:#389600"><a href="#010945" label="[01:09:45]">&lt;lrvick&gt;</a></span><span class="message">some of those can only be built with clang, but llvm ships with -DCLANG_BOOTSTRAP which actually works with musl with some patches</span></div><div class="line" id="011000"><span class="nick" style="color:#389600"><a href="#011000" label="[01:10:00]">&lt;lrvick&gt;</a></span><span class="message">where it builds clang first then builds anything that requires clang with clang</span></div><div class="line" id="011151"><span class="nick" style="color:#389600"><a href="#011151" label="[01:11:51]">&lt;lrvick&gt;</a></span><span class="message">I had to fully disable localization in libcxx to pull it off though which will probably not be a problem as this is still only an intermediate llvm in my &quot;stage4&quot; before I build $latest llvm for actual packages</span></div><div class="line" id="011215"><span class="nick" style="color:#389600"><a href="#011215" label="[01:12:15]">&lt;lrvick&gt;</a></span><span class="message">localization w/ musl seems broken in a bunch of places and I am not that strong in c++</span></div><div class="line" id="011319"><span class="nick" style="color:#389600"><a href="#011319" label="[01:13:19]">&lt;lrvick&gt;</a></span><span class="message">In addition to most of the Chimera patchset I had to make these changes to get this far: <a rel="nofollow" href="https://dpaste.org/3ZobY">https://dpaste.org/3ZobY</a> </span></div><div class="line" id="011331"><span class="nick" style="color:#389600"><a href="#011331" label="[01:13:31]">&lt;lrvick&gt;</a></span><span class="message">Not sure why in most cases. Pile of hacks.</span></div><div class="line" id="011343"><span class="nick" style="color:#389600"><a href="#011343" label="[01:13:43]">&lt;lrvick&gt;</a></span><span class="message">seems like a lot of musl detection logic just does not work</span></div><div class="line" id="011528"><span class="nick" style="color:#389600"><a href="#011528" label="[01:15:28]">&lt;lrvick&gt;</a></span><span class="message">but yeah, -maybe- I can tack on compiler-rt to this build, or use this build to build one with compiler-rt. I don't actually understand the dependency graph here that well.</span></div><div class="line" id="011550"><span class="nick" style="color:#389600"><a href="#011550" label="[01:15:50]">&lt;lrvick&gt;</a></span><span class="message">but failing all that glibc intermediate may be the play</span></div><div class="line" id="011810"><span class="nick" style="color:#389600"><a href="#011810" label="[01:18:10]">&lt;lrvick&gt;</a></span><span class="message">I try to make up for the things I am woefully ignorant on with continuious experiments until shit works. Seems like the vibe around here anyway ^_^</span></div><br /></div></body></html>

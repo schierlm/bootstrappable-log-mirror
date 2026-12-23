@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-10-07.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="145736"><span class="nick" style="color:#389600"><a href="#145736" label="[14:57:36]">&lt;aggi&gt;</a></span><span class="message">the kexec() transitions up until linux has one advantage in comparison to reboot</span></div><div class="line" id="145814"><span class="nick" style="color:#389600"><a href="#145814" label="[14:58:14]">&lt;aggi&gt;</a></span><span class="message">because otherwise a reboot into linux obviously needs some capable boot-loader assembled and written to disk before some linux was loaded and populated device nodes</span></div><div class="line" id="150202"><span class="nick" style="color:#389600"><a href="#150202" label="[15:02:02]">&lt;aggi&gt;</a></span><span class="message">there is not yet a ready-made solution known for this</span></div><div class="line" id="151222"><span class="nick" style="color:#389600"><a href="#151222" label="[15:12:22]">&lt;aggi&gt;</a></span><span class="message">in the end, avoiding a reboot _before_ any fiwix/linux was loaded with kexec() and populated device nodes it is</span></div><div class="line" id="151321"><span class="nick" style="color:#389600"><a href="#151321" label="[15:13:21]">&lt;aggi&gt;</a></span><span class="message">so far i preferred syslinux/isolinux as the final boot.iso target, and this too needs a linux runtime available before that could be rebooted into</span></div><div class="line" id="151556"><span class="nick" style="color:#389600"><a href="#151556" label="[15:15:56]">&lt;aggi&gt;</a></span><span class="message">i think linux-tcc(2.4) does not need kexec() syscall implemented, when it is the kexec target</span></div><div class="line" id="151833"><span class="nick" style="color:#389600"><a href="#151833" label="[15:18:33]">&lt;aggi&gt;</a></span><span class="message">device nodes with it are populated by devfs, which doesn't need any userspace daemon initially</span></div><div class="line" id="152005"><span class="nick" style="color:#389600"><a href="#152005" label="[15:20:05]">&lt;aggi&gt;</a></span><span class="message">but initramfs might be necessary, if to my understanding the whole bh0 -&gt; optional kexec_fiwix -&gt; kexec_linux is done to keep that in-memory only without disk access</span></div><div class="line" id="152715"><span class="nick" style="color:#8dd3c7"><a href="#152715" label="[15:27:15]">&lt;Googulator&gt;</a></span><span class="message">kexec targets don't need to implement kexec(), correct</span></div><div class="line" id="152733"><span class="nick" style="color:#8dd3c7"><a href="#152733" label="[15:27:33]">&lt;Googulator&gt;</a></span><span class="message">but I was hoping to use linux-tcc as the &quot;middle&quot; kernel in live-bootstrap, replacing Fiwix</span></div><div class="line" id="152825"><span class="nick" style="color:#8dd3c7"><a href="#152825" label="[15:28:25]">&lt;Googulator&gt;</a></span><span class="message">the &quot;middle&quot; kernel there needs to support either kexec() or real block storage to transition to the final one</span></div><div class="line" id="152928"><span class="nick" style="color:#8dd3c7"><a href="#152928" label="[15:29:28]">&lt;Googulator&gt;</a></span><span class="message">with kexec() strongly preferred, as using block storage will necessarily mean a regression in real hardware support</span></div><div class="line" id="153001"><span class="nick" style="color:#8dd3c7"><a href="#153001" label="[15:30:01]">&lt;Googulator&gt;</a></span><span class="message">since nothing can compete with modern Linux in terms of supporting real world block storage hardware</span></div><div class="line" id="153220"><span class="nick" style="color:#389600"><a href="#153220" label="[15:32:20]">&lt;aggi&gt;</a></span><span class="message">keeping a rootfs inside ram (before any linux version was loaded) seems preferrable</span></div><div class="line" id="153306"><span class="nick" style="color:#389600"><a href="#153306" label="[15:33:06]">&lt;aggi&gt;</a></span><span class="message">and such a rootfs must be available while kexec()/loading kernel, and thereafter to have access to the bootstrapped/compiled tcc.bin/make/coreutils etc</span></div><div class="line" id="153316"><span class="nick" style="color:#8dd3c7"><a href="#153316" label="[15:33:16]">&lt;Googulator&gt;</a></span><span class="message">i.e. there will always be some oddball OEM motherboard with a fake JMicron SATA chip that mainline Linux's AHCI driver has a quirk for, but silently writes corrupted data with linux-tcc's one</span></div><div class="line" id="153437"><span class="nick" style="color:#389600"><a href="#153437" label="[15:34:37]">&lt;aggi&gt;</a></span><span class="message">don't know how severe/common this problem is in practice</span></div><div class="line" id="153526"><span class="nick" style="color:#8dd3c7"><a href="#153526" label="[15:35:26]">&lt;Googulator&gt;</a></span><span class="message">it's just an example for the kind of problem we might miss if we let a simpler kernel deal with block storage</span></div><div class="line" id="153540"><span class="nick" style="color:#8dd3c7"><a href="#153540" label="[15:35:40]">&lt;Googulator&gt;</a></span><span class="message">but the elephant in the room is NVMe</span></div><div class="line" id="153646"><span class="nick" style="color:#389600"><a href="#153646" label="[15:36:46]">&lt;aggi&gt;</a></span><span class="message">my reasoning was, to guarantee at least some block-storage and networking always (bare-metal of cause)</span></div><div class="line" id="153725"><span class="nick" style="color:#389600"><a href="#153725" label="[15:37:25]">&lt;aggi&gt;</a></span><span class="message">usb-storage and usb-ethernet (the latter was a major headache with linux-2.4 so i'm glad at least this works in 10Mbps mode)</span></div><div class="line" id="153837"><span class="nick" style="color:#389600"><a href="#153837" label="[15:38:37]">&lt;aggi&gt;</a></span><span class="message">asix ax8872 (usb1/2 variant), but even this one has become rare in online shops</span></div><div class="line" id="154056"><span class="nick" style="color:#389600"><a href="#154056" label="[15:40:56]">&lt;aggi&gt;</a></span><span class="message">in any case, either linux-tcc or fiwix won't work with all hardware out there</span></div><div class="line" id="154141"><span class="nick" style="color:#8dd3c7"><a href="#154141" label="[15:41:41]">&lt;Googulator&gt;</a></span><span class="message">yeah, but we currently use Fiwix in such a way that it never has to deal with hardware at all, other than for printing to the screen</span></div><div class="line" id="154155"><span class="nick" style="color:#8dd3c7"><a href="#154155" label="[15:41:55]">&lt;Googulator&gt;</a></span><span class="message">a feature that's considered kind of expendable</span></div><div class="line" id="154222"><span class="nick" style="color:#8dd3c7"><a href="#154222" label="[15:42:22]">&lt;Googulator&gt;</a></span><span class="message">black or garbled screen until the final Linux is loaded is acceptable</span></div><div class="line" id="155608"><span class="nick" style="color:#389600"><a href="#155608" label="[15:56:08]">&lt;aggi&gt;</a></span><span class="message">thing is, the bootstrap up until bh0-&gt;fiwix-&gt;linux5 is solved already as-is</span></div><div class="line" id="155726"><span class="nick" style="color:#389600"><a href="#155726" label="[15:57:26]">&lt;aggi&gt;</a></span><span class="message">since i'm haunting linux-2.4 still for shrinking the entire dependency graph, in this case i would want to avoid a situation like bh0-&gt;fiwix-&gt;linux5/gcc-&gt; back to linux2/tcc</span></div><div class="line" id="155847"><span class="nick" style="color:#389600"><a href="#155847" label="[15:58:47]">&lt;aggi&gt;</a></span><span class="message">bh0-&gt;fiwix-&gt;linux2 seems feasible, maybe bh0-&gt;linux2 even (if the in-memory only rootfs can be done somehow)</span></div><div class="line" id="160052"><span class="nick" style="color:#8dd3c7"><a href="#160052" label="[16:00:52]">&lt;Googulator&gt;</a></span><span class="message">For mainline live-bootstrap, I'm hoping for bh0-&gt;linux2-&gt;linux5</span></div><div class="line" id="160112"><span class="nick" style="color:#8dd3c7"><a href="#160112" label="[16:01:12]">&lt;Googulator&gt;</a></span><span class="message">(actually linux4, since linux5 needs a compiler written in C++)</span></div><div class="line" id="160234"><span class="nick" style="color:#8dd3c7"><a href="#160234" label="[16:02:34]">&lt;Googulator&gt;</a></span><span class="message">hmm, but with linux2 replacing fiwix, maybe we can actually get a more modern GCC suitable for building a fully modern Linux in stage 2</span></div><div class="line" id="160303"><span class="nick" style="color:#8dd3c7"><a href="#160303" label="[16:03:03]">&lt;Googulator&gt;</a></span><span class="message">and with linux2's better memory management, the size of that kernel is also no longer an issue</span></div><div class="line" id="160359"><span class="nick" style="color:#389600"><a href="#160359" label="[16:03:59]">&lt;aggi&gt;</a></span><span class="message">the linux2-&gt;linux5 transition would be trivial (almost), because this merely covers the already available tcc-&gt;gcc4 bootstrap, and a regular kernel/bootloader compile/deployment</span></div><div class="line" id="160417"><span class="nick" style="color:#389600"><a href="#160417" label="[16:04:17]">&lt;aggi&gt;</a></span><span class="message">at that point even the kexec/reboot would be irelevant</span></div><div class="line" id="160758"><span class="nick" style="color:#389600"><a href="#160758" label="[16:07:58]">&lt;aggi&gt;</a></span><span class="message">confirming the whole linux-tcc inside chroot with tiny-bootstrap fork is a tad bit of work remaining</span></div><div class="line" id="160859"><span class="nick" style="color:#389600"><a href="#160859" label="[16:08:59]">&lt;aggi&gt;</a></span><span class="message">but i'm a little scared of re-iterating over the whole kexec/memory-handling/in-memory-only rootfs (with bh0 and/or fiwix)</span></div><div class="line" id="161100"><span class="nick" style="color:#389600"><a href="#161100" label="[16:11:00]">&lt;aggi&gt;</a></span><span class="message">furtheremore i do not want to encourage a live-bootstrap fork, because the current live-bootstrap does work, it's a decent solution as is</span></div><div class="line" id="161223"><span class="nick" style="color:#389600"><a href="#161223" label="[16:12:23]">&lt;aggi&gt;</a></span><span class="message">and so far, once things are forked as i did for kernel, gentoo-portage, a little libc, userspace etc. etc. i'm left all alone with it</span></div><div class="line" id="161403"><span class="nick" style="color:#8dd3c7"><a href="#161403" label="[16:14:03]">&lt;Googulator&gt;</a></span><span class="message">&quot;a regular kernel/bootloader compile/deployment&quot; - not in live-bootstrap</span></div><div class="line" id="161436"><span class="nick" style="color:#8dd3c7"><a href="#161436" label="[16:14:36]">&lt;Googulator&gt;</a></span><span class="message">because live-bootstrap can't afford to rely on linux2's hardware support</span></div><div class="line" id="161510"><span class="nick" style="color:#389600"><a href="#161510" label="[16:15:10]">&lt;aggi&gt;</a></span><span class="message">i was too thinking linux-2.4 could be a candidate for ultra-long-term availability (together the backported userspace) overall</span></div><div class="line" id="161614"><span class="nick" style="color:#389600"><a href="#161614" label="[16:16:14]">&lt;aggi&gt;</a></span><span class="message">(year 2007 OpenBSD tried before with i386-pcc too, but it never gained attention and i haven't got time nor mental resources remaining)</span></div><div class="line" id="161651"><span class="nick" style="color:#389600"><a href="#161651" label="[16:16:51]">&lt;aggi&gt;</a></span><span class="message">to retain some fallback *nix development host</span></div><div class="line" id="161753"><span class="nick" style="color:#389600"><a href="#161753" label="[16:17:53]">&lt;aggi&gt;</a></span><span class="message">even when that's the most boring</span></div><div class="line" id="162122"><span class="nick" style="color:#389600"><a href="#162122" label="[16:21:22]">&lt;aggi&gt;</a></span><span class="message">contacting universities and employers didn't yield anything, and i can't nor won't do it without</span></div><div class="line" id="213303"><span class="nick" style="color:#2e2a4a"><a href="#213303" label="[21:33:03]">&lt;notgull&gt;</a></span><span class="message">.au</span></div><br /></div></body></html>

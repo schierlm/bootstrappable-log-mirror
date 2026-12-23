@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-12.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="014126"><span class="nick" style="color:#389600"><a href="#014126" label="[01:41:26]">&lt;fossy&gt;</a></span><span class="message">well yes, that would imply javascript is bootstrappable, but my point is that before now, typescript was not bootstrappable</span></div><div class="line" id="021720"><span class="nick" style="color:#8dd3c7"><a href="#021720" label="[02:17:20]">&lt;jackdk&gt;</a></span><span class="message">Yeah I'm trying to get a sense of how much closer this has brought the GLB of the set of bootstrappable languages with advanced type systems, if at all</span></div><div class="line" id="024454"><span class="nick" style="color:#389600"><a href="#024454" label="[02:44:54]">&lt;fossy&gt;</a></span><span class="message">ahhh</span></div><div class="line" id="024524"><span class="nick" style="color:#389600"><a href="#024524" label="[02:45:24]">&lt;fossy&gt;</a></span><span class="message">hmm, interestingly, maybe a fair bit</span></div><div class="line" id="024542"><span class="nick" style="color:#389600"><a href="#024542" label="[02:45:42]">&lt;fossy&gt;</a></span><span class="message">(i would still hate to do any kind of systems programming in typescript, though, so it is probably not all that helpful)</span></div><div class="line" id="024559"><span class="nick" style="color:#389600"><a href="#024559" label="[02:45:59]">&lt;fossy&gt;</a></span><span class="message">but if quickjs could be compiled with tcc, we could get typescript before gcc</span></div><div class="line" id="084156"><span class="nick" style="color:#2e2a4a"><a href="#084156" label="[08:41:56]">&lt;lanodan&gt;</a></span><span class="message">would be kind of ironic for quickjs to not compile with tcc as both are from Fabrice Bellard</span></div><div class="line" id="084853"><span class="nick" style="color:#2e2a4a"><a href="#084853" label="[08:48:53]">&lt;lanodan&gt;</a></span><span class="message">quickjs-2024-01-13 works fine with a tcc 0.9.27_git20250106 seed from Alpine. At least `make CC=tcc AR=ar &amp;&amp; make CC=tcc AR=ar tests` works.</span></div><div class="line" id="085451"><span class="nick" style="color:#389600"><a href="#085451" label="[08:54:51]">&lt;fossy&gt;</a></span><span class="message">lol, that's interesting, that means we can get typescript before gcc</span></div><div class="line" id="085510"><span class="nick" style="color:#389600"><a href="#085510" label="[08:55:10]">&lt;fossy&gt;</a></span><span class="message">usefulness is probably incredibly limited, but interesting nevertheless</span></div><div class="line" id="085939"><span class="nick" style="color:#2e2a4a"><a href="#085939" label="[08:59:39]">&lt;lanodan&gt;</a></span><span class="message">Do we also get Go before gcc?</span></div><div class="line" id="090104"><span class="nick" style="color:#2e2a4a"><a href="#090104" label="[09:01:04]">&lt;lanodan&gt;</a></span><span class="message">As for usefulness… maybe as another way to script the bootstrap process? Like how I thought few times about picking up the lua stuff from Oasis Linux as lua is a bit better than shell sometimes.</span></div><div class="line" id="115620"><span class="nick" style="color:#6b8072"><a href="#115620" label="[11:56:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; The duktape JS VM is pretty solid and can be compiled with a stock tcc-0.9.27. Only supports ECMAScript 5.1 + typed arrays though (plus a couple of ES 6 features). I'm able to run my whole tcc_bootstrap_alt bootstrap path under duktape (and vice-versa, the bootstrap chain is able to bootstrap up to duktape). Duktape doesn't seemed to be maintained anymore though, the commits seemed to stop last year.</span></div><div class="line" id="115640"><span class="nick" style="color:#6b8072"><a href="#115640" label="[11:56:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; mujs is also pretty good if you only need ES 5.1 (without typed arrays).</span></div><div class="line" id="120739"><span class="nick" style="color:#6b8072"><a href="#120739" label="[12:07:39]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; <a rel="nofollow" href="https://github.com/cosinusoidally/tcc_bootstrap_alt/blob/master/m2min/M2_simple_asm.js">https://github.com/cosinusoidally/tcc_bootstrap_alt/blob/master/m2min/M2_simple_asm.js</a>  is a heavily cut down version of M2-Planet that I converted to JS. It's self hosted and can be compiled by various JS VMs and C compilers. It can't yet be compiled by a stock cc_x86/M2-Planet, but the process of getting it working under cc_x86/M2-Planet would be pretty trivial (in theory my js_to_c.c program might...</span></div><div class="line" id="120745"><span class="nick" style="color:#6b8072"><a href="#120745" label="[12:07:45]">&lt;matrix_bridge&gt;</a></span><span class="message">... already be able do it but I haven't checked).</span></div><div class="line" id="121106"><span class="nick" style="color:#6b8072"><a href="#121106" label="[12:11:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; The currently maintained version of quickjs does check it can build under tcc with it's CI <a rel="nofollow" href="https://github.com/quickjs-ng/quickjs">https://github.com/quickjs-ng/quickjs</a>  . It uses some recent mob version though.</span></div><div class="line" id="145403"><span class="nick" style="color:#6b8072"><a href="#145403" label="[14:54:03]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; I have considered porting mujs to a simplified dialect of C (since it's quite a bit smaller than quickjs, and mujs is already in a fairly conservative dialect or almost ansi C).</span></div><div class="line" id="145502"><span class="nick" style="color:#6b8072"><a href="#145502" label="[14:55:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; * of</span></div><div class="line" id="151648"><span class="nick" style="color:#80b1d3"><a href="#151648" label="[15:16:48]">&lt;oriansj&gt;</a></span><span class="message">gtker: Knight architecture is big endian (and it is supported in M2-Planet+mescc-tools)</span></div><div class="line" id="151907"><span class="nick" style="color:#80b1d3"><a href="#151907" label="[15:19:07]">&lt;oriansj&gt;</a></span><span class="message">stikonas: %0x12345678 is output in the endian form which is passed to M1 (or the implicit default for M0) x86 =? '78 56 34 12', knight =&gt; '12 34 56 78'</span></div><div class="line" id="152016"><span class="nick" style="color:#80b1d3"><a href="#152016" label="[15:20:16]">&lt;oriansj&gt;</a></span><span class="message">so %### is always the correct way to create a 32bit integer in M2-Planet ! and @ should only be used if one explicitly needs an 8 or 16 bit integer</span></div><div class="line" id="152056"><span class="nick" style="color:#80b1d3"><a href="#152056" label="[15:20:56]">&lt;oriansj&gt;</a></span><span class="message">doing !# !# !# !# is a surefire way to hit an endian problem later on.</span></div><div class="line" id="152142"><span class="nick" style="color:#80b1d3"><a href="#152142" label="[15:21:42]">&lt;oriansj&gt;</a></span><span class="message">evrial: you probably want to look at aggi's work it avoids GCC entirely.</span></div><div class="line" id="152348"><span class="nick" style="color:#80b1d3"><a href="#152348" label="[15:23:48]">&lt;oriansj&gt;</a></span><span class="message">janus: the simplest to bootstrap typed language is assembly (just most assemblers treat it all as a bag of bytes but there is nothing stopping proper type checking on every instruction)</span></div><div class="line" id="152413"><span class="nick" style="color:#80b1d3"><a href="#152413" label="[15:24:13]">&lt;oriansj&gt;</a></span><span class="message">The next simplest to bootstrap typed language is C</span></div><div class="line" id="152457"><span class="nick" style="color:#80b1d3"><a href="#152457" label="[15:24:57]">&lt;oriansj&gt;</a></span><span class="message">cosinusoidally: that would be neat to see.</span></div><div class="line" id="152511"><span class="nick" style="color:#80b1d3"><a href="#152511" label="[15:25:11]">&lt;oriansj&gt;</a></span><span class="message">might even make the Zig people happy</span></div><div class="line" id="152958"><span class="nick" style="color:#80b1d3"><a href="#152958" label="[15:29:58]">&lt;oriansj&gt;</a></span><span class="message">and for the simplest to bootstrap web experience: BBS (just need an serial port modem) and a working terminal; probably something one could extend builder-hex0 to support</span></div><div class="line" id="153630"><span class="nick" style="color:#80b1d3"><a href="#153630" label="[15:36:30]">&lt;oriansj&gt;</a></span><span class="message">there are even wifi modems for those not willing to go completely retro: <a rel="nofollow" href="https://github.com/stardot/esp8266_modem">https://github.com/stardot/esp8266_modem</a> </span></div><div class="line" id="163052"><span class="nick" style="color:#6d2462"><a href="#163052" label="[16:30:52]">&lt;aggi&gt;</a></span><span class="message">evrial: so far i've only published the linux-2.4 kernel fork</span></div><div class="line" id="163207"><span class="nick" style="color:#6d2462"><a href="#163207" label="[16:32:07]">&lt;aggi&gt;</a></span><span class="message">otherwise avoiding gcc/g++ and full support for tinycc with static linking is both alot of work and too feasible to accomplish</span></div><div class="line" id="163317"><span class="nick" style="color:#6d2462"><a href="#163317" label="[16:33:17]">&lt;aggi&gt;</a></span><span class="message">currently i am syncing the tinycc/static-linking/linux24/musl-libc system profile against latest upstream - almost done</span></div><div class="line" id="163417"><span class="nick" style="color:#6d2462"><a href="#163417" label="[16:34:17]">&lt;aggi&gt;</a></span><span class="message">last time i had time for sync/update was summer 2022, almost three years ago, that's how much work this was</span></div><div class="line" id="163516"><span class="nick" style="color:#6d2462"><a href="#163516" label="[16:35:16]">&lt;aggi&gt;</a></span><span class="message">so far all builds pass compile-time, the system boots, and alot of runtime testing remaining on todo</span></div><div class="line" id="163605"><span class="nick" style="color:#6d2462"><a href="#163605" label="[16:36:05]">&lt;aggi&gt;</a></span><span class="message">besides, alternative toolchain support with tinycc too establishes a baseline to switch to any other toolchain if desired (cproc/qbe etc.)</span></div><div class="line" id="163705"><span class="nick" style="color:#6d2462"><a href="#163705" label="[16:37:05]">&lt;aggi&gt;</a></span><span class="message">i'm still maintaining this mess within a fully forked portage tree, but this needs a re-write for any other packaging which would not depend on python</span></div><div class="line" id="164235"><span class="nick" style="color:#6d2462"><a href="#164235" label="[16:42:35]">&lt;aggi&gt;</a></span><span class="message">the idea is i can keep a fully forked portage tree that supports cross-compilation to a few ISAs, support for gcc47, support for either linux2 abi or linux5 and simplyfies dependency tracking</span></div><div class="line" id="164411"><span class="nick" style="color:#6d2462"><a href="#164411" label="[16:44:11]">&lt;aggi&gt;</a></span><span class="message">and of cause swapping toolchain to tinycc for x86, those tasks are complete, except a little regular cleanup/maintenance needed</span></div><div class="line" id="164521"><span class="nick" style="color:#6d2462"><a href="#164521" label="[16:45:21]">&lt;aggi&gt;</a></span><span class="message">bad news is, i would have preferred to retain portage, because no other system integration framework exists that could cover the complexity involved</span></div><div class="line" id="164600"><span class="nick" style="color:#6d2462"><a href="#164600" label="[16:46:00]">&lt;aggi&gt;</a></span><span class="message">but it is not feasible to keep portage/python self-hosting themselves for future development</span></div><div class="line" id="164726"><span class="nick" style="color:#6d2462"><a href="#164726" label="[16:47:26]">&lt;aggi&gt;</a></span><span class="message">hence a system-integration re-write for bootstrappable type packaging is mandatory, not optional with tinycc toolchain</span></div><div class="line" id="164833"><span class="nick" style="color:#6d2462"><a href="#164833" label="[16:48:33]">&lt;aggi&gt;</a></span><span class="message">furthermore linux2 ABI with musl-libc introduces a few limitations, yet i do not see a realistic chance to support any later or &quot;better&quot; kernel than linux-2.4 with tinycc</span></div><div class="line" id="164834"><span class="nick" style="color:#6b8072"><a href="#164834" label="[16:48:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; oriansj: So the correct output would really depend on what the underlying type is? I'm guessing a char array or struct of 8 chars wouldn't need to be &quot;endian aware&quot; for knight?</span></div><div class="line" id="180321"><span class="nick" style="color:#80b1d3"><a href="#180321" label="[18:03:21]">&lt;oriansj&gt;</a></span><span class="message">gtker: well strings don't have endian properties; ascii strings are big endian on all architectures.</span></div><div class="line" id="180410"><span class="nick" style="color:#80b1d3"><a href="#180410" label="[18:04:10]">&lt;oriansj&gt;</a></span><span class="message">and char arrays are just strings that may or may not be null terminated.</span></div><div class="line" id="180453"><span class="nick" style="color:#80b1d3"><a href="#180453" label="[18:04:53]">&lt;oriansj&gt;</a></span><span class="message">but a struct of 8 chars would be in the order defined by the compiler and it isn't architecture specific.</span></div><div class="line" id="180650"><span class="nick" style="color:#80b1d3"><a href="#180650" label="[18:06:50]">&lt;oriansj&gt;</a></span><span class="message">but for the sake of simplicity M2-Planet lays out the struct in memory in big endian order for all architectures.</span></div><div class="line" id="180753"><span class="nick" style="color:#80b1d3"><a href="#180753" label="[18:07:53]">&lt;oriansj&gt;</a></span><span class="message">Only integer and pointer words have endian properties and M1/hex2 handle those architecture specific details so that M2-Planet doesn't need to.</span></div><div class="line" id="193211"><span class="nick" style="color:#6b8072"><a href="#193211" label="[19:32:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; oriansj: So &quot;struct { char a; char b; char c; }&quot; would have a at offset 0?</span></div><br /></div></body></html>

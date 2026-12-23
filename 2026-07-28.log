@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-07-28.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="144523"><span class="nick" style="color:#389600"><a href="#144523" label="[14:45:23]">&lt;Googulator&gt;</a></span><span class="message">looks like Bazel can build without itself if protoc and its GRPC Java plugin are installed - both of those are normally built using Bazel, but protoc can also be built via cmake, and the GRPC plugin using gradle.</span></div><div class="line" id="144638"><span class="nick" style="color:#389600"><a href="#144638" label="[14:46:38]">&lt;Googulator&gt;</a></span><span class="message">But gradle itself is problematic, requiring a Scala compiler, which isn't bootstrapped</span></div><div class="line" id="220306"><span class="nick" style="color:#8dd3c7"><a href="#220306" label="[22:03:06]">&lt;notgull&gt;</a></span><span class="message">Yeah, I forgot scale isn’t bootstrapped</span></div><div class="line" id="220319"><span class="nick" style="color:#8dd3c7"><a href="#220319" label="[22:03:19]">&lt;notgull&gt;</a></span><span class="message">Do we have a theoretical way to bootstrap to there?</span></div><div class="line" id="221217"><span class="nick" style="color:#389600"><a href="#221217" label="[22:12:17]">&lt;Googulator&gt;</a></span><span class="message">Not without writing another Scala compiler in a language other than Scala</span></div><div class="line" id="221250"><span class="nick" style="color:#389600"><a href="#221250" label="[22:12:50]">&lt;Googulator&gt;</a></span><span class="message">Scala started out as proprietary; by the time it was open-sourced, it only had a self-hosted compiler</span></div><div class="line" id="221349"><span class="nick" style="color:#389600"><a href="#221349" label="[22:13:49]">&lt;Googulator&gt;</a></span><span class="message">Probably easier to write an Ant- or Maven-based build system for the GRPC plugin</span></div><div class="line" id="221453"><span class="nick" style="color:#389600"><a href="#221453" label="[22:14:53]">&lt;Googulator&gt;</a></span><span class="message">Ant is fully bootstrappable; Maven's bootstrap apparently relies on pregen files that enable it to be built with Ant</span></div><div class="line" id="221946"><span class="nick" style="color:#389600"><a href="#221946" label="[22:19:46]">&lt;Googulator&gt;</a></span><span class="message">Gradle also relies on Kotlin, which isn't bootstrapped either, but at least we do have code history back to when the language was still called Jet, at which point its compiler was written in Java, so it's just a matter of finding the right intermediate versions to build (like how Zig was done)</span></div><div class="line" id="225145"><span class="nick" style="color:#2e2a4a"><a href="#225145" label="[22:51:45]">&lt;lanodan&gt;</a></span><span class="message">Yeah, with problematic buildsystems probably easier to just rewrite for another buildsystem, or even slightly hardcode for a minimal version in a shell-script/makefile/…</span></div><div class="line" id="225317"><span class="nick" style="color:#8dd3c7"><a href="#225317" label="[22:53:17]">&lt;notgull&gt;</a></span><span class="message">Mhmm</span></div><div class="line" id="225746"><span class="nick" style="color:#8dd3c7"><a href="#225746" label="[22:57:46]">&lt;notgull&gt;</a></span><span class="message">Does Scala’s git history not go back far enough to its original compiler?</span></div><div class="line" id="230921"><span class="nick" style="color:#6b8072"><a href="#230921" label="[23:09:21]">&lt;siraben&gt;</a></span><span class="message">All this recursive training stuff in AI is reminding me of bootstrapping compilers</span></div><div class="line" id="230942"><span class="nick" style="color:#6b8072"><a href="#230942" label="[23:09:42]">&lt;siraben&gt;</a></span><span class="message">Each next LLM is more powerful than the next, so now labs can use their models to post-train their next model</span></div><div class="line" id="230958"><span class="nick" style="color:#6b8072"><a href="#230958" label="[23:09:58]">&lt;siraben&gt;</a></span><span class="message">first evals, then training, then actually designing the architecture</span></div><div class="line" id="231015"><span class="nick" style="color:#6b8072"><a href="#231015" label="[23:10:15]">&lt;siraben&gt;</a></span><span class="message">The end result would be an artifact that no human would have come up with in reasonable time</span></div><div class="line" id="231026"><span class="nick" style="color:#6b8072"><a href="#231026" label="[23:10:26]">&lt;siraben&gt;</a></span><span class="message">&lt;/end_philosophical_musing&gt;</span></div><div class="line" id="231803"><span class="nick" style="color:#80b1d3"><a href="#231803" label="[23:18:03]">&lt;roconnor&gt;</a></span><span class="message">If LLM are lossly compression functions, then training new models on older models keeps losing information until no information is left.</span></div><br /></div></body></html>

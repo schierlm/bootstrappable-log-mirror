@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-05.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="013038"><span class="nick" style="color:#389600"><a href="#013038" label="[01:30:38]">&lt;stikonas&gt;</a></span><span class="message">gtker, oriansj: unxz crash on riscv is apparently fixed!</span></div><div class="line" id="013249"><span class="nick" style="color:#389600"><a href="#013249" label="[01:32:49]">&lt;stikonas&gt;</a></span><span class="message">well, I was hoping that your (gtker) codegen unification work would help</span></div><div class="line" id="013251"><span class="nick" style="color:#389600"><a href="#013251" label="[01:32:51]">&lt;stikonas&gt;</a></span><span class="message">and apparently it did</span></div><div class="line" id="013312"><span class="nick" style="color:#389600"><a href="#013312" label="[01:33:12]">&lt;stikonas&gt;</a></span><span class="message">well, we also needed some of the earlier fixes that I did in <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/issues/77">https://github.com/oriansj/M2-Planet/issues/77</a> </span></div><div class="line" id="015201"><span class="nick" style="color:#389600"><a href="#015201" label="[01:52:01]">&lt;stikonas&gt;</a></span><span class="message">and this was the commit that fixed it <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/93/commits/22bf5026831456b1bd3a16f96d7ceeb65c5e70f3">https://github.com/oriansj/M2-Planet/pull/93/commits/22bf5026831456b1bd3a16f96d7ceeb65c5e70f3</a> </span></div><div class="line" id="015237"><span class="nick" style="color:#389600"><a href="#015237" label="[01:52:37]">&lt;stikonas&gt;</a></span><span class="message">though I don't yet understand what was wrong...</span></div><div class="line" id="153349"><span class="nick" style="color:#8dd3c7"><a href="#153349" label="[15:33:49]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: Perhaps it was the check for &quot;value &gt;= -2048&quot;?</span></div><div class="line" id="153554"><span class="nick" style="color:#8dd3c7"><a href="#153554" label="[15:35:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; oriansj: Rather than doing variadic arguments through the globals like you mentioned previously, what about having both an argument and local pointer? That way we wouldn't need to detect anything, just push args to the stack like normal and use the relevant pointer for addressing?</span></div><div class="line" id="160959"><span class="nick" style="color:#8dd3c7"><a href="#160959" label="[16:09:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker could be</span></div><div class="line" id="161037"><span class="nick" style="color:#8dd3c7"><a href="#161037" label="[16:10:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I guess offsets are negative</span></div><div class="line" id="162153"><span class="nick" style="color:#8dd3c7"><a href="#162153" label="[16:21:53]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: I think we have two more places in riscv where simple addi is used</span></div><div class="line" id="162209"><span class="nick" style="color:#8dd3c7"><a href="#162209" label="[16:22:09]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But so far that hasn't caused bugs</span></div><div class="line" id="162220"><span class="nick" style="color:#8dd3c7"><a href="#162220" label="[16:22:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Though it might with variadic args</span></div><div class="line" id="162308"><span class="nick" style="color:#8dd3c7"><a href="#162308" label="[16:23:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Inside the &quot;bool == TRUE&quot; block in &quot;function_call&quot;?</span></div><div class="line" id="162401"><span class="nick" style="color:#8dd3c7"><a href="#162401" label="[16:24:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Yeah</span></div><div class="line" id="162422"><span class="nick" style="color:#8dd3c7"><a href="#162422" label="[16:24:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/issues/77">https://github.com/oriansj/M2-Planet/issues/77</a> </span></div><div class="line" id="162428"><span class="nick" style="color:#8dd3c7"><a href="#162428" label="[16:24:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And variable load</span></div><div class="line" id="173742"><span class="nick" style="color:#8dd3c7"><a href="#173742" label="[17:37:42]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; I'll take a look when I get the time. Won't make it into the current PR but it's definitely on my prio list. I'll probably also add functions for &quot;add&quot; and &quot;mul&quot; since we use those in &quot;freeform&quot; a couple of places</span></div><div class="line" id="183226"><span class="nick" style="color:#8dd3c7"><a href="#183226" label="[18:32:26]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Sure no rush...</span></div><div class="line" id="202318"><span class="nick" style="color:#389600"><a href="#202318" label="[20:23:18]">&lt;stikonas&gt;</a></span><span class="message">gtker: I've merged your PR but now I've started testing it with stage0-posix and it crashes</span></div><div class="line" id="202329"><span class="nick" style="color:#389600"><a href="#202329" label="[20:23:29]">&lt;stikonas&gt;</a></span><span class="message">in &quot;./AMD64/artifact/blood-elf-0 --64 --little-endian -f ./AMD64/artifact/M1-macro-0.M1 -o ./AMD64/artifact/M1-macro-0-footer.M1&quot;</span></div><div class="line" id="202346"><span class="nick" style="color:#389600"><a href="#202346" label="[20:23:46]">&lt;stikonas&gt;</a></span><span class="message">oh, I didn't pull in M2libc...</span></div><div class="line" id="202409"><span class="nick" style="color:#389600"><a href="#202409" label="[20:24:09]">&lt;stikonas&gt;</a></span><span class="message">now it works</span></div><div class="line" id="215842"><span class="nick" style="color:#389600"><a href="#215842" label="[21:58:42]">&lt;stikonas&gt;</a></span><span class="message">ok, I pushed stage0-posix update now</span></div><div class="line" id="215907"><span class="nick" style="color:#389600"><a href="#215907" label="[21:59:07]">&lt;stikonas&gt;</a></span><span class="message">ekaitz: ^^ this fixes that unxz crash on risc-v that we saw a year ago on M2-Planet</span></div><div class="line" id="215928"><span class="nick" style="color:#2e2a4a"><a href="#215928" label="[21:59:28]">&lt;ekaitz&gt;</a></span><span class="message">i don't remember the crash lol</span></div><div class="line" id="215929"><span class="nick" style="color:#389600"><a href="#215929" label="[21:59:29]">&lt;stikonas&gt;</a></span><span class="message">well, it was a couple of commits by me and gtker to fix it</span></div><div class="line" id="215940"><span class="nick" style="color:#389600"><a href="#215940" label="[21:59:40]">&lt;stikonas&gt;</a></span><span class="message">basically unxz was crashing when built with M2-Planet</span></div><div class="line" id="215949"><span class="nick" style="color:#389600"><a href="#215949" label="[21:59:49]">&lt;stikonas&gt;</a></span><span class="message">so I had to rebuild it with tcc</span></div><div class="line" id="220007"><span class="nick" style="color:#389600"><a href="#220007" label="[22:00:07]">&lt;stikonas&gt;</a></span><span class="message">thre reason is more interesting though...</span></div><div class="line" id="220033"><span class="nick" style="color:#389600"><a href="#220033" label="[22:00:33]">&lt;stikonas&gt;</a></span><span class="message">in M2-Planet I was often using addi  to load numbers into registers</span></div><div class="line" id="220040"><span class="nick" style="color:#389600"><a href="#220040" label="[22:00:40]">&lt;stikonas&gt;</a></span><span class="message">and it was failing with e.g. large types</span></div><div class="line" id="220044"><span class="nick" style="color:#389600"><a href="#220044" label="[22:00:44]">&lt;stikonas&gt;</a></span><span class="message">e.g. big structs</span></div><div class="line" id="220058"><span class="nick" style="color:#389600"><a href="#220058" label="[22:00:58]">&lt;stikonas&gt;</a></span><span class="message">e.g. if sizeof(type) was more than 11 bits...</span></div><div class="line" id="220109"><span class="nick" style="color:#389600"><a href="#220109" label="[22:01:09]">&lt;stikonas&gt;</a></span><span class="message">anyway, all fixed now</span></div><div class="line" id="221652"><span class="nick" style="color:#2e2a4a"><a href="#221652" label="[22:16:52]">&lt;ekaitz&gt;</a></span><span class="message">oh i see</span></div><div class="line" id="221655"><span class="nick" style="color:#2e2a4a"><a href="#221655" label="[22:16:55]">&lt;ekaitz&gt;</a></span><span class="message">great news!</span></div><br /></div></body></html>

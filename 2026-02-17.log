@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-17.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="111246"><span class="nick" style="color:#389600"><a href="#111246" label="[11:12:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; @aggi in terms of riscv emulation there is also <a rel="nofollow" href="https://bellard.org/tinyemu/">https://bellard.org/tinyemu/</a>  . Not sure how complete it is though. It's not had a release for a few years. Is much smaller that qemu.</span></div><div class="line" id="113714"><span class="nick" style="color:#8dd3c7"><a href="#113714" label="[11:37:14]">&lt;aggi&gt;</a></span><span class="message">cosinusoidally: intersting</span></div><div class="line" id="113829"><span class="nick" style="color:#8dd3c7"><a href="#113829" label="[11:38:29]">&lt;aggi&gt;</a></span><span class="message">digging into documentation <a rel="nofollow" href="https://bellard.org/tinyemu/buildroot.html:">https://bellard.org/tinyemu/buildroot.html:</a>  gcc7/glibc/linux4|5 is territory i won't step onto myself</span></div><div class="line" id="113921"><span class="nick" style="color:#8dd3c7"><a href="#113921" label="[11:39:21]">&lt;aggi&gt;</a></span><span class="message">meanwhile riscv-tcc made signifcant progress, but it probably won't suffice for mentioned kernel versions i think</span></div><div class="line" id="113956"><span class="nick" style="color:#8dd3c7"><a href="#113956" label="[11:39:56]">&lt;aggi&gt;</a></span><span class="message">nonetheless i'll try to zip tinyemu into an ebuild here, to compile at least this with tcc to bundle with TinyCC/OS</span></div><div class="line" id="114039"><span class="nick" style="color:#8dd3c7"><a href="#114039" label="[11:40:39]">&lt;aggi&gt;</a></span><span class="message">something else i've found: there has been KQEMU for linux-2.4 already ... i'll certainly check this out to test with linux-tcc kernel</span></div><div class="line" id="114145"><span class="nick" style="color:#8dd3c7"><a href="#114145" label="[11:41:45]">&lt;aggi&gt;</a></span><span class="message">because with this, TinyCC/OS could become a powerful virtualization host system even, even when that's with qemu-0.14.1 (or earlier) only</span></div><div class="line" id="120233"><span class="nick" style="color:#8dd3c7"><a href="#120233" label="[12:02:33]">&lt;aggi&gt;</a></span><span class="message">can't find the linux-2.4 kvm-mod patchset (although it's mentioned online these existed)</span></div><div class="line" id="120302"><span class="nick" style="color:#8dd3c7"><a href="#120302" label="[12:03:02]">&lt;aggi&gt;</a></span><span class="message">not important</span></div><div class="line" id="122919"><span class="nick" style="color:#8dd3c7"><a href="#122919" label="[12:29:19]">&lt;aggi&gt;</a></span><span class="message">TinyEMU make -&gt; x86_machine.c:50: error: include file 'linux/kvm.h' not found</span></div><div class="line" id="123025"><span class="nick" style="color:#8dd3c7"><a href="#123025" label="[12:30:25]">&lt;aggi&gt;</a></span><span class="message">ok, that's linux-2.6 realm if i didn't backport kvm to linux-tcc (besides CLOCK_MONOTONIC on TODO i fear)</span></div><div class="line" id="123434"><span class="nick" style="color:#8dd3c7"><a href="#123434" label="[12:34:34]">&lt;aggi&gt;</a></span><span class="message">another option is transitioning to &gt;=linux-2.6 alltogether, but that's almost 10fold the amount of lines of code for kernel again (given fiwix reference with 50000LoC!)</span></div><div class="line" id="123552"><span class="nick" style="color:#8dd3c7"><a href="#123552" label="[12:35:52]">&lt;aggi&gt;</a></span><span class="message">and those kernel's Kbuild is different (pre-generated headers from gcc -S needed, maybe too linker-script support all of which locks into llvm/c++ and/or GNU/g++)</span></div><div class="line" id="123656"><span class="nick" style="color:#8dd3c7"><a href="#123656" label="[12:36:56]">&lt;aggi&gt;</a></span><span class="message">so, the easiest option would be to backport riscv64 and aarch64 to qemu-0.14.1 (without kvm acceleration) to provide a development emulation host for this</span></div><div class="line" id="123922"><span class="nick" style="color:#8dd3c7"><a href="#123922" label="[12:39:22]">&lt;aggi&gt;</a></span><span class="message">i recall a remark from my computer science professor at Telekom more than 20years ago, who objected to the &quot;virtualization&quot; (&quot;cloud&quot;) trend at that time already</span></div><div class="line" id="123959"><span class="nick" style="color:#8dd3c7"><a href="#123959" label="[12:39:59]">&lt;aggi&gt;</a></span><span class="message">and indeed, virtualization re-shaped entire computer science landscape fundementally</span></div><div class="line" id="124122"><span class="nick" style="color:#8dd3c7"><a href="#124122" label="[12:41:22]">&lt;aggi&gt;</a></span><span class="message">the most recent qemu-bundle.tar.gz alone, that is almost 150MiB of sources, plus the toolchain bloat pulled into for g++/c++/c11</span></div><div class="line" id="124209"><span class="nick" style="color:#8dd3c7"><a href="#124209" label="[12:42:09]">&lt;aggi&gt;</a></span><span class="message">that's hundreds of millions of lines of code to kickstart some riscv64 and/or aarch64 bootcode development on some emulation host</span></div><div class="line" id="124423"><span class="nick" style="color:#8dd3c7"><a href="#124423" label="[12:44:23]">&lt;aggi&gt;</a></span><span class="message">after all, i got bundled tinycc/linux2.4 with qemu-0.14 and this does offer rather many emulation hosts for development already</span></div><br /></div></body></html>

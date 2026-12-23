@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-11-07.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="034117"><span class="nick" style="color:#389600"><a href="#034117" label="[03:41:17]">&lt;fossy&gt;</a></span><span class="message">I don't think bootstrappable LLMs is possible</span></div><div class="line" id="034148"><span class="nick" style="color:#389600"><a href="#034148" label="[03:41:48]">&lt;fossy&gt;</a></span><span class="message">any output of an LLM is almost always never going to be reproducible</span></div><div class="line" id="034155"><span class="nick" style="color:#389600"><a href="#034155" label="[03:41:55]">&lt;fossy&gt;</a></span><span class="message">so I don't think that's a route we should think much about</span></div><div class="line" id="034223"><span class="nick" style="color:#389600"><a href="#034223" label="[03:42:23]">&lt;fossy&gt;</a></span><span class="message">(I mean, it can be given the right LLM parameters and input, but no one is using LLMs this way)</span></div><div class="line" id="034305"><span class="nick" style="color:#389600"><a href="#034305" label="[03:43:05]">&lt;fossy&gt;</a></span><span class="message">unlike other kinds of generated code, LLM-generated code is, in principle, human readable</span></div><div class="line" id="034340"><span class="nick" style="color:#389600"><a href="#034340" label="[03:43:40]">&lt;fossy&gt;</a></span><span class="message">but the code it produces is often copious, and, as oriansj correctly points out, often not understood by anyone</span></div><div class="line" id="034506"><span class="nick" style="color:#389600"><a href="#034506" label="[03:45:06]">&lt;fossy&gt;</a></span><span class="message">the signal that &quot;X committed this code/X owns this project&quot; no longer means &quot;X wrote this code&quot;, and so I think the question of &quot;to what extent do you trust the code&quot; has changed significantly, because most of the historical signals are meaningless if you don't trust the output of LLMs</span></div><div class="line" id="034537"><span class="nick" style="color:#389600"><a href="#034537" label="[03:45:37]">&lt;fossy&gt;</a></span><span class="message">&quot;X wrote this code&quot; --&gt; &quot;X wrote/endorses this code&quot;</span></div><div class="line" id="034645"><span class="nick" style="color:#389600"><a href="#034645" label="[03:46:45]">&lt;fossy&gt;</a></span><span class="message">overall, I think the LLM question actually moves up the chain of trust a bit; because I think LLM-generated code is still &quot;source code&quot;, just source code that no one understands....</span></div><div class="line" id="034714"><span class="nick" style="color:#389600"><a href="#034714" label="[03:47:14]">&lt;fossy&gt;</a></span><span class="message">and for bootstrapping, I think understandability of the bootstrap path is critical, because it is very easy to cheat in bootstrapping (regardless of your definition of bootstrapping)</span></div><div class="line" id="034834"><span class="nick" style="color:#389600"><a href="#034834" label="[03:48:34]">&lt;fossy&gt;</a></span><span class="message">one plus for LLMs in my experimentation is that they seem to help a lot with the process of &quot;given version N of this compiler, find the latest version M &gt; N s.t. version N can compile version M&quot;, which i have previously found very tedious and dry work</span></div><div class="line" id="053539"><span class="nick" style="color:#8dd3c7"><a href="#053539" label="[05:35:39]">&lt;jaredef&gt;</a></span><span class="message">fossy: depending on how one interprets “bootstrapping” when it comes to LLM’s; it may or may not be possible. I don’t think it is necessarily impossible, but deterministic output is almost mandatory.</span></div><div class="line" id="053645"><span class="nick" style="color:#8dd3c7"><a href="#053645" label="[05:36:45]">&lt;jaredef&gt;</a></span><span class="message">For instance, I’ve shown that a very small model (~23,000 parameters) is capable of learning a universal Turing machine. It is a Transformer, but certainly not a large language model. But the point is that you may not need an LLM, at least not initially.</span></div><div class="line" id="053740"><span class="nick" style="color:#8dd3c7"><a href="#053740" label="[05:37:40]">&lt;jaredef&gt;</a></span><span class="message">The most important thing is that it shows that learned weights can be deterministic. You can train it in your browser and run Busy Beaver, and other programs: <a rel="nofollow" href="https://umt.ourc.dev">https://umt.ourc.dev</a> </span></div><div class="line" id="055654"><span class="nick" style="color:#389600"><a href="#055654" label="[05:56:54]">&lt;fossy&gt;</a></span><span class="message">yes, deterministic output seems mandatory to me. that's interesting that it's possible. Certainly though, you need to have this in mind from the get go</span></div><div class="line" id="055719"><span class="nick" style="color:#389600"><a href="#055719" label="[05:57:19]">&lt;fossy&gt;</a></span><span class="message">other kinds of generated code can usually be reproduced even if the original developer never intended such, but not llm generated code</span></div><div class="line" id="123250"><span class="nick" style="color:#2e2a4a"><a href="#123250" label="[12:32:50]">&lt;crazychaoz&gt;</a></span><span class="message">for me it has been amazing. first finding and building &gt; 300 versions of a scala compiler out of 90k commits is inhumane itself, and the whole &quot;yeah, i did something on my dev branch, here is the working .jar&quot; that plagues scala/ a lot of the ancient projects, the automated patch writing and testing is out of this world</span></div><div class="line" id="123538"><span class="nick" style="color:#2e2a4a"><a href="#123538" label="[12:35:38]">&lt;crazychaoz&gt;</a></span><span class="message">and now there is a starting point for anybody that actually wants to do JVM languages, a first actual path for something that has never been planned</span></div><div class="line" id="123808"><span class="nick" style="color:#2e2a4a"><a href="#123808" label="[12:38:08]">&lt;crazychaoz&gt;</a></span><span class="message">my LLM riddled code isn't perfect, but i dare say its good enough for my paper argument (i have proof that scala latestand kotlin latest can be built from source to match the upstream distributions bit-for-bit; gradle is still some way off)</span></div><div class="line" id="124352"><span class="nick" style="color:#6b8072"><a href="#124352" label="[12:43:52]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; fossy: is undeniably correct that understandability is the most critical factor.</span></div><div class="line" id="124446"><span class="nick" style="color:#6b8072"><a href="#124446" label="[12:44:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; If you and all of us don’t understand it, then we can’t trust it.</span></div><div class="line" id="172833"><span class="nick" style="color:#8dd3c7"><a href="#172833" label="[17:28:33]">&lt;jaredef&gt;</a></span><span class="message">Jeremiah Orians: I agree that comprehensibility is a must. How much of trust is social proof, and how much is comprehensibility? Social proof is important no doubt, but it seems to be more fundamental that the code *can* be understood, rather than if it is (currently) understood by anyone.</span></div><div class="line" id="172943"><span class="nick" style="color:#8dd3c7"><a href="#172943" label="[17:29:43]">&lt;jaredef&gt;</a></span><span class="message">For instance, I’ve poured many hours into auditing my bootstrap, but in comparison to you and stikonas, et al here, my efforts and the social proof that could be derived there from are almost worthless and wouldn’t be worth considering trustworthy.</span></div><div class="line" id="173055"><span class="nick" style="color:#8dd3c7"><a href="#173055" label="[17:30:55]">&lt;jaredef&gt;</a></span><span class="message">Nevertheless, I know that I or anyone else can just point an agent at the bootstrap source and do an adversarial code review that would detect a defect or malicious addition; much quicker than any human can.</span></div><div class="line" id="173549"><span class="nick" style="color:#80b1d3"><a href="#173549" label="[17:35:49]">&lt;roconnor&gt;</a></span><span class="message">In an alternate universe we would bootstrap a proof assistant, and from that point on we would &quot;merely&quot; need comprehesable specifications.</span></div><div class="line" id="173759"><span class="nick" style="color:#8dd3c7"><a href="#173759" label="[17:37:59]">&lt;jaredef&gt;</a></span><span class="message">I think we are in that alternate universe already! Working on gathering my spec for at least the first few rungs of my bootstrap and will open source.</span></div><div class="line" id="173825"><span class="nick" style="color:#8dd3c7"><a href="#173825" label="[17:38:25]">&lt;jaredef&gt;</a></span><span class="message">With that said, I think the bootstrappable community is more valuable now than ever. I’ve done something that even the big labs have not produced yet. But when they do, I think they’ll be knocking on your doors!</span></div><div class="line" id="210007"><span class="nick" style="color:#6d2462"><a href="#210007" label="[21:00:07]">&lt;siraben&gt;</a></span><span class="message">LLMs are very useful tools for alleviating lots of tedious parts of building bootstraps but we must not lose sight of the spirit and goal</span></div><div class="line" id="210054"><span class="nick" style="color:#6d2462"><a href="#210054" label="[21:00:54]">&lt;siraben&gt;</a></span><span class="message">I read every single function and module in the C compiler in Haskell for <a rel="nofollow" href="https://github.com/siraben/blynn-bootstrap">https://github.com/siraben/blynn-bootstrap</a>  . Recently I reached out to blynn and he liked the project personally, which I thought was great</span></div><div class="line" id="210134"><span class="nick" style="color:#6d2462"><a href="#210134" label="[21:01:34]">&lt;siraben&gt;</a></span><span class="message">I have a vibed Mini ML PR in that repo too but I don't think I can ever merge it because it's not as understandable or too bespoke rather than HCC which actually can be compiled by ghc</span></div><br /></div></body></html>

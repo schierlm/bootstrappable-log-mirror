@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-09-05.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="000010"><span class="nick" style="color:#389600"><a href="#000010" label="[00:00:10]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; No, static binding but enabling build specialization</span></div><div class="line" id="000126"><span class="nick" style="color:#8dd3c7"><a href="#000126" label="[00:01:26]">&lt;roconnor&gt;</a></span><span class="message">Then I don't understand. If the artefact of a build dependency changes, it is natural to recompile the thing that depends on it.</span></div><div class="line" id="000238"><span class="nick" style="color:#2e2a4a"><a href="#000238" label="[00:02:38]">&lt;stikonas&gt;</a></span><span class="message">ideally maybe, but that will turn all your updates into constant world recompiles</span></div><div class="line" id="000257"><span class="nick" style="color:#389600"><a href="#000257" label="[00:02:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; No; because the only thing that changed was its build recipe; not its unique identifier</span></div><div class="line" id="000346"><span class="nick" style="color:#8dd3c7"><a href="#000346" label="[00:03:46]">&lt;roconnor&gt;</a></span><span class="message">But that implies the dependency changes out from underneath another package, which requiers dynamic linking.</span></div><div class="line" id="000548"><span class="nick" style="color:#389600"><a href="#000548" label="[00:05:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; No; it means that there can be a different recipe for the same output both of which may be acceptable inputs for other packages</span></div><div class="line" id="000632"><span class="nick" style="color:#8dd3c7"><a href="#000632" label="[00:06:32]">&lt;roconnor&gt;</a></span><span class="message">How do you relink the thing depending on the changed package without recompiling it?</span></div><div class="line" id="000805"><span class="nick" style="color:#389600"><a href="#000805" label="[00:08:05]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; You recompile or have a program that patches the binaries</span></div><div class="line" id="000908"><span class="nick" style="color:#389600"><a href="#000908" label="[00:09:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Or just use the old version of the linked thing</span></div><div class="line" id="000943"><span class="nick" style="color:#389600"><a href="#000943" label="[00:09:43]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; That is a user’s choice to make</span></div><div class="line" id="001000"><span class="nick" style="color:#8dd3c7"><a href="#001000" label="[00:10:00]">&lt;roconnor&gt;</a></span><span class="message">FWIW, there is a function in Nix call &quot;replace runtime dependenies&quot; that does this sort of binary patching.  Of course it isn't quite the system you are imagining, but it gets you much of the way there.  Usefull when bash has a critical bug.</span></div><div class="line" id="001043"><span class="nick" style="color:#8dd3c7"><a href="#001043" label="[00:10:43]">&lt;roconnor&gt;</a></span><span class="message">I was able to rebuild my system with an new bash in 5 minutes.</span></div><div class="line" id="001135"><span class="nick" style="color:#389600"><a href="#001135" label="[00:11:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well yes; nixos and guix are 97% of what I want and why I have not built up enough motivation to pursue the idea further</span></div><div class="line" id="001156"><span class="nick" style="color:#389600"><a href="#001156" label="[00:11:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; (Very partial to Guix)</span></div><div class="line" id="001220"><span class="nick" style="color:#8dd3c7"><a href="#001220" label="[00:12:20]">&lt;roconnor&gt;</a></span><span class="message">Partial to Guix because of syntactic reasons?</span></div><div class="line" id="001732"><span class="nick" style="color:#389600"><a href="#001732" label="[00:17:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Just found it a better match for my preferences.</span></div><div class="line" id="001824"><span class="nick" style="color:#389600"><a href="#001824" label="[00:18:24]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Although they tend to depreciate various bits in my configuration every year.</span></div><div class="line" id="001956"><span class="nick" style="color:#389600"><a href="#001956" label="[00:19:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; <a rel="nofollow" href="https://git.sr.ht/~oriansj/System_setup/tree/main/item/install%20guixsd.txt">https://git.sr.ht/~oriansj/System_setup/tree/main/item/install%20guixsd.txt</a> </span></div><div class="line" id="002241"><span class="nick" style="color:#389600"><a href="#002241" label="[00:22:41]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Not that my system setups are that complicated</span></div><div class="line" id="010430"><span class="nick" style="color:#6b8072"><a href="#010430" label="[01:04:30]">&lt;aggi&gt;</a></span><span class="message">Andrius tikonas&gt; eventually you hit a case where static binaries don't work well for some projects</span></div><div class="line" id="010435"><span class="nick" style="color:#6b8072"><a href="#010435" label="[01:04:35]">&lt;aggi&gt;</a></span><span class="message">Andrius tikonas&gt; I think in live-bootstrap we first hit that point with python</span></div><div class="line" id="010453"><span class="nick" style="color:#6b8072"><a href="#010453" label="[01:04:53]">&lt;aggi&gt;</a></span><span class="message">i'll allow myself to elaborate a little further, mostly distribution-agnostic</span></div><div class="line" id="010520"><span class="nick" style="color:#6b8072"><a href="#010520" label="[01:05:20]">&lt;aggi&gt;</a></span><span class="message">since i've approached this from the tcc-toolchain support perspective, i did succeed with a python3.8.static compiled/linked with tcc here</span></div><div class="line" id="010549"><span class="nick" style="color:#6b8072"><a href="#010549" label="[01:05:49]">&lt;aggi&gt;</a></span><span class="message">sufficient to retain gentoo-portage tooling (which needs a notable amount of static modules linked)</span></div><div class="line" id="010631"><span class="nick" style="color:#6b8072"><a href="#010631" label="[01:06:31]">&lt;aggi&gt;</a></span><span class="message">in conjunction with cross-compilation the whole approach raised that many concerns, i rather abstain from gentoo-portage entirely</span></div><div class="line" id="010646"><span class="nick" style="color:#6b8072"><a href="#010646" label="[01:06:46]">&lt;aggi&gt;</a></span><span class="message">because i've had to fork and block gentoo-portage itself too for that reason</span></div><div class="line" id="010758"><span class="nick" style="color:#6b8072"><a href="#010758" label="[01:07:58]">&lt;aggi&gt;</a></span><span class="message">finally ~500ebuilds of precious foss C-software are waiting for re-integration/re-packaging here</span></div><div class="line" id="010819"><span class="nick" style="color:#6b8072"><a href="#010819" label="[01:08:19]">&lt;aggi&gt;</a></span><span class="message">notable efforts which i consider less concerning than the python-dependency</span></div><div class="line" id="010852"><span class="nick" style="color:#6b8072"><a href="#010852" label="[01:08:52]">&lt;aggi&gt;</a></span><span class="message">and i've concluded, the live-bootstrap configurator steps/ system itself seems a reasonable approach to maintain a bootstrappable distro</span></div><div class="line" id="011002"><span class="nick" style="color:#6b8072"><a href="#011002" label="[01:10:02]">&lt;aggi&gt;</a></span><span class="message">which intersects with cross-compilation concerns, considered less relevant if a distro can be fully bootstrapped natively</span></div><div class="line" id="011137"><span class="nick" style="color:#6b8072"><a href="#011137" label="[01:11:37]">&lt;aggi&gt;</a></span><span class="message">in the end, software such as python must remain fully optional</span></div><div class="line" id="011206"><span class="nick" style="color:#6b8072"><a href="#011206" label="[01:12:06]">&lt;aggi&gt;</a></span><span class="message">perl/autotools complicate the situation further, in the same context</span></div><div class="line" id="011247"><span class="nick" style="color:#6b8072"><a href="#011247" label="[01:12:47]">&lt;aggi&gt;</a></span><span class="message">yet looking at cdrtools for example (a highly relevant component for live-bootstrap imo), which seeked to resemble autotools behaviour in their build-system without perl/autotools</span></div><div class="line" id="011312"><span class="nick" style="color:#6b8072"><a href="#011312" label="[01:13:12]">&lt;aggi&gt;</a></span><span class="message">that's too indefinite pain, probably less then keeping a perl5.static for this</span></div><div class="line" id="011416"><span class="nick" style="color:#6b8072"><a href="#011416" label="[01:14:16]">&lt;aggi&gt;</a></span><span class="message">gladly i could confirm this, a most recent perl5.static version passing with tinycc here</span></div><div class="line" id="011456"><span class="nick" style="color:#6b8072"><a href="#011456" label="[01:14:56]">&lt;aggi&gt;</a></span><span class="message">for as long as i wouldn't need to cross-compile that one</span></div><div class="line" id="011641"><span class="nick" style="color:#6b8072"><a href="#011641" label="[01:16:41]">&lt;aggi&gt;</a></span><span class="message">another side-note, today some x86 NASM assembler booked arrived, which i'll need when seeing to syslinux/isolinux.bin shall comply with live-bootstrap criteria</span></div><div class="line" id="011734"><span class="nick" style="color:#6b8072"><a href="#011734" label="[01:17:34]">&lt;aggi&gt;</a></span><span class="message">so we can then cdrecord a live-bootstrap output onto cd-rw early during bootstrapping, without python/perl/autotools</span></div><div class="line" id="011813"><span class="nick" style="color:#6b8072"><a href="#011813" label="[01:18:13]">&lt;aggi&gt;</a></span><span class="message">the only piece there which would need perl, is isohybrid support for usb-flash, which can be moved into later stages of bootstrapping</span></div><div class="line" id="011922"><span class="nick" style="color:#6b8072"><a href="#011922" label="[01:19:22]">&lt;aggi&gt;</a></span><span class="message">because that's my argument, sorry to repeat it: of cause python/perl/... must be bootstrapped, but those should remain optional in the early stages</span></div><div class="line" id="012109"><span class="nick" style="color:#6b8072"><a href="#012109" label="[01:21:09]">&lt;aggi&gt;</a></span><span class="message">for make_bootable a linux2-tcc/busybox/tcc/vi x86_32-live.iso</span></div><div class="line" id="012722"><span class="nick" style="color:#6b8072"><a href="#012722" label="[01:27:22]">&lt;aggi&gt;</a></span><span class="message">a major burden with this one remaining, is year2038, another open task to prolong it's lifetime beyond</span></div><div class="line" id="022643"><span class="nick" style="color:#80b1d3"><a href="#022643" label="[02:26:43]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">The guile psyntax bootstrapping has been updated to work with upstream: <a rel="nofollow" href="https://github.com/schierlm/guile-psyntax-bootstrapping/pull/2">https://github.com/schierlm/guile-psyntax-bootstrapping/pull/2</a> </span></div><div class="line" id="022848"><span class="nick" style="color:#80b1d3"><a href="#022848" label="[02:28:48]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">More testing is very welcome, as I'm still in the middle of the build process</span></div><div class="line" id="023042"><span class="nick" style="color:#80b1d3"><a href="#023042" label="[02:30:42]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">Hopefully it can be merged into Guile</span></div><div class="line" id="023231"><span class="nick" style="color:#80b1d3"><a href="#023231" label="[02:32:31]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">credits to schierlm, who did most of the fixing</span></div><div class="line" id="031236"><span class="nick" style="color:#6d2462"><a href="#031236" label="[03:12:36]">&lt;xentrac&gt;</a></span><span class="message">that's fantastic</span></div><div class="line" id="145654"><span class="nick" style="color:#234e69"><a href="#145654" label="[14:56:54]">&lt;mihi&gt;</a></span><span class="message">AwesomeAdam54321, I just fixed the CI configuration and it completed on GitHub actions without error</span></div><div class="line" id="145732"><span class="nick" style="color:#234e69"><a href="#145732" label="[14:57:32]">&lt;mihi&gt;</a></span><span class="message">btw do you expect me to merge this in the current state, or do you rather try to get it upstreamed and in case anything isn't, merge it once the next Guile version is released?</span></div><div class="line" id="145743"><span class="nick" style="color:#6d2462"><a href="#145743" label="[14:57:43]">&lt;xentrac&gt;</a></span><span class="message">that's fantastic</span></div><div class="line" id="145750"><span class="nick" style="color:#6d2462"><a href="#145750" label="[14:57:50]">&lt;xentrac&gt;</a></span><span class="message">I know I say that a lot</span></div><div class="line" id="145804"><span class="nick" style="color:#6d2462"><a href="#145804" label="[14:58:04]">&lt;xentrac&gt;</a></span><span class="message">it's just that in this channel it's true a lot</span></div><div class="line" id="145819"><span class="nick" style="color:#234e69"><a href="#145819" label="[14:58:19]">&lt;mihi&gt;</a></span><span class="message">:)</span></div><div class="line" id="145915"><span class="nick" style="color:#234e69"><a href="#145915" label="[14:59:15]">&lt;mihi&gt;</a></span><span class="message">I assume for getting it merged, they would want some things changed. E.g. not patching the stage2 via GNU patch, but by adding some macros in the file that expand to identity in the normal regenerate case and expand differently for bootstrapping...</span></div><div class="line" id="145943"><span class="nick" style="color:#234e69"><a href="#145943" label="[14:59:43]">&lt;mihi&gt;</a></span><span class="message">btw AwesomeAdam54321, is there some discussion about upstreaming it anwywhere already? I checked guile-devel but did not find anything.</span></div><div class="line" id="191923"><span class="nick" style="color:#80b1d3"><a href="#191923" label="[19:19:23]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">mihi: I'd like to get it merged into Guile, or if not update the patch when the next version is released: <a rel="nofollow" href="https://codeberg.org/guile/guile/pulls/276">https://codeberg.org/guile/guile/pulls/276</a> </span></div><div class="line" id="192312"><span class="nick" style="color:#80b1d3"><a href="#192312" label="[19:23:12]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">the discussion started as a guile-user thread: <a rel="nofollow" href="https://lists.gnu.org/archive/html/guile-user/2017-07/msg00007.html">https://lists.gnu.org/archive/html/guile-user/2017-07/msg00007.html</a> </span></div><div class="line" id="192511"><span class="nick" style="color:#80b1d3"><a href="#192511" label="[19:25:11]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">I agree that changes are needed to make the bootstrap process nicer, and possibly handle the define* definition thing as well</span></div><div class="line" id="192635"><span class="nick" style="color:#80b1d3"><a href="#192635" label="[19:26:35]">&lt;AwesomeAdam54321&gt;</a></span><span class="message"> <a rel="nofollow" href="https://www.freelists.org/post/bootstrappable/Can-Guile-be-bootstrapped-from-source-without-psyntaxppscm">https://www.freelists.org/post/bootstrappable/Can-Guile-be-bootstrapped-from-source-without-psyntaxppscm</a> </span></div><br /></div></body></html>

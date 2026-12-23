@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-08-04.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="195153"><span class="nick" style="color:#389600"><a href="#195153" label="[19:51:53]">&lt;wildwestrom&gt;</a></span><span class="message">I was wondering if somebody could tell me about the &quot;knight&quot; ISA. What's it based on? Is it entirely new? Since other ISAs can be used to create hardware, why create knight?</span></div><div class="line" id="195357"><span class="nick" style="color:#389600"><a href="#195357" label="[19:53:57]">&lt;wildwestrom&gt;</a></span><span class="message">If you, Jeremiah, are here, I'd love to hear about it.</span></div><div class="line" id="195821"><span class="nick" style="color:#8dd3c7"><a href="#195821" label="[19:58:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; The knight ISA is based on an old symmetric complement architecture that I found more than a decade ago.</span></div><div class="line" id="200505"><span class="nick" style="color:#389600"><a href="#200505" label="[20:05:05]">&lt;wildwestrom&gt;</a></span><span class="message">Hey, thanks for getting back to me! By the way, I didn't know there was a matrix bridge. I thought all the libera.chat ones were shut down.</span></div><div class="line" id="200732"><span class="nick" style="color:#8dd3c7"><a href="#200732" label="[20:07:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; They were; stikonas runs his own</span></div><div class="line" id="201714"><span class="nick" style="color:#389600"><a href="#201714" label="[20:17:14]">&lt;wildwestrom&gt;</a></span><span class="message">Jeremiah Orians: So I guess that's why I wasn't able to find any information other than your spec on stage0.</span></div><div class="line" id="202140"><span class="nick" style="color:#8dd3c7"><a href="#202140" label="[20:21:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Yeah, I mostly used it because it forced me to make the early steps independent of operating systems and platform neutral. Which after the cc_* steps, matters less.</span></div><div class="line" id="202727"><span class="nick" style="color:#2e2a4a"><a href="#202727" label="[20:27:27]">&lt;stikonas&gt;</a></span><span class="message">and it's also harder to document what compilers (cc_* and M2-Planet) support</span></div><div class="line" id="202742"><span class="nick" style="color:#2e2a4a"><a href="#202742" label="[20:27:42]">&lt;stikonas&gt;</a></span><span class="message">early programs are simpler, so easy to write a spec</span></div><div class="line" id="203158"><span class="nick" style="color:#389600"><a href="#203158" label="[20:31:58]">&lt;wildwestrom&gt;</a></span><span class="message">So you're saying knight is a way to simplify creating the early binary/hex-based stages. I guess it's harder to say &quot;we wrote binary targeting this bare-metal ISA and it will always work&quot; for AMD64, ARM, RISC-V, etc.</span></div><div class="line" id="205137"><span class="nick" style="color:#8dd3c7"><a href="#205137" label="[20:51:37]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well any binary we make can in a few short years become broken by hardware changes or substrate changes (as has already occurred to us such as when Linux changed how it parsed ELF files)</span></div><div class="line" id="212437"><span class="nick" style="color:#2e2a4a"><a href="#212437" label="[21:24:37]">&lt;stikonas&gt;</a></span><span class="message">or BIOS got replaced with UEFI</span></div><div class="line" id="212444"><span class="nick" style="color:#2e2a4a"><a href="#212444" label="[21:24:44]">&lt;stikonas&gt;</a></span><span class="message">so builder-hex0 doesn't work there</span></div><div class="line" id="212505"><span class="nick" style="color:#2e2a4a"><a href="#212505" label="[21:25:05]">&lt;stikonas&gt;</a></span><span class="message">(except that UEFI is older than builder-hex0 but still)</span></div><div class="line" id="212759"><span class="nick" style="color:#8dd3c7"><a href="#212759" label="[21:27:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Basically keeping a bootstrapping chain alive is going to require work forever and the problem of new language chains will only continue to grow as we try to create paths to older languages that don’t have bootstrapping chains yet.</span></div><div class="line" id="212823"><span class="nick" style="color:#2e2a4a"><a href="#212823" label="[21:28:23]">&lt;stikonas&gt;</a></span><span class="message">yeah, new languages is going to be harder than C in the long term</span></div><div class="line" id="213342"><span class="nick" style="color:#389600"><a href="#213342" label="[21:33:42]">&lt;wildwestrom&gt;</a></span><span class="message">Anyway, I'm more interested in eliminating steps within the bootstrap process. I checked out live-bootstrap, and there are over 136 steps to get to GCC 4.7.4.</span></div><div class="line" id="213439"><span class="nick" style="color:#2e2a4a"><a href="#213439" label="[21:34:39]">&lt;stikonas&gt;</a></span><span class="message">well, that's to large extent because we try to regenerate automatically generated files</span></div><div class="line" id="213453"><span class="nick" style="color:#2e2a4a"><a href="#213453" label="[21:34:53]">&lt;stikonas&gt;</a></span><span class="message">without that bootstrap chain is much shorter</span></div><div class="line" id="213716"><span class="nick" style="color:#389600"><a href="#213716" label="[21:37:16]">&lt;wildwestrom&gt;</a></span><span class="message">I suppose at that point it's a question of, do we want to build on this chain, or go the route of Collapse OS.</span></div><div class="line" id="213911"><span class="nick" style="color:#389600"><a href="#213911" label="[21:39:11]">&lt;wildwestrom&gt;</a></span><span class="message">Thank you to whoever is maintaining the archive by the way. Helped me find if my questions have already been answered or not.</span></div><div class="line" id="225725"><span class="nick" style="color:#6b8072"><a href="#225725" label="[22:57:25]">&lt;mihi&gt;</a></span><span class="message">wildwestrom: For reference &lt;<a rel="nofollow" href="https://github.com/schierlm/FullSourceBootstrapFromGit">https://github.com/schierlm/FullSourceBootstrapFromGit</a>&gt;  (which mostly follows the Guix bootstrap chain without any Guile/slow-utils stuff) needs about 30 steps to get from M2-Planet to GCC 4.6.4. So when you do not avoid regenerated files, the chain get shorter, but still quite complicated :)</span></div><br /></div></body></html>

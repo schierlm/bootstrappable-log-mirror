@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-06-26.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="130102"><span class="nick" style="color:#389600"><a href="#130102" label="[13:01:02]">&lt;fossy&gt;</a></span><span class="message">lrvick: wait, what do you mean?</span></div><div class="line" id="130118"><span class="nick" style="color:#389600"><a href="#130118" label="[13:01:18]">&lt;fossy&gt;</a></span><span class="message">building llvm without llvm and just gcc?</span></div><div class="line" id="130149"><span class="nick" style="color:#389600"><a href="#130149" label="[13:01:49]">&lt;fossy&gt;</a></span><span class="message">or bootstrapping the whole llvm/libcxx stack?</span></div><div class="line" id="130202"><span class="nick" style="color:#389600"><a href="#130202" label="[13:02:02]">&lt;fossy&gt;</a></span><span class="message">is this specifically under musl?</span></div><div class="line" id="165106"><span class="nick" style="color:#8dd3c7"><a href="#165106" label="[16:51:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; fossy: I think it was meant from just GCC without llvm</span></div><div class="line" id="165118"><span class="nick" style="color:#8dd3c7"><a href="#165118" label="[16:51:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But doesn't it just work?</span></div><div class="line" id="165133"><span class="nick" style="color:#8dd3c7"><a href="#165133" label="[16:51:33]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I thought llvm can be easily built by g++</span></div><div class="line" id="174329"><span class="nick" style="color:#2e2a4a"><a href="#174329" label="[17:43:29]">&lt;aggi&gt;</a></span><span class="message">fossy: made a transition from a non-llvm/clang system with g++ available only; it was supported at the time by gentoo portage tree ~6 years ago</span></div><div class="line" id="174448"><span class="nick" style="color:#2e2a4a"><a href="#174448" label="[17:44:48]">&lt;aggi&gt;</a></span><span class="message">i think it was gcc-7</span></div><div class="line" id="174748"><span class="nick" style="color:#2e2a4a"><a href="#174748" label="[17:47:48]">&lt;aggi&gt;</a></span><span class="message">maybe some gentooling archived an amd64 live-dvd.iso from that time, to pull in the appropriate portage-tree version with</span></div><div class="line" id="175045"><span class="nick" style="color:#2e2a4a"><a href="#175045" label="[17:50:45]">&lt;aggi&gt;</a></span><span class="message">i did archive some portage trees and all distfiles from that time; but everything detonated, my 1.5TiB RAID overflowed</span></div><div class="line" id="175328"><span class="nick" style="color:#2e2a4a"><a href="#175328" label="[17:53:28]">&lt;aggi&gt;</a></span><span class="message">at that time, gentoo didn't ship llvm/clang by default, and mesa/libdrm didn't need llvm either</span></div><div class="line" id="175433"><span class="nick" style="color:#2e2a4a"><a href="#175433" label="[17:54:33]">&lt;aggi&gt;</a></span><span class="message">all of the sudden, mesa required llvm/clang, and gentoo supported seamless compilation of llvm/clang with g++, it just worked</span></div><div class="line" id="175439"><span class="nick" style="color:#2e2a4a"><a href="#175439" label="[17:54:39]">&lt;aggi&gt;</a></span><span class="message">~6years ago, round about</span></div><div class="line" id="203159"><span class="nick" style="color:#6b8072"><a href="#203159" label="[20:31:59]">&lt;lrvick&gt;</a></span><span class="message">fossy: trying to bootstrap llvm/compiler-rt/libcxx/clang from live-bootstap gcc</span></div><div class="line" id="203252"><span class="nick" style="color:#6b8072"><a href="#203252" label="[20:32:52]">&lt;lrvick&gt;</a></span><span class="message">building llvm/clang just works, but if you want it linked against compiler-rt/libcxx/libunwind to remove any dependency on libgcc... that is where things become a mess</span></div><div class="line" id="203318"><span class="nick" style="color:#6b8072"><a href="#203318" label="[20:33:18]">&lt;lrvick&gt;</a></span><span class="message">Chimera has a huge patchset for this, but it still assumes you are building from an already patched llvm.</span></div><br /></div></body></html>

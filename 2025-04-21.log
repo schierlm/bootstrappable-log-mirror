@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-04-21.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="171514"><span class="nick" style="color:#389600"><a href="#171514" label="[17:15:14]">&lt;deesix&gt;</a></span><span class="message">janneke, please consider <a rel="nofollow" href="https://paste.debian.net/plainh/af99917e/">https://paste.debian.net/plainh/af99917e/</a>  for mes, to fix `lib/tests/dirent/90-readdir.c` on x86_64.</span></div><div class="line" id="171523"><span class="nick" style="color:#389600"><a href="#171523" label="[17:15:23]">&lt;deesix&gt;</a></span><span class="message">As you can see in `gcc-lib/lib/tests/io/90-stat.2` there're some bogus values, including `st_blksize`. That was causing a big allocation in opendir (it goes unnoticed if enough memory but it's making the test fail here). I took the struct from upstream and adjusted types ('s/__kernel_ulong_t/unsigned long/' and 's/__kernel_long_t/long') and format (to follow the actual one in the file, with tabs,</span></div><div class="line" id="171529"><span class="nick" style="color:#389600"><a href="#171529" label="[17:15:29]">&lt;deesix&gt;</a></span><span class="message">etc) so the diff is as clean as possible.</span></div><div class="line" id="171537"><span class="nick" style="color:#389600"><a href="#171537" label="[17:15:37]">&lt;deesix&gt;</a></span><span class="message">While debugging that, I noticed that `build-aux/test-c.sh` has bashisms or something, but its shebang is /bin/sh so it was not working as expected.</span></div><div class="line" id="180423"><span class="nick" style="color:#8dd3c7"><a href="#180423" label="[18:04:23]">&lt;janneke&gt;</a></span><span class="message">deesix: thanks</span></div><div class="line" id="180601"><span class="nick" style="color:#389600"><a href="#180601" label="[18:06:01]">&lt;deesix&gt;</a></span><span class="message">janneke, sure! I'm also seeing 30+ fails when using the cross-compiler that guix shell setups (for x86)... I'm working around them with a flag, because they are all about the same thing. What's your take on that?</span></div><div class="line" id="180707"><span class="nick" style="color:#389600"><a href="#180707" label="[18:07:07]">&lt;deesix&gt;</a></span><span class="message">This seems about gcc 14 being more picky because older (from the host) versions (I tried 12) does not produce the warning-&gt;error.</span></div><div class="line" id="180856"><span class="nick" style="color:#389600"><a href="#180856" label="[18:08:56]">&lt;deesix&gt;</a></span><span class="message">-Wnoincompatible-pointer-types does the trick, but it would hide real problems, of course.</span></div><div class="line" id="181025"><span class="nick" style="color:#8dd3c7"><a href="#181025" label="[18:10:25]">&lt;janneke&gt;</a></span><span class="message">deesix: i don't see the bashisms though, afaics dash handles test-c.sh OK?</span></div><div class="line" id="181114"><span class="nick" style="color:#8dd3c7"><a href="#181114" label="[18:11:14]">&lt;janneke&gt;</a></span><span class="message">deesix: nope, i don't believe that's a problem; gcc-14 is overly strict</span></div><div class="line" id="181316"><span class="nick" style="color:#389600"><a href="#181316" label="[18:13:16]">&lt;deesix&gt;</a></span><span class="message">janneke, I was doing something like the proposed in some doc file... (cd gcc-lib/ &amp;&amp; V=2 ../pre-inst-env test-c.sh ../lib/tests/dirent/90-readdir.c)</span></div><div class="line" id="181337"><span class="nick" style="color:#389600"><a href="#181337" label="[18:13:37]">&lt;deesix&gt;</a></span><span class="message">And it fails with ...test-c.sh: 57: Bad substitution</span></div><div class="line" id="181353"><span class="nick" style="color:#389600"><a href="#181353" label="[18:13:53]">&lt;deesix&gt;</a></span><span class="message">But calling bash explicitly fixes it:</span></div><div class="line" id="181424"><span class="nick" style="color:#389600"><a href="#181424" label="[18:14:24]">&lt;deesix&gt;</a></span><span class="message">(cd gcc-lib/ &amp;&amp; V=2 ../pre-inst-env bash -x test-c.sh ../lib/tests/dirent/90-readdir.c)</span></div><div class="line" id="181519"><span class="nick" style="color:#8dd3c7"><a href="#181519" label="[18:15:19]">&lt;janneke&gt;</a></span><span class="message">deesix: whac kind of shell are you using?</span></div><div class="line" id="181535"><span class="nick" style="color:#8dd3c7"><a href="#181535" label="[18:15:35]">&lt;janneke&gt;</a></span><span class="message">*what</span></div><div class="line" id="181935"><span class="nick" style="color:#389600"><a href="#181935" label="[18:19:35]">&lt;deesix&gt;</a></span><span class="message">janneke, dash I guess; /bin/sh it does not respond to --version or the like and man sh gives me dash.</span></div><div class="line" id="182110"><span class="nick" style="color:#8dd3c7"><a href="#182110" label="[18:21:10]">&lt;janneke&gt;</a></span><span class="message">deesix: hmm, i'm pretty sure i tested with dash</span></div><div class="line" id="182111"><span class="nick" style="color:#8dd3c7"><a href="#182111" label="[18:21:11]">&lt;janneke&gt;</a></span><span class="message">weird</span></div><div class="line" id="182242"><span class="nick" style="color:#389600"><a href="#182242" label="[18:22:42]">&lt;deesix&gt;</a></span><span class="message">Does a like like that fail for you too?</span></div><div class="line" id="182245"><span class="nick" style="color:#389600"><a href="#182245" label="[18:22:45]">&lt;deesix&gt;</a></span><span class="message">*line like</span></div><div class="line" id="182301"><span class="nick" style="color:#8dd3c7"><a href="#182301" label="[18:23:01]">&lt;janneke&gt;</a></span><span class="message">hmm, line 57 seems to fail now for me</span></div><div class="line" id="182425"><span class="nick" style="color:#8dd3c7"><a href="#182425" label="[18:24:25]">&lt;janneke&gt;</a></span><span class="message">yep, breaks for me too; so thanks again</span></div><div class="line" id="182527"><span class="nick" style="color:#389600"><a href="#182527" label="[18:25:27]">&lt;deesix&gt;</a></span><span class="message">My pleasure.</span></div><div class="line" id="182613"><span class="nick" style="color:#8dd3c7"><a href="#182613" label="[18:26:13]">&lt;janneke&gt;</a></span><span class="message">esp. the kernel-stat bug is weird</span></div><div class="line" id="182629"><span class="nick" style="color:#8dd3c7"><a href="#182629" label="[18:26:29]">&lt;janneke&gt;</a></span><span class="message">i'm wondering what that might fix, ekaitz?</span></div><div class="line" id="182714"><span class="nick" style="color:#8dd3c7"><a href="#182714" label="[18:27:14]">&lt;janneke&gt;</a></span><span class="message">and maybe my dismissal of gcc14 warnings was a bit too unthoughtful</span></div><div class="line" id="182723"><span class="nick" style="color:#8dd3c7"><a href="#182723" label="[18:27:23]">&lt;janneke&gt;</a></span><span class="message">we'll at least want to take a look at them</span></div><div class="line" id="182859"><span class="nick" style="color:#389600"><a href="#182859" label="[18:28:59]">&lt;deesix&gt;</a></span><span class="message">git grep &quot;This breaks&quot; is interesting, maybe the patch helps there?</span></div><div class="line" id="184238"><span class="nick" style="color:#8dd3c7"><a href="#184238" label="[18:42:38]">&lt;janneke&gt;</a></span><span class="message">that's certainly interesting given that the 6bit kernel-stat.h was somehow wrong</span></div><div class="line" id="184247"><span class="nick" style="color:#8dd3c7"><a href="#184247" label="[18:42:47]">&lt;janneke&gt;</a></span><span class="message">...which still puzzles me</span></div><div class="line" id="184308"><span class="nick" style="color:#8dd3c7"><a href="#184308" label="[18:43:08]">&lt;janneke&gt;</a></span><span class="message">although, finding the right files in the kernel tree can be a real pain</span></div><div class="line" id="184452"><span class="nick" style="color:#389600"><a href="#184452" label="[18:44:52]">&lt;deesix&gt;</a></span><span class="message">Yeah, I failed a couple of times :D</span></div><div class="line" id="191412"><span class="nick" style="color:#8dd3c7"><a href="#191412" label="[19:14:12]">&lt;janneke&gt;</a></span><span class="message">so yeah, chances are hte other 64bit structs are also wrong and fixing them would fix &quot;This breaks&quot;</span></div><div class="line" id="191803"><span class="nick" style="color:#389600"><a href="#191803" label="[19:18:03]">&lt;deesix&gt;</a></span><span class="message">The riscv one got some love in 7262ef89f136ece8b66116e8abbf080914920dc3</span></div><div class="line" id="193505"><span class="nick" style="color:#8dd3c7"><a href="#193505" label="[19:35:05]">&lt;janneke&gt;</a></span><span class="message">deesix: interesting, let's see if we can have this ekaitz person to look into this some time</span></div><div class="line" id="193747"><span class="nick" style="color:#8dd3c7"><a href="#193747" label="[19:37:47]">&lt;janneke&gt;</a></span><span class="message">and let's see if this janneke person can find more time to hack on nice things some time soon</span></div><div class="line" id="193947"><span class="nick" style="color:#389600"><a href="#193947" label="[19:39:47]">&lt;deesix&gt;</a></span><span class="message">Thanks! One last question for now if I may... I was head scratching for a while until we realized the upstream wip branch was behind your wip branch (which I was not aware of, as it's not in the docs)... is that common, to be desync?</span></div><div class="line" id="194048"><span class="nick" style="color:#389600"><a href="#194048" label="[19:40:48]">&lt;deesix&gt;</a></span><span class="message">In this case, upstream was lacking some fixes and failing, but ekaitz could not reproduce xD</span></div><div class="line" id="194122"><span class="nick" style="color:#389600"><a href="#194122" label="[19:41:22]">&lt;deesix&gt;</a></span><span class="message">*reproduce the fail I was seeing</span></div><div class="line" id="194214"><span class="nick" style="color:#389600"><a href="#194214" label="[19:42:14]">&lt;deesix&gt;</a></span><span class="message">Maybe a better question is... is there some policy about what goes where, repo-wise?</span></div><div class="line" id="194443"><span class="nick" style="color:#8dd3c7"><a href="#194443" label="[19:44:43]">&lt;janneke&gt;</a></span><span class="message">i'm afraid i don't know</span></div><div class="line" id="194622"><span class="nick" style="color:#389600"><a href="#194622" label="[19:46:22]">&lt;deesix&gt;</a></span><span class="message">OK, I'll keep an eye on both of them, just in case.</span></div><div class="line" id="201154"><span class="nick" style="color:#2e2a4a"><a href="#201154" label="[20:11:54]">&lt;ekaitz&gt;</a></span><span class="message">janneke: copy from musl</span></div><div class="line" id="201209"><span class="nick" style="color:#2e2a4a"><a href="#201209" label="[20:12:09]">&lt;ekaitz&gt;</a></span><span class="message">the best we can do is that</span></div><div class="line" id="201236"><span class="nick" style="color:#2e2a4a"><a href="#201236" label="[20:12:36]">&lt;ekaitz&gt;</a></span><span class="message">that's how we fixed the riscv case</span></div><br /></div></body></html>

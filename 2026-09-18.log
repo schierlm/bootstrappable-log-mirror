@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-09-18.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="012423"><span class="nick" style="color:#389600"><a href="#012423" label="[01:24:23]">&lt;jackdk&gt;</a></span><span class="message">Catching up on scrollback. It's a shame that Yale Haskell is written in a non-standard lisp, but I think we do have a bootstrap for at least SBCL: when I asked my nixos for it with substituters disabled it build ecl from source and then used that to bootstrap sbcl</span></div><div class="line" id="214128"><span class="nick" style="color:#8dd3c7"><a href="#214128" label="[21:41:28]">&lt;Googulator&gt;</a></span><span class="message">jackdk: it's standard, specifically Common Lisp</span></div><div class="line" id="214152"><span class="nick" style="color:#8dd3c7"><a href="#214152" label="[21:41:52]">&lt;Googulator&gt;</a></span><span class="message">but as soon as you want to compile native binaries using a Common Lisp program, you start to depend on implementation details</span></div><div class="line" id="214222"><span class="nick" style="color:#8dd3c7"><a href="#214222" label="[21:42:22]">&lt;Googulator&gt;</a></span><span class="message">SBCL and Clisp are bootstrappable, yes</span></div><div class="line" id="214240"><span class="nick" style="color:#8dd3c7"><a href="#214240" label="[21:42:40]">&lt;Googulator&gt;</a></span><span class="message">well, Clisp doesn't even need to be bootstrapped, since it's not self-hosting, but written in C</span></div><div class="line" id="214329"><span class="nick" style="color:#8dd3c7"><a href="#214329" label="[21:43:29]">&lt;Googulator&gt;</a></span><span class="message">It's unclear if Yale Haskell ever worked on Clisp - it certainly doesn't run on modern Clisp</span></div><div class="line" id="214441"><span class="nick" style="color:#8dd3c7"><a href="#214441" label="[21:44:41]">&lt;Googulator&gt;</a></span><span class="message">interestingly, Yale Haskell 2.x wasn't directly written in Clisp, but rather on top of a Lisp dialect then called &quot;T&quot;, with a T-to-Common-Lisp compatibility layer below it</span></div><div class="line" id="214531"><span class="nick" style="color:#8dd3c7"><a href="#214531" label="[21:45:31]">&lt;Googulator&gt;</a></span><span class="message">Shortly after Yale Haskell's development was seemingly stopped, T would morph into what's known as Scheme today</span></div><div class="line" id="214611"><span class="nick" style="color:#8dd3c7"><a href="#214611" label="[21:46:11]">&lt;Googulator&gt;</a></span><span class="message">but the Yale Haskell dialect of T is different enough from any modern Scheme that ripping out the compatibility layer and running the rest on Guile is not trivial either</span></div><div class="line" id="214657"><span class="nick" style="color:#8dd3c7"><a href="#214657" label="[21:46:57]">&lt;Googulator&gt;</a></span><span class="message">For Haskell, besides Pandoc, there's also xmonad</span></div><div class="line" id="214728"><span class="nick" style="color:#8dd3c7"><a href="#214728" label="[21:47:28]">&lt;Googulator&gt;</a></span><span class="message">and darcs, which would be important to bootstrap for archiving source code stored in that format</span></div><div class="line" id="214847"><span class="nick" style="color:#8dd3c7"><a href="#214847" label="[21:48:47]">&lt;Googulator&gt;</a></span><span class="message">plus, Haskell is probably the best known lazy language today - AFAIK no lazy functional language has been bootstrapped so far</span></div><div class="line" id="215019"><span class="nick" style="color:#8dd3c7"><a href="#215019" label="[21:50:19]">&lt;Googulator&gt;</a></span><span class="message">many other languages derive their laziness from an implementation written in Haskell (in lambda calculus-like languages, lazy or eager evaluation propagates from compiler to compiler; the same source code, compiled with a lazy compiler yields another lazy compiler, while an eager compiler would make the output also eager)</span></div><div class="line" id="215500"><span class="nick" style="color:#2e2a4a"><a href="#215500" label="[21:55:00]">&lt;aggi&gt;</a></span><span class="message">Googulator: with pandoc i am not aware of an alternative to it</span></div><div class="line" id="215520"><span class="nick" style="color:#2e2a4a"><a href="#215520" label="[21:55:20]">&lt;aggi&gt;</a></span><span class="message">although it's not necessary to bootstrap haskell to compile pandoc</span></div><div class="line" id="215651"><span class="nick" style="color:#2e2a4a"><a href="#215651" label="[21:56:51]">&lt;aggi&gt;</a></span><span class="message">reminds me of another issue with TeX, which was non-trivial to salvage at least one capable implementation for that was written in C (and is portable with tinycc)</span></div><div class="line" id="215709"><span class="nick" style="color:#2e2a4a"><a href="#215709" label="[21:57:09]">&lt;aggi&gt;</a></span><span class="message">finally i settled with some TeTeX from year 2006</span></div><div class="line" id="215728"><span class="nick" style="color:#2e2a4a"><a href="#215728" label="[21:57:28]">&lt;aggi&gt;</a></span><span class="message">in common pandoc and TeTeX have, they're both relevant to scientific authoring utilities at stake</span></div><div class="line" id="215758"><span class="nick" style="color:#2e2a4a"><a href="#215758" label="[21:57:58]">&lt;aggi&gt;</a></span><span class="message">same with ghostscript, that i had to rollback to some ancient version (when testing the static compile/linking with tinycc)</span></div><div class="line" id="215816"><span class="nick" style="color:#2e2a4a"><a href="#215816" label="[21:58:16]">&lt;aggi&gt;</a></span><span class="message">gnuplot and texlive didn't cause notable problems</span></div><div class="line" id="215847"><span class="nick" style="color:#2e2a4a"><a href="#215847" label="[21:58:47]">&lt;aggi&gt;</a></span><span class="message">and well, some pdf/ps-viewer for framebuffer terminal, that could be compiled/linked statically with tcc, soaked another week or two</span></div><div class="line" id="215944"><span class="nick" style="color:#2e2a4a"><a href="#215944" label="[21:59:44]">&lt;aggi&gt;</a></span><span class="message">finally i managed somehow to retain that (which was non-trivial when tightening acceptance criteria as mentioned)</span></div><div class="line" id="220012"><span class="nick" style="color:#2e2a4a"><a href="#220012" label="[22:00:12]">&lt;aggi&gt;</a></span><span class="message">for long-term stability of crucial free software components written in C, if you will</span></div><div class="line" id="220051"><span class="nick" style="color:#2e2a4a"><a href="#220051" label="[22:00:51]">&lt;aggi&gt;</a></span><span class="message">xentrac: i didn't mean to discourage anyone either</span></div><div class="line" id="220226"><span class="nick" style="color:#2e2a4a"><a href="#220226" label="[22:02:26]">&lt;aggi&gt;</a></span><span class="message">it's just nowadays developers tend to think it's ok and no problem at all if basic components pull in hundreds of millions of lines of code (often C++ and a dozen other)</span></div><div class="line" id="220314"><span class="nick" style="color:#2e2a4a"><a href="#220314" label="[22:03:14]">&lt;aggi&gt;</a></span><span class="message">which didn't at least remain portable with a GNU/ANSI C compliant c-toolchain</span></div><div class="line" id="223618"><span class="nick" style="color:#6b8072"><a href="#223618" label="[22:36:18]">&lt;stikonas&gt;</a></span><span class="message">not sure if there are lots of repos left in darcs format...</span></div><div class="line" id="223634"><span class="nick" style="color:#6b8072"><a href="#223634" label="[22:36:34]">&lt;stikonas&gt;</a></span><span class="message">probably most of them were imported into mercurial or git by now</span></div><div class="line" id="232426"><span class="nick" style="color:#2e2a4a"><a href="#232426" label="[23:24:26]">&lt;aggi&gt;</a></span><span class="message">pandoc may not be necessary if scientific documents are authored and/or exported into TeX or markdown</span></div><div class="line" id="232455"><span class="nick" style="color:#2e2a4a"><a href="#232455" label="[23:24:55]">&lt;aggi&gt;</a></span><span class="message">i stumbled upon pandoc once, when trying to convert LibreOffice though</span></div><div class="line" id="232704"><span class="nick" style="color:#2e2a4a"><a href="#232704" label="[23:27:04]">&lt;aggi&gt;</a></span><span class="message">meanwhile, various free/open initiatives in public government offices place their bets on LibreOffice</span></div><div class="line" id="232755"><span class="nick" style="color:#2e2a4a"><a href="#232755" label="[23:27:55]">&lt;aggi&gt;</a></span><span class="message">pandoc may extract/convert various other document formats, didn't check all of which of those could be relevant to free software</span></div><div class="line" id="232902"><span class="nick" style="color:#2e2a4a"><a href="#232902" label="[23:29:02]">&lt;aggi&gt;</a></span><span class="message">i don't recall in detail anymore, why i finally removed pandoc and haskell from the tcc-driven system profile</span></div><div class="line" id="232934"><span class="nick" style="color:#2e2a4a"><a href="#232934" label="[23:29:34]">&lt;aggi&gt;</a></span><span class="message">maybe it's just been the fact another 500 ebuilds did need regular maintenance and patching already, to confirm cross-compile/static-linking with all those</span></div><div class="line" id="233011"><span class="nick" style="color:#2e2a4a"><a href="#233011" label="[23:30:11]">&lt;aggi&gt;</a></span><span class="message">and no more time for haskell (and there's no other distribution or maintainer who ever bothered with tcc-toolchain verification, static linking and full cross-compilation of _all_ software)</span></div><div class="line" id="233151"><span class="nick" style="color:#2e2a4a"><a href="#233151" label="[23:31:51]">&lt;aggi&gt;</a></span><span class="message">and there's no incentive to get on board development man power for this</span></div><div class="line" id="233221"><span class="nick" style="color:#2e2a4a"><a href="#233221" label="[23:32:21]">&lt;aggi&gt;</a></span><span class="message">i didn't succed with any contracting, cooperation nor anything; i doubt anyone else could</span></div><div class="line" id="233243"><span class="nick" style="color:#2e2a4a"><a href="#233243" label="[23:32:43]">&lt;aggi&gt;</a></span><span class="message">even when presenting those concerns to various universities, nothing but ignorance</span></div><div class="line" id="233540"><span class="nick" style="color:#2e2a4a"><a href="#233540" label="[23:35:40]">&lt;aggi&gt;</a></span><span class="message">the situation surrounding TeX, i mean, i couldn't care less, i doubt i'll ever author another scientific paper myself again</span></div><div class="line" id="233724"><span class="nick" style="color:#2e2a4a"><a href="#233724" label="[23:37:24]">&lt;aggi&gt;</a></span><span class="message">yet which TeX distribution would you throw at students (knowing it's portable and long-term stable)?</span></div><div class="line" id="233903"><span class="nick" style="color:#2e2a4a"><a href="#233903" label="[23:39:03]">&lt;aggi&gt;</a></span><span class="message">bootstrapping criteria for TeX and document formats are different though, in essence it's not bootstrapping if you will</span></div><div class="line" id="233936"><span class="nick" style="color:#2e2a4a"><a href="#233936" label="[23:39:36]">&lt;aggi&gt;</a></span><span class="message">so i summed up the reasoning to portability with a vendor-neutral C-toolchain</span></div><div class="line" id="234013"><span class="nick" style="color:#2e2a4a"><a href="#234013" label="[23:40:13]">&lt;aggi&gt;</a></span><span class="message">which disclosed many problems without remorse, good luck compiling any ghostscript with tcc or any other like it</span></div><div class="line" id="234043"><span class="nick" style="color:#2e2a4a"><a href="#234043" label="[23:40:43]">&lt;aggi&gt;</a></span><span class="message">of cause, you might pull in c++ dependencies, that's no problem</span></div><div class="line" id="234107"><span class="nick" style="color:#2e2a4a"><a href="#234107" label="[23:41:07]">&lt;aggi&gt;</a></span><span class="message">the problem is you couldn't yield a capable TeX nowadays _without_ c++ when desired</span></div><div class="line" id="234120"><span class="nick" style="color:#2e2a4a"><a href="#234120" label="[23:41:20]">&lt;aggi&gt;</a></span><span class="message">and with it another 100millions lines of code</span></div><div class="line" id="234321"><span class="nick" style="color:#2e2a4a"><a href="#234321" label="[23:43:21]">&lt;aggi&gt;</a></span><span class="message">for a while i too compiled entire LibreOffice from source (gentoo)</span></div><div class="line" id="234342"><span class="nick" style="color:#2e2a4a"><a href="#234342" label="[23:43:42]">&lt;aggi&gt;</a></span><span class="message">which then intersected with gcc-versions necessary, and c++ feature regressions</span></div><div class="line" id="234405"><span class="nick" style="color:#2e2a4a"><a href="#234405" label="[23:44:05]">&lt;aggi&gt;</a></span><span class="message">to give you an idea which trouble awaits to keep that long-term stable (from a developer/system-integrator perspective too)</span></div><div class="line" id="234439"><span class="nick" style="color:#2e2a4a"><a href="#234439" label="[23:44:39]">&lt;aggi&gt;</a></span><span class="message">then i decided to roll-back to gcc-4.7, as a baseline, then had to backtrack to any LibreOffice version...</span></div><div class="line" id="234447"><span class="nick" style="color:#2e2a4a"><a href="#234447" label="[23:44:47]">&lt;aggi&gt;</a></span><span class="message">at that point, i decided to remove that once and for all</span></div><br /></div></body></html>

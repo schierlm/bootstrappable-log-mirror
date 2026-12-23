@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-11-29.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="033542"><span class="nick" style="color:#389600"><a href="#033542" label="[03:35:42]">&lt;lrvick&gt;</a></span><span class="message">Anyone have any pointers on the right steps to go from live-bootstrap to a x86_64-linux-gnu sysroot?</span></div><div class="line" id="033650"><span class="nick" style="color:#389600"><a href="#033650" label="[03:36:50]">&lt;lrvick&gt;</a></span><span class="message">I have bootstrapped all the way to an llvm/musl native x86_64-linux-musl sysroot, but want the ability to compile binaries for x86_64-linux-gnu</span></div><div class="line" id="033716"><span class="nick" style="color:#389600"><a href="#033716" label="[03:37:16]">&lt;lrvick&gt;</a></span><span class="message">which is a bit of a different puzzle from just straight cross compiling for different architectures, which I find pretty straight forward (especially with LLVM)</span></div><div class="line" id="075853"><span class="nick" style="color:#8dd3c7"><a href="#075853" label="[07:58:53]">&lt;lanodan&gt;</a></span><span class="message">It's actually straight up cross-compiling, the libc is part of the ABI (and so triple), mid-kid has notes on doing it for gentoo: <a rel="nofollow" href="https://mid-kid.root.sx/git/mid-kid/bootstrap/src/branch/master/gentoo-2025.8/gentoo.txt">https://mid-kid.root.sx/git/mid-kid/bootstrap/src/branch/master/gentoo-2025.8/gentoo.txt</a> </span></div><div class="line" id="084813"><span class="nick" style="color:#389600"><a href="#084813" label="[08:48:13]">&lt;lrvick&gt;</a></span><span class="message">One of my goals of being LLVM native was hoping I was done needing to have cross compilers, but maybe alternate libc triples are perhaps an exception</span></div><div class="line" id="091400"><span class="nick" style="color:#8dd3c7"><a href="#091400" label="[09:14:00]">&lt;lanodan&gt;</a></span><span class="message">Well crossdev has an --llvm option at least, and for a glibc -&gt; musl switch it's still that. Like it's not comparable to say a libressl/openssl switch as the compilers themselves depend on the libc.</span></div><div class="line" id="091926"><span class="nick" style="color:#8dd3c7"><a href="#091926" label="[09:19:26]">&lt;lanodan&gt;</a></span><span class="message">(Also dynamic linking quite prevents switching in place being an easy/clean operation, been there)</span></div><div class="line" id="092850"><span class="nick" style="color:#2e2a4a"><a href="#092850" label="[09:28:50]">&lt;agg1&gt;</a></span><span class="message">moved some recent gentoo/portage back onto linux-2.4/tinycc, together with musl-libc, static-linking only</span></div><div class="line" id="092918"><span class="nick" style="color:#389600"><a href="#092918" label="[09:29:18]">&lt;lrvick&gt;</a></span><span class="message">In this case going musl -&gt; glibc, but makes sense that it should be able to function similarly.</span></div><div class="line" id="092931"><span class="nick" style="color:#389600"><a href="#092931" label="[09:29:31]">&lt;lrvick&gt;</a></span><span class="message">Maybe I'll run it and try to log the commands it runs to work out some build orders</span></div><div class="line" id="163919"><span class="nick" style="color:#6b8072"><a href="#163919" label="[16:39:19]">&lt;Googulator&gt;</a></span><span class="message">lrvick: the Azure Linux bootstrap does that currently, pivoting to a 64-bit kernel and then basically following Linux from Scratch</span></div><div class="line" id="203930"><span class="nick" style="color:#389600"><a href="#203930" label="[20:39:30]">&lt;lrvick&gt;</a></span><span class="message">Interesting. Will take a look.</span></div><br /></div></body></html>

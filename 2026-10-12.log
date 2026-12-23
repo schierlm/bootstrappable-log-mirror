@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-10-12.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="184951"><span class="nick" style="color:#389600"><a href="#184951" label="[18:49:51]">&lt;FransFaase&gt;</a></span><span class="message">The talk that I gave last Saturday is now available on YouTube <a rel="nofollow" href="https://www.youtube.com/watch?v=lPIF_nfqM_g">https://www.youtube.com/watch?v=lPIF_nfqM_g</a> </span></div><div class="line" id="185551"><span class="nick" style="color:#389600"><a href="#185551" label="[18:55:51]">&lt;FransFaase&gt;</a></span><span class="message">I also created a T-diagram in a webpage that can visualize trust rules in the sense that the output of program can be trusted if both the input and the program itself can be trusted. The webpage also allows you to review all the files that you need to trust in order to trust the final output. See:</span></div><div class="line" id="185551"><span class="nick" style="color:#389600"><a href="#185551" label="[18:55:51]">&lt;FransFaase&gt;</a></span><span class="message"> <a rel="nofollow" href="https://fransfaase.github.io/MES-replacement/TdiagramAMD64.html">https://fransfaase.github.io/MES-replacement/TdiagramAMD64.html</a> </span></div><div class="line" id="185552"><span class="nick" style="color:#389600"><a href="#185552" label="[18:55:52]">&lt;FransFaase&gt;</a></span><span class="message">If you click on a T-shape of a filename the page will show additional information.</span></div><div class="line" id="213712"><span class="nick" style="color:#8dd3c7"><a href="#213712" label="[21:37:12]">&lt;LaurentH&gt;</a></span><span class="message">FransFaase: Great work! Very useful to see how many files are involved in getting to TCC</span></div><div class="line" id="214019"><span class="nick" style="color:#8dd3c7"><a href="#214019" label="[21:40:19]">&lt;LaurentH&gt;</a></span><span class="message">I have a few questions on the visualization. Since you need the complete list of source files and prebuilt executables to make the diagram, it could be useful to show the total source size (in addition to the number of files). This could be a useful metric to optimize for</span></div><div class="line" id="214210"><span class="nick" style="color:#8dd3c7"><a href="#214210" label="[21:42:10]">&lt;LaurentH&gt;</a></span><span class="message">Also, pnut has its own live-bootstrap-like process (<a rel="nofollow" href="https://github.com/udem-dlteam/pnut/tree/main/kit">https://github.com/udem-dlteam/pnut/tree/main/kit</a>),  is the gen_graph.cpp program specific to live-bootstrap and could it be used in other contexts such as for the pnut boostrap? :)</span></div><div class="line" id="223858"><span class="nick" style="color:#389600"><a href="#223858" label="[22:38:58]">&lt;FransFaase&gt;</a></span><span class="message">You could try to call your scripts with 'trace -f -o trace.txt -e trace=fork,execve chroot' just to get an idea how many programs are executed when executing the script.</span></div><div class="line" id="224039"><span class="nick" style="color:#389600"><a href="#224039" label="[22:40:39]">&lt;FransFaase&gt;</a></span><span class="message">(I did not notice that I was off-line, I will repost some answers): Currently the gen_graph.cpp program is rather specific. It parses three files: a file with output for the make file (with -n option), the script file itself to get the cp commands that are used for copying files into the chroot environment, and a file with output from the strace</span></div><div class="line" id="224039"><span class="nick" style="color:#389600"><a href="#224039" label="[22:40:39]">&lt;FransFaase&gt;</a></span><span class="message">command.</span></div><div class="line" id="224052"><span class="nick" style="color:#389600"><a href="#224052" label="[22:40:52]">&lt;FransFaase&gt;</a></span><span class="message">The tricking thing with reading the output of the strace command is that when you start a bash script a lot happens before first actual command in the script is executed.</span></div><div class="line" id="224105"><span class="nick" style="color:#389600"><a href="#224105" label="[22:41:05]">&lt;FransFaase&gt;</a></span><span class="message">There is also some dead code in the gen_graph.cpp program that it inherited from the scan_trace.cpp program.</span></div><div class="line" id="234839"><span class="nick" style="color:#2e2a4a"><a href="#234839" label="[23:48:39]">&lt;stikonas&gt;</a></span><span class="message">also anything in early bootstrap before perhaps bash is built, should be very easily readable from kaem scripts and makefiles</span></div><div class="line" id="234937"><span class="nick" style="color:#2e2a4a"><a href="#234937" label="[23:49:37]">&lt;stikonas&gt;</a></span><span class="message">it's only afterwards (and especially when autotools gets involved) where things become too complex to trace by hand</span></div><br /></div></body></html>

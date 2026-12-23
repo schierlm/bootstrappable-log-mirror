@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-12-02.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="101559"><span class="nick" style="color:#389600"><a href="#101559" label="[10:15:59]">&lt;GrizzlT&gt;</a></span><span class="message">For someone who's new to this community and has a lot of motivation and time, what are the things we're missing most? What are the big jobs that would improve the bootstrapping situation?</span></div><div class="line" id="140433"><span class="nick" style="color:#8dd3c7"><a href="#140433" label="[14:04:33]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">sneek, later tell GrizzlT: This is just opinion, but I think the big things we're missing out on bootstrapping is Ada, Pascal and Haskell</span></div><div class="line" id="140502"><span class="nick" style="color:#8dd3c7"><a href="#140502" label="[14:05:02]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">s/just opinion/just my opinion/</span></div><div class="line" id="140537"><span class="nick" style="color:#2e2a4a"><a href="#140537" label="[14:05:37]">&lt;agg1&gt;</a></span><span class="message">there's a gigantic circular/non-bootstrapped dependency chain with hardware development and firmware/bios involved</span></div><div class="line" id="140616"><span class="nick" style="color:#8dd3c7"><a href="#140616" label="[14:06:16]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">Yep, that too. It seems daunting for 1 person to work on though</span></div><div class="line" id="140631"><span class="nick" style="color:#2e2a4a"><a href="#140631" label="[14:06:31]">&lt;agg1&gt;</a></span><span class="message">c-toolchain portability isn't sufficiently adressed by upstream/mainstream anymore, that's what i'm working on still</span></div><div class="line" id="140705"><span class="nick" style="color:#2e2a4a"><a href="#140705" label="[14:07:05]">&lt;agg1&gt;</a></span><span class="message">meanwhile, almost all ebuilds pass self-hosting on a tinycc-driven development host</span></div><div class="line" id="140801"><span class="nick" style="color:#2e2a4a"><a href="#140801" label="[14:08:01]">&lt;agg1&gt;</a></span><span class="message">overall, i'm not too happy with a few quality issues remaining (disclosed by c-toolchain portability)</span></div><div class="line" id="140949"><span class="nick" style="color:#8dd3c7"><a href="#140949" label="[14:09:49]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">Do you think it would be useful for someone to additionally port those build recipes to another package management system?</span></div><div class="line" id="141036"><span class="nick" style="color:#2e2a4a"><a href="#141036" label="[14:10:36]">&lt;agg1&gt;</a></span><span class="message">AwesomeAdam54321: yes, of cause!</span></div><div class="line" id="141127"><span class="nick" style="color:#2e2a4a"><a href="#141127" label="[14:11:27]">&lt;agg1&gt;</a></span><span class="message">another major task remaining, i think, is ASM dependencies, i would prefer bin86/as86 instead of binutils/gas, because as86 got a much smaller dependency graph than binutils</span></div><div class="line" id="141138"><span class="nick" style="color:#2e2a4a"><a href="#141138" label="[14:11:38]">&lt;agg1&gt;</a></span><span class="message">but that's my preference, not a major criteria for bootstrapping</span></div><div class="line" id="141211"><span class="nick" style="color:#2e2a4a"><a href="#141211" label="[14:12:11]">&lt;agg1&gt;</a></span><span class="message">anyway, yes, i was thinking i may transition the gentoo-portage tree maintained into bootstrapple style packaging/kaem-scripts</span></div><div class="line" id="141236"><span class="nick" style="color:#2e2a4a"><a href="#141236" label="[14:12:36]">&lt;agg1&gt;</a></span><span class="message">before that i want to see to the whole tinycc-driven system does pass self-hosting, and i have to think about cross-compilation support</span></div><div class="line" id="141302"><span class="nick" style="color:#2e2a4a"><a href="#141302" label="[14:13:02]">&lt;agg1&gt;</a></span><span class="message">which i do not want to loose, and i want to avoid duplicated efforts (by keeping portage-tree and some re-integrated one)</span></div><div class="line" id="143148"><span class="nick" style="color:#6b8072"><a href="#143148" label="[14:31:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; GrizzlT: yeah, ada pascal and haskell are big non bootstrapped languages. Its probably a fairly hard task though</span></div><div class="line" id="143211"><span class="nick" style="color:#6b8072"><a href="#143211" label="[14:32:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But it also depends on what you want to learn</span></div><div class="line" id="143253"><span class="nick" style="color:#6b8072"><a href="#143253" label="[14:32:53]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; E.g. if you want to learn more about kernels, we only have kernel bootstrap working on x86 on bios systems only</span></div><div class="line" id="143345"><span class="nick" style="color:#6b8072"><a href="#143345" label="[14:33:45]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; live-bootstrap is also x86 only so far</span></div><div class="line" id="143530"><span class="nick" style="color:#80b1d3"><a href="#143530" label="[14:35:30]">&lt;Deepfriedice&gt;</a></span><span class="message">How different is bootstrapping on ARM?</span></div><div class="line" id="143547"><span class="nick" style="color:#6b8072"><a href="#143547" label="[14:35:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Though with a bit of extra non upstreamed hacks it is possible to bootstrap GCC (userspace bootstrap only) of riscv64</span></div><div class="line" id="143621"><span class="nick" style="color:#6d2462"><a href="#143621" label="[14:36:21]">&lt;lanodan&gt;</a></span><span class="message">So lacks kernel, I guess due to lack of support from Fiwix or equivalent?</span></div><div class="line" id="143902"><span class="nick" style="color:#6b8072"><a href="#143902" label="[14:39:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Yes</span></div><div class="line" id="143949"><span class="nick" style="color:#6b8072"><a href="#143949" label="[14:39:49]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And amd64 bootstrap will not work on UEFI only machine</span></div><div class="line" id="144031"><span class="nick" style="color:#6b8072"><a href="#144031" label="[14:40:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I have a bit of stuff working on UEFI (up to mes) but nothing complete...</span></div><div class="line" id="144338"><span class="nick" style="color:#6b8072"><a href="#144338" label="[14:43:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Deepfriedice: steps are similar on arm, but things need porting</span></div><div class="line" id="144353"><span class="nick" style="color:#389600"><a href="#144353" label="[14:43:53]">&lt;GrizzlT&gt;</a></span><span class="message">I would be happy to work more on the low-level stuff, I am particularly interested in adding cross-compilation support in the early bootstrapping stages (between stage0 and gcc 14 basically). How much would need to be added to, for example, <a rel="nofollow" href="https://github.com/oriansj/blynn-compiler">https://github.com/oriansj/blynn-compiler</a>  to get to modern haskell?</span></div><div class="line" id="144426"><span class="nick" style="color:#6b8072"><a href="#144426" label="[14:44:26]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; GrizzlT: stage0 supports cross conpilation just fine</span></div><div class="line" id="144442"><span class="nick" style="color:#389600"><a href="#144442" label="[14:44:42]">&lt;GrizzlT&gt;</a></span><span class="message">I've had issues with mescc though</span></div><div class="line" id="144446"><span class="nick" style="color:#6b8072"><a href="#144446" label="[14:44:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; E.g. i can build stage0-posix from stage0-uefi</span></div><div class="line" id="144453"><span class="nick" style="color:#6b8072"><a href="#144453" label="[14:44:53]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Oh mescc maybe</span></div><div class="line" id="144514"><span class="nick" style="color:#6b8072"><a href="#144514" label="[14:45:14]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Though shouldn't be anything major</span></div><div class="line" id="144516"><span class="nick" style="color:#389600"><a href="#144516" label="[14:45:16]">&lt;GrizzlT&gt;</a></span><span class="message">I may just lack understanding about the correct use of libc (whichever flavor)</span></div><br /></div></body></html>

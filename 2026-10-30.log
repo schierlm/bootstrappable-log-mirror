@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-10-30.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="080031"><span class="nick" style="color:#389600"><a href="#080031" label="[08:00:31]">&lt;AwesomeAdam54321&gt;</a></span><span class="message">ekaitz, janneke, samplet: thanks for the Mes 0.28 release!</span></div><div class="line" id="204712"><span class="nick" style="color:#8dd3c7"><a href="#204712" label="[20:47:12]">&lt;aleksi&gt;</a></span><span class="message">+1, I'm very excited to try out 0.28 on my end as well!</span></div><div class="line" id="204821"><span class="nick" style="color:#8dd3c7"><a href="#204821" label="[20:48:21]">&lt;aleksi&gt;</a></span><span class="message">On that topic, are there plans to cut a new version of stage0-posix? 1.9.1 comes with m2-planet 1.13.0 which is too old for the newest Mes</span></div><div class="line" id="205234"><span class="nick" style="color:#8dd3c7"><a href="#205234" label="[20:52:34]">&lt;aleksi&gt;</a></span><span class="message">Or maybe something else is funny with my build setup (I'm trying to update nixpkgs's bootstrap.) I'm hitting a segfault when trying to run hello world in mes compiled with m2.</span></div><div class="line" id="214353"><span class="nick" style="color:#2e2a4a"><a href="#214353" label="[21:43:53]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; oh, newest mes depends on M2-Planet git?</span></div><div class="line" id="214443"><span class="nick" style="color:#6b8072"><a href="#214443" label="[21:44:43]">&lt;ekaitz&gt;</a></span><span class="message">1.13.1 afaik</span></div><div class="line" id="214502"><span class="nick" style="color:#8dd3c7"><a href="#214502" label="[21:45:02]">&lt;aleksi&gt;</a></span><span class="message">My bad, I've just found my issue. In nixpkgs we had patched mes to use MES_STACK of 6 million. This caused an assert fail, and __assert_fail segfaulted before it could print the message</span></div><div class="line" id="214741"><span class="nick" style="color:#6b8072"><a href="#214741" label="[21:47:41]">&lt;ekaitz&gt;</a></span><span class="message">aleksi: that's an old thing. We don't do that anymore.</span></div><div class="line" id="214751"><span class="nick" style="color:#6b8072"><a href="#214751" label="[21:47:51]">&lt;ekaitz&gt;</a></span><span class="message">Maybe that should be on the Changelog</span></div><div class="line" id="214803"><span class="nick" style="color:#6b8072"><a href="#214803" label="[21:48:03]">&lt;ekaitz&gt;</a></span><span class="message">you should tell the maintainers they should have said it</span></div><div class="line" id="214812"><span class="nick" style="color:#6b8072"><a href="#214812" label="[21:48:12]">&lt;ekaitz&gt;</a></span><span class="message">ACTION laughs in maintainer</span></div><div class="line" id="214914"><span class="nick" style="color:#6b8072"><a href="#214914" label="[21:49:14]">&lt;ekaitz&gt;</a></span><span class="message">sorry for the incompetence</span></div><div class="line" id="215706"><span class="nick" style="color:#8dd3c7"><a href="#215706" label="[21:57:06]">&lt;aleksi&gt;</a></span><span class="message">Ahh no worries, so I suppose it was even more widespread</span></div><div class="line" id="215925"><span class="nick" style="color:#6b8072"><a href="#215925" label="[21:59:25]">&lt;ekaitz&gt;</a></span><span class="message">did you manage to run it and test it?</span></div><div class="line" id="221735"><span class="nick" style="color:#8dd3c7"><a href="#221735" label="[22:17:35]">&lt;aleksi&gt;</a></span><span class="message">Yes, mes was able to run hello world and mescc. I got a mescc error when compiling crt, so in the morning I'll be debugging that</span></div><div class="line" id="222452"><span class="nick" style="color:#80b1d3"><a href="#222452" label="[22:24:52]">&lt;stikonas&gt;</a></span><span class="message">well, I'll see regarding stage0-posix, I could try but not sure when I'll have time, might be today, might be much later (3 weeks or so)</span></div><div class="line" id="223810"><span class="nick" style="color:#6b8072"><a href="#223810" label="[22:38:10]">&lt;ekaitz&gt;</a></span><span class="message">aleksi: hmmm what kind of error?</span></div><div class="line" id="223823"><span class="nick" style="color:#6b8072"><a href="#223823" label="[22:38:23]">&lt;ekaitz&gt;</a></span><span class="message">it should &quot;just work&quot;</span></div><div class="line" id="230225"><span class="nick" style="color:#2e2a4a"><a href="#230225" label="[23:02:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; stabbles: it is fine to move untar to its own page; I am probably the only person who is going to care about those results (as I will be looking to fix all of the strictness bits when I get some free time)</span></div><div class="line" id="230521"><span class="nick" style="color:#2e2a4a"><a href="#230521" label="[23:05:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; And the M2-Planet/mes.c gap has long been the most sensitive step in the whole chain. As subtle changes in compiled output can easily have big knock on changes in the interpretation.</span></div><div class="line" id="230731"><span class="nick" style="color:#2e2a4a"><a href="#230731" label="[23:07:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; If nothing else when we see anyone repeat the 357 number, we know that they didn’t actually look at the details.</span></div><br /></div></body></html>

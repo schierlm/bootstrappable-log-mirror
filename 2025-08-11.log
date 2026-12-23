@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-08-11.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="160638"><span class="nick" style="color:#389600"><a href="#160638" label="[16:06:38]">&lt;lanodan&gt;</a></span><span class="message">Ooh talk about &quot;Reviewing live-bootstrap&quot; in an hour or so <a rel="nofollow" href="https://program.why2025.org/why2025/talk/33HD7W/">https://program.why2025.org/why2025/talk/33HD7W/</a>  (stream will be available on <a rel="nofollow" href="https://streaming.media.ccc.de/why2025/cassiopeia">https://streaming.media.ccc.de/why2025/cassiopeia</a>  )</span></div><div class="line" id="221733"><span class="nick" style="color:#389600"><a href="#221733" label="[22:17:33]">&lt;lanodan&gt;</a></span><span class="message">Was <a rel="nofollow" href="https://github.com/arsv/perl-cross">https://github.com/arsv/perl-cross</a>  tried to bootstrap perl?</span></div><div class="line" id="223246"><span class="nick" style="color:#8dd3c7"><a href="#223246" label="[22:32:46]">&lt;stikonas&gt;</a></span><span class="message">lanodan: no, haven't seen it before</span></div><div class="line" id="223334"><span class="nick" style="color:#8dd3c7"><a href="#223334" label="[22:33:34]">&lt;stikonas&gt;</a></span><span class="message">but I doubt it can skip pregenerated file issues that we were trying to sort out in live-bootstrap</span></div><div class="line" id="223357"><span class="nick" style="color:#8dd3c7"><a href="#223357" label="[22:33:57]">&lt;stikonas&gt;</a></span><span class="message">ultimately, perl source uses some header files that are generated using perl</span></div><div class="line" id="223502"><span class="nick" style="color:#8dd3c7"><a href="#223502" label="[22:35:02]">&lt;stikonas&gt;</a></span><span class="message">well, perhaps it could be used instead of our handwritten makefiles...</span></div><div class="line" id="223610"><span class="nick" style="color:#8dd3c7"><a href="#223610" label="[22:36:10]">&lt;stikonas&gt;</a></span><span class="message">but to be honest it's not that complicated <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/blob/master/steps/perl-5.000/mk/main.mk">https://github.com/fosslinux/live-bootstrap/blob/master/steps/perl-5.000/mk/main.mk</a> </span></div><div class="line" id="223648"><span class="nick" style="color:#8dd3c7"><a href="#223648" label="[22:36:48]">&lt;stikonas&gt;</a></span><span class="message">probably most of the complexity is actually in <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/blob/master/steps/perl-5.000/files/config.h">https://github.com/fosslinux/live-bootstrap/blob/master/steps/perl-5.000/files/config.h</a> </span></div><div class="line" id="223919"><span class="nick" style="color:#389600"><a href="#223919" label="[22:39:19]">&lt;lanodan&gt;</a></span><span class="message">Ah I thought it was mostly due to how the big Configure script of perl requires perl to generate</span></div><div class="line" id="232718"><span class="nick" style="color:#8dd3c7"><a href="#232718" label="[23:27:18]">&lt;stikonas&gt;</a></span><span class="message">lanodan: well, that's why we had makefiles, yes</span></div><div class="line" id="232726"><span class="nick" style="color:#8dd3c7"><a href="#232726" label="[23:27:26]">&lt;stikonas&gt;</a></span><span class="message">but there are also perl scripts</span></div><div class="line" id="232734"><span class="nick" style="color:#8dd3c7"><a href="#232734" label="[23:27:34]">&lt;stikonas&gt;</a></span><span class="message">I've ported them to awk for perl 5.000</span></div><div class="line" id="232808"><span class="nick" style="color:#8dd3c7"><a href="#232808" label="[23:28:08]">&lt;stikonas&gt;</a></span><span class="message">actually 2 .pl scripts were ported to bash and one to awk</span></div><div class="line" id="232823"><span class="nick" style="color:#8dd3c7"><a href="#232823" label="[23:28:23]">&lt;stikonas&gt;</a></span><span class="message">e.g. see <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/blob/master/steps/perl-5.000/files/opcode.awk">https://github.com/fosslinux/live-bootstrap/blob/master/steps/perl-5.000/files/opcode.awk</a> </span></div><div class="line" id="232909"><span class="nick" style="color:#8dd3c7"><a href="#232909" label="[23:29:09]">&lt;stikonas&gt;</a></span><span class="message">instead of <a rel="nofollow" href="https://github.com/Perl/perl5/blob/perl-5.000/opcode.pl">https://github.com/Perl/perl5/blob/perl-5.000/opcode.pl</a> </span></div><div class="line" id="233009"><span class="nick" style="color:#8dd3c7"><a href="#233009" label="[23:30:09]">&lt;stikonas&gt;</a></span><span class="message">ok, I seem to have forgotten how it works</span></div><div class="line" id="233044"><span class="nick" style="color:#8dd3c7"><a href="#233044" label="[23:30:44]">&lt;stikonas&gt;</a></span><span class="message">after one more look it seems that one script was ported from perl to sh and the other from perl to a combination of bash and awk script</span></div><div class="line" id="233057"><span class="nick" style="color:#8dd3c7"><a href="#233057" label="[23:30:57]">&lt;stikonas&gt;</a></span><span class="message">that's the sh part: <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/blob/master/steps/perl-5.000/files/opcode.sh">https://github.com/fosslinux/live-bootstrap/blob/master/steps/perl-5.000/files/opcode.sh</a> </span></div><br /></div></body></html>

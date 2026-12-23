@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-20.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="000725"><span class="nick" style="color:#389600"><a href="#000725" label="[00:07:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: your PR seems fine at quick glance but I want to spend a bit more time reviewing it (didn't have enough time today...)</span></div><div class="line" id="010542"><span class="nick" style="color:#8dd3c7"><a href="#010542" label="[01:05:42]">&lt;fossy&gt;</a></span><span class="message">I can't say I've personally ever seen *++a off the top of my head</span></div><div class="line" id="023107"><span class="nick" style="color:#389600"><a href="#023107" label="[02:31:07]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; wow I didn't realise the penalty for unaligned memory access on some riscv chips could be so high. If <a rel="nofollow" href="https://old.reddit.com/r/RISCV/comments/1frrai9/opinionrant_riscv_prioritizes_hardware_developers/lplemdh/">https://old.reddit.com/r/RISCV/comments/1frrai9/opinionrant_riscv_prioritizes_hardware_developers/lplemdh/</a>  is to believed it can be a 180x overhead for unaligned access (on a Visionfive 2). Apparently other riscv cores may have much less overhead (the example they give is Milk-V Duo)</span></div><div class="line" id="023156"><span class="nick" style="color:#389600"><a href="#023156" label="[02:31:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; and of course on x86 aligned/unaligned have identical performance.</span></div><div class="line" id="024543"><span class="nick" style="color:#389600"><a href="#024543" label="[02:45:43]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; hmm, I'm not sure how much I trust that benchmark. It seems to read the same memory location over and over. I imagine on x86 something clever may be going on to mask the overhead. Having said that, on my PC I do get a factor of 10 overhead for an unaligned read crossing a page boundry.</span></div><div class="line" id="025035"><span class="nick" style="color:#389600"><a href="#025035" label="[02:50:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; (my PC is an Ivy Bridge i5)</span></div><div class="line" id="030111"><span class="nick" style="color:#2e2a4a"><a href="#030111" label="[03:01:11]">&lt;oriansj&gt;</a></span><span class="message">well unaligned access at worst in x86 requires 2 loads, 2 shifts and an or. So 6 clock cycles more than an aligned access (assuming no multi-page spanning fun)</span></div><div class="line" id="030343"><span class="nick" style="color:#2e2a4a"><a href="#030343" label="[03:03:43]">&lt;oriansj&gt;</a></span><span class="message">but RISC-V  does the following insane thing: trap to the Operating system (so a literal syscall amount of overhead) have the kernel do the 2 loads, 2 shifts and the or; set the memory address which corresponds to the register for which the unaligned load is to be put. Do a syscall return and boom there is your massive delay (of which 180x is quite heavily optimized in many ways)</span></div><div class="line" id="085057"><span class="nick" style="color:#389600"><a href="#085057" label="[08:50:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, this is why compilers insert paddings into structs unless you instruct otherwise with packed attribute</span></div><div class="line" id="091506"><span class="nick" style="color:#389600"><a href="#091506" label="[09:15:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: given that non packed strict seems the norm, can we switch to that and that will also solve initialiser issues</span></div><div class="line" id="091640"><span class="nick" style="color:#389600"><a href="#091640" label="[09:16:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Alignment should be to word size, I guess 32-bits is good enough for all supported arches?</span></div><div class="line" id="091951"><span class="nick" style="color:#389600"><a href="#091951" label="[09:19:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Oh we actually do need 16-bit for x86/x86_64</span></div><div class="line" id="092016"><span class="nick" style="color:#389600"><a href="#092016" label="[09:20:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; At the very lease UEFI support in M2libc relies on that</span></div><div class="line" id="092050"><span class="nick" style="color:#389600"><a href="#092050" label="[09:20:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; E.g. these structs should be packed: <a rel="nofollow" href="https://github.com/oriansj/M2libc/blob/b8a98b77b076a24457a6a9feb816a13850ff5269/uefi/uefi.c#L208">https://github.com/oriansj/M2libc/blob/b8a98b77b076a24457a6a9feb816a13850ff5269/uefi/uefi.c#L208</a> </span></div><div class="line" id="092841"><span class="nick" style="color:#389600"><a href="#092841" label="[09:28:41]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Stikonas: I have deliberately avoided adding padding since all platforms seemed to support unaligned access and I wasn't sure how big of a deal it was in the code that is actually compiked with M2. I'm not against it in the future but I would rather focus on features right now and take on performance when we xan compile more complex software</span></div><div class="line" id="092854"><span class="nick" style="color:#389600"><a href="#092854" label="[09:28:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; If it's an issue for people they can manually add padding</span></div><div class="line" id="092857"><span class="nick" style="color:#389600"><a href="#092857" label="[09:28:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; OK, uefi spec says structs are naturally aligned: <a rel="nofollow" href="https://tianocore-docs.github.io/edk2-CCodingStandardsSpecification/draft/5_source_files/56_declarations_and_types.html#56-declarations-and-types">https://tianocore-docs.github.io/edk2-CCodingStandardsSpecification/draft/5_source_files/56_declarations_and_types.html#56-declarations-and-types</a> </span></div><div class="line" id="092913"><span class="nick" style="color:#389600"><a href="#092913" label="[09:29:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; So we do need 16 bit initialiser...</span></div><div class="line" id="092941"><span class="nick" style="color:#389600"><a href="#092941" label="[09:29:41]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Yeah, I'm not worried about performance</span></div><div class="line" id="093025"><span class="nick" style="color:#389600"><a href="#093025" label="[09:30:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I'm just thinking from the point of view of adding support for (u)int16_t initialiser</span></div><div class="line" id="093036"><span class="nick" style="color:#389600"><a href="#093036" label="[09:30:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Which is a useful feature</span></div><div class="line" id="093118"><span class="nick" style="color:#389600"><a href="#093118" label="[09:31:18]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; (But as always we might want to prioritise other features first)</span></div><div class="line" id="093620"><span class="nick" style="color:#389600"><a href="#093620" label="[09:36:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Won't we just need the fix in M1 for it to work?</span></div><div class="line" id="093739"><span class="nick" style="color:#389600"><a href="#093739" label="[09:37:39]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I think so</span></div><div class="line" id="093805"><span class="nick" style="color:#389600"><a href="#093805" label="[09:38:05]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Or add all logic to M2-Planet and emit singly bytes</span></div><div class="line" id="093821"><span class="nick" style="color:#389600"><a href="#093821" label="[09:38:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But I think oriansj prefers we add support to M1</span></div><div class="line" id="094634"><span class="nick" style="color:#389600"><a href="#094634" label="[09:46:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I could take a look at M1 but it might be next week...</span></div><div class="line" id="094644"><span class="nick" style="color:#389600"><a href="#094644" label="[09:46:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; We'll see...</span></div><div class="line" id="222734"><span class="nick" style="color:#6b8072"><a href="#222734" label="[22:27:34]">&lt;stikonas&gt;</a></span><span class="message">gtker: merged your increment/decrement PR. Thanks!</span></div><div class="line" id="222832"><span class="nick" style="color:#6b8072"><a href="#222832" label="[22:28:32]">&lt;stikonas&gt;</a></span><span class="message">it's really helping that you factored out all those emits into separate functions that abstract support for various architectures...</span></div><div class="line" id="222846"><span class="nick" style="color:#6b8072"><a href="#222846" label="[22:28:46]">&lt;stikonas&gt;</a></span><span class="message">definitely much easier to read</span></div><br /></div></body></html>

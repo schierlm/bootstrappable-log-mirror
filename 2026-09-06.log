@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-09-06.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="000404"><span class="nick" style="color:#389600"><a href="#000404" label="[00:04:04]">&lt;attila_lendvai&gt;</a></span><span class="message">aggi: re handwritten, humanely conprehensible assembly vs compiler output: what about compiler asm output that is also comprehensible? i think it's possible when optimization is not the one and only goal.</span></div><div class="line" id="002757"><span class="nick" style="color:#8dd3c7"><a href="#002757" label="[00:27:57]">&lt;agg3&gt;</a></span><span class="message">attila_lendvai: good point, preaching to the choir</span></div><div class="line" id="002836"><span class="nick" style="color:#8dd3c7"><a href="#002836" label="[00:28:36]">&lt;agg3&gt;</a></span><span class="message">c-compiler output cannot yet retain something else however, that is hand-written comments inside *.asm sources</span></div><div class="line" id="002939"><span class="nick" style="color:#389600"><a href="#002939" label="[00:29:39]">&lt;attila_lendvai&gt;</a></span><span class="message">agg3, sure, but if the asm has the same label names as in the source language...</span></div><div class="line" id="003055"><span class="nick" style="color:#389600"><a href="#003055" label="[00:30:55]">&lt;attila_lendvai&gt;</a></span><span class="message">maru, this lisp i'm playing with, feels like C in that you can see the asm behind it if you squint a little...</span></div><div class="line" id="003247"><span class="nick" style="color:#389600"><a href="#003247" label="[00:32:47]">&lt;attila_lendvai&gt;</a></span><span class="message">it even compiles to the c ABI, so it can rather directly interact with the C universe</span></div><div class="line" id="003420"><span class="nick" style="color:#389600"><a href="#003420" label="[00:34:20]">&lt;attila_lendvai&gt;</a></span><span class="message">eval1.s is 800k x86 asm, or 375k for eval1.ll, and there wasn't any time spent on making it smaller. i think there are some pretty low hanging fruits...</span></div><div class="line" id="003603"><span class="nick" style="color:#389600"><a href="#003603" label="[00:36:03]">&lt;attila_lendvai&gt;</a></span><span class="message">e.g. i'm about to rewrite the bootstrap that will emit the heap of the next generation as the ELF data segment of the binary. that will remove a the literals which is lot of these numbers</span></div><div class="line" id="003631"><span class="nick" style="color:#2e2a4a"><a href="#003631" label="[00:36:31]">&lt;aggi&gt;</a></span><span class="message">attila_lendvai: i've just begun re-iterating over x86 asm (after 20years of absense in this))</span></div><div class="line" id="003640"><span class="nick" style="color:#389600"><a href="#003640" label="[00:36:40]">&lt;attila_lendvai&gt;</a></span><span class="message">err, scratch that, eval1.ll is 1.6 MB</span></div><div class="line" id="003700"><span class="nick" style="color:#2e2a4a"><a href="#003700" label="[00:37:00]">&lt;aggi&gt;</a></span><span class="message">i'm focussing on system-integration aspects mainly, and depart into asm realm for the reason only to salvage isohybrid.bin and cdrdtools for live-bootstrap</span></div><div class="line" id="003721"><span class="nick" style="color:#389600"><a href="#003721" label="[00:37:21]">&lt;attila_lendvai&gt;</a></span><span class="message">i don't know much about x86 asm, but then simple compilers don't need much either...</span></div><div class="line" id="003743"><span class="nick" style="color:#2e2a4a"><a href="#003743" label="[00:37:43]">&lt;aggi&gt;</a></span><span class="message">isolinux.bin i meant</span></div><div class="line" id="003811"><span class="nick" style="color:#2e2a4a"><a href="#003811" label="[00:38:11]">&lt;aggi&gt;</a></span><span class="message">only wanted to say, as before, i'm not a proficient asm hacker</span></div><div class="line" id="003815"><span class="nick" style="color:#389600"><a href="#003815" label="[00:38:15]">&lt;attila_lendvai&gt;</a></span><span class="message">BTW, there's this x86 assembler which is implemented in #define's. if it's of any interest here and not known...</span></div><div class="line" id="003843"><span class="nick" style="color:#389600"><a href="#003843" label="[00:38:43]">&lt;attila_lendvai&gt;</a></span><span class="message">expands to C functions that emit the machine code</span></div><div class="line" id="004000"><span class="nick" style="color:#389600"><a href="#004000" label="[00:40:00]">&lt;attila_lendvai&gt;</a></span><span class="message">this is how in maru a local PEG syntax transforms it into lisp code: <a rel="nofollow" href="https://github.com/attila-lendvai/maru/blob/maru.10/source/assembler/gen-x86-instructions.l">https://github.com/attila-lendvai/maru/blob/maru.10/source/assembler/gen-x86-instructions.l</a> </span></div><div class="line" id="004120"><span class="nick" style="color:#389600"><a href="#004120" label="[00:41:20]">&lt;attila_lendvai&gt;</a></span><span class="message">ACTION learned programming in M68k asm on an Amiga 500, but haven't write much asm ever since then</span></div><div class="line" id="004134"><span class="nick" style="color:#2e2a4a"><a href="#004134" label="[00:41:34]">&lt;aggi&gt;</a></span><span class="message">when seeing lisp, it appeals as a type of pseudo-code almost, for structural thinking required when hacking machine code</span></div><div class="line" id="004200"><span class="nick" style="color:#2e2a4a"><a href="#004200" label="[00:42:00]">&lt;aggi&gt;</a></span><span class="message">even when you haven't got a LISP compiler/interpreter during early bootstrapping stages</span></div><div class="line" id="004243"><span class="nick" style="color:#2e2a4a"><a href="#004243" label="[00:42:43]">&lt;aggi&gt;</a></span><span class="message">a simplistic language can help with relating high-level programming to machine code</span></div><div class="line" id="004341"><span class="nick" style="color:#2e2a4a"><a href="#004341" label="[00:43:41]">&lt;aggi&gt;</a></span><span class="message">conservative C seems not bad either (i hardly could imagine a macro-expansion for #generic __thread and similar to low level machine code)</span></div><div class="line" id="004450"><span class="nick" style="color:#2e2a4a"><a href="#004450" label="[00:44:50]">&lt;aggi&gt;</a></span><span class="message">i'll try to finish the NASM book next week, then get back to tiny-bootstrap and cdrtools/syslinux/isolinux.bin there</span></div><div class="line" id="004538"><span class="nick" style="color:#389600"><a href="#004538" label="[00:45:38]">&lt;attila_lendvai&gt;</a></span><span class="message">when/if i'm done with my current phase of vision, it'll be basically something like a lisp-C amalgam in that looking at the code you will be able to see the asm it compiles to (with things like multiple dispatch), and lisp in that the compiler will be online in an interactive repl. no GC (only stack allocation), and no interpreter.</span></div><div class="line" id="004646"><span class="nick" style="color:#389600"><a href="#004646" label="[00:46:46]">&lt;attila_lendvai&gt;</a></span><span class="message">total LoC well below 10k, probably in the ballpark of 6k, with zero external dependencies, emitting ELF files</span></div><div class="line" id="004956"><span class="nick" style="color:#389600"><a href="#004956" label="[00:49:56]">&lt;attila_lendvai&gt;</a></span><span class="message">well, the only dependency is a bootstrap binary to animate the whole process, which can come from an eval.c, or whatever else we care to produce. i might as well write a C compiler backend that would produce a pretty readable C code.</span></div><div class="line" id="005141"><span class="nick" style="color:#2e2a4a"><a href="#005141" label="[00:51:41]">&lt;aggi&gt;</a></span><span class="message">thanks so far attila_lendvai, have to sleep; and i do read the channel backlog here always - just in case i don't respond to everything</span></div><div class="line" id="005430"><span class="nick" style="color:#389600"><a href="#005430" label="[00:54:30]">&lt;attila_lendvai&gt;</a></span><span class="message">aggi, gn! i need to go also... o/</span></div><div class="line" id="032724"><span class="nick" style="color:#6b8072"><a href="#032724" label="[03:27:24]">&lt;xentrac&gt;</a></span><span class="message">I just got Claude Opus to write a Harvard RISC CPU for me in 86 lines of Verilog, along with a Python simulator and assembler and disassembler for it, and also a Verilog te\</span></div><div class="line" id="032731"><span class="nick" style="color:#6b8072"><a href="#032731" label="[03:27:31]">&lt;xentrac&gt;</a></span><span class="message">oops!</span></div><div class="line" id="032733"><span class="nick" style="color:#6b8072"><a href="#032733" label="[03:27:33]">&lt;xentrac&gt;</a></span><span class="message">stbench!</span></div><div class="line" id="032741"><span class="nick" style="color:#6b8072"><a href="#032741" label="[03:27:41]">&lt;xentrac&gt;</a></span><span class="message">I left out the stbench</span></div><div class="line" id="075740"><span class="nick" style="color:#80b1d3"><a href="#075740" label="[07:57:40]">&lt;jackdk&gt;</a></span><span class="message">Has anyone here been able to get live-bootstrap to boot from usb and to write the bootstrapped system to nvme (bare metal)? The documentation seems a bit thin on the ground re: how to set the target drive etc</span></div><div class="line" id="100404"><span class="nick" style="color:#6d2462"><a href="#100404" label="[10:04:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; jackdk: yes, my current gentoo system is bootstrapped from usb</span></div><div class="line" id="100435"><span class="nick" style="color:#6d2462"><a href="#100435" label="[10:04:35]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I had to use no kernel bootstrap option though, since it doesn't support BIOS API, only UEFI</span></div><div class="line" id="100555"><span class="nick" style="color:#6d2462"><a href="#100555" label="[10:05:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I've just bootstrapped it on USB, then followed mid-kid's guide <a rel="nofollow" href="https://mid-kid.root.sx/git/mid-kid/bootstrap/src/branch/master/gentoo-2025.8/gentoo.txt">https://mid-kid.root.sx/git/mid-kid/bootstrap/src/branch/master/gentoo-2025.8/gentoo.txt</a>  (it was an older more complicated version though)</span></div><div class="line" id="100628"><span class="nick" style="color:#6d2462"><a href="#100628" label="[10:06:28]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; and used internal nvme drive for gentoo prefix</span></div><div class="line" id="100751"><span class="nick" style="color:#6d2462"><a href="#100751" label="[10:07:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; oh, you want slightly different thing though</span></div><div class="line" id="100800"><span class="nick" style="color:#6d2462"><a href="#100800" label="[10:08:00]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; you want to just boot from usb and write to nvme...</span></div><div class="line" id="101043"><span class="nick" style="color:#6d2462"><a href="#101043" label="[10:10:43]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; I don't think that's supported</span></div><div class="line" id="101204"><span class="nick" style="color:#6d2462"><a href="#101204" label="[10:12:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; live-bootstrap scripts assume particular directory structure</span></div><div class="line" id="101257"><span class="nick" style="color:#6d2462"><a href="#101257" label="[10:12:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; e.g. biuld tree and source tree are nearby</span></div><div class="line" id="101317"><span class="nick" style="color:#6d2462"><a href="#101317" label="[10:13:17]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; well, I guess /usr could in principle be mounted elsewhere, but we don't even have mount command at the beginning</span></div><div class="line" id="101626"><span class="nick" style="color:#234e69"><a href="#101626" label="[10:16:26]">&lt;stikonas&gt;</a></span><span class="message">jackdk: can you run bootstrap on usb and then copy it to nvme manually?</span></div><div class="line" id="102718"><span class="nick" style="color:#80b1d3"><a href="#102718" label="[10:27:18]">&lt;jackdk&gt;</a></span><span class="message">I possibly could but I was on USB mass storage and the poor machine didn't like something down the line (and rebooted, so I couldn't see what it was). As much as I'd love a &quot;fully bootstrapped&quot; machine I may have to content myself with a nixos built without substituters as a consolation prize</span></div><div class="line" id="121412"><span class="nick" style="color:#6d2462"><a href="#121412" label="[12:14:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Perhaps also issues with kernel boitsteap</span></div><div class="line" id="121447"><span class="nick" style="color:#6d2462"><a href="#121447" label="[12:14:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Especially of you use bios compat layer</span></div><div class="line" id="211127"><span class="nick" style="color:#6c3d55"><a href="#211127" label="[21:11:27]">&lt;notgull&gt;</a></span><span class="message">Isn’t there a UEFI stage0 somewhere?</span></div><div class="line" id="213001"><span class="nick" style="color:#6d2462"><a href="#213001" label="[21:30:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; notgull: yes, j wrote it for this reason</span></div><div class="line" id="213022"><span class="nick" style="color:#6d2462"><a href="#213022" label="[21:30:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But it stage0- uefi, not full bootstrap</span></div><div class="line" id="213043"><span class="nick" style="color:#6d2462"><a href="#213043" label="[21:30:43]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, i have some posix compat layer that can run mes-m2</span></div><div class="line" id="213048"><span class="nick" style="color:#6d2462"><a href="#213048" label="[21:30:48]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And mescc</span></div><div class="line" id="213108"><span class="nick" style="color:#6d2462"><a href="#213108" label="[21:31:08]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But that's it, remaining features are missing</span></div><div class="line" id="213131"><span class="nick" style="color:#6d2462"><a href="#213131" label="[21:31:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Probably need to implement memory mapping to proceed further</span></div><div class="line" id="213404"><span class="nick" style="color:#6d2462"><a href="#213404" label="[21:34:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; <a rel="nofollow" href="https://codeberg.org/stikonas/stage0-uefi">https://codeberg.org/stikonas/stage0-uefi</a> </span></div><br /></div></body></html>

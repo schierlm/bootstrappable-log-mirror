@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-04-26.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="023129"><span class="nick" style="color:#389600"><a href="#023129" label="[02:31:29]">&lt;stikonas&gt;</a></span><span class="message">fossy: another example of not just std=gnu++XX change is icedtea 7, I've tried lots of compile flags and it was always crashing with GCC 15. Now I'm giving up finding exact flag but it looks like -O1 does help</span></div><div class="line" id="112819"><span class="nick" style="color:#8dd3c7"><a href="#112819" label="[11:28:19]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; Andrius Štikonas: have you tried &quot;-O0&quot; ? I remember years ago I once had a problem with gcc miscompiling clang/llvm, the work around ended up being compiling clang using gcc &quot;-O0&quot; and then recompiling itself with itself with optimisations on.</span></div><div class="line" id="112906"><span class="nick" style="color:#8dd3c7"><a href="#112906" label="[11:29:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; No, O1 worked, so didn't need to try O0</span></div><div class="line" id="190753"><span class="nick" style="color:#2e2a4a"><a href="#190753" label="[19:07:53]">&lt;aggi&gt;</a></span><span class="message">had a glimpse at coreboot compilation with tinycc</span></div><div class="line" id="190838"><span class="nick" style="color:#2e2a4a"><a href="#190838" label="[19:08:38]">&lt;aggi&gt;</a></span><span class="message">the build-system is complicated, and finally the procedure errors when processing some inline 16bit x86 assembly, as expected</span></div><div class="line" id="190931"><span class="nick" style="color:#2e2a4a"><a href="#190931" label="[19:09:31]">&lt;aggi&gt;</a></span><span class="message">nonetheless there is a chance with the combination of tinycc/yasm, but this requires non-trivial build-system hacks</span></div><div class="line" id="191028"><span class="nick" style="color:#2e2a4a"><a href="#191028" label="[19:10:28]">&lt;aggi&gt;</a></span><span class="message">finally such an approach could not prevent a build-time circular dependency anyway, it could merely shrink the size of it</span></div><div class="line" id="191102"><span class="nick" style="color:#2e2a4a"><a href="#191102" label="[19:11:02]">&lt;aggi&gt;</a></span><span class="message">otherwise i've been very tired in recent weeks, and did not proceed with the tiny-bootstrap fork from live-bootstrap</span></div><div class="line" id="191152"><span class="nick" style="color:#2e2a4a"><a href="#191152" label="[19:11:52]">&lt;aggi&gt;</a></span><span class="message">currently it's still blocked with porting cdrtools to the configurator/steps build-system - which however is feasible to integrate mkisofs/cdrecord</span></div><div class="line" id="191226"><span class="nick" style="color:#2e2a4a"><a href="#191226" label="[19:12:26]">&lt;aggi&gt;</a></span><span class="message">i'll play a little with coreboot/seabios for other reasons and then continue with live-bootstrap review / tiny-bootstrap re-integration</span></div><br /></div></body></html>

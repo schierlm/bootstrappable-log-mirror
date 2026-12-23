@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-16.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="085530"><span class="nick" style="color:#389600"><a href="#085530" label="[08:55:30]">&lt;aggi&gt;</a></span><span class="message">last qemu-version seems qemu-0.14.1 year-2011</span></div><div class="line" id="085959"><span class="nick" style="color:#389600"><a href="#085959" label="[08:59:59]">&lt;aggi&gt;</a></span><span class="message">gladly there's gentoo archives which collected older ebuilds for this</span></div><div class="line" id="090237"><span class="nick" style="color:#389600"><a href="#090237" label="[09:02:37]">&lt;aggi&gt;</a></span><span class="message">qemu is an exemplary case too, how such an important piece of software got overloaded with lines-of-code and features</span></div><div class="line" id="090317"><span class="nick" style="color:#389600"><a href="#090317" label="[09:03:17]">&lt;aggi&gt;</a></span><span class="message">version 0.1x source bundle is ~3MiB in size, version 2.x is 30Mib in size, and nowadays it's 150MiB - for source files</span></div><div class="line" id="090412"><span class="nick" style="color:#389600"><a href="#090412" label="[09:04:12]">&lt;aggi&gt;</a></span><span class="message">the old versions already did support many architectures, but to have support for riscv64/aarch64 etc you must pull in all the other bloat with it</span></div><div class="line" id="090533"><span class="nick" style="color:#389600"><a href="#090533" label="[09:05:33]">&lt;aggi&gt;</a></span><span class="message">next it will be interesting to see, of cause, if such an old version actually compiles with i386-tcc</span></div><div class="line" id="090610"><span class="nick" style="color:#389600"><a href="#090610" label="[09:06:10]">&lt;aggi&gt;</a></span><span class="message">having a glimpse at both qemu-0.9.1 and 0.14.1 i'm not yet sure if i picked the latest</span></div><div class="line" id="090637"><span class="nick" style="color:#389600"><a href="#090637" label="[09:06:37]">&lt;aggi&gt;</a></span><span class="message">since 0.9 ./configure got a handful of options, 0.14 got dozens of them</span></div><div class="line" id="090700"><span class="nick" style="color:#389600"><a href="#090700" label="[09:07:00]">&lt;aggi&gt;</a></span><span class="message">but they're otherwise equal with relevant architectures available</span></div><div class="line" id="090843"><span class="nick" style="color:#389600"><a href="#090843" label="[09:08:43]">&lt;aggi&gt;</a></span><span class="message">i'm only little sad, there's no aarch64/riscv64, since this will complicate a system-integration setup for arm64-tcc and riscv64-tcc</span></div><div class="line" id="090902"><span class="nick" style="color:#389600"><a href="#090902" label="[09:09:02]">&lt;aggi&gt;</a></span><span class="message">because tcc can't self-host this</span></div><div class="line" id="090949"><span class="nick" style="color:#389600"><a href="#090949" label="[09:09:49]">&lt;aggi&gt;</a></span><span class="message">current situation then, it's unavoidable to pull in hundreds of millions of lines of code for toolchain and dependencies to spawn a qemu for these</span></div><div class="line" id="100620"><span class="nick" style="color:#8dd3c7"><a href="#100620" label="[10:06:20]">&lt;aleksih&gt;</a></span><span class="message">It seems MesCC used to have symbol table support but not anymore. I'm struggling in gdb without symbols, so maybe we could add it in again?</span></div><div class="line" id="100632"><span class="nick" style="color:#8dd3c7"><a href="#100632" label="[10:06:32]">&lt;aleksih&gt;</a></span><span class="message">That is, ELF string and symbol table generation</span></div><div class="line" id="110653"><span class="nick" style="color:#8dd3c7"><a href="#110653" label="[11:06:53]">&lt;aleksih&gt;</a></span><span class="message">Oh, I may just be wrong, there is blood-elf?</span></div><div class="line" id="115742"><span class="nick" style="color:#2e2a4a"><a href="#115742" label="[11:57:42]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Yes, it should support blood elf</span></div><div class="line" id="115809"><span class="nick" style="color:#2e2a4a"><a href="#115809" label="[11:58:09]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Perhaps there are some bugs, especially on non x86 arches</span></div><div class="line" id="134541"><span class="nick" style="color:#8dd3c7"><a href="#134541" label="[13:45:41]">&lt;aleksih&gt;</a></span><span class="message">Yes, it seems to work pretty well. Admittedly I never tried using -g</span></div><div class="line" id="144237"><span class="nick" style="color:#389600"><a href="#144237" label="[14:42:37]">&lt;aggi&gt;</a></span><span class="message">QEMU.static 0.14.1 passed compilation/linking with i386-tcc for integration into TinyCC/Linux2 OS</span></div><div class="line" id="144245"><span class="nick" style="color:#389600"><a href="#144245" label="[14:42:45]">&lt;aggi&gt;</a></span><span class="message">runtime-testing ahead...</span></div><div class="line" id="150823"><span class="nick" style="color:#389600"><a href="#150823" label="[15:08:23]">&lt;aggi&gt;</a></span><span class="message"> <a rel="nofollow" href="https://lists.gnu.org/archive/html/tinycc-devel/2026-02/msg00023.html">https://lists.gnu.org/archive/html/tinycc-devel/2026-02/msg00023.html</a> </span></div><br /></div></body></html>

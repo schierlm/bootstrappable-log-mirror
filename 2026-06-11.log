@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-06-11.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="152914"><span class="nick" style="color:#389600"><a href="#152914" label="[15:29:14]">&lt;roconnor&gt;</a></span><span class="message">; escape :: Parser Char</span></div><div class="line" id="152914"><span class="nick" style="color:#389600"><a href="#152914" label="[15:29:14]">&lt;roconnor&gt;</a></span><span class="message">; escape = p_right (char '\\') (alt (p_right (char 'n') (pure '\n')) (sat charesc))</span></div><div class="line" id="153022"><span class="nick" style="color:#389600"><a href="#153022" label="[15:30:22]">&lt;roconnor&gt;</a></span><span class="message">Ah the tragedy of self-hosted compilers: The character literal '\n' means the literal character '\n'.</span></div><div class="line" id="160749"><span class="nick" style="color:#8dd3c7"><a href="#160749" label="[16:07:49]">&lt;Googulator&gt;</a></span><span class="message">yeah, that's Ken Thompson's original example for why Trusting Trust attacks are possible</span></div><div class="line" id="160817"><span class="nick" style="color:#8dd3c7"><a href="#160817" label="[16:08:17]">&lt;Googulator&gt;</a></span><span class="message">except his version was C</span></div><div class="line" id="184650"><span class="nick" style="color:#2e2a4a"><a href="#184650" label="[18:46:50]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; To be honest, even if you program compiler in another language, you'll still use \n trick</span></div><div class="line" id="184725"><span class="nick" style="color:#2e2a4a"><a href="#184725" label="[18:47:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; In stage0 I think we introduce it in M0 and it propagates from there</span></div><div class="line" id="185232"><span class="nick" style="color:#6b8072"><a href="#185232" label="[18:52:32]">&lt;aggi&gt;</a></span><span class="message">what's the tragedy with this? an escape sequence which is unavoidable and must be handled with all I/O, and strict rules known for this</span></div><div class="line" id="185338"><span class="nick" style="color:#389600"><a href="#185338" label="[18:53:38]">&lt;roconnor&gt;</a></span><span class="message">it's a tragedy because the semantics of the language, spefically the semantics of '\n' no longer exists in the source code itself.</span></div><div class="line" id="185505"><span class="nick" style="color:#6b8072"><a href="#185505" label="[18:55:05]">&lt;aggi&gt;</a></span><span class="message">seems i can't follow, ASCII is the related standard, which defines the semantics</span></div><div class="line" id="185642"><span class="nick" style="color:#6b8072"><a href="#185642" label="[18:56:42]">&lt;aggi&gt;</a></span><span class="message">or, you're saying the the escape-sequence parsing/handling of C-compilers was not implemented anymore and propagates binary-only?</span></div><div class="line" id="185651"><span class="nick" style="color:#389600"><a href="#185651" label="[18:56:51]">&lt;roconnor&gt;</a></span><span class="message">yes exactly.</span></div><div class="line" id="185743"><span class="nick" style="color:#6b8072"><a href="#185743" label="[18:57:43]">&lt;aggi&gt;</a></span><span class="message">thanks roconnor, wasn't aware of this</span></div><div class="line" id="185813"><span class="nick" style="color:#389600"><a href="#185813" label="[18:58:13]">&lt;roconnor&gt;</a></span><span class="message">I mean it is implemented, as you can see above, but the implemention's semantics becomes self perpetuating.</span></div><div class="line" id="185937"><span class="nick" style="color:#389600"><a href="#185937" label="[18:59:37]">&lt;roconnor&gt;</a></span><span class="message">as Googulator mentions Ken perhaps explains this better in STAGE II of <a rel="nofollow" href="https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf">https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf</a> </span></div><div class="line" id="190412"><span class="nick" style="color:#6b8072"><a href="#190412" label="[19:04:12]">&lt;aggi&gt;</a></span><span class="message">escape sequences are problematic for another reason, because there is many more than those in ASCII, various curses-implementations and terminals implementing those differently</span></div><div class="line" id="190506"><span class="nick" style="color:#6b8072"><a href="#190506" label="[19:05:06]">&lt;aggi&gt;</a></span><span class="message">and it's a common technique to inject malicious code by their abuse</span></div><div class="line" id="190614"><span class="nick" style="color:#6b8072"><a href="#190614" label="[19:06:14]">&lt;aggi&gt;</a></span><span class="message">for example, any irc-client linking againt ncurses</span></div><div class="line" id="190648"><span class="nick" style="color:#6b8072"><a href="#190648" label="[19:06:48]">&lt;aggi&gt;</a></span><span class="message">and while ago too musl-libc reported a vulnerability which allowed for injecting code by mis-interpration of unicode escape sequences</span></div><div class="line" id="191751"><span class="nick" style="color:#80b1d3"><a href="#191751" label="[19:17:51]">&lt;xentrac&gt;</a></span><span class="message">usually IRC clients don't pass through escape sequences from IRC messages to the terminal emulator</span></div><div class="line" id="191809"><span class="nick" style="color:#80b1d3"><a href="#191809" label="[19:18:09]">&lt;xentrac&gt;</a></span><span class="message">but they do pass through Unicode characters</span></div><div class="line" id="191920"><span class="nick" style="color:#6d2462"><a href="#191920" label="[19:19:20]">&lt;lanodan&gt;</a></span><span class="message">Yeah for escape sequences I'd more be wary of diffs, pagers, … than IRC clients</span></div><div class="line" id="223258"><span class="nick" style="color:#234e69"><a href="#223258" label="[22:32:58]">&lt;stikonas&gt;</a></span><span class="message">oh actually M2-Planet does implement full \n semantics: <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/blob/761c2af5eee5bc2c27945b0ec896be26b8f5939b/cc_strings.c#L136">https://github.com/oriansj/M2-Planet/blob/761c2af5eee5bc2c27945b0ec896be26b8f5939b/cc_strings.c#L136</a> </span></div><div class="line" id="223304"><span class="nick" style="color:#234e69"><a href="#223304" label="[22:33:04]">&lt;stikonas&gt;</a></span><span class="message">ir returns 10, not '\n'</span></div><div class="line" id="223712"><span class="nick" style="color:#389600"><a href="#223712" label="[22:37:12]">&lt;roconnor&gt;</a></span><span class="message">If it makes you feel better there is still else if(c[1] == '\'') return 39;</span></div><div class="line" id="224258"><span class="nick" style="color:#80b1d3"><a href="#224258" label="[22:42:58]">&lt;xentrac&gt;</a></span><span class="message">stikonas: hurrah!</span></div><div class="line" id="224305"><span class="nick" style="color:#80b1d3"><a href="#224305" label="[22:43:05]">&lt;xentrac&gt;</a></span><span class="message">bravo for M2-Planet!</span></div><div class="line" id="224434"><span class="nick" style="color:#234e69"><a href="#224434" label="[22:44:34]">&lt;stikonas&gt;</a></span><span class="message">roconnor: well, the alternative is worse for 39...</span></div><div class="line" id="224448"><span class="nick" style="color:#234e69"><a href="#224448" label="[22:44:48]">&lt;stikonas&gt;</a></span><span class="message">I think I prefer  if(c[1] == '\'') return 39 to  if(c[1] == 39) return 39</span></div><div class="line" id="224522"><span class="nick" style="color:#389600"><a href="#224522" label="[22:45:22]">&lt;roconnor&gt;</a></span><span class="message">Yeah.</span></div><div class="line" id="224602"><span class="nick" style="color:#389600"><a href="#224602" label="[22:46:02]">&lt;roconnor&gt;</a></span><span class="message">And really, what base is &quot;10&quot; written in anyways :P</span></div><div class="line" id="225005"><span class="nick" style="color:#234e69"><a href="#225005" label="[22:50:05]">&lt;stikonas&gt;</a></span><span class="message">it's actually true not just for escape codes</span></div><div class="line" id="225023"><span class="nick" style="color:#234e69"><a href="#225023" label="[22:50:23]">&lt;stikonas&gt;</a></span><span class="message">even ASCII code of other characters is no longer in the source</span></div><div class="line" id="225032"><span class="nick" style="color:#234e69"><a href="#225032" label="[22:50:32]">&lt;stikonas&gt;</a></span><span class="message">well, at least not in the compilers source</span></div><div class="line" id="225142"><span class="nick" style="color:#234e69"><a href="#225142" label="[22:51:42]">&lt;stikonas&gt;</a></span><span class="message">e.g. when you write 'a' anywhere in the string</span></div><div class="line" id="225309"><span class="nick" style="color:#389600"><a href="#225309" label="[22:53:09]">&lt;roconnor&gt;</a></span><span class="message">It depends.  Sometimes characters are just passed through as whatever byte they are without consideration of its ASCII nature.</span></div><div class="line" id="225357"><span class="nick" style="color:#389600"><a href="#225357" label="[22:53:57]">&lt;roconnor&gt;</a></span><span class="message">or like identifiers become snippets that match their own byte string where they are reference and it doesn't entirely matter what their character set is.</span></div><div class="line" id="225450"><span class="nick" style="color:#234e69"><a href="#225450" label="[22:54:50]">&lt;stikonas&gt;</a></span><span class="message">ok, M1-macro.c does have a function to convert chars into hex: <a rel="nofollow" href="https://github.com/oriansj/mescc-tools/blob/d59464d2641de8a90032ad2456bdb34b4db3436a/M1-macro.c#L396">https://github.com/oriansj/mescc-tools/blob/d59464d2641de8a90032ad2456bdb34b4db3436a/M1-macro.c#L396</a> </span></div><div class="line" id="225605"><span class="nick" style="color:#234e69"><a href="#225605" label="[22:56:05]">&lt;stikonas&gt;</a></span><span class="message">but if you want you can rewrite it in away where conversion algorithm is lost in the source</span></div><div class="line" id="225611"><span class="nick" style="color:#234e69"><a href="#225611" label="[22:56:11]">&lt;stikonas&gt;</a></span><span class="message">and there is only a lookup table</span></div><div class="line" id="225640"><span class="nick" style="color:#234e69"><a href="#225640" label="[22:56:40]">&lt;stikonas&gt;</a></span><span class="message">if (ch == 'a') return 'a'; ...</span></div><div class="line" id="232954"><span class="nick" style="color:#2e2a4a"><a href="#232954" label="[23:29:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; I strongly believe that full understanding of how everything works is essential. If anyone wants, I can cover the bios font table to byte lookup logic used in VGA screens</span></div><div class="line" id="233305"><span class="nick" style="color:#2e2a4a"><a href="#233305" label="[23:33:05]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; There are no magic details. The only thing that is really hard coded is in hex2, hex1 and hex0</span></div><div class="line" id="233351"><span class="nick" style="color:#2e2a4a"><a href="#233351" label="[23:33:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; The byte patterns for 0123456789ABCDEF</span></div><div class="line" id="233533"><span class="nick" style="color:#80b1d3"><a href="#233533" label="[23:35:33]">&lt;xentrac&gt;</a></span><span class="message">this is different: if (ch == 'a') return 97;</span></div><div class="line" id="233543"><span class="nick" style="color:#80b1d3"><a href="#233543" label="[23:35:43]">&lt;xentrac&gt;</a></span><span class="message">so is this: if (ch == 97) return 'a';</span></div><div class="line" id="233703"><span class="nick" style="color:#2e2a4a"><a href="#233703" label="[23:37:03]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; <a rel="nofollow" href="https://github.com/oriansj/stage0-posix-amd64/blob/master/hex0_AMD64.hex0#L108">https://github.com/oriansj/stage0-posix-amd64/blob/master/hex0_AMD64.hex0#L108</a> </span></div><div class="line" id="233753"><span class="nick" style="color:#80b1d3"><a href="#233753" label="[23:37:53]">&lt;xentrac&gt;</a></span><span class="message">0A</span></div><div class="line" id="233810"><span class="nick" style="color:#80b1d3"><a href="#233810" label="[23:38:10]">&lt;xentrac&gt;</a></span><span class="message">23, 3B, 30</span></div><div class="line" id="233834"><span class="nick" style="color:#2e2a4a"><a href="#233834" label="[23:38:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; This function only works if the ascii characters in the files actually line up with the hex values in the ASCII table</span></div><div class="line" id="233858"><span class="nick" style="color:#80b1d3"><a href="#233858" label="[23:38:58]">&lt;xentrac&gt;</a></span><span class="message">right</span></div><div class="line" id="233937"><span class="nick" style="color:#80b1d3"><a href="#233937" label="[23:39:37]">&lt;xentrac&gt;</a></span><span class="message">I wonder if it would be interesting to create a .hex file format augmented with machine-checked assertions about the machine code it contains</span></div><div class="line" id="234002"><span class="nick" style="color:#80b1d3"><a href="#234002" label="[23:40:02]">&lt;xentrac&gt;</a></span><span class="message">like, &quot;in 72 08 the jump offset points to #:write&quot;</span></div><div class="line" id="234138"><span class="nick" style="color:#2e2a4a"><a href="#234138" label="[23:41:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well if you notice the M1 instructions in the comments</span></div><div class="line" id="234148"><span class="nick" style="color:#80b1d3"><a href="#234148" label="[23:41:48]">&lt;xentrac&gt;</a></span><span class="message">yeah, that's what inspired me to think about this</span></div><div class="line" id="234309"><span class="nick" style="color:#2e2a4a"><a href="#234309" label="[23:43:09]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; It definitely wouldn’t take too much work to fully validate that the definitions line up with x86 documentation and that the hex lines up with the definitions</span></div><div class="line" id="234316"><span class="nick" style="color:#80b1d3"><a href="#234316" label="[23:43:16]">&lt;xentrac&gt;</a></span><span class="message">the difference from just writing in assembly and looking at a listing file is that (1) the assertions wouldn't have to fully determine the machine code; (2) the assertions could include things that are generally outside the scope of assembly; (3) if there was a mismatch you would get an error message instead of just different machine code; (4) a malicious verifier wouldn't be able to insert</span></div><div class="line" id="234322"><span class="nick" style="color:#80b1d3"><a href="#234322" label="[23:43:22]">&lt;xentrac&gt;</a></span><span class="message">malicious code into the output binary, so you could run several different verifiers, and you only lose if they're all backdoored in the same way</span></div><div class="line" id="234357"><span class="nick" style="color:#80b1d3"><a href="#234357" label="[23:43:57]">&lt;xentrac&gt;</a></span><span class="message">like how Metamath verifiers can be very simple and verify a proof witness produced by some arbitrarily sophisticated prover</span></div><div class="line" id="234432"><span class="nick" style="color:#2e2a4a"><a href="#234432" label="[23:44:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Sounds interesting to see</span></div><div class="line" id="234644"><span class="nick" style="color:#80b1d3"><a href="#234644" label="[23:46:44]">&lt;xentrac&gt;</a></span><span class="message">my knowledge of formal methods is pretty slender, though I did run L∃∀N for the first time this week.  but even very dumb assertions could be useful maybe</span></div><br /></div></body></html>

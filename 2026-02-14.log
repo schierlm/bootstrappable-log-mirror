@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-14.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="104635"><span class="nick" style="color:#389600"><a href="#104635" label="[10:46:35]">&lt;aggi&gt;</a></span><span class="message">so, there's hope for some CPP compatible with rpcgen utility required by NFS</span></div><div class="line" id="104646"><span class="nick" style="color:#389600"><a href="#104646" label="[10:46:46]">&lt;aggi&gt;</a></span><span class="message">dev-cpp/mcpp</span></div><div class="line" id="104744"><span class="nick" style="color:#389600"><a href="#104744" label="[10:47:44]">&lt;aggi&gt;</a></span><span class="message">since rpcgen utilizing tinycc c-pre-processor did not yield compatible headers</span></div><div class="line" id="104948"><span class="nick" style="color:#389600"><a href="#104948" label="[10:49:48]">&lt;aggi&gt;</a></span><span class="message">for all else, tinycc -E did suffice</span></div><div class="line" id="105035"><span class="nick" style="color:#389600"><a href="#105035" label="[10:50:35]">&lt;aggi&gt;</a></span><span class="message">it's only some corner-cases when tinycc-toolchain needs a little help form elsewhere (without gcc/binutils i mean)</span></div><div class="line" id="105053"><span class="nick" style="color:#389600"><a href="#105053" label="[10:50:53]">&lt;aggi&gt;</a></span><span class="message">*from</span></div><div class="line" id="105201"><span class="nick" style="color:#389600"><a href="#105201" label="[10:52:01]">&lt;aggi&gt;</a></span><span class="message">that is mentioned mcpp utility with rpcgetn; and bin86/as86 for real-mode 16bit asm (once i've re-written linux kernel bootcode.S for intel syntax)</span></div><div class="line" id="121648"><span class="nick" style="color:#389600"><a href="#121648" label="[12:16:48]">&lt;aggi&gt;</a></span><span class="message">nice, mcpp/rpcgen outputs the exact same headers as gcc-cpp/rpcgen did</span></div><div class="line" id="121728"><span class="nick" style="color:#389600"><a href="#121728" label="[12:17:28]">&lt;aggi&gt;</a></span><span class="message">i don't know, why tcc -E produced errornous headers, stripping enum {} from them</span></div><div class="line" id="121837"><span class="nick" style="color:#389600"><a href="#121837" label="[12:18:37]">&lt;aggi&gt;</a></span><span class="message">at least i can wipe a bunch of pre-generated headers, since mcpp does work, and it's compiled in a few seconds (in comparison to gcc/cpp)</span></div><div class="line" id="180049"><span class="nick" style="color:#8dd3c7"><a href="#180049" label="[18:00:49]">&lt;lanodan&gt;</a></span><span class="message">It's me or in master branch external/repo/gettext-0.26_0.tar.bz2 contains a non-empty ./usr/share/gettext/javaversion.class even though it should have been removed? Maybe `find … -delete -exec touch {} +` is racy somehow and should be replaced with `truncate -s 0` ?</span></div><div class="line" id="181852"><span class="nick" style="color:#8dd3c7"><a href="#181852" label="[18:18:52]">&lt;lanodan&gt;</a></span><span class="message">(Weird part is I discovered that because in my utils-std branch it's properly cleared out, which doesn't makes sense to me)</span></div><br /></div></body></html>

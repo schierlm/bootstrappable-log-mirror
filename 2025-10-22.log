@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-10-22.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="195354"><span class="nick" style="color:#389600"><a href="#195354" label="[19:53:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: Interesting. I wasn't aware that the RISC-V implementation had special behavior in that way. I'm not entirely sure that it would work 100%. The aarch64 instructions don't really have a predictable encoding so we would need several different &quot;rd_x0&quot; defines that would be required for different instructions. I personally won't be doing any major changes. With bas we have a GAS-compatible assembler...</span></div><div class="line" id="195359"><span class="nick" style="color:#389600"><a href="#195359" label="[19:53:59]">&lt;matrix_bridge&gt;</a></span><span class="message">... available immediately after cc_*, so I don't really see a reason for further complicating M1</span></div><div class="line" id="211211"><span class="nick" style="color:#389600"><a href="#211211" label="[21:12:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: do you how does GAS then decide which hex to use then?</span></div><div class="line" id="211216"><span class="nick" style="color:#389600"><a href="#211216" label="[21:12:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; a lot of if/else?</span></div><div class="line" id="212104"><span class="nick" style="color:#389600"><a href="#212104" label="[21:21:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: Basically yes, <a rel="nofollow" href="https://codeberg.org/gtker/bas/src/commit/9d5db8c4e9ef07e3bcb2c59ec179798fe5f6425d/src/aarch64.c#L1503">https://codeberg.org/gtker/bas/src/commit/9d5db8c4e9ef07e3bcb2c59ec179798fe5f6425d/src/aarch64.c#L1503</a>  There are some categories but it is essentially just figuring out how that specific instruction is encoded <a rel="nofollow" href="https://codeberg.org/gtker/bas/src/commit/9d5db8c4e9ef07e3bcb2c59ec179798fe5f6425d/src/aarch64.c#L1372.">https://codeberg.org/gtker/bas/src/commit/9d5db8c4e9ef07e3bcb2c59ec179798fe5f6425d/src/aarch64.c#L1372.</a> </span></div><div class="line" id="212157"><span class="nick" style="color:#8dd3c7"><a href="#212157" label="[21:21:57]">&lt;stikonas&gt;</a></span><span class="message">well, bas is better than . operator anyway</span></div><div class="line" id="212340"><span class="nick" style="color:#389600"><a href="#212340" label="[21:23:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; That's what I'm thinking. It also prevents applications from having to manually handle e.g. RISC-V loading immediates with 2 instructions</span></div><div class="line" id="212428"><span class="nick" style="color:#8dd3c7"><a href="#212428" label="[21:24:28]">&lt;stikonas&gt;</a></span><span class="message">on riscv opcodes have specific value that is then just xored with register value (which depends on position but still just 3x number of registers)</span></div><div class="line" id="212502"><span class="nick" style="color:#389600"><a href="#212502" label="[21:25:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Yeah, the RISC-V instructions pretty neatly fit into a few categories. The aarch64 ones do not 😄</span></div><div class="line" id="212505"><span class="nick" style="color:#8dd3c7"><a href="#212505" label="[21:25:05]">&lt;stikonas&gt;</a></span><span class="message">oh yes, loading immediates is annoying with low level M1 defines</span></div><div class="line" id="212527"><span class="nick" style="color:#8dd3c7"><a href="#212527" label="[21:25:27]">&lt;stikonas&gt;</a></span><span class="message">I haven't looked that much into aarch64 instruction encoding...</span></div><div class="line" id="212558"><span class="nick" style="color:#8dd3c7"><a href="#212558" label="[21:25:58]">&lt;stikonas&gt;</a></span><span class="message">but on the other hand, early RISC-V hex programs are very hard to write</span></div><div class="line" id="212616"><span class="nick" style="color:#8dd3c7"><a href="#212616" label="[21:26:16]">&lt;stikonas&gt;</a></span><span class="message">updating e.g. hex0_x86.hex0 is much easier</span></div><div class="line" id="212721"><span class="nick" style="color:#389600"><a href="#212721" label="[21:27:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Even updating codegen for M2-Planet can at times be pretty daunting for armv7l and aarch64 😄</span></div><br /></div></body></html>

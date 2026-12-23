@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-02-05.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="090750"><span class="nick" style="color:#389600"><a href="#090750" label="[09:07:50]">&lt;aleksih&gt;</a></span><span class="message">Hi, I have prepared some x86_64 patches for mes-libc, and also an aarch64 port for mes. You can take a look here: <a rel="nofollow" href="https://codeberg.org/aleksi/mes/commits/branch/aarch64">https://codeberg.org/aleksi/mes/commits/branch/aarch64</a>  My question is, should I rebase this from mes-0.27.1 to one of the more recent development branches before submitting?</span></div><div class="line" id="090913"><span class="nick" style="color:#389600"><a href="#090913" label="[09:09:13]">&lt;aleksih&gt;</a></span><span class="message">Oh by the way, using the AArch64 backend requires setting InsaneArchitecture = TRUE in M2-Planet, unfortunately. It was much less work that way.</span></div><div class="line" id="091059"><span class="nick" style="color:#8dd3c7"><a href="#091059" label="[09:10:59]">&lt;janneke&gt;</a></span><span class="message">aleksih: oh wow, that's amazing!</span></div><div class="line" id="091302"><span class="nick" style="color:#8dd3c7"><a href="#091302" label="[09:13:02]">&lt;janneke&gt;</a></span><span class="message">aleksih: there's a number of feature branches that we'll probably want to rebase, we should probably look which ordering makes the most sense</span></div><div class="line" id="091347"><span class="nick" style="color:#8dd3c7"><a href="#091347" label="[09:13:47]">&lt;janneke&gt;</a></span><span class="message">there's &quot;wip-gcc4&quot; with mes-libc patches but that needs a fresh rebase onto latest &quot;wip&quot; too</span></div><div class="line" id="091419"><span class="nick" style="color:#8dd3c7"><a href="#091419" label="[09:14:19]">&lt;janneke&gt;</a></span><span class="message">and then there's wip-bootstrap-x86_64, although that's mostly mescc work</span></div><div class="line" id="091432"><span class="nick" style="color:#8dd3c7"><a href="#091432" label="[09:14:32]">&lt;janneke&gt;</a></span><span class="message">ACTION will have a look!</span></div><div class="line" id="100120"><span class="nick" style="color:#2e2a4a"><a href="#100120" label="[10:01:20]">&lt;nimaje&gt;</a></span><span class="message">wait, what does InsaneArchitecture mean when AArch64 counts as one, but x86 doesn't?</span></div><div class="line" id="101301"><span class="nick" style="color:#389600"><a href="#101301" label="[10:13:01]">&lt;aleksih&gt;</a></span><span class="message">Thank you janneke!</span></div><div class="line" id="101412"><span class="nick" style="color:#389600"><a href="#101412" label="[10:14:12]">&lt;aleksih&gt;</a></span><span class="message">nimaje: InsaneArchitecture allows 32-bit instructions to be built up from pieces by XOR (e.g. &quot;rd_a0 rs_a1 mv&quot; on RISC-V, consisting of three pieces)</span></div><div class="line" id="154156"><span class="nick" style="color:#6b8072"><a href="#154156" label="[15:41:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Building it from pieces actually is very nice and helpful. We only need to deal encode small number of opcodes that way.</span></div><div class="line" id="163400"><span class="nick" style="color:#389600"><a href="#163400" label="[16:34:00]">&lt;aleksih&gt;</a></span><span class="message">Yeah. It might be good for performance and memory usage to also implement some special immediate encodings in hex2, like there are for RISC-V. Right now the port just does a &quot;ldr pc+8; b +8; .word xyz&quot; trick to get immediates</span></div><div class="line" id="171312"><span class="nick" style="color:#6b8072"><a href="#171312" label="[17:13:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; In mes?</span></div><div class="line" id="171329"><span class="nick" style="color:#6b8072"><a href="#171329" label="[17:13:29]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; M2-Planet prob has more aarch64 defines</span></div><div class="line" id="171334"><span class="nick" style="color:#6b8072"><a href="#171334" label="[17:13:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Can check there</span></div><div class="line" id="172425"><span class="nick" style="color:#389600"><a href="#172425" label="[17:24:25]">&lt;aleksih&gt;</a></span><span class="message">M2-Planet does the same load-then-branch-over trick on aarch64, which I replicated in the mescc backend. But hex2 has RISC-V specific special syntax for shifted immediates.</span></div><div class="line" id="193633"><span class="nick" style="color:#6b8072"><a href="#193633" label="[19:36:33]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; well, yeah, it would be nicer if aarch64 can be implemented in a similar way as risc-v but I haven't looked at aarch64 encodings to see if it's easily possible</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-06-21.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="001322"><span class="nick" style="color:#389600"><a href="#001322" label="[00:13:22]">&lt;lanodan&gt;</a></span><span class="message">Yeah, quite makes me hope it won't be needed for something like live-bootstrap</span></div><div class="line" id="010004"><span class="nick" style="color:#8dd3c7"><a href="#010004" label="[01:00:04]">&lt;stikonas&gt;</a></span><span class="message">well, it's not needed for bootstrapping gcc</span></div><div class="line" id="010030"><span class="nick" style="color:#8dd3c7"><a href="#010030" label="[01:00:30]">&lt;stikonas&gt;</a></span><span class="message">in principle it could be added as optional branch, but it's a lot of work to add it (need to buid a lot of different versions of clang...)</span></div><div class="line" id="024521"><span class="nick" style="color:#2e2a4a"><a href="#024521" label="[02:45:21]">&lt;oriansj&gt;</a></span><span class="message">honestly, every language feels like it is trying to make itself unbootstrappable.</span></div><div class="line" id="025134"><span class="nick" style="color:#6b8072"><a href="#025134" label="[02:51:34]">&lt;agg1&gt;</a></span><span class="message">noticed a peculiarity last week: bash.static compiled with tinycc segfaults and or mis-behaves</span></div><div class="line" id="025210"><span class="nick" style="color:#6b8072"><a href="#025210" label="[02:52:10]">&lt;agg1&gt;</a></span><span class="message">tested bash-3.x 4.x 5.x, either segfault or mis-behaviour when bash.static handles brace-expansion</span></div><div class="line" id="025241"><span class="nick" style="color:#6b8072"><a href="#025241" label="[02:52:41]">&lt;agg1&gt;</a></span><span class="message">i got a complete tinycc compiled system up and running, too salvaged a python.static with it, to retain gentoo/portage tooling</span></div><div class="line" id="025308"><span class="nick" style="color:#6b8072"><a href="#025308" label="[02:53:08]">&lt;agg1&gt;</a></span><span class="message">and then, got hit by surprise, it's not trivial to compile a bash.static without gcc or llvm/clang involved</span></div><div class="line" id="025359"><span class="nick" style="color:#6b8072"><a href="#025359" label="[02:53:59]">&lt;agg1&gt;</a></span><span class="message">fun one, bashism inside portage/eclasses prevents me from swapping bash with oksh</span></div><div class="line" id="025508"><span class="nick" style="color:#6b8072"><a href="#025508" label="[02:55:08]">&lt;agg1&gt;</a></span><span class="message">i've activated a tiny test-site documenting a few things of interest to bootstrappable.org, and you're cited rather often:</span></div><div class="line" id="025522"><span class="nick" style="color:#6b8072"><a href="#025522" label="[02:55:22]">&lt;agg1&gt;</a></span><span class="message"> <a rel="nofollow" href="http://tinyfront.mooo.com/docs.html">http://tinyfront.mooo.com/docs.html</a> </span></div><div class="line" id="075920"><span class="nick" style="color:#80b1d3"><a href="#075920" label="[07:59:20]">&lt;Mikaku&gt;</a></span><span class="message">agg1: not sure if your segfaults are related to this but just in case don't forget to add '--without-bash-malloc' when you run ./configure during Bash build</span></div><div class="line" id="215555"><span class="nick" style="color:#8dd3c7"><a href="#215555" label="[21:55:55]">&lt;stikonas&gt;</a></span><span class="message">oriansj: indeed. I just had a thought. Given current zig &quot;bootstapping&quot; strategy where they commit web assembly blob into the repo, eventually they'll also have issues with git repo size...</span></div><div class="line" id="233006"><span class="nick" style="color:#6d2462"><a href="#233006" label="[23:30:06]">&lt;ekaitz&gt;</a></span><span class="message">stikonas: yup the repo is already huge</span></div><div class="line" id="233110"><span class="nick" style="color:#6d2462"><a href="#233110" label="[23:31:10]">&lt;ekaitz&gt;</a></span><span class="message">stikonas: I talked with andrew kelley about it not that long ago, and I started with an idea of his: writing a zig interpreter for the simplest case that could compile to that webassembly file</span></div><div class="line" id="233136"><span class="nick" style="color:#6d2462"><a href="#233136" label="[23:31:36]">&lt;ekaitz&gt;</a></span><span class="message">i even started writing it but that uncovered some issues in the guile standard library and fixed those instead</span></div><div class="line" id="233150"><span class="nick" style="color:#6d2462"><a href="#233150" label="[23:31:50]">&lt;ekaitz&gt;</a></span><span class="message">and then got overwhelmed by a lot of work and I couldn't continue</span></div><div class="line" id="233209"><span class="nick" style="color:#8dd3c7"><a href="#233209" label="[23:32:09]">&lt;stikonas&gt;</a></span><span class="message">well, yeah, there is always more work than any of us could do</span></div><div class="line" id="233211"><span class="nick" style="color:#6d2462"><a href="#233211" label="[23:32:11]">&lt;ekaitz&gt;</a></span><span class="message">andrew wanted to write that interpreter in Lua, and I started in Guile instead</span></div><div class="line" id="233241"><span class="nick" style="color:#6d2462"><a href="#233241" label="[23:32:41]">&lt;ekaitz&gt;</a></span><span class="message">from Zig they are not going to do it, but they support efforts to try make it happen</span></div><div class="line" id="233344"><span class="nick" style="color:#8dd3c7"><a href="#233344" label="[23:33:44]">&lt;stikonas&gt;</a></span><span class="message">well, probably still a lot of work, there is no way around having to write 2nd implementation of the language</span></div><div class="line" id="233350"><span class="nick" style="color:#8dd3c7"><a href="#233350" label="[23:33:50]">&lt;stikonas&gt;</a></span><span class="message">if you don't want very long bootstrap chain</span></div><div class="line" id="233414"><span class="nick" style="color:#6d2462"><a href="#233414" label="[23:34:14]">&lt;ekaitz&gt;</a></span><span class="message">yeah, but they had that in C++ before. I think one written in Guile/Lua/... would be way easier to make</span></div><div class="line" id="233421"><span class="nick" style="color:#6d2462"><a href="#233421" label="[23:34:21]">&lt;ekaitz&gt;</a></span><span class="message">specially if it's done for the simplest case</span></div><div class="line" id="233433"><span class="nick" style="color:#6d2462"><a href="#233433" label="[23:34:33]">&lt;ekaitz&gt;</a></span><span class="message">it doesn't even have to be fast</span></div><div class="line" id="233448"><span class="nick" style="color:#6d2462"><a href="#233448" label="[23:34:48]">&lt;ekaitz&gt;</a></span><span class="message">(maybe in Mes?)</span></div><div class="line" id="233519"><span class="nick" style="color:#8dd3c7"><a href="#233519" label="[23:35:19]">&lt;stikonas&gt;</a></span><span class="message">yeah, even slow interpreter is probably faster than 50 or so steps (that are not too fast either)</span></div><div class="line" id="233603"><span class="nick" style="color:#6d2462"><a href="#233603" label="[23:36:03]">&lt;ekaitz&gt;</a></span><span class="message">exactly</span></div><br /></div></body></html>

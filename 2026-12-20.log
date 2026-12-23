@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-12-20.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="012416"><span class="nick" style="color:#389600"><a href="#012416" label="[01:24:16]">&lt;stikonas&gt;</a></span><span class="message">hmm, so for global increment it seems that M2-Planet loads variable value into rax for globals but address for locals in that minimal example in <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/issues/186">https://github.com/oriansj/M2-Planet/issues/186</a> </span></div><div class="line" id="012520"><span class="nick" style="color:#389600"><a href="#012520" label="[01:25:20]">&lt;stikonas&gt;</a></span><span class="message">so then ++ works as expected for locals but we try to do an extra indirection in the global case (which then crashes everything, cause it wasn't pointer)</span></div><div class="line" id="014512"><span class="nick" style="color:#389600"><a href="#014512" label="[01:45:12]">&lt;stikonas&gt;</a></span><span class="message">ok, I think I have a very simple patch</span></div><div class="line" id="014535"><span class="nick" style="color:#389600"><a href="#014535" label="[01:45:35]">&lt;stikonas&gt;</a></span><span class="message">it fixes global increment and doesn't seem to break any other tests</span></div><div class="line" id="035117"><span class="nick" style="color:#8dd3c7"><a href="#035117" label="[03:51:17]">&lt;siraben&gt;</a></span><span class="message">stikonas: replied on your patch</span></div><div class="line" id="045404"><span class="nick" style="color:#8dd3c7"><a href="#045404" label="[04:54:04]">&lt;siraben&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/188">https://github.com/oriansj/M2-Planet/pull/188</a> </span></div><div class="line" id="072147"><span class="nick" style="color:#8dd3c7"><a href="#072147" label="[07:21:47]">&lt;siraben&gt;</a></span><span class="message">I have a bunch of m2-planet issues, should I open one for each of them? Then people could tackle them in parallel as they see fit</span></div><div class="line" id="082843"><span class="nick" style="color:#8dd3c7"><a href="#082843" label="[08:28:43]">&lt;siraben&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/191">https://github.com/oriansj/M2-Planet/pull/191</a>  <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/190">https://github.com/oriansj/M2-Planet/pull/190</a> </span></div><div class="line" id="083101"><span class="nick" style="color:#8dd3c7"><a href="#083101" label="[08:31:01]">&lt;siraben&gt;</a></span><span class="message">mihi, acki: fix for infinite recursion <a rel="nofollow" href="https://github.com/udem-dlteam/pnut/pull/259">https://github.com/udem-dlteam/pnut/pull/259</a> </span></div><div class="line" id="151427"><span class="nick" style="color:#2e2a4a"><a href="#151427" label="[15:14:27]">&lt;mihi&gt;</a></span><span class="message">siraben, thanks and well done. During the night I got the idea to inspect fd_filepath and last_tok_{line,column} number to find the exact source position of the crash, and it is indeed the same sizeof check that you isolated in your test case.</span></div><div class="line" id="174431"><span class="nick" style="color:#389600"><a href="#174431" label="[17:44:31]">&lt;stikonas&gt;</a></span><span class="message">yeah, one ticket per issue is usually the best</span></div><div class="line" id="201910"><span class="nick" style="color:#389600"><a href="#201910" label="[20:19:10]">&lt;stikonas&gt;</a></span><span class="message">siraben: do you know why we are not adding signedness information to build_member (for <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/191">https://github.com/oriansj/M2-Planet/pull/191</a>)  instead?</span></div><div class="line" id="231218"><span class="nick" style="color:#2e2a4a"><a href="#231218" label="[23:12:18]">&lt;mihi&gt;</a></span><span class="message">acki, now I've also hit this one &lt;<a rel="nofollow" href="https://logs.guix.gnu.org/bootstrappable/2026-12-19.log#131303">https://logs.guix.gnu.org/bootstrappable/2026-12-19.log#131303</a>&gt;,  in tccpp line 669.</span></div><div class="line" id="231248"><span class="nick" style="color:#2e2a4a"><a href="#231248" label="[23:12:48]">&lt;mihi&gt;</a></span><span class="message">in my case it is after parsing a function that uses total_bytes, in your case after parsing a function that uses symtab_section. Both of these are #define s</span></div><div class="line" id="231412"><span class="nick" style="color:#2e2a4a"><a href="#231412" label="[23:14:12]">&lt;mihi&gt;</a></span><span class="message">#define total_bytes         TCC_STATE_VAR(total_bytes)</span></div><div class="line" id="231425"><span class="nick" style="color:#2e2a4a"><a href="#231425" label="[23:14:25]">&lt;mihi&gt;</a></span><span class="message">#define symtab_section      TCC_STATE_VAR(symtab_section)</span></div><div class="line" id="231440"><span class="nick" style="color:#2e2a4a"><a href="#231440" label="[23:14:40]">&lt;mihi&gt;</a></span><span class="message">#define TCC_STATE_VAR(sym)  tcc_state-&gt;sym</span></div><div class="line" id="231508"><span class="nick" style="color:#2e2a4a"><a href="#231508" label="[23:15:08]">&lt;mihi&gt;</a></span><span class="message">Apparently, pnut tries to lookup -&gt;sym instead of -&gt;total_bytes here...</span></div><br /></div></body></html>

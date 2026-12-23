@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-04-08.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="161936"><span class="nick" style="color:#389600"><a href="#161936" label="[16:19:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; oriansj: There's an issue in M2-Planet because of how &quot;//&quot; comments have to be tokenized unlike &quot;/*&quot; comments. Would you be open to replacing the &quot;//CONSTANT&quot; syntax with either &quot;enum { CONSTANT = 1 }&quot; or &quot;#define CONSTANT 1&quot;?</span></div><div class="line" id="181825"><span class="nick" style="color:#389600"><a href="#181825" label="[18:18:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: all cc_* compilers only support //CONSTANT</span></div><div class="line" id="181910"><span class="nick" style="color:#389600"><a href="#181910" label="[18:19:10]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Ah yeah, I was missing &quot;in the &quot;cc_*&quot; compilers&quot; at the end of my question</span></div><div class="line" id="181934"><span class="nick" style="color:#389600"><a href="#181934" label="[18:19:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, there are quite a few.of them though</span></div><div class="line" id="181952"><span class="nick" style="color:#389600"><a href="#181952" label="[18:19:52]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; I'm not really looking forward to doing it but it would IMO be better long term if the language was just actual-subset-of-C and not subset-of-C-but-with-additions-as-comments</span></div><div class="line" id="181958"><span class="nick" style="color:#389600"><a href="#181958" label="[18:19:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And not just in stage0-posix</span></div><div class="line" id="182011"><span class="nick" style="color:#389600"><a href="#182011" label="[18:20:11]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, in principle I agree</span></div><div class="line" id="182020"><span class="nick" style="color:#389600"><a href="#182020" label="[18:20:20]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; One for each arch, right?</span></div><div class="line" id="182052"><span class="nick" style="color:#389600"><a href="#182052" label="[18:20:52]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; There is also <a rel="nofollow" href="https://git.stikonas.eu/andrius/stage0-uefi/src/branch/main/amd64/cc_amd64.M1">https://git.stikonas.eu/andrius/stage0-uefi/src/branch/main/amd64/cc_amd64.M1</a> </span></div><div class="line" id="182117"><span class="nick" style="color:#389600"><a href="#182117" label="[18:21:17]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And stage0 repo has knight version</span></div><div class="line" id="182204"><span class="nick" style="color:#389600"><a href="#182204" label="[18:22:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And somehow cc_* has # as comment</span></div><div class="line" id="182230"><span class="nick" style="color:#389600"><a href="#182230" label="[18:22:30]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; So 9 versions total?</span></div><div class="line" id="182253"><span class="nick" style="color:#389600"><a href="#182253" label="[18:22:53]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Something like that</span></div><div class="line" id="182300"><span class="nick" style="color:#389600"><a href="#182300" label="[18:23:00]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Possibly C prototype</span></div><div class="line" id="182327"><span class="nick" style="color:#389600"><a href="#182327" label="[18:23:27]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Maybe less than 9...</span></div><div class="line" id="182330"><span class="nick" style="color:#389600"><a href="#182330" label="[18:23:30]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Hmm</span></div><div class="line" id="182338"><span class="nick" style="color:#389600"><a href="#182338" label="[18:23:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; There is no armv7l</span></div><div class="line" id="182412"><span class="nick" style="color:#389600"><a href="#182412" label="[18:24:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Is that because there's no bootstrap chain for armv7l?</span></div><div class="line" id="182417"><span class="nick" style="color:#389600"><a href="#182417" label="[18:24:17]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Indeed</span></div><div class="line" id="182424"><span class="nick" style="color:#389600"><a href="#182424" label="[18:24:24]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Nobody has done it</span></div><div class="line" id="183034"><span class="nick" style="color:#389600"><a href="#183034" label="[18:30:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; But //CONSTANT only works in bootstrap mode?</span></div><div class="line" id="183045"><span class="nick" style="color:#389600"><a href="#183045" label="[18:30:45]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; If I remember correctly</span></div><div class="line" id="183104"><span class="nick" style="color:#389600"><a href="#183104" label="[18:31:04]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Yes, but the tokenizer doesn't treat &quot;//&quot; as comments at any point, so it has to tokenize everything that comes afterwards</span></div><div class="line" id="183106"><span class="nick" style="color:#389600"><a href="#183106" label="[18:31:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Can we adjust tokenizer for non bootstrap mode?</span></div><div class="line" id="183136"><span class="nick" style="color:#389600"><a href="#183136" label="[18:31:36]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; If non bootstrap then treat // as comments</span></div><div class="line" id="183157"><span class="nick" style="color:#389600"><a href="#183157" label="[18:31:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Yeah, that makes sense</span></div><div class="line" id="183201"><span class="nick" style="color:#389600"><a href="#183201" label="[18:32:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Maybe that's less work</span></div><div class="line" id="183402"><span class="nick" style="color:#389600"><a href="#183402" label="[18:34:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; It probably is, although I would still like to remove it from the other compilers since it's incredibly unexpected for everybody, even if you're aware of the extra CONSTANT syntax</span></div><div class="line" id="183432"><span class="nick" style="color:#389600"><a href="#183432" label="[18:34:32]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; It would also allows us to use a single constant in M2-Planet rather than needing both, which I like 😄</span></div><div class="line" id="185534"><span class="nick" style="color:#389600"><a href="#185534" label="[18:55:34]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; stikonas: It seems the &quot;--bootstrap-mode&quot; flag has to be on the command line before the file name otherwise it doesn't take effect. There are at least some tests where we don't do this and they fail. I think for now we should just leave the old behavior and optimally just add the proper behavior to (all the many) prior compilers. It's not super critical that we fix it now although I think it makes sense to...</span></div><div class="line" id="185539"><span class="nick" style="color:#389600"><a href="#185539" label="[18:55:39]">&lt;matrix_bridge&gt;</a></span><span class="message">... prioritize fixing it in the future</span></div><div class="line" id="190555"><span class="nick" style="color:#389600"><a href="#190555" label="[19:05:55]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Yeah, Ok</span></div><div class="line" id="190615"><span class="nick" style="color:#389600"><a href="#190615" label="[19:06:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Hopefully it won't make assembly far more complex...</span></div><div class="line" id="191112"><span class="nick" style="color:#389600"><a href="#191112" label="[19:11:12]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; My hope is that it will just slot in neatly next to the other functionality, although I have only looked at the amd64 briefly</span></div><div class="line" id="192927"><span class="nick" style="color:#389600"><a href="#192927" label="[19:29:27]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; The others are very similar</span></div><div class="line" id="192944"><span class="nick" style="color:#389600"><a href="#192944" label="[19:29:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; They are really ports of the same thing</span></div><div class="line" id="220612"><span class="nick" style="color:#8dd3c7"><a href="#220612" label="[22:06:12]">&lt;stikonas&gt;</a></span><span class="message">oriansj: after <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/135">https://github.com/oriansj/M2-Planet/pull/135</a>  I'll probably have to update all arch-specific stage0-posix* repos again... Maybe you could add me to stage0-posix-aarch64?</span></div><br /></div></body></html>

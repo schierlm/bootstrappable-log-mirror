@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-06-13.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="134620"><span class="nick" style="color:#389600"><a href="#134620" label="[13:46:20]">&lt;stabbles&gt;</a></span><span class="message">Hi all, I had a lot of fun working on this project <a rel="nofollow" href="https://github.com/haampie/shpack">https://github.com/haampie/shpack</a>,  which provides a bootstrap path from the well-known binary seeds to GCC 4.7 with C and C++ compiler in 2 minutes and 30 seconds, natively for x86_64 and aarch64 (no cross step from 32-bit, which I can't even run on my laptop). It achieves this by using Frans</span></div><div class="line" id="134620"><span class="nick" style="color:#389600"><a href="#134620" label="[13:46:20]">&lt;stabbles&gt;</a></span><span class="message">Faase's MES-replacement repository, so the early C-compilers are all native instead of scheme, and TCC is immediately built with musl libc instead. Within ~45 seconds you have a pretty decent TCC + full musl libc. After that, it gets sequentially to `dash` + early `gmake`, at which point a Spack-inspired package manager takes over (I'm working on</span></div><div class="line" id="134621"><span class="nick" style="color:#389600"><a href="#134621" label="[13:46:21]">&lt;stabbles&gt;</a></span><span class="message">Spack). It has two nice properties: if you run `shpack install gcc` it resolves dependencies (it's very static) and computes a merkle hash for the install dir, and it generates a makefile. That makefile is what gives package level parallelism of the build until GCC and should speed up the build as I add more packages.</span></div><div class="line" id="141219"><span class="nick" style="color:#8dd3c7"><a href="#141219" label="[14:12:19]">&lt;fossy&gt;</a></span><span class="message">I am impressed</span></div><div class="line" id="141246"><span class="nick" style="color:#8dd3c7"><a href="#141246" label="[14:12:46]">&lt;fossy&gt;</a></span><span class="message">excellent work -- you have a lot of experiments in here that i wanted to experiment with in l-b but haven't found time</span></div><div class="line" id="141307"><span class="nick" style="color:#8dd3c7"><a href="#141307" label="[14:13:07]">&lt;fossy&gt;</a></span><span class="message">please tell me more about how you deal with dependencies particularly at the early stage?</span></div><div class="line" id="143550"><span class="nick" style="color:#389600"><a href="#143550" label="[14:35:50]">&lt;stabbles&gt;</a></span><span class="message">I think it's easier to mentally reverse-engineer it from `rootfs/tmp/shpack` than from reading the shell scripts. When a package.sh executes, it runs functions like `depends_on` and `patch`, which produces metadata in `/tmp/shpack`. Those files are input for the dependency resolver, which emits a Makefile from it.</span></div><div class="line" id="143649"><span class="nick" style="color:#389600"><a href="#143649" label="[14:36:49]">&lt;stabbles&gt;</a></span><span class="message">Thanks for live-bootstrap! I would not have even considered this to be possible otherwise ;)</span></div><div class="line" id="144617"><span class="nick" style="color:#2e2a4a"><a href="#144617" label="[14:46:17]">&lt;xentrac&gt;</a></span><span class="message">stux: wow, 2 minutes and 30 seconds!</span></div><div class="line" id="145758"><span class="nick" style="color:#6b8072"><a href="#145758" label="[14:57:58]">&lt;roconnor&gt;</a></span><span class="message">I thought TCC was 32-bit only.</span></div><div class="line" id="154856"><span class="nick" style="color:#80b1d3"><a href="#154856" label="[15:48:56]">&lt;aggi&gt;</a></span><span class="message">and it doesn't need mes-libc either?</span></div><div class="line" id="160921"><span class="nick" style="color:#80b1d3"><a href="#160921" label="[16:09:21]">&lt;aggi&gt;</a></span><span class="message">however, i do think the shpack will need a linux syscall abi inside /chroot</span></div><div class="line" id="161000"><span class="nick" style="color:#80b1d3"><a href="#161000" label="[16:10:00]">&lt;aggi&gt;</a></span><span class="message">and this is what the x86_32 live-bootstrap would be needed for still, to do a full stage0 bootstrap without a linux syscall abi</span></div><div class="line" id="161158"><span class="nick" style="color:#80b1d3"><a href="#161158" label="[16:11:58]">&lt;aggi&gt;</a></span><span class="message">since live-bootstrap supports both, a fully native stage0 and a stage0 bootstrap inside /chroot with linux kernel below</span></div><div class="line" id="161344"><span class="nick" style="color:#80b1d3"><a href="#161344" label="[16:13:44]">&lt;aggi&gt;</a></span><span class="message">i think mes-replacement doesn't support both, not yet</span></div><div class="line" id="164748"><span class="nick" style="color:#80b1d3"><a href="#164748" label="[16:47:48]">&lt;aggi&gt;</a></span><span class="message">&quot;`shpack` bootstraps a basic, reproducible Linux environment natively from a few hundred bytes of binary seed&quot;</span></div><div class="line" id="164822"><span class="nick" style="color:#80b1d3"><a href="#164822" label="[16:48:22]">&lt;aggi&gt;</a></span><span class="message">git-clone complete. ok, good. but can it do so _without_ a running linux-kernel?</span></div><div class="line" id="165237"><span class="nick" style="color:#80b1d3"><a href="#165237" label="[16:52:37]">&lt;aggi&gt;</a></span><span class="message">currently it is live-bootstrap for x86_32 _only_ which can &quot;bootstraps a basic, reproducible Linux environment natively from a few hundred bytes of binary seed&quot;</span></div><div class="line" id="165325"><span class="nick" style="color:#80b1d3"><a href="#165325" label="[16:53:25]">&lt;aggi&gt;</a></span><span class="message">to my knowledge, all other variants can't; so please do not mis-lead with false premises</span></div><div class="line" id="200350"><span class="nick" style="color:#6d2462"><a href="#200350" label="[20:03:50]">&lt;alganet&gt;</a></span><span class="message">Still a nice achievement though. kernel bootstrap is a whole other beast that adds a lot of complexity, lots of people might not want it</span></div><div class="line" id="200610"><span class="nick" style="color:#6d2462"><a href="#200610" label="[20:06:10]">&lt;alganet&gt;</a></span><span class="message">the way I see it, kernel bootstrap can run in some machine somewhere and publish checksums. If someone else does it without bootstrapping the kernel and it matches, it's game</span></div><div class="line" id="201017"><span class="nick" style="color:#80b1d3"><a href="#201017" label="[20:10:17]">&lt;aggi&gt;</a></span><span class="message">alganet: of cause</span></div><div class="line" id="201124"><span class="nick" style="color:#80b1d3"><a href="#201124" label="[20:11:24]">&lt;aggi&gt;</a></span><span class="message">but the absense of kernel bootstrap impacts libc bootstrap too</span></div><div class="line" id="201216"><span class="nick" style="color:#80b1d3"><a href="#201216" label="[20:12:16]">&lt;aggi&gt;</a></span><span class="message">hence the README.md is misleading, besides the statement made x86_32 wasn't necessary anymore</span></div><div class="line" id="201512"><span class="nick" style="color:#6d2462"><a href="#201512" label="[20:15:12]">&lt;alganet&gt;</a></span><span class="message">it's a gray area. Bootstrapping is traditionally associated with compilers only, so I would let it pass. The community has pushed for more (libc, kernel, no generated stuff), but those are arguibly recent ideas</span></div><div class="line" id="201533"><span class="nick" style="color:#6d2462"><a href="#201533" label="[20:15:33]">&lt;alganet&gt;</a></span><span class="message">for the common sense, it does bootstrap a linux environment!</span></div><div class="line" id="201736"><span class="nick" style="color:#6d2462"><a href="#201736" label="[20:17:36]">&lt;alganet&gt;</a></span><span class="message">I'm working on the kernel tower, and I see the project being useful. If I can get it to run on fiwix/linux-2, for example, it would be already a huge win that slots in nice</span></div><div class="line" id="201844"><span class="nick" style="color:#6d2462"><a href="#201844" label="[20:18:44]">&lt;alganet&gt;</a></span><span class="message">(I think mostly bubblewrap and sudo could be issues, but those can easily be worked around)</span></div><div class="line" id="201915"><span class="nick" style="color:#6d2462"><a href="#201915" label="[20:19:15]">&lt;alganet&gt;</a></span><span class="message">I'm excited for early dash, I need to investigate in detail how it was done. dash instead of bash-2 in the beginning sounds much simpler</span></div><div class="line" id="205653"><span class="nick" style="color:#2e2a4a"><a href="#205653" label="[20:56:53]">&lt;xentrac&gt;</a></span><span class="message">I agree that it's a gray area, and that ultimately you do want to avoid the dependency on the kernel</span></div><div class="line" id="211718"><span class="nick" style="color:#80b1d3"><a href="#211718" label="[21:17:18]">&lt;aggi&gt;</a></span><span class="message">a full &quot;system bootstrap&quot; (including kernel) without &quot;circular dependency&quot; can be distinguished from a &quot;language bootstrap&quot; (or compiler bootstrap)</span></div><div class="line" id="215328"><span class="nick" style="color:#389600"><a href="#215328" label="[21:53:28]">&lt;stabbles&gt;</a></span><span class="message">Thanks for the feedback! Yes, it has a dependency on Linux, I do not have a use case to take it further to bootstrapping the kernel. &quot;Linux environment&quot; was meant to convey as much as &quot;the basic software stack you expect on a Linux machine&quot;. What would you call it?</span></div><div class="line" id="215610"><span class="nick" style="color:#389600"><a href="#215610" label="[21:56:10]">&lt;stabbles&gt;</a></span><span class="message">To me &quot;compiler bootstrap&quot; sounds too narrow</span></div><div class="line" id="221213"><span class="nick" style="color:#389600"><a href="#221213" label="[22:12:13]">&lt;stabbles&gt;</a></span><span class="message">As for dash instead of bash, I don't think it fits live-bootstrap well, cause the official build system runs a shell script that generates a couple C sources :) I've simply pre-generated and included them cause it's they're trivial <a rel="nofollow" href="https://github.com/haampie/shpack/tree/a21893183e6c7164a296cd31534f169d7ed4ac73/shpack/bootstrap/dash-0.5.12/files.">https://github.com/haampie/shpack/tree/a21893183e6c7164a296cd31534f169d7ed4ac73/shpack/bootstrap/dash-0.5.12/files.</a> </span></div><br /></div></body></html>

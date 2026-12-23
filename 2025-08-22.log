@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-08-22.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="001449"><span class="nick" style="color:#389600"><a href="#001449" label="[00:14:49]">&lt;stikonas&gt;</a></span><span class="message">oh I see...</span></div><div class="line" id="001609"><span class="nick" style="color:#389600"><a href="#001609" label="[00:16:09]">&lt;stikonas&gt;</a></span><span class="message">fossy: any thoughts about what to do here? Should we add squashfs-tools to live-bootstrap?</span></div><div class="line" id="141837"><span class="nick" style="color:#8dd3c7"><a href="#141837" label="[14:18:37]">&lt;mid-kid&gt;</a></span><span class="message">stikonas: I was planning on forking live-bootstrap to do the whole gentoo bootstrap, and I'll just add squashfs tools there.</span></div><div class="line" id="141922"><span class="nick" style="color:#8dd3c7"><a href="#141922" label="[14:19:22]">&lt;mid-kid&gt;</a></span><span class="message">Don't think it makes sense to add to live-bootstrap as it's not a requirement for any of {gcc,binutils,glibc}</span></div><div class="line" id="141930"><span class="nick" style="color:#389600"><a href="#141930" label="[14:19:30]">&lt;stikonas&gt;</a></span><span class="message">perhaps not</span></div><div class="line" id="141939"><span class="nick" style="color:#8dd3c7"><a href="#141939" label="[14:19:39]">&lt;mid-kid&gt;</a></span><span class="message">Unless you guys plan on adding anything that could be useful for bootstrapping</span></div><div class="line" id="141944"><span class="nick" style="color:#389600"><a href="#141944" label="[14:19:44]">&lt;stikonas&gt;</a></span><span class="message">but with forking it's also harder to maintain...</span></div><div class="line" id="141954"><span class="nick" style="color:#389600"><a href="#141954" label="[14:19:54]">&lt;stikonas&gt;</a></span><span class="message">well, let's see what fossy thinks</span></div><div class="line" id="142023"><span class="nick" style="color:#389600"><a href="#142023" label="[14:20:23]">&lt;stikonas&gt;</a></span><span class="message">of course some stuff in gentoo-bootstrap has to be outside main live-bootstrap core</span></div><div class="line" id="142030"><span class="nick" style="color:#389600"><a href="#142030" label="[14:20:30]">&lt;stikonas&gt;</a></span><span class="message">e.g. we don't want to build portage stuff there</span></div><div class="line" id="142041"><span class="nick" style="color:#389600"><a href="#142041" label="[14:20:41]">&lt;stikonas&gt;</a></span><span class="message">but maybe fossy had some ideas about how to integrate that</span></div><div class="line" id="142100"><span class="nick" style="color:#8dd3c7"><a href="#142100" label="[14:21:00]">&lt;mid-kid&gt;</a></span><span class="message">Yeah, I want to be able to run rootfs.py and build gentoo</span></div><div class="line" id="142116"><span class="nick" style="color:#8dd3c7"><a href="#142116" label="[14:21:16]">&lt;mid-kid&gt;</a></span><span class="message">Long term I want to make sure it's reproducible</span></div><div class="line" id="142146"><span class="nick" style="color:#8dd3c7"><a href="#142146" label="[14:21:46]">&lt;mid-kid&gt;</a></span><span class="message">So regardless of how it's integrated I'll build squashfs-tools as part of the gentoo part.</span></div><div class="line" id="142244"><span class="nick" style="color:#389600"><a href="#142244" label="[14:22:44]">&lt;stikonas&gt;</a></span><span class="message">perhaps rather than full fork some hook can be added to rootfs.py</span></div><div class="line" id="142257"><span class="nick" style="color:#389600"><a href="#142257" label="[14:22:57]">&lt;stikonas&gt;</a></span><span class="message">and then gentoo-bootstrap code can be in a separate repo</span></div><div class="line" id="142318"><span class="nick" style="color:#389600"><a href="#142318" label="[14:23:18]">&lt;stikonas&gt;</a></span><span class="message">that you clone alongside rootfs.py</span></div><div class="line" id="142551"><span class="nick" style="color:#8dd3c7"><a href="#142551" label="[14:25:51]">&lt;mid-kid&gt;</a></span><span class="message">Maybe, but I will pin the commit of the live-bootstrap repo to make sure all the intermediate hashes match as well (I'll be checking binpkgs, if I can get that going)</span></div><div class="line" id="142639"><span class="nick" style="color:#389600"><a href="#142639" label="[14:26:39]">&lt;stikonas&gt;</a></span><span class="message">hmm, live-bootstrap as submodule of your repo?</span></div><div class="line" id="142648"><span class="nick" style="color:#389600"><a href="#142648" label="[14:26:48]">&lt;stikonas&gt;</a></span><span class="message">so that you have more control</span></div><div class="line" id="142709"><span class="nick" style="color:#389600"><a href="#142709" label="[14:27:09]">&lt;stikonas&gt;</a></span><span class="message">and the hook could still be upstreamed</span></div><div class="line" id="142710"><span class="nick" style="color:#8dd3c7"><a href="#142710" label="[14:27:10]">&lt;mid-kid&gt;</a></span><span class="message">The current repo structure is already good enough in terms of how things are decoupled, I would only need to modify the manifest file, and everything else can live in separate files and not touch any of the live-bootstrap code.</span></div><div class="line" id="142717"><span class="nick" style="color:#389600"><a href="#142717" label="[14:27:17]">&lt;stikonas&gt;</a></span><span class="message">yeah ok...</span></div><div class="line" id="142728"><span class="nick" style="color:#389600"><a href="#142728" label="[14:27:28]">&lt;stikonas&gt;</a></span><span class="message">maybe rebase wouldn't be too bad then</span></div><div class="line" id="142737"><span class="nick" style="color:#8dd3c7"><a href="#142737" label="[14:27:37]">&lt;mid-kid&gt;</a></span><span class="message">So updating with the current structure would just be git pull, or rebase, yeah</span></div><div class="line" id="142842"><span class="nick" style="color:#8dd3c7"><a href="#142842" label="[14:28:42]">&lt;mid-kid&gt;</a></span><span class="message">Whatever I do I'll make sure I can easily track what I added and update from live-bootstrap.</span></div><div class="line" id="142909"><span class="nick" style="color:#8dd3c7"><a href="#142909" label="[14:29:09]">&lt;mid-kid&gt;</a></span><span class="message">If you guys have plans for a hooking mechanism, I can provide feedback once I'm a bit further along.</span></div><div class="line" id="142925"><span class="nick" style="color:#8dd3c7"><a href="#142925" label="[14:29:25]">&lt;mid-kid&gt;</a></span><span class="message">And if it ends up implemented I'll switch to using that :)</span></div><div class="line" id="144044"><span class="nick" style="color:#389600"><a href="#144044" label="[14:40:44]">&lt;stikonas&gt;</a></span><span class="message">well, at the moment last step of live-bootstrap is actually a hook called after</span></div><div class="line" id="144225"><span class="nick" style="color:#389600"><a href="#144225" label="[14:42:25]">&lt;stikonas&gt;</a></span><span class="message">so it calls <a rel="nofollow" href="https://github.com/fosslinux/live-bootstrap/blob/master/steps/improve/after.sh">https://github.com/fosslinux/live-bootstrap/blob/master/steps/improve/after.sh</a> </span></div><div class="line" id="144255"><span class="nick" style="color:#389600"><a href="#144255" label="[14:42:55]">&lt;stikonas&gt;</a></span><span class="message">i.e. you can put your post-live-bootstrap hooks to /steps/after/*.sh</span></div><div class="line" id="160003"><span class="nick" style="color:#8dd3c7"><a href="#160003" label="[16:00:03]">&lt;mid-kid&gt;</a></span><span class="message">Oh, huh!</span></div><div class="line" id="160022"><span class="nick" style="color:#8dd3c7"><a href="#160022" label="[16:00:22]">&lt;mid-kid&gt;</a></span><span class="message">I'll see if that's enough for me, thanks!</span></div><div class="line" id="161658"><span class="nick" style="color:#389600"><a href="#161658" label="[16:16:58]">&lt;stikonas&gt;</a></span><span class="message">shoudl be enough, you can always create a new manifest</span></div><div class="line" id="161704"><span class="nick" style="color:#389600"><a href="#161704" label="[16:17:04]">&lt;stikonas&gt;</a></span><span class="message">for gentoo steps</span></div><div class="line" id="161715"><span class="nick" style="color:#389600"><a href="#161715" label="[16:17:15]">&lt;stikonas&gt;</a></span><span class="message">and call it from /steps/after/*.sh script</span></div><div class="line" id="161825"><span class="nick" style="color:#389600"><a href="#161825" label="[16:18:25]">&lt;stikonas&gt;</a></span><span class="message">so you can still use manifests but without touching any of the existing files</span></div><div class="line" id="161853"><span class="nick" style="color:#389600"><a href="#161853" label="[16:18:53]">&lt;stikonas&gt;</a></span><span class="message">hmm, though maybe you'll have to touch SHA256SUMS.pkgs...</span></div><div class="line" id="161912"><span class="nick" style="color:#389600"><a href="#161912" label="[16:19:12]">&lt;stikonas&gt;</a></span><span class="message">that could probably be sorted out too</span></div><div class="line" id="161931"><span class="nick" style="color:#389600"><a href="#161931" label="[16:19:31]">&lt;stikonas&gt;</a></span><span class="message">unhardcode it to take some environmental variable</span></div><div class="line" id="161948"><span class="nick" style="color:#389600"><a href="#161948" label="[16:19:48]">&lt;stikonas&gt;</a></span><span class="message">and then you can set it to e.g. SHA256SUMS.gentoo.pkgs</span></div><div class="line" id="162000"><span class="nick" style="color:#389600"><a href="#162000" label="[16:20:00]">&lt;stikonas&gt;</a></span><span class="message">then i think you can avoid touching any existing files at all</span></div><div class="line" id="172126"><span class="nick" style="color:#8dd3c7"><a href="#172126" label="[17:21:26]">&lt;mid-kid&gt;</a></span><span class="message">Yeah I'm still not sure how I'll handle obtaining all the distfiles and hashing the outputs</span></div><br /></div></body></html>

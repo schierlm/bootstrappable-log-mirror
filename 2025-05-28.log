@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-05-28.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="002127"><span class="nick" style="color:#389600"><a href="#002127" label="[00:21:27]">&lt;lrvick&gt;</a></span><span class="message">When building LLVM from live bootstrap toolchain it always dies near 100% with: /llvm-project-20.1.0.src/compiler-rt/lib/builtins/emutls.c:291:3: error: 'ct_assert_0' declared as an array with a negative size</span></div><div class="line" id="005308"><span class="nick" style="color:#389600"><a href="#005308" label="[00:53:08]">&lt;lrvick&gt;</a></span><span class="message"> <a rel="nofollow" href="https://codeberg.org/stagex/stagex/src/branch/lance/llvm-bootstrap/packages/bootstrap/stage2/Containerfile#L58-L75">https://codeberg.org/stagex/stagex/src/branch/lance/llvm-bootstrap/packages/bootstrap/stage2/Containerfile#L58-L75</a>  is how we are building.</span></div><div class="line" id="005533"><span class="nick" style="color:#8dd3c7"><a href="#005533" label="[00:55:33]">&lt;stikonas&gt;</a></span><span class="message">lrvick: GCC directly from live-bootstrap?</span></div><div class="line" id="005552"><span class="nick" style="color:#8dd3c7"><a href="#005552" label="[00:55:52]">&lt;stikonas&gt;</a></span><span class="message">i.e. that version 13</span></div><div class="line" id="005641"><span class="nick" style="color:#389600"><a href="#005641" label="[00:56:41]">&lt;lrvick&gt;</a></span><span class="message">Yeah</span></div><div class="line" id="005647"><span class="nick" style="color:#389600"><a href="#005647" label="[00:56:47]">&lt;lrvick&gt;</a></span><span class="message">x86 gcc13</span></div><div class="line" id="005758"><span class="nick" style="color:#389600"><a href="#005758" label="[00:57:58]">&lt;lrvick&gt;</a></span><span class="message">Also tried compiling a gcc13 cross compiler to try to build llvm for x86_64 host, but same error</span></div><div class="line" id="005806"><span class="nick" style="color:#389600"><a href="#005806" label="[00:58:06]">&lt;lrvick&gt;</a></span><span class="message">does not like the build toolchain</span></div><div class="line" id="005821"><span class="nick" style="color:#8dd3c7"><a href="#005821" label="[00:58:21]">&lt;stikonas&gt;</a></span><span class="message">hmm, no ideas so far...</span></div><div class="line" id="005848"><span class="nick" style="color:#389600"><a href="#005848" label="[00:58:48]">&lt;lrvick&gt;</a></span><span class="message">its a strange error and it happens when the build is at like 99.99% so a frustrating location to debug</span></div><div class="line" id="005850"><span class="nick" style="color:#8dd3c7"><a href="#005850" label="[00:58:50]">&lt;stikonas&gt;</a></span><span class="message">I guess it's COMPILE_TIME_ASSERT(sizeof(uintptr_t) == sizeof(gcc_pointer));</span></div><div class="line" id="005933"><span class="nick" style="color:#389600"><a href="#005933" label="[00:59:33]">&lt;lrvick&gt;</a></span><span class="message">It is the last thing in my way to bootstrap llvm/clang directly from live bootstrap so we have native cross compiler to every other arch.</span></div><div class="line" id="005941"><span class="nick" style="color:#389600"><a href="#005941" label="[00:59:41]">&lt;lrvick&gt;</a></span><span class="message">posted in llvm room but crickets.</span></div><div class="line" id="010044"><span class="nick" style="color:#8dd3c7"><a href="#010044" label="[01:00:44]">&lt;stikonas&gt;</a></span><span class="message">I'm not familiar enough with either project though...</span></div><div class="line" id="010151"><span class="nick" style="color:#8dd3c7"><a href="#010151" label="[01:01:51]">&lt;stikonas&gt;</a></span><span class="message">both should be pointer size, shouldn't they?</span></div><div class="line" id="010157"><span class="nick" style="color:#8dd3c7"><a href="#010157" label="[01:01:57]">&lt;stikonas&gt;</a></span><span class="message">i.e. 32-bits on x86</span></div><div class="line" id="010241"><span class="nick" style="color:#8dd3c7"><a href="#010241" label="[01:02:41]">&lt;stikonas&gt;</a></span><span class="message">and RHS is typedef void *gcc_pointer;</span></div><div class="line" id="010245"><span class="nick" style="color:#8dd3c7"><a href="#010245" label="[01:02:45]">&lt;stikonas&gt;</a></span><span class="message">so just void pointer....</span></div><div class="line" id="010633"><span class="nick" style="color:#8dd3c7"><a href="#010633" label="[01:06:33]">&lt;stikonas&gt;</a></span><span class="message">and musl defines</span></div><div class="line" id="010635"><span class="nick" style="color:#8dd3c7"><a href="#010635" label="[01:06:35]">&lt;stikonas&gt;</a></span><span class="message">typedef unsigned _Addr uintptr_t;</span></div><div class="line" id="010642"><span class="nick" style="color:#8dd3c7"><a href="#010642" label="[01:06:42]">&lt;stikonas&gt;</a></span><span class="message">#define _Addr int</span></div><div class="line" id="010659"><span class="nick" style="color:#8dd3c7"><a href="#010659" label="[01:06:59]">&lt;stikonas&gt;</a></span><span class="message">so it seems uintptr_t is unsigned int</span></div><div class="line" id="010732"><span class="nick" style="color:#8dd3c7"><a href="#010732" label="[01:07:32]">&lt;stikonas&gt;</a></span><span class="message">should be still 32-bits on gcc</span></div><div class="line" id="030654"><span class="nick" style="color:#389600"><a href="#030654" label="[03:06:54]">&lt;lrvick&gt;</a></span><span class="message">So that does not jump out to you as an acutal problem</span></div><div class="line" id="030656"><span class="nick" style="color:#389600"><a href="#030656" label="[03:06:56]">&lt;lrvick&gt;</a></span><span class="message">hrm</span></div><div class="line" id="201810"><span class="nick" style="color:#2e2a4a"><a href="#201810" label="[20:18:10]">&lt;agg1&gt;</a></span><span class="message">begun writing a little documentation, to summarize the current progress and status of a complete TinyCC driven system</span></div><div class="line" id="201855"><span class="nick" style="color:#2e2a4a"><a href="#201855" label="[20:18:55]">&lt;agg1&gt;</a></span><span class="message">which relies upon bootstrappable, hence references are given rather often</span></div><div class="line" id="201919"><span class="nick" style="color:#2e2a4a"><a href="#201919" label="[20:19:19]">&lt;agg1&gt;</a></span><span class="message"> <a rel="nofollow" href="http://tinyfront.mooo.com/docs.html">http://tinyfront.mooo.com/docs.html</a> </span></div><div class="line" id="223945"><span class="nick" style="color:#389600"><a href="#223945" label="[22:39:45]">&lt;lrvick&gt;</a></span><span class="message">Tracking llvm/i386 bug here: <a rel="nofollow" href="https://github.com/llvm/llvm-project/issues/141852">https://github.com/llvm/llvm-project/issues/141852</a> </span></div><div class="line" id="235108"><span class="nick" style="color:#6b8072"><a href="#235108" label="[23:51:08]">&lt;mihi&gt;</a></span><span class="message">lrvick, not sure if helpful, but if I recall correctly there used to be CMake options to build clang against musl libc (LIBCPP_HAS_MUSL_LIBC and LIBCXX_HAS_MUSL_LIBC) - not sure whether they are still relevant today</span></div><div class="line" id="235143"><span class="nick" style="color:#6b8072"><a href="#235143" label="[23:51:43]">&lt;mihi&gt;</a></span><span class="message">may help to check how Alpine builds llvm (if they do)</span></div><div class="line" id="235223"><span class="nick" style="color:#6b8072"><a href="#235223" label="[23:52:23]">&lt;mihi&gt;</a></span><span class="message">assuming you are building against the musl libc and have not built another libc in your environment before.</span></div><br /></div></body></html>

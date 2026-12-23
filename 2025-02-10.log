@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-02-10.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="010350"><span class="nick" style="color:#389600"><a href="#010350" label="[01:03:50]">&lt;stikonas&gt;</a></span><span class="message">oriansj, fossy: I'm now trying to switch some stuff to the new pointer arithmetic (with += and -+ operators). Testing this ungz change now <a rel="nofollow" href="https://github.com/oriansj/mescc-tools-extra/commit/1beedf76c42dd87bfe61687695596534e4a2c83d">https://github.com/oriansj/mescc-tools-extra/commit/1beedf76c42dd87bfe61687695596534e4a2c83d</a> </span></div><div class="line" id="010429"><span class="nick" style="color:#389600"><a href="#010429" label="[01:04:29]">&lt;stikonas&gt;</a></span><span class="message">fossy: there might be more stuff that needs double checking in live-bootstrap (possibly those early tools like script generator, etc...)</span></div><div class="line" id="011034"><span class="nick" style="color:#389600"><a href="#011034" label="[01:10:34]">&lt;stikonas&gt;</a></span><span class="message">(likely things will work since + and - are not affected)</span></div><div class="line" id="011440"><span class="nick" style="color:#389600"><a href="#011440" label="[01:14:40]">&lt;stikonas&gt;</a></span><span class="message">hmm, indeed something doens't work: configurator.c:61:Entry is not a defined symbol</span></div><div class="line" id="011624"><span class="nick" style="color:#389600"><a href="#011624" label="[01:16:24]">&lt;stikonas&gt;</a></span><span class="message">line number doesn't seem to match. Line 61 doesn't have anything...</span></div><div class="line" id="012757"><span class="nick" style="color:#389600"><a href="#012757" label="[01:27:57]">&lt;stikonas&gt;</a></span><span class="message">opened: <a rel="nofollow" href="https://github.com/oriansj/M2-Planet/issues/70">https://github.com/oriansj/M2-Planet/issues/70</a> </span></div><div class="line" id="034602"><span class="nick" style="color:#8dd3c7"><a href="#034602" label="[03:46:02]">&lt;oriansj&gt;</a></span><span class="message">pointer arithmetic should just be a code smell (a bad one); but sure when I finish fuzzing M2-Planet (and fixing all of the regressions I found)</span></div><div class="line" id="034836"><span class="nick" style="color:#2e2a4a"><a href="#034836" label="[03:48:36]">&lt;fossy&gt;</a></span><span class="message">it's been a recurring bug for me for a few years that error messages don't match line numbers</span></div><div class="line" id="034841"><span class="nick" style="color:#2e2a4a"><a href="#034841" label="[03:48:41]">&lt;fossy&gt;</a></span><span class="message">not sure why</span></div><div class="line" id="034941"><span class="nick" style="color:#8dd3c7"><a href="#034941" label="[03:49:41]">&lt;oriansj&gt;</a></span><span class="message">fossy: macro expansion usually; but keeping line numbers in sync after expansion is something M2-Planet should be doing correctly</span></div><div class="line" id="035431"><span class="nick" style="color:#2e2a4a"><a href="#035431" label="[03:54:31]">&lt;fossy&gt;</a></span><span class="message">hmm, i don't use macros very much...</span></div><div class="line" id="035452"><span class="nick" style="color:#2e2a4a"><a href="#035452" label="[03:54:52]">&lt;fossy&gt;</a></span><span class="message">especially multiline macros...</span></div><div class="line" id="035456"><span class="nick" style="color:#2e2a4a"><a href="#035456" label="[03:54:56]">&lt;fossy&gt;</a></span><span class="message">maybe m2libc's macros</span></div><div class="line" id="040245"><span class="nick" style="color:#8dd3c7"><a href="#040245" label="[04:02:45]">&lt;oriansj&gt;</a></span><span class="message">M2libc's limits macros to just #ifdef and #if sort of architecture specific bits</span></div><div class="line" id="041215"><span class="nick" style="color:#8dd3c7"><a href="#041215" label="[04:12:15]">&lt;oriansj&gt;</a></span><span class="message">(and #defines where required to support the C standard)</span></div><div class="line" id="133650"><span class="nick" style="color:#8dd3c7"><a href="#133650" label="[13:36:50]">&lt;oriansj&gt;</a></span><span class="message">honestly I wouldn't even have typedef if it wasn't for the C standard FILE* which should have been called struct FILE* (But C really punted on proper type support early on)</span></div><div class="line" id="192654"><span class="nick" style="color:#389600"><a href="#192654" label="[19:26:54]">&lt;stikonas&gt;</a></span><span class="message">gtker: welcome to #bootstrappable</span></div><div class="line" id="192727"><span class="nick" style="color:#389600"><a href="#192727" label="[19:27:27]">&lt;stikonas&gt;</a></span><span class="message">I'll now test live-bootstrap with your latest fix</span></div><div class="line" id="192736"><span class="nick" style="color:#389600"><a href="#192736" label="[19:27:36]">&lt;stikonas&gt;</a></span><span class="message"> (<a rel="nofollow" href="https://github.com/oriansj/M2-Planet/pull/71">https://github.com/oriansj/M2-Planet/pull/71</a>) </span></div><div class="line" id="193222"><span class="nick" style="color:#6b8072"><a href="#193222" label="[19:32:22]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; testing</span></div><div class="line" id="193230"><span class="nick" style="color:#389600"><a href="#193230" label="[19:32:30]">&lt;stikonas&gt;</a></span><span class="message">ok, it works now</span></div><div class="line" id="200513"><span class="nick" style="color:#389600"><a href="#200513" label="[20:05:13]">&lt;stikonas&gt;</a></span><span class="message">gtker: ok, I think thinks are looking alright, my live-bootstrap run is now running in mes stage...</span></div><div class="line" id="202558"><span class="nick" style="color:#6b8072"><a href="#202558" label="[20:25:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Cool, let me know if there are any issues</span></div><div class="line" id="203236"><span class="nick" style="color:#389600"><a href="#203236" label="[20:32:36]">&lt;stikonas&gt;</a></span><span class="message">so far none, still running fine in mes-m2 stage. I guess most of the pointer arithmetic usage was in + and - operators, not in += and -=</span></div><div class="line" id="203252"><span class="nick" style="color:#389600"><a href="#203252" label="[20:32:52]">&lt;stikonas&gt;</a></span><span class="message">+= and -= are fairly recent additions anyway</span></div><div class="line" id="203330"><span class="nick" style="color:#389600"><a href="#203330" label="[20:33:30]">&lt;stikonas&gt;</a></span><span class="message">janneke: so we have partially merged pointer arithmetic support to M2-Planet</span></div><div class="line" id="203359"><span class="nick" style="color:#389600"><a href="#203359" label="[20:33:59]">&lt;stikonas&gt;</a></span><span class="message">so far just for += and -= operators, so for now mes is not really affected</span></div><div class="line" id="221056"><span class="nick" style="color:#80b1d3"><a href="#221056" label="[22:10:56]">&lt;janneke&gt;</a></span><span class="message">stikonas: yay!</span></div><div class="line" id="225052"><span class="nick" style="color:#8dd3c7"><a href="#225052" label="[22:50:52]">&lt;oriansj&gt;</a></span><span class="message">one minor note, BOOTSTRAP_MODE is for checking M2-Planet for cc_* compatibility (to catch us before we accidentially break the cc_* to M2-Planet bootstrap step)</span></div><div class="line" id="233042"><span class="nick" style="color:#389600"><a href="#233042" label="[23:30:42]">&lt;stikonas&gt;</a></span><span class="message">oriansj: where do you want to add it?</span></div><div class="line" id="233051"><span class="nick" style="color:#389600"><a href="#233051" label="[23:30:51]">&lt;stikonas&gt;</a></span><span class="message">to multiply_by_object_size()?</span></div><br /></div></body></html>

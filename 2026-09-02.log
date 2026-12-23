@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-09-02.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="024058"><span class="nick" style="color:#389600"><a href="#024058" label="[02:40:58]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well yes; one only needs a few hundred KB to have a powerful scheme implementation</span></div><div class="line" id="024759"><span class="nick" style="color:#8dd3c7"><a href="#024759" label="[02:47:59]">&lt;xentrac&gt;</a></span><span class="message">you might be able to make do with less.  XLISP ran on CP/M, and I don't think it's inherently more memory-efficient than Scheme</span></div><div class="line" id="024957"><span class="nick" style="color:#8dd3c7"><a href="#024957" label="[02:49:57]">&lt;xentrac&gt;</a></span><span class="message">also, a lot of modern microcontrollers and Flash chips can do QSPI at 48MHz, which is 24 megabytes per second with submillisecond latency, so you can very reasonably reload a 64KiB on-chip SRAM with stored data 500 times a second</span></div><div class="line" id="025107"><span class="nick" style="color:#8dd3c7"><a href="#025107" label="[02:51:07]">&lt;xentrac&gt;</a></span><span class="message">and being able to do 50 MIPS means that you can get by with CPU-time/memory-space tradeoffs that are way over on the reducing-memory-space side of the equation than you could have on a CP/M machine</span></div><div class="line" id="205701"><span class="nick" style="color:#389600"><a href="#205701" label="[20:57:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Well; one either has to create a managed heap to hold the strings in the Lisp code or Cons lists of the characters (which would take up 8 times the space) and psyntax.pp in mescc is 604,439 bytes in size. So a couple megabytes is the bare minimum amount of RAM needed.</span></div><div class="line" id="205804"><span class="nick" style="color:#2e2a4a"><a href="#205804" label="[20:58:04]">&lt;janneke&gt;</a></span><span class="message"> <a rel="nofollow" href="https://lwn.net/Articles/1088279/">https://lwn.net/Articles/1088279/</a> </span></div><div class="line" id="220126"><span class="nick" style="color:#8dd3c7"><a href="#220126" label="[22:01:26]">&lt;xentrac&gt;</a></span><span class="message">oh, maybe for mescc</span></div><div class="line" id="220158"><span class="nick" style="color:#8dd3c7"><a href="#220158" label="[22:01:58]">&lt;xentrac&gt;</a></span><span class="message">you probably can't get useful execution speed on any arbitrary Scheme program in 64K</span></div><div class="line" id="220216"><span class="nick" style="color:#8dd3c7"><a href="#220216" label="[22:02:16]">&lt;xentrac&gt;</a></span><span class="message">but I think you can get a useful Scheme system in 64K, even if there are some programs it can't run usefully</span></div><div class="line" id="220241"><span class="nick" style="color:#8dd3c7"><a href="#220241" label="[22:02:41]">&lt;xentrac&gt;</a></span><span class="message">or some inputs that those programs can't handle at a useful speed in it</span></div><div class="line" id="220458"><span class="nick" style="color:#8dd3c7"><a href="#220458" label="[22:04:58]">&lt;xentrac&gt;</a></span><span class="message">David A. Wheeler wrote a nice comment in that comment thread, janneke: <a rel="nofollow" href="https://lwn.net/Articles/1090995/">https://lwn.net/Articles/1090995/</a> </span></div><div class="line" id="221000"><span class="nick" style="color:#6b8072"><a href="#221000" label="[22:10:00]">&lt;notgulldotnet&gt;</a></span><span class="message">Yeah there’s very few programming languages below C level that allow for both speed and functionality</span></div><div class="line" id="221039"><span class="nick" style="color:#8dd3c7"><a href="#221039" label="[22:10:39]">&lt;xentrac&gt;</a></span><span class="message">What do you mean?</span></div><div class="line" id="221054"><span class="nick" style="color:#8dd3c7"><a href="#221054" label="[22:10:54]">&lt;xentrac&gt;</a></span><span class="message">specifically by &quot;below C level&quot; and &quot;allow for functionality&quot;</span></div><div class="line" id="221140"><span class="nick" style="color:#6b8072"><a href="#221140" label="[22:11:40]">&lt;notgulldotnet&gt;</a></span><span class="message">By below C level, I mean programming languages that can predate C, i.e. be implemented in ASM or earlier</span></div><div class="line" id="221144"><span class="nick" style="color:#6b8072"><a href="#221144" label="[22:11:44]">&lt;notgulldotnet&gt;</a></span><span class="message">See: <a rel="nofollow" href="https://bootstrapping.miraheze.org/wiki/Below_C_Level">https://bootstrapping.miraheze.org/wiki/Below_C_Level</a> </span></div><div class="line" id="221212"><span class="nick" style="color:#6b8072"><a href="#221212" label="[22:12:12]">&lt;notgulldotnet&gt;</a></span><span class="message">By &quot;allow for functionality&quot; I mostly mean &quot;allow us to do things and not be a complete pain to write&quot;</span></div><div class="line" id="221217"><span class="nick" style="color:#6b8072"><a href="#221217" label="[22:12:17]">&lt;notgulldotnet&gt;</a></span><span class="message">like Forth</span></div><div class="line" id="221338"><span class="nick" style="color:#80b1d3"><a href="#221338" label="[22:13:38]">&lt;notgull&gt;</a></span><span class="message">Some time ago I did manage to fit a workable Forth in the boot sector, and added some features to make it somewhat pleasant to write programs in</span></div><div class="line" id="221340"><span class="nick" style="color:#80b1d3"><a href="#221340" label="[22:13:40]">&lt;notgull&gt;</a></span><span class="message"> <a rel="nofollow" href="https://codeberg.org/notgull/forthstrap">https://codeberg.org/notgull/forthstrap</a> </span></div><div class="line" id="221355"><span class="nick" style="color:#80b1d3"><a href="#221355" label="[22:13:55]">&lt;notgull&gt;</a></span><span class="message">However, a) I got hired and don’t really have the capacity to keep working on it</span></div><div class="line" id="221427"><span class="nick" style="color:#80b1d3"><a href="#221427" label="[22:14:27]">&lt;notgull&gt;</a></span><span class="message">b) It would be painful to write an OS in Forth with even the small subset of Unix syscalls used by m2libc/meslibc</span></div><div class="line" id="221557"><span class="nick" style="color:#8dd3c7"><a href="#221557" label="[22:15:57]">&lt;xentrac&gt;</a></span><span class="message">that's cool!</span></div><div class="line" id="221643"><span class="nick" style="color:#8dd3c7"><a href="#221643" label="[22:16:43]">&lt;xentrac&gt;</a></span><span class="message">I think you can write an interpreter or compiler for any programming language in assembly; it's just more effort than doing it in a higher-level language</span></div><div class="line" id="221659"><span class="nick" style="color:#80b1d3"><a href="#221659" label="[22:16:59]">&lt;notgull&gt;</a></span><span class="message">Eh, you technically *can*</span></div><div class="line" id="221717"><span class="nick" style="color:#8dd3c7"><a href="#221717" label="[22:17:17]">&lt;xentrac&gt;</a></span><span class="message">I'm pleased to see my StoneKnifeForth linked on that page :-)</span></div><div class="line" id="221719"><span class="nick" style="color:#80b1d3"><a href="#221719" label="[22:17:19]">&lt;notgull&gt;</a></span><span class="message">Practically the list of higher level languages that can be implemented in assembly are Forth, Lisp, and C</span></div><div class="line" id="221737"><span class="nick" style="color:#80b1d3"><a href="#221737" label="[22:17:37]">&lt;notgull&gt;</a></span><span class="message">I’d even argue against C; cc_x86 barely implements it</span></div><div class="line" id="221806"><span class="nick" style="color:#80b1d3"><a href="#221806" label="[22:18:06]">&lt;notgull&gt;</a></span><span class="message">My plan was to take the algorithm used in cproc, translate it to Forth, and use it to write a C-to-forth transpiler</span></div><div class="line" id="221833"><span class="nick" style="color:#80b1d3"><a href="#221833" label="[22:18:33]">&lt;notgull&gt;</a></span><span class="message">From there you could transpile tinycc to Forth, use that to compile a full tinycc, then go from there</span></div><div class="line" id="221902"><span class="nick" style="color:#80b1d3"><a href="#221902" label="[22:19:02]">&lt;notgull&gt;</a></span><span class="message">Although, I think that people focus too much on the early part of the bootstrap chain and not the autotools/perl hell that makes up</span></div><div class="line" id="221913"><span class="nick" style="color:#80b1d3"><a href="#221913" label="[22:19:13]">&lt;notgull&gt;</a></span><span class="message">half of the code in live-bootstrap</span></div><div class="line" id="221942"><span class="nick" style="color:#8dd3c7"><a href="#221942" label="[22:19:42]">&lt;xentrac&gt;</a></span><span class="message">I don't think that's true.  for example, siraben has been exploring my term-rewriting language Qfitzah, seems to have gotten it to bootstrap a C compiler: <a rel="nofollow" href="https://github.com/siraben/qfitzah/tree/mes-bootstrap">https://github.com/siraben/qfitzah/tree/mes-bootstrap</a> </span></div><div class="line" id="222122"><span class="nick" style="color:#80b1d3"><a href="#222122" label="[22:21:22]">&lt;notgull&gt;</a></span><span class="message">Oh, neat</span></div><div class="line" id="222500"><span class="nick" style="color:#80b1d3"><a href="#222500" label="[22:25:00]">&lt;notgull&gt;</a></span><span class="message">Although it’s very much cheating, scheme0.qfasm is generated code</span></div><div class="line" id="222513"><span class="nick" style="color:#80b1d3"><a href="#222513" label="[22:25:13]">&lt;notgull&gt;</a></span><span class="message">If the nyacc thing was an issue I think this is an issue too</span></div><div class="line" id="222535"><span class="nick" style="color:#8dd3c7"><a href="#222535" label="[22:25:35]">&lt;xentrac&gt;</a></span><span class="message">qfitzah.s is 688 source lines of i386 assembly, and it implements a dynamically-typed programming language with not just implicit memory allocation, flexible polymorphic data structures, and higher-order functions, like Lisp, but also pattern-matching like Prolog or ML, and dynamically dispatched method calls like Python or Java, with multiple dispatch like CLOS or Dylan</span></div><div class="line" id="222603"><span class="nick" style="color:#8dd3c7"><a href="#222603" label="[22:26:03]">&lt;xentrac&gt;</a></span><span class="message">and that assembly language was, I think, written entirely by hand (certainly my original version was)</span></div><div class="line" id="222634"><span class="nick" style="color:#8dd3c7"><a href="#222634" label="[22:26:34]">&lt;xentrac&gt;</a></span><span class="message">it's a much smaller and simpler language than Forth, Lisp, or C</span></div><div class="line" id="222658"><span class="nick" style="color:#80b1d3"><a href="#222658" label="[22:26:58]">&lt;notgull&gt;</a></span><span class="message">It seems to require Python to write its programs, though</span></div><div class="line" id="222707"><span class="nick" style="color:#80b1d3"><a href="#222707" label="[22:27:07]">&lt;notgull&gt;</a></span><span class="message">In this case you can’t bootstrap to it without Python</span></div><div class="line" id="222745"><span class="nick" style="color:#8dd3c7"><a href="#222745" label="[22:27:45]">&lt;xentrac&gt;</a></span><span class="message">no, you can write programs in Qfitzah by hand</span></div><div class="line" id="222756"><span class="nick" style="color:#8dd3c7"><a href="#222756" label="[22:27:56]">&lt;xentrac&gt;</a></span><span class="message">siraben's original Lisp in Qfitzah was written by hand</span></div><div class="line" id="222835"><span class="nick" style="color:#80b1d3"><a href="#222835" label="[22:28:35]">&lt;notgull&gt;</a></span><span class="message">Mhmm</span></div><div class="line" id="223131"><span class="nick" style="color:#8dd3c7"><a href="#223131" label="[22:31:31]">&lt;xentrac&gt;</a></span><span class="message">scheme0.qfasm is generated by bootstrap/gen-scheme0.scm (although previous versions were indeed generated by tools/build_scheme0.py)</span></div><div class="line" id="223211"><span class="nick" style="color:#8dd3c7"><a href="#223211" label="[22:32:11]">&lt;xentrac&gt;</a></span><span class="message">so you need some kind of Scheme inteprreter or compiler to generate scheme0.qfasm</span></div><div class="line" id="223447"><span class="nick" style="color:#8dd3c7"><a href="#223447" label="[22:34:47]">&lt;xentrac&gt;</a></span><span class="message">siraben has taken Qfitzah a lot farther than I ever did, to the point where I'm starting to think Qfitzah might have been a good idea</span></div><div class="line" id="223517"><span class="nick" style="color:#8dd3c7"><a href="#223517" label="[22:35:17]">&lt;xentrac&gt;</a></span><span class="message">but I'm certainly not claiming it's the be-all and end-all</span></div><div class="line" id="223558"><span class="nick" style="color:#8dd3c7"><a href="#223558" label="[22:35:58]">&lt;xentrac&gt;</a></span><span class="message">just that implementing languages other than Forth, C, and Lisp in assembly is an eminently feasible thing to do</span></div><div class="line" id="224012"><span class="nick" style="color:#80b1d3"><a href="#224012" label="[22:40:12]">&lt;notgull&gt;</a></span><span class="message">Yeah it’s interesting</span></div><div class="line" id="224015"><span class="nick" style="color:#80b1d3"><a href="#224015" label="[22:40:15]">&lt;notgull&gt;</a></span><span class="message">A sort of pre-Lisp</span></div><div class="line" id="225324"><span class="nick" style="color:#8dd3c7"><a href="#225324" label="[22:53:24]">&lt;xentrac&gt;</a></span><span class="message">well, core Lisp lacks some of Qfitzah's features; it doesn't have pattern-matching or dynamically-dispatched method calls, much less multiple dispatch</span></div><div class="line" id="225401"><span class="nick" style="color:#8dd3c7"><a href="#225401" label="[22:54:01]">&lt;xentrac&gt;</a></span><span class="message">and my hypothesis was that those features are particularly useful for writing compilers</span></div><div class="line" id="225439"><span class="nick" style="color:#8dd3c7"><a href="#225439" label="[22:54:39]">&lt;xentrac&gt;</a></span><span class="message">so my intent was for it to be a better language for writing compilers in than Lisp (or especially C or Forth)</span></div><div class="line" id="225541"><span class="nick" style="color:#8dd3c7"><a href="#225541" label="[22:55:41]">&lt;xentrac&gt;</a></span><span class="message">because you could program at a higher level of abstraction and gain flexibility that a Lisp program woldn't have</span></div><div class="line" id="225625"><span class="nick" style="color:#389600"><a href="#225625" label="[22:56:25]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Jeremiah Orians&gt; Saw that; wished that there was a link to a video of the talk</span></div><div class="line" id="225645"><span class="nick" style="color:#8dd3c7"><a href="#225645" label="[22:56:45]">&lt;xentrac&gt;</a></span><span class="message">yeah, does FOSSY video their talks?</span></div><div class="line" id="225717"><span class="nick" style="color:#8dd3c7"><a href="#225717" label="[22:57:17]">&lt;xentrac&gt;</a></span><span class="message">Lisp (and, I think, C and Forth) predate the unification algorithm used for pattern-matching by Prolog (and Qfitzah), and in particular they greatly predate the Warren Abstract Machine and generational garbage collectors which made unification reasonably efficient (which Qfitzah doesn't use)</span></div><div class="line" id="225826"><span class="nick" style="color:#8dd3c7"><a href="#225826" label="[22:58:26]">&lt;xentrac&gt;</a></span><span class="message">all of Lisp, C, and Forth embody a lot of concessions to running on what we would now consider very small, slow machines, concessions we can avoid if we're bootstrapping on a big, fast computer</span></div><br /></div></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-09-09.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="081323"><span class="nick" style="color:#389600"><a href="#081323" label="[08:13:23]">&lt;vasi&gt;</a></span><span class="message">Googulator: sent you a PR for the coredns issue: <a rel="nofollow" href="https://github.com/Googulator/azurelinux/pull/1">https://github.com/Googulator/azurelinux/pull/1</a> </span></div><div class="line" id="122001"><span class="nick" style="color:#389600"><a href="#122001" label="[12:20:01]">&lt;vasi&gt;</a></span><span class="message">Googulator: Based on the log files and my system stats, it looks like the Azure build is downloading massive ccache tarballs and potentially using them as inputs while bootstrapping! See some evidence here: <a rel="nofollow" href="https://gist.github.com/vasi/d2a29ea58ac18f28ce7905effa993cc2">https://gist.github.com/vasi/d2a29ea58ac18f28ce7905effa993cc2</a>   and the ccache config file here: <a rel="nofollow" href="https://github.com/Googulator/azurelinux/blob/3.0-bootstrap/toolkit/resources/manifests/package/ccache-configuration.json">https://github.com/Googulator/azurelinux/blob/3.0-bootstrap/toolkit/resources/manifests/package/ccache-configuration.json</a> </span></div><div class="line" id="122534"><span class="nick" style="color:#389600"><a href="#122534" label="[12:25:34]">&lt;vasi&gt;</a></span><span class="message">It looks like we actually do get hits on the ccache cache, I've added it to the gist above. We better either turn off USE_CCACHE, or modify the config somehow so it only uses local ccache. This is all horribly under-documented, I don't see anywhere in the docs that remote ccache exists, but it's definitely being used on my box.</span></div><div class="line" id="123159"><span class="nick" style="color:#8dd3c7"><a href="#123159" label="[12:31:59]">&lt;fossy&gt;</a></span><span class="message">that's quite unfortunate</span></div><div class="line" id="123223"><span class="nick" style="color:#8dd3c7"><a href="#123223" label="[12:32:23]">&lt;fossy&gt;</a></span><span class="message">thankfully, even if annoying to fix, shouldn't change the bootstrap at all (well, apart from disabling it)</span></div><div class="line" id="123558"><span class="nick" style="color:#389600"><a href="#123558" label="[12:35:58]">&lt;vasi&gt;</a></span><span class="message">Yeah, it's just really concerning that it's so hidden! I'm not sure how to ensure that nothing _else_ weird is going on. Maybe run the build with networking off?</span></div><div class="line" id="123659"><span class="nick" style="color:#389600"><a href="#123659" label="[12:36:59]">&lt;vasi&gt;</a></span><span class="message">Anyhow, restarting my bootstrap from after the toolchain build, this time with USE_CCACHE=n. Hopefully the cache wasn't hiding any build failures</span></div><div class="line" id="130850"><span class="nick" style="color:#8dd3c7"><a href="#130850" label="[13:08:50]">&lt;fossy&gt;</a></span><span class="message">yeah, networking off is usually a good bet</span></div><div class="line" id="142128"><span class="nick" style="color:#2e2a4a"><a href="#142128" label="[14:21:28]">&lt;Googulator&gt;</a></span><span class="message">That's... bad.</span></div><div class="line" id="142206"><span class="nick" style="color:#2e2a4a"><a href="#142206" label="[14:22:06]">&lt;Googulator&gt;</a></span><span class="message">I initially built with ccache disabled, but had to enable it because one build failed with a weird issue related to ccache without it</span></div><div class="line" id="142227"><span class="nick" style="color:#2e2a4a"><a href="#142227" label="[14:22:27]">&lt;Googulator&gt;</a></span><span class="message">probably a missing build-time dependency declaration for ccache in one of the SPECs that need it</span></div><div class="line" id="142250"><span class="nick" style="color:#2e2a4a"><a href="#142250" label="[14:22:50]">&lt;Googulator&gt;</a></span><span class="message">All of this strongly suggests MS never builds Azure Linux with ccache disabled</span></div><div class="line" id="142400"><span class="nick" style="color:#2e2a4a"><a href="#142400" label="[14:24:00]">&lt;Googulator&gt;</a></span><span class="message">Not the first time something documented as supported actually doesn't work - Ubuntu is listed as a supported build host (apparently MS bootstrapped on Ubuntu originally), but some of the SPECs have directives introduced in a newer RPM than the one available in Ubuntu repos</span></div><div class="line" id="142451"><span class="nick" style="color:#6b8072"><a href="#142451" label="[14:24:51]">&lt;nikolar&gt;</a></span><span class="message">as if microsoft has ever cared about reproducibility or bootstrap paths</span></div><div class="line" id="142657"><span class="nick" style="color:#2e2a4a"><a href="#142657" label="[14:26:57]">&lt;Googulator&gt;</a></span><span class="message">nikolar: surprisingly, Azure Linux has the cleanest bootstrap of all RPM- or DPKG-based distros I've seen so far</span></div><div class="line" id="142658"><span class="nick" style="color:#2e2a4a"><a href="#142658" label="[14:26:58]">&lt;Googulator&gt;</a></span><span class="message">Microsoft's choice of Ubuntu (a DPKG-based distro) as their bootstrap host is likely what enables us now to try to rebootstrap in the first place - had they chosen an RPM-based host (e.g RHEL), we would probably be facing the same dependency hell as Fedora or openSUSE</span></div><div class="line" id="142751"><span class="nick" style="color:#2e2a4a"><a href="#142751" label="[14:27:51]">&lt;Googulator&gt;</a></span><span class="message">Fedora's build system just assumes it can pull every dependency needed from upstream</span></div><div class="line" id="142805"><span class="nick" style="color:#6b8072"><a href="#142805" label="[14:28:05]">&lt;nikolar&gt;</a></span><span class="message">that's probably just an accident rather than a well thought out decision</span></div><div class="line" id="142849"><span class="nick" style="color:#2e2a4a"><a href="#142849" label="[14:28:49]">&lt;Googulator&gt;</a></span><span class="message">well, they had to do it, due to starting from a DPKG-based host and building an RPM-based target</span></div><div class="line" id="142957"><span class="nick" style="color:#2e2a4a"><a href="#142957" label="[14:29:57]">&lt;Googulator&gt;</a></span><span class="message">even here, there's some &quot;cheating&quot; involved - the dependency graph of the upstream repository is consulted to fill in missing Provides: information</span></div><div class="line" id="143043"><span class="nick" style="color:#2e2a4a"><a href="#143043" label="[14:30:43]">&lt;Googulator&gt;</a></span><span class="message">also, there's one known piece of binary taint: OpenJDK is pulled in as a prebuilt binary package, due to Java being needed quite early in the build system</span></div><div class="line" id="143059"><span class="nick" style="color:#2e2a4a"><a href="#143059" label="[14:30:59]">&lt;Googulator&gt;</a></span><span class="message">luckily we do know how to bootstrap OpenJDK already :)</span></div><div class="line" id="143102"><span class="nick" style="color:#389600"><a href="#143102" label="[14:31:02]">&lt;vasi&gt;</a></span><span class="message">Agreed, I haven't seen any other rpm/dpkg based distros that are even vaguely bootstrappable</span></div><div class="line" id="143131"><span class="nick" style="color:#389600"><a href="#143131" label="[14:31:31]">&lt;vasi&gt;</a></span><span class="message">Googulator: also there's a few packages with binary-based bootstraps, like rust</span></div><div class="line" id="143203"><span class="nick" style="color:#2e2a4a"><a href="#143203" label="[14:32:03]">&lt;Googulator&gt;</a></span><span class="message">Azure's is the only build system I know that produces real binary packages, and yet has the provisions for building and following a dependency graph</span></div><div class="line" id="143253"><span class="nick" style="color:#2e2a4a"><a href="#143253" label="[14:32:53]">&lt;Googulator&gt;</a></span><span class="message">yeah, Rust is another one that pulls in binaries</span></div><div class="line" id="143302"><span class="nick" style="color:#389600"><a href="#143302" label="[14:33:02]">&lt;vasi&gt;</a></span><span class="message">(we do know how to bootstrap rust of course, but trying to get the whole mrustc-chain somehow usable by the Azure bootstrap doesn't sound fun)</span></div><div class="line" id="143326"><span class="nick" style="color:#2e2a4a"><a href="#143326" label="[14:33:26]">&lt;Googulator&gt;</a></span><span class="message">also, OCaml, which actually _has x86 binaries committed into its upstream Git repository_</span></div><div class="line" id="143340"><span class="nick" style="color:#6b8072"><a href="#143340" label="[14:33:40]">&lt;nikolar&gt;</a></span><span class="message">that's a decision of all time</span></div><div class="line" id="143405"><span class="nick" style="color:#2e2a4a"><a href="#143405" label="[14:34:05]">&lt;Googulator&gt;</a></span><span class="message">For Rust, I was thinking of precompiling bootstrap compilers outside the Azure Linux build env, and then injecting them into Azure Linux in place of the official ones</span></div><div class="line" id="143408"><span class="nick" style="color:#2e2a4a"><a href="#143408" label="[14:34:08]">&lt;Googulator&gt;</a></span><span class="message">same for OpenJDK</span></div><div class="line" id="143417"><span class="nick" style="color:#8dd3c7"><a href="#143417" label="[14:34:17]">&lt;fossy&gt;</a></span><span class="message">^ this is the way to go i think</span></div><div class="line" id="143539"><span class="nick" style="color:#2e2a4a"><a href="#143539" label="[14:35:39]">&lt;Googulator&gt;</a></span><span class="message">another idea I had was, since Azure Linux's build system is largely separate from its package definitions, we could try building other RPM/DNF-based distros' SPEC files using the AzL Toolkit</span></div><div class="line" id="143717"><span class="nick" style="color:#2e2a4a"><a href="#143717" label="[14:37:17]">&lt;Googulator&gt;</a></span><span class="message">e.g. Fedora is meant to be built using Koji one package at a time with full upstream repos available, but assuming its SPECs declare their dependencies properly, Azure Linux Toolkit should have no problem making a dependency graph for them</span></div><div class="line" id="143800"><span class="nick" style="color:#389600"><a href="#143800" label="[14:38:00]">&lt;vasi&gt;</a></span><span class="message">I think guix and stagex may be the only existing distros that bootstrap rust all the way from source</span></div><div class="line" id="143856"><span class="nick" style="color:#2e2a4a"><a href="#143856" label="[14:38:56]">&lt;Googulator&gt;</a></span><span class="message">there's also an overlay for Gentoo to do it</span></div><div class="line" id="144021"><span class="nick" style="color:#389600"><a href="#144021" label="[14:40:21]">&lt;vasi&gt;</a></span><span class="message">Oh fascinating, I can't seem to find that overlay via google. Got a link?</span></div><div class="line" id="144057"><span class="nick" style="color:#389600"><a href="#144057" label="[14:40:57]">&lt;vasi&gt;</a></span><span class="message">this one? <a rel="nofollow" href="https://gitlab.com/stikonas/gentoo-bootstrap">https://gitlab.com/stikonas/gentoo-bootstrap</a> </span></div><div class="line" id="144205"><span class="nick" style="color:#389600"><a href="#144205" label="[14:42:05]">&lt;vasi&gt;</a></span><span class="message">whooa it's actually been integrated upstream? ok, i take it back, guix + stagex + gentoo as well</span></div><div class="line" id="144227"><span class="nick" style="color:#2e2a4a"><a href="#144227" label="[14:42:27]">&lt;Googulator&gt;</a></span><span class="message">Yes, it seems so...</span></div><div class="line" id="144234"><span class="nick" style="color:#2e2a4a"><a href="#144234" label="[14:42:34]">&lt;Googulator&gt;</a></span><span class="message">I wonder if any distro has the new mrustc</span></div><div class="line" id="144245"><span class="nick" style="color:#2e2a4a"><a href="#144245" label="[14:42:45]">&lt;Googulator&gt;</a></span><span class="message">which can start from 1.74</span></div><div class="line" id="144420"><span class="nick" style="color:#389600"><a href="#144420" label="[14:44:20]">&lt;vasi&gt;</a></span><span class="message">isn't it likely that the Fedora SPEC files have circular dependencies? that's why you can't build eg: Debian from source easily</span></div><div class="line" id="144504"><span class="nick" style="color:#389600"><a href="#144504" label="[14:45:04]">&lt;vasi&gt;</a></span><span class="message">The Azure Linux folks had to explicitly decide an order for their bootstrap toolchain</span></div><div class="line" id="144635"><span class="nick" style="color:#2e2a4a"><a href="#144635" label="[14:46:35]">&lt;Googulator&gt;</a></span><span class="message">anyway, AzL has Rust 1.75 and 1.86 currently, with 1.84 and 1.85 available in past git commits - that means, we could even do the bootstrap within the build system by adding mrustc and 1.74, and then daisy-chaining them with dependencies</span></div><div class="line" id="144654"><span class="nick" style="color:#2e2a4a"><a href="#144654" label="[14:46:54]">&lt;Googulator&gt;</a></span><span class="message">interestingly, the Azure dependency graph isn't cycle-free</span></div><div class="line" id="144727"><span class="nick" style="color:#2e2a4a"><a href="#144727" label="[14:47:27]">&lt;Googulator&gt;</a></span><span class="message">instead, there's actually a cycle resolution stage early in the build, which I don't fully understand atm</span></div><div class="line" id="144740"><span class="nick" style="color:#2e2a4a"><a href="#144740" label="[14:47:40]">&lt;Googulator&gt;</a></span><span class="message">that cycle resolution stage is also what appears to use upstream dependency information</span></div><div class="line" id="144916"><span class="nick" style="color:#389600"><a href="#144916" label="[14:49:16]">&lt;vasi&gt;</a></span><span class="message">you mean in the toolchain construction, eg here? <a rel="nofollow" href="https://github.com/microsoft/azurelinux/blob/3.0/toolkit/scripts/toolchain/container/toolchain_initial_chroot_setup.sh">https://github.com/microsoft/azurelinux/blob/3.0/toolkit/scripts/toolchain/container/toolchain_initial_chroot_setup.sh</a> </span></div><div class="line" id="144930"><span class="nick" style="color:#389600"><a href="#144930" label="[14:49:30]">&lt;vasi&gt;</a></span><span class="message">or in the actual package builder somehow?</span></div><div class="line" id="145007"><span class="nick" style="color:#2e2a4a"><a href="#145007" label="[14:50:07]">&lt;Googulator&gt;</a></span><span class="message">It runs right before package build</span></div><div class="line" id="145013"><span class="nick" style="color:#2e2a4a"><a href="#145013" label="[14:50:13]">&lt;Googulator&gt;</a></span><span class="message">After the toolchain is done</span></div><div class="line" id="145023"><span class="nick" style="color:#2e2a4a"><a href="#145023" label="[14:50:23]">&lt;Googulator&gt;</a></span><span class="message">BTW, looks like AzL's upstream is openSUSE: <a rel="nofollow" href="https://github.com/microsoft/azurelinux/pull/11295#discussion_r2044799554">https://github.com/microsoft/azurelinux/pull/11295#discussion_r2044799554</a> </span></div><div class="line" id="145046"><span class="nick" style="color:#2e2a4a"><a href="#145046" label="[14:50:46]">&lt;Googulator&gt;</a></span><span class="message">makes sense given the historic cozy relationship between MS and Novell</span></div><div class="line" id="145216"><span class="nick" style="color:#389600"><a href="#145216" label="[14:52:16]">&lt;vasi&gt;</a></span><span class="message">this thing? <a rel="nofollow" href="https://github.com/microsoft/azurelinux/blob/3.0/toolkit/tools/internal/pkggraph/pkggraph.go#L1406C97-L1406C100">https://github.com/microsoft/azurelinux/blob/3.0/toolkit/tools/internal/pkggraph/pkggraph.go#L1406C97-L1406C100</a> </span></div><div class="line" id="145236"><span class="nick" style="color:#389600"><a href="#145236" label="[14:52:36]">&lt;vasi&gt;</a></span><span class="message">it says it resolves cycles using packages from &quot;PMC&quot; (ie: &quot;packages.microsoft.com&quot;, binaries)</span></div><div class="line" id="145305"><span class="nick" style="color:#389600"><a href="#145305" label="[14:53:05]">&lt;vasi&gt;</a></span><span class="message">i hope that doesn't mean yet another source of random binaries</span></div><div class="line" id="145345"><span class="nick" style="color:#2e2a4a"><a href="#145345" label="[14:53:45]">&lt;Googulator&gt;</a></span><span class="message">It only appears to use the package metadata from the upstream repo there</span></div><div class="line" id="145536"><span class="nick" style="color:#389600"><a href="#145536" label="[14:55:36]">&lt;vasi&gt;</a></span><span class="message">`fixCyclesWithExistingRPMS` notes that it only looks for upstream prebuilts if RESOLVE_CYCLES_FROM_UPSTREAM is set, ok</span></div><div class="line" id="145835"><span class="nick" style="color:#2e2a4a"><a href="#145835" label="[14:58:35]">&lt;Googulator&gt;</a></span><span class="message">yes, and that's off by default, and cannot be enabled if DISABLED_UPSTREAM_REPOS=y</span></div><div class="line" id="145846"><span class="nick" style="color:#2e2a4a"><a href="#145846" label="[14:58:46]">&lt;Googulator&gt;</a></span><span class="message">IGNORE_VERSION_TO_RESOLVE_SELFDEP is also off by default</span></div><div class="line" id="145920"><span class="nick" style="color:#2e2a4a"><a href="#145920" label="[14:59:20]">&lt;Googulator&gt;</a></span><span class="message">it still does use upstream Provides: information to work around undeclared Provides: entries</span></div><div class="line" id="150028"><span class="nick" style="color:#2e2a4a"><a href="#150028" label="[15:00:28]">&lt;Googulator&gt;</a></span><span class="message">RPM has support for autodetecting provided libraries, pkg-config entries, etc. - this has the unfortunate effect that if you rely on it, the binary package will &quot;know&quot; what it can provide, but its source package won't</span></div><div class="line" id="150036"><span class="nick" style="color:#2e2a4a"><a href="#150036" label="[15:00:36]">&lt;Googulator&gt;</a></span><span class="message">a misfeature if you ask me :)</span></div><div class="line" id="150319"><span class="nick" style="color:#2e2a4a"><a href="#150319" label="[15:03:19]">&lt;Googulator&gt;</a></span><span class="message">at the very least, undeclared provides should be a warning</span></div><div class="line" id="162306"><span class="nick" style="color:#80b1d3"><a href="#162306" label="[16:23:06]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Googulator: Gentoo indeed starts from 1.74</span></div><div class="line" id="164348"><span class="nick" style="color:#2e2a4a"><a href="#164348" label="[16:43:48]">&lt;Googulator&gt;</a></span><span class="message">looks like I figured out what MS did to resolve dependency cycles</span></div><div class="line" id="164410"><span class="nick" style="color:#2e2a4a"><a href="#164410" label="[16:44:10]">&lt;Googulator&gt;</a></span><span class="message">it seems they have a rule that &quot;every dependency cycle must have at least one node that's part of the toolchain&quot;</span></div><div class="line" id="164522"><span class="nick" style="color:#2e2a4a"><a href="#164522" label="[16:45:22]">&lt;Googulator&gt;</a></span><span class="message">and then the Grapher golang tool transforms the cycle A-&gt;B-&gt;C-&gt;A to A::toolchain-&gt;B-&gt;C-&gt;A::final</span></div><div class="line" id="164604"><span class="nick" style="color:#2e2a4a"><a href="#164604" label="[16:46:04]">&lt;Googulator&gt;</a></span><span class="message">and if there's a new cycle, they bootstrap one package in it and add it to the toolchain</span></div><div class="line" id="165539"><span class="nick" style="color:#389600"><a href="#165539" label="[16:55:39]">&lt;vasi&gt;</a></span><span class="message">They also seem to break mutual-runtime-dependencies, see fixIntraSpecCycle</span></div><br /></div></body></html>

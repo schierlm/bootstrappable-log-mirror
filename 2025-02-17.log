@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-02-17.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="064426"><span class="nick" style="color:#389600"><a href="#064426" label="[06:44:26]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Stikonas, oriansj: cc_* can only use bootstrappable.c/h from M2libc, right?</span></div><div class="line" id="100047"><span class="nick" style="color:#389600"><a href="#100047" label="[10:00:47]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: yes</span></div><div class="line" id="120323"><span class="nick" style="color:#8dd3c7"><a href="#120323" label="[12:03:23]">&lt;oriansj&gt;</a></span><span class="message">it is quite limited by design (makes it fast to port and easy to reason about but dog slow in terms of generated output)</span></div><div class="line" id="175514"><span class="nick" style="color:#389600"><a href="#175514" label="[17:55:14]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; gtker: while you are here, at some point we tried to look at prefix/postfix ++/--. It might be that we were hitting similar kind of corner cases as you when you looked at pointer arithmetic.</span></div><div class="line" id="182846"><span class="nick" style="color:#389600"><a href="#182846" label="[18:28:46]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Andrius Štikonas: Yeah, I'm dreading having to implement it because I'm pretty sure it's going to be painful. At the very least a post/prefix operator as a statement would be equivalent to &quot;a += 1&quot; so that's going to be easy but when it's mixed with all kinds of expressions I predict pain</span></div><div class="line" id="182921"><span class="nick" style="color:#389600"><a href="#182921" label="[18:29:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; oriansj: Has it been ported to the assembly languages or do they use the C code?</span></div><div class="line" id="182929"><span class="nick" style="color:#389600"><a href="#182929" label="[18:29:29]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Exactly... All those corner cases are painful in M2-Planet</span></div><div class="line" id="182957"><span class="nick" style="color:#389600"><a href="#182957" label="[18:29:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; cc_* are all written in assembly</span></div><div class="line" id="183030"><span class="nick" style="color:#389600"><a href="#183030" label="[18:30:30]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Hence, we want it really simple</span></div><div class="line" id="183054"><span class="nick" style="color:#389600"><a href="#183054" label="[18:30:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; But when compiling M2-Planet with cc_* we can use the expanded stdlib?</span></div><div class="line" id="183102"><span class="nick" style="color:#389600"><a href="#183102" label="[18:31:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; No</span></div><div class="line" id="183126"><span class="nick" style="color:#389600"><a href="#183126" label="[18:31:26]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Do we use an assembly version of bootstrappable.c?</span></div><div class="line" id="183143"><span class="nick" style="color:#389600"><a href="#183143" label="[18:31:43]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; No, there isn't</span></div><div class="line" id="183202"><span class="nick" style="color:#389600"><a href="#183202" label="[18:32:02]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; bootstrappable.c is C with inline  assembly</span></div><div class="line" id="183231"><span class="nick" style="color:#389600"><a href="#183231" label="[18:32:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Or is it bootstrap.c ... I might be mixing them up</span></div><div class="line" id="183253"><span class="nick" style="color:#389600"><a href="#183253" label="[18:32:53]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Anyway cc_* is written in assembly, so no C lib needed</span></div><div class="line" id="183305"><span class="nick" style="color:#389600"><a href="#183305" label="[18:33:05]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; We use it to build M2</span></div><div class="line" id="183313"><span class="nick" style="color:#389600"><a href="#183313" label="[18:33:13]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; That uses simple libc</span></div><div class="line" id="183340"><span class="nick" style="color:#389600"><a href="#183340" label="[18:33:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; We actually need simple libc until we replace M0 with M1</span></div><div class="line" id="183356"><span class="nick" style="color:#389600"><a href="#183356" label="[18:33:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; After that we can use full M2libc</span></div><div class="line" id="183440"><span class="nick" style="color:#389600"><a href="#183440" label="[18:34:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; So we could use the full libc to build M2-Planet?</span></div><div class="line" id="184054"><span class="nick" style="color:#389600"><a href="#184054" label="[18:40:54]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Is M2 the same as M2-Planet? 🤔</span></div><div class="line" id="184940"><span class="nick" style="color:#389600"><a href="#184940" label="[18:49:40]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Well, we build M2-Planet twice</span></div><div class="line" id="184956"><span class="nick" style="color:#389600"><a href="#184956" label="[18:49:56]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; First with cc_* and assembly tools</span></div><div class="line" id="185015"><span class="nick" style="color:#389600"><a href="#185015" label="[18:50:15]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; In stage0-posix this is outputted to M2 binary</span></div><div class="line" id="185031"><span class="nick" style="color:#389600"><a href="#185031" label="[18:50:31]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; The we migrate to fully C toolchain</span></div><div class="line" id="185057"><span class="nick" style="color:#389600"><a href="#185057" label="[18:50:57]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; (Also build blood-elf for some minimal debug info)</span></div><div class="line" id="185116"><span class="nick" style="color:#389600"><a href="#185116" label="[18:51:16]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; And use M2 binary to rebuild M2-Planet</span></div><div class="line" id="185129"><span class="nick" style="color:#389600"><a href="#185129" label="[18:51:29]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; New binary is called M2-Planet</span></div><div class="line" id="185209"><span class="nick" style="color:#389600"><a href="#185209" label="[18:52:09]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; Ah, OK, that makes sense</span></div><div class="line" id="185229"><span class="nick" style="color:#389600"><a href="#185229" label="[18:52:29]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; M2 is slower</span></div><div class="line" id="185244"><span class="nick" style="color:#389600"><a href="#185244" label="[18:52:44]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Since it was built with just minimal bootstrap c library</span></div><div class="line" id="185309"><span class="nick" style="color:#389600"><a href="#185309" label="[18:53:09]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; No buffering in I/O and other goodies...</span></div><div class="line" id="185438"><span class="nick" style="color:#389600"><a href="#185438" label="[18:54:38]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;gtker&gt; But they have the same features?</span></div><div class="line" id="192801"><span class="nick" style="color:#8dd3c7"><a href="#192801" label="[19:28:01]">&lt;oriansj&gt;</a></span><span class="message">gtker: it is built from the same source code and minus some subtle behavior differences, M2 and M2-Planet should produce idential outputs</span></div><div class="line" id="192840"><span class="nick" style="color:#8dd3c7"><a href="#192840" label="[19:28:40]">&lt;oriansj&gt;</a></span><span class="message">(which are exceptionally rare but can occur and are a bitch to find)</span></div><div class="line" id="203220"><span class="nick" style="color:#2e2a4a"><a href="#203220" label="[20:32:20]">&lt;stikonas&gt;</a></span><span class="message">oriansj: by the way, with that unxz thing, turns out riscv32 is also not working, I just didn't see segfault because it existed with non-zero exit status before segfault (but after unpacking .tar file). So something is wrong on both rv32 and rv64 :(</span></div><br /></div></body></html>

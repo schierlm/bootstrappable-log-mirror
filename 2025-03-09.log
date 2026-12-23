@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-03-09.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="145855"><span class="nick" style="color:#389600"><a href="#145855" label="[14:58:55]">&lt;evrial&gt;</a></span><span class="message">Hi all, I have a serious question: which compilers was built from scratch to be auditable with minimal moving parts, are we in position to build Firefox with them now or no?</span></div><div class="line" id="150158"><span class="nick" style="color:#389600"><a href="#150158" label="[15:01:58]">&lt;evrial&gt;</a></span><span class="message">Or calculate attack surface of supply chain of building Firefox</span></div><div class="line" id="155806"><span class="nick" style="color:#8dd3c7"><a href="#155806" label="[15:58:06]">&lt;janneke&gt;</a></span><span class="message">evrial: GNU Guix implemented the full source bootstrap and include Icecate (a free version of Firefox)</span></div><div class="line" id="155840"><span class="nick" style="color:#8dd3c7"><a href="#155840" label="[15:58:40]">&lt;janneke&gt;</a></span><span class="message">*includes</span></div><div class="line" id="155859"><span class="nick" style="color:#8dd3c7"><a href="#155859" label="[15:58:59]">&lt;janneke&gt;</a></span><span class="message">*Icecat -- /me has problems typing today!</span></div><div class="line" id="155934"><span class="nick" style="color:#389600"><a href="#155934" label="[15:59:34]">&lt;evrial&gt;</a></span><span class="message">but it uses GCC and glibc in the chain?</span></div><div class="line" id="160001"><span class="nick" style="color:#389600"><a href="#160001" label="[16:00:01]">&lt;evrial&gt;</a></span><span class="message">I'm questioning viability of those in future</span></div><div class="line" id="160012"><span class="nick" style="color:#8dd3c7"><a href="#160012" label="[16:00:12]">&lt;janneke&gt;</a></span><span class="message">yes, of course; it uses a fully bootstrapped gcc and glibc</span></div><div class="line" id="160046"><span class="nick" style="color:#389600"><a href="#160046" label="[16:00:46]">&lt;evrial&gt;</a></span><span class="message">those are some of the complex parts of the chain</span></div><div class="line" id="160129"><span class="nick" style="color:#8dd3c7"><a href="#160129" label="[16:01:29]">&lt;janneke&gt;</a></span><span class="message">sure, blindly trusting a binary gcc is much less complex</span></div><div class="line" id="160525"><span class="nick" style="color:#389600"><a href="#160525" label="[16:05:25]">&lt;evrial&gt;</a></span><span class="message">but building those takes many stages of previous versions?</span></div><div class="line" id="160633"><span class="nick" style="color:#389600"><a href="#160633" label="[16:06:33]">&lt;evrial&gt;</a></span><span class="message">so the attack surface sums up</span></div><div class="line" id="160808"><span class="nick" style="color:#8dd3c7"><a href="#160808" label="[16:08:08]">&lt;janneke&gt;</a></span><span class="message">yes, and no</span></div><div class="line" id="160941"><span class="nick" style="color:#8dd3c7"><a href="#160941" label="[16:09:41]">&lt;janneke&gt;</a></span><span class="message">icecat built in guix with gcc-14 is pretty much comparable with icecat built in, say, debian with gcc-14</span></div><div class="line" id="160951"><span class="nick" style="color:#8dd3c7"><a href="#160951" label="[16:09:51]">&lt;janneke&gt;</a></span><span class="message">gcc-14 still passed all its tests</span></div><div class="line" id="161023"><span class="nick" style="color:#8dd3c7"><a href="#161023" label="[16:10:23]">&lt;janneke&gt;</a></span><span class="message">the difference being that you can *inspect* all source that was used to build guix's gcc-14</span></div><div class="line" id="161101"><span class="nick" style="color:#389600"><a href="#161101" label="[16:11:01]">&lt;evrial&gt;</a></span><span class="message">yes that's what I care, inspection and redundant moving parts</span></div><div class="line" id="161104"><span class="nick" style="color:#8dd3c7"><a href="#161104" label="[16:11:04]">&lt;janneke&gt;</a></span><span class="message">whereas (say) debian's gcc-14 was built using a non-inspectable binary</span></div><div class="line" id="161142"><span class="nick" style="color:#8dd3c7"><a href="#161142" label="[16:11:42]">&lt;janneke&gt;</a></span><span class="message">you choose, have the possiblily to inspect, or not have it</span></div><div class="line" id="161230"><span class="nick" style="color:#8dd3c7"><a href="#161230" label="[16:12:30]">&lt;janneke&gt;</a></span><span class="message">debian's gcc-14 *also* has history of being built with previous versions</span></div><div class="line" id="161308"><span class="nick" style="color:#389600"><a href="#161308" label="[16:13:08]">&lt;evrial&gt;</a></span><span class="message">yes sure that's better than nothing, but you have to inspect more than single version of compiler</span></div><div class="line" id="161333"><span class="nick" style="color:#389600"><a href="#161333" label="[16:13:33]">&lt;evrial&gt;</a></span><span class="message">that's why I'm questioning it's future</span></div><div class="line" id="161333"><span class="nick" style="color:#8dd3c7"><a href="#161333" label="[16:13:33]">&lt;janneke&gt;</a></span><span class="message">to assume that guix's gcc-14 has a &quot;larger attack surface&quot; than debian's is ridiculous</span></div><div class="line" id="161411"><span class="nick" style="color:#8dd3c7"><a href="#161411" label="[16:14:11]">&lt;janneke&gt;</a></span><span class="message">right, if your'e saying: we as a bootstrappable community have more work to do, then: agreed</span></div><div class="line" id="161434"><span class="nick" style="color:#8dd3c7"><a href="#161434" label="[16:14:34]">&lt;janneke&gt;</a></span><span class="message">we just like to prioritize our work :)</span></div><div class="line" id="161602"><span class="nick" style="color:#389600"><a href="#161602" label="[16:16:02]">&lt;evrial&gt;</a></span><span class="message">absolutely. I only care about bare minimum of moving parts and simplicity of audit</span></div><div class="line" id="161627"><span class="nick" style="color:#389600"><a href="#161627" label="[16:16:27]">&lt;evrial&gt;</a></span><span class="message">but complier devs think other way</span></div><div class="line" id="161721"><span class="nick" style="color:#8dd3c7"><a href="#161721" label="[16:17:21]">&lt;janneke&gt;</a></span><span class="message">yeah</span></div><div class="line" id="175621"><span class="nick" style="color:#2e2a4a"><a href="#175621" label="[17:56:21]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; cosinusoidally: I've just restarted the bridge, hopefullyl it is back</span></div><div class="line" id="183851"><span class="nick" style="color:#2e2a4a"><a href="#183851" label="[18:38:51]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;cosinusoidally&gt; thanks</span></div><div class="line" id="235139"><span class="nick" style="color:#6b8072"><a href="#235139" label="[23:51:39]">&lt;stikonas&gt;</a></span><span class="message">gtker: I think that initialization lists PR would fail on RISC-V..</span></div><br /></div></body></html>

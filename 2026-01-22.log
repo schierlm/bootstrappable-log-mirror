@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2026-01-22.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="010239"><span class="nick" style="color:#389600"><a href="#010239" label="[01:02:39]">&lt;mwette&gt;</a></span><span class="message">Does mes handle the cond form with a guard? -- `(cond ((foo) (lambda (a b) a) =&gt; (lambda (a b) ...)))'</span></div><div class="line" id="015322"><span class="nick" style="color:#389600"><a href="#015322" label="[01:53:22]">&lt;mwette&gt;</a></span><span class="message">^ Here (foo) returns multiple values, by the way.</span></div><div class="line" id="070734"><span class="nick" style="color:#8dd3c7"><a href="#070734" label="[07:07:34]">&lt;janneke&gt;</a></span><span class="message">mwette: ah, no, mes doesn't have that yet</span></div><div class="line" id="070926"><span class="nick" style="color:#8dd3c7"><a href="#070926" label="[07:09:26]">&lt;janneke&gt;</a></span><span class="message">it has only =&gt; in the two term clause</span></div><div class="line" id="071030"><span class="nick" style="color:#8dd3c7"><a href="#071030" label="[07:10:30]">&lt;janneke&gt;</a></span><span class="message">but this doesn't seem so hard to support?</span></div><div class="line" id="071100"><span class="nick" style="color:#8dd3c7"><a href="#071100" label="[07:11:00]">&lt;janneke&gt;</a></span><span class="message">match was much more problematic, as mes only has syntax rules, and that's slooowww on mes</span></div><div class="line" id="071417"><span class="nick" style="color:#8dd3c7"><a href="#071417" label="[07:14:17]">&lt;janneke&gt;</a></span><span class="message">here's COND <a rel="nofollow" href="https://cgit.git.savannah.gnu.org/cgit/mes.git/tree/mes/module/mes/base.mes#n105">https://cgit.git.savannah.gnu.org/cgit/mes.git/tree/mes/module/mes/base.mes#n105</a> </span></div><div class="line" id="071430"><span class="nick" style="color:#8dd3c7"><a href="#071430" label="[07:14:30]">&lt;janneke&gt;</a></span><span class="message">(we don't have quasiquote here just yet :)</span></div><div class="line" id="120923"><span class="nick" style="color:#2e2a4a"><a href="#120923" label="[12:09:23]">&lt;aleksih&gt;</a></span><span class="message">Thanks, I was also able to build a working tcc-bootstrappable for x86_64 by applying a few patches on top of tcc-bootstrappable and mes-libc. I will try and send them over to the mailing list this month, except for those that are already effective on the wip branch of course. It would have been smart of me to check that branch earlier</span></div><div class="line" id="121001"><span class="nick" style="color:#2e2a4a"><a href="#121001" label="[12:10:01]">&lt;aleksih&gt;</a></span><span class="message">Right now I'm looking at potentially porting mescc to aarch64</span></div><div class="line" id="140520"><span class="nick" style="color:#8dd3c7"><a href="#140520" label="[14:05:20]">&lt;janneke&gt;</a></span><span class="message">aleksih: ah right, and great</span></div><div class="line" id="144318"><span class="nick" style="color:#389600"><a href="#144318" label="[14:43:18]">&lt;mwette&gt;</a></span><span class="message">janneke: OK.  Thanks.</span></div><div class="line" id="151301"><span class="nick" style="color:#6b8072"><a href="#151301" label="[15:13:01]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; aleksih: was it good enough to rebuild itself?</span></div><div class="line" id="151359"><span class="nick" style="color:#6b8072"><a href="#151359" label="[15:13:59]">&lt;matrix_bridge&gt;</a></span><span class="message">&lt;Andrius Štikonas&gt; Last I tried without any patches i could build tcc-mes but it was a bit crashy and it could only compile parts of meslibc/tcc</span></div><div class="line" id="155936"><span class="nick" style="color:#2e2a4a"><a href="#155936" label="[15:59:36]">&lt;aleksih&gt;</a></span><span class="message">Yes, I've been working on two different Nix-driven bootstraps. One is Auxolotl, where I have this entangled patchset. Here's the tinycc-boot-relevant part: <a rel="nofollow" href="https://git.auxolotl.org/auxolotl/foundation/pulls/22/files#diff-7a384a1ffffa3fb908f49b38621a0a2b995de8d0">https://git.auxolotl.org/auxolotl/foundation/pulls/22/files#diff-7a384a1ffffa3fb908f49b38621a0a2b995de8d0</a> </span></div><div class="line" id="160013"><span class="nick" style="color:#2e2a4a"><a href="#160013" label="[16:00:13]">&lt;aleksih&gt;</a></span><span class="message">And the other is on nixpkgs, where I have GitHub pull request 479322 open, and it does seem to work well enough</span></div><div class="line" id="160119"><span class="nick" style="color:#2e2a4a"><a href="#160119" label="[16:01:19]">&lt;aleksih&gt;</a></span><span class="message">The auxolotl bootstrap has riscv64 and x86_64 support entangled, whereas on my nixpkgs PR it's focused around x86_64</span></div><div class="line" id="160208"><span class="nick" style="color:#2e2a4a"><a href="#160208" label="[16:02:08]">&lt;aleksih&gt;</a></span><span class="message">Oh to be specific, nixpkgs pull request #469294 is the delta from i686-linux support to x86_64-linux support</span></div><div class="line" id="191714"><span class="nick" style="color:#80b1d3"><a href="#191714" label="[19:17:14]">&lt;GNUtoo&gt;</a></span><span class="message">Hi, I found that: <a rel="nofollow" href="https://nlnet.nl/project/Ada-bootstrap/">https://nlnet.nl/project/Ada-bootstrap/</a>  , does someone has more details. I'm mostly interested in tracking the status.</span></div><div class="line" id="192133"><span class="nick" style="color:#80b1d3"><a href="#192133" label="[19:21:33]">&lt;GNUtoo&gt;</a></span><span class="message">The question has been answered in #guix, I only found #bootstrappable after asking in Guix</span></div><div class="line" id="192142"><span class="nick" style="color:#80b1d3"><a href="#192142" label="[19:21:42]">&lt;GNUtoo&gt;</a></span><span class="message">Sorry for the noise</span></div><div class="line" id="201443"><span class="nick" style="color:#6d2462"><a href="#201443" label="[20:14:43]">&lt;stikonas&gt;</a></span><span class="message">GNUtoo: I haven't seen more details about ada bootstrap either</span></div><div class="line" id="201548"><span class="nick" style="color:#6d2462"><a href="#201548" label="[20:15:48]">&lt;stikonas&gt;</a></span><span class="message">hmm, looks like efraim is working on it</span></div><div class="line" id="224203"><span class="nick" style="color:#80b1d3"><a href="#224203" label="[22:42:03]">&lt;GNUtoo&gt;</a></span><span class="message">yes, indeed</span></div><div class="line" id="224225"><span class="nick" style="color:#80b1d3"><a href="#224225" label="[22:42:25]">&lt;GNUtoo&gt;</a></span><span class="message">This is the repository URL: <a rel="nofollow" href="https://git.sr.ht/~efraim/AdaEd">https://git.sr.ht/~efraim/AdaEd</a> </span></div><div class="line" id="234514"><span class="nick" style="color:#234e69"><a href="#234514" label="[23:45:14]">&lt;aggi&gt;</a></span><span class="message">it's done, moved my main development host onto linux-2.4/tinycc into production!</span></div><div class="line" id="234522"><span class="nick" style="color:#234e69"><a href="#234522" label="[23:45:22]">&lt;aggi&gt;</a></span><span class="message">runtime testing passed with major programs/services</span></div><div class="line" id="234534"><span class="nick" style="color:#234e69"><a href="#234534" label="[23:45:34]">&lt;aggi&gt;</a></span><span class="message">lighttpd.static up and running, dnsmasq/dhcp, tor-proxy, mutt/gpg, ssh, nfs, self-hosting compilation - all passed</span></div><div class="line" id="234607"><span class="nick" style="color:#234e69"><a href="#234607" label="[23:46:07]">&lt;aggi&gt;</a></span><span class="message">it's remarkable insofar, because it is most recent software-versions still which can transition towards either linux2 or linux5 sysv abi</span></div><div class="line" id="234614"><span class="nick" style="color:#234e69"><a href="#234614" label="[23:46:14]">&lt;aggi&gt;</a></span><span class="message">with either gcc, or TinyCC!</span></div><div class="line" id="234727"><span class="nick" style="color:#234e69"><a href="#234727" label="[23:47:27]">&lt;aggi&gt;</a></span><span class="message">had to backport/debug a few more drivers: 100mbps usb-ethernet ax8872 is stable, realtek gigabit ethernet is working too now, sata/ahci</span></div><div class="line" id="235242"><span class="nick" style="color:#234e69"><a href="#235242" label="[23:52:42]">&lt;aggi&gt;</a></span><span class="message">which means, at the bootstrapping-stage of TinyCC/musl being available a complete distribution can be spawn</span></div><div class="line" id="235325"><span class="nick" style="color:#234e69"><a href="#235325" label="[23:53:25]">&lt;aggi&gt;</a></span><span class="message">with decent hardware support from linux-2.4, and alot of software/development-utilities</span></div><br /></div></body></html>

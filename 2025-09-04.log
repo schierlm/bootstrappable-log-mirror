@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head><title>IRC channel logs</title><style>html {
+  background: #fdfdfd;
+}
+
+h1 {
+  font-weight: 300;
+}
+
+h2 {
+  font-weight: 200;
+}
+
+h3 {
+  padding: .5em 0;
+  border-top: 3px dotted #ddd;
+  margin-bottom: 0;
+}
+
+form {
+  width: 400px;
+  display: flex;
+}
+
+input {
+  width: 100%;
+  display: flex;
+  border-radius: .25em 0 0 .25em;
+  border: 1px solid #aaa;
+  border-right: 0;
+  padding: 0.5em;
+}
+
+button {
+  display: flex;
+  border-radius: 0 .25em .25em 0;
+  background-color: #007bff;
+  border: 1px solid #007bff;
+  padding: .5em;
+  cursor: pointer;
+  color: white;
+}
+
+button:hover {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h4 {
+  margin-bottom: .5em;
+}
+
+table td {
+  padding: 0.75em;
+}
+
+table tr:hover {
+  background: #eee;
+}
+
+.year {
+  display: table;
+}
+
+.month {
+  display: table-cell;
+  padding-right: 1em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nick {
+  padding-right: 0.6rem;
+  font-weight: bold;
+  text-align: right;
+  width: 13rem;
+  display: table-cell;
+}
+
+.nick a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.message {
+  display: table-cell;
+  padding-left: 0.6rem;
+  border-left: 2px solid #333;
+}
+
+.notice {
+  color: #859900;
+  font-style: italic;
+}
+
+.line {
+  line-height: 1.8rem;
+  display: table;
+}
+
+#logs {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+</style></head><body><h1>IRC channel logs</h1><h2>2025-09-04.log</h2><p><a href="/bootstrappable">back to list of logs</a></p><div id="logs"><div class="line" id="045606"><span class="nick" style="color:#389600"><a href="#045606" label="[04:56:06]">&lt;vasi&gt;</a></span><span class="message">I tried to reproduce the Azure Linux bootstrap, but wasn't able to yet: <a rel="nofollow" href="https://codeberg.org/vasi/bootstrappable-distros/issues/1">https://codeberg.org/vasi/bootstrappable-distros/issues/1</a> </span></div><div class="line" id="045658"><span class="nick" style="color:#389600"><a href="#045658" label="[04:56:58]">&lt;vasi&gt;</a></span><span class="message">One observation is that few distros support x86 nowadays, so there's an awkward gap between live-bootstrap's 32-bit userland and bootstrapping a distro</span></div><div class="line" id="045758"><span class="nick" style="color:#389600"><a href="#045758" label="[04:57:58]">&lt;vasi&gt;</a></span><span class="message">I noted some existing projects that attempt to go from l-b to a native userland here: <a rel="nofollow" href="https://codeberg.org/vasi/bootstrappable-distros/issues/1#issuecomment-6885061">https://codeberg.org/vasi/bootstrappable-distros/issues/1#issuecomment-6885061</a>  But would love to know if others have seen anything more suitable</span></div><div class="line" id="091912"><span class="nick" style="color:#8dd3c7"><a href="#091912" label="[09:19:12]">&lt;stikonas&gt;</a></span><span class="message">vasi: probabl the better option would be to extend bootstrap to x86_64</span></div><div class="line" id="091948"><span class="nick" style="color:#8dd3c7"><a href="#091948" label="[09:19:48]">&lt;stikonas&gt;</a></span><span class="message">it shouldn't be that much work</span></div><div class="line" id="092046"><span class="nick" style="color:#8dd3c7"><a href="#092046" label="[09:20:46]">&lt;stikonas&gt;</a></span><span class="message">but we also don't have that many people who have worked on hex-&gt;gcc bootstrap, so progress is slow</span></div><div class="line" id="144801"><span class="nick" style="color:#2e2a4a"><a href="#144801" label="[14:48:01]">&lt;Googulator&gt;</a></span><span class="message">vasi: I almost forgot that I first installed pcre2 by mistake instead of pcre, then reverted to pcre 1 to make grep -P work, but didn't clean up pcre2 - turns out, something else does need pcre2</span></div><div class="line" id="144938"><span class="nick" style="color:#2e2a4a"><a href="#144938" label="[14:49:38]">&lt;Googulator&gt;</a></span><span class="message">as for Go, I originally built all versions except 1.23 with a 32-bit kernel, then built and booted the 64-bit kernel, and then built 1.23</span></div><div class="line" id="145002"><span class="nick" style="color:#2e2a4a"><a href="#145002" label="[14:50:02]">&lt;Googulator&gt;</a></span><span class="message">But probably just building 1.23 with the exact command I listed should help</span></div><div class="line" id="223152"><span class="nick" style="color:#389600"><a href="#223152" label="[22:31:52]">&lt;vasi&gt;</a></span><span class="message">the commands you have listed say GOARCH=386</span></div><div class="line" id="223208"><span class="nick" style="color:#389600"><a href="#223208" label="[22:32:08]">&lt;vasi&gt;</a></span><span class="message">also did you have to install ncurses for `tic` like i did?</span></div><div class="line" id="223227"><span class="nick" style="color:#389600"><a href="#223227" label="[22:32:27]">&lt;vasi&gt;</a></span><span class="message">maybe i'll try building x64 Go and seeing if that works better</span></div><div class="line" id="223241"><span class="nick" style="color:#2e2a4a"><a href="#223241" label="[22:32:41]">&lt;Googulator&gt;</a></span><span class="message">...tic?</span></div><div class="line" id="223355"><span class="nick" style="color:#389600"><a href="#223355" label="[22:33:55]">&lt;vasi&gt;</a></span><span class="message">See one of the errors i posted here: <a rel="nofollow" href="https://codeberg.org/vasi/bootstrappable-distros/issues/1#issuecomment-6885001">https://codeberg.org/vasi/bootstrappable-distros/issues/1#issuecomment-6885001</a>  (search for &quot;run_tic.sh&quot;). It's trying to run the `tic` command as part of building ncurses in the toolchain, but we're cross-compiling so it doesn't realize it can use the just-built version of ncurses, and tries to use the one on the system</span></div><div class="line" id="223635"><span class="nick" style="color:#2e2a4a"><a href="#223635" label="[22:36:35]">&lt;Googulator&gt;</a></span><span class="message">oh right - turns out I did try to install ncurses as a dependency for rpm, but while it appeared to install, rpm would continue to complain that it couldn't find ncurses, so I just passed `-DWITH_READLINE=off` to cmake to skip the ncurses dependency, and never recorded ncurses as part of the bootstrap chain</span></div><div class="line" id="223646"><span class="nick" style="color:#2e2a4a"><a href="#223646" label="[22:36:46]">&lt;Googulator&gt;</a></span><span class="message">so tic is actually installed on my system, yes</span></div><div class="line" id="223656"><span class="nick" style="color:#2e2a4a"><a href="#223656" label="[22:36:56]">&lt;Googulator&gt;</a></span><span class="message">I just never realized something does use it</span></div><div class="line" id="223718"><span class="nick" style="color:#2e2a4a"><a href="#223718" label="[22:37:18]">&lt;Googulator&gt;</a></span><span class="message">as I had to disable readline (which depends on ncurses) in both rpm and parted</span></div><div class="line" id="223813"><span class="nick" style="color:#2e2a4a"><a href="#223813" label="[22:38:13]">&lt;Googulator&gt;</a></span><span class="message">GOARCH=386 might have been just a copy-paste error, except on the last build</span></div><div class="line" id="223907"><span class="nick" style="color:#8dd3c7"><a href="#223907" label="[22:39:07]">&lt;stikonas&gt;</a></span><span class="message">well, it would be good to add ncurses and readline to live-bootstrap too...</span></div><div class="line" id="223939"><span class="nick" style="color:#2e2a4a"><a href="#223939" label="[22:39:39]">&lt;Googulator&gt;</a></span><span class="message">also, I didn't want to include ncurses in the chain, if at all possible, because it requires autoconf-dickey to regenerate ./configure</span></div><div class="line" id="223941"><span class="nick" style="color:#8dd3c7"><a href="#223941" label="[22:39:41]">&lt;stikonas&gt;</a></span><span class="message">well, it's not strictly required for bootstrap but a lot of built tools have very poor command editing capabilities (e.g. bash or python)</span></div><div class="line" id="224014"><span class="nick" style="color:#2e2a4a"><a href="#224014" label="[22:40:14]">&lt;Googulator&gt;</a></span><span class="message">and autoconf-dickey, in turn, also has its own configure script, which in turn can only be regenerated with, you guessed it, itself!</span></div><div class="line" id="224131"><span class="nick" style="color:#2e2a4a"><a href="#224131" label="[22:41:31]">&lt;Googulator&gt;</a></span><span class="message">That makes it impossible to include ncurses while maintaining a strict ban on pregenerated files</span></div><div class="line" id="224220"><span class="nick" style="color:#8dd3c7"><a href="#224220" label="[22:42:20]">&lt;stikonas&gt;</a></span><span class="message">oh yeah, I saw that autoconf-dickey when I briefly checked ncurses (for live-bootstrap) but I didn't get to anything useful</span></div><div class="line" id="224239"><span class="nick" style="color:#2e2a4a"><a href="#224239" label="[22:42:39]">&lt;Googulator&gt;</a></span><span class="message">vasi: did you find a way to bootstrap autoconf-dickey? or did you just use its pregen configure script?</span></div><div class="line" id="224336"><span class="nick" style="color:#389600"><a href="#224336" label="[22:43:36]">&lt;vasi&gt;</a></span><span class="message">i just used the pregen script</span></div><div class="line" id="224417"><span class="nick" style="color:#389600"><a href="#224417" label="[22:44:17]">&lt;vasi&gt;</a></span><span class="message">i figure since the azure toolchain builds ncurses, and i assume uses pregen configure, we're not really losing anything?</span></div><div class="line" id="224433"><span class="nick" style="color:#389600"><a href="#224433" label="[22:44:33]">&lt;vasi&gt;</a></span><span class="message">just changing at which point our ban on pregen files ends</span></div><div class="line" id="224434"><span class="nick" style="color:#2e2a4a"><a href="#224434" label="[22:44:34]">&lt;Googulator&gt;</a></span><span class="message">yeah, that's not gonna pass muster for live-bootstrap inclusion, especially in the wake of xz</span></div><div class="line" id="224441"><span class="nick" style="color:#8dd3c7"><a href="#224441" label="[22:44:41]">&lt;stikonas&gt;</a></span><span class="message">Googulator: hmm, just trying now</span></div><div class="line" id="224449"><span class="nick" style="color:#8dd3c7"><a href="#224449" label="[22:44:49]">&lt;stikonas&gt;</a></span><span class="message">does it not just work with normal autoconf?</span></div><div class="line" id="224456"><span class="nick" style="color:#389600"><a href="#224456" label="[22:44:56]">&lt;vasi&gt;</a></span><span class="message">it does not</span></div><div class="line" id="224502"><span class="nick" style="color:#8dd3c7"><a href="#224502" label="[22:45:02]">&lt;stikonas&gt;</a></span><span class="message">I ran autoconf-2.72 on it</span></div><div class="line" id="224504"><span class="nick" style="color:#8dd3c7"><a href="#224504" label="[22:45:04]">&lt;stikonas&gt;</a></span><span class="message">and it seems to work</span></div><div class="line" id="224512"><span class="nick" style="color:#2e2a4a"><a href="#224512" label="[22:45:12]">&lt;Googulator&gt;</a></span><span class="message">no, and Dickey explicitly doesn't want it to work</span></div><div class="line" id="224528"><span class="nick" style="color:#389600"><a href="#224528" label="[22:45:28]">&lt;vasi&gt;</a></span><span class="message">it _runs_, but it leaves some junk un-substituted in several files, so it fails when you get to `make`</span></div><div class="line" id="224533"><span class="nick" style="color:#2e2a4a"><a href="#224533" label="[22:45:33]">&lt;Googulator&gt;</a></span><span class="message">he has a long running beef with autotools maintainers</span></div><div class="line" id="224542"><span class="nick" style="color:#8dd3c7"><a href="#224542" label="[22:45:42]">&lt;stikonas&gt;</a></span><span class="message">oh I see</span></div><div class="line" id="224551"><span class="nick" style="color:#8dd3c7"><a href="#224551" label="[22:45:51]">&lt;stikonas&gt;</a></span><span class="message">hmm, is it in git?</span></div><div class="line" id="224604"><span class="nick" style="color:#8dd3c7"><a href="#224604" label="[22:46:04]">&lt;stikonas&gt;</a></span><span class="message">I should try to build from there, maybe fewer pregenerated files...</span></div><div class="line" id="224631"><span class="nick" style="color:#8dd3c7"><a href="#224631" label="[22:46:31]">&lt;stikonas&gt;</a></span><span class="message">hmm, looks like it's not...</span></div><div class="line" id="224806"><span class="nick" style="color:#8dd3c7"><a href="#224806" label="[22:48:06]">&lt;stikonas&gt;</a></span><span class="message">hmm, strange but I can't reproduce those errors</span></div><div class="line" id="224811"><span class="nick" style="color:#2e2a4a"><a href="#224811" label="[22:48:11]">&lt;Googulator&gt;</a></span><span class="message"> <a rel="nofollow" href="https://salsa.debian.org/joachim-guest/autoconf-dickey">https://salsa.debian.org/joachim-guest/autoconf-dickey</a>  this is the best I could find</span></div><div class="line" id="224826"><span class="nick" style="color:#2e2a4a"><a href="#224826" label="[22:48:26]">&lt;Googulator&gt;</a></span><span class="message">also, I don't think live-bootstrap has 2.72</span></div><div class="line" id="224838"><span class="nick" style="color:#8dd3c7"><a href="#224838" label="[22:48:38]">&lt;stikonas&gt;</a></span><span class="message">I used <a rel="nofollow" href="https://invisible-island.net/datafiles/release/autoconf.tar.gz">https://invisible-island.net/datafiles/release/autoconf.tar.gz</a> </span></div><div class="line" id="224841"><span class="nick" style="color:#8dd3c7"><a href="#224841" label="[22:48:41]">&lt;stikonas&gt;</a></span><span class="message">then rm configure</span></div><div class="line" id="224843"><span class="nick" style="color:#8dd3c7"><a href="#224843" label="[22:48:43]">&lt;stikonas&gt;</a></span><span class="message">autoconf-2.72</span></div><div class="line" id="224851"><span class="nick" style="color:#8dd3c7"><a href="#224851" label="[22:48:51]">&lt;stikonas&gt;</a></span><span class="message">Googulator: no, we probably didn't add 2.72</span></div><div class="line" id="224908"><span class="nick" style="color:#8dd3c7"><a href="#224908" label="[22:49:08]">&lt;stikonas&gt;</a></span><span class="message">but it should be easy enough (I just used whatever was default in my Gentoo system)</span></div><div class="line" id="224928"><span class="nick" style="color:#2e2a4a"><a href="#224928" label="[22:49:28]">&lt;Googulator&gt;</a></span><span class="message">is autoconf alone sufficient here? don't we need autoreconf?</span></div><div class="line" id="224941"><span class="nick" style="color:#8dd3c7"><a href="#224941" label="[22:49:41]">&lt;stikonas&gt;</a></span><span class="message">there is no Makefile.am there</span></div><div class="line" id="224943"><span class="nick" style="color:#8dd3c7"><a href="#224943" label="[22:49:43]">&lt;stikonas&gt;</a></span><span class="message">but let's check</span></div><div class="line" id="224957"><span class="nick" style="color:#2e2a4a"><a href="#224957" label="[22:49:57]">&lt;Googulator&gt;</a></span><span class="message">Because IIRC it's in some other part of autoreconf that it goes all wrong (aclocal, perhaps)</span></div><div class="line" id="225011"><span class="nick" style="color:#8dd3c7"><a href="#225011" label="[22:50:11]">&lt;stikonas&gt;</a></span><span class="message">hmm, maybe we need aclocal...</span></div><div class="line" id="225023"><span class="nick" style="color:#8dd3c7"><a href="#225023" label="[22:50:23]">&lt;stikonas&gt;</a></span><span class="message">oh, maybe that's why</span></div><div class="line" id="225039"><span class="nick" style="color:#2e2a4a"><a href="#225039" label="[22:50:39]">&lt;Googulator&gt;</a></span><span class="message">also, Dickey's words: &quot;The configure script which I generate and deliver with my programs is what I have tested. The script is portable. There is no need to regenerate it, unless someone finds an error in the script. The number of people who want to run autoreconf is orders of magnitude larger than those who provide useful patches for the configure</span></div><div class="line" id="225039"><span class="nick" style="color:#2e2a4a"><a href="#225039" label="[22:50:39]">&lt;Googulator&gt;</a></span><span class="message">script.&quot;</span></div><div class="line" id="225104"><span class="nick" style="color:#2e2a4a"><a href="#225104" label="[22:51:04]">&lt;Googulator&gt;</a></span><span class="message">...someone tell this guy about the Xz hack...</span></div><div class="line" id="225204"><span class="nick" style="color:#8dd3c7"><a href="#225204" label="[22:52:04]">&lt;stikonas&gt;</a></span><span class="message">anyway, it's aclocal that breaks something</span></div><div class="line" id="225210"><span class="nick" style="color:#8dd3c7"><a href="#225210" label="[22:52:10]">&lt;stikonas&gt;</a></span><span class="message">autoconf itself seems to work</span></div><div class="line" id="225449"><span class="nick" style="color:#2e2a4a"><a href="#225449" label="[22:54:49]">&lt;Googulator&gt;</a></span><span class="message"> <a rel="nofollow" href="https://github.com/ThomasDickey/autoconf-252-snapshots">https://github.com/ThomasDickey/autoconf-252-snapshots</a>  this is the best we have for a Git repo</span></div><div class="line" id="225532"><span class="nick" style="color:#2e2a4a"><a href="#225532" label="[22:55:32]">&lt;Googulator&gt;</a></span><span class="message">he does his development in RCS, which he explicitly refuses to publish as-is</span></div><div class="line" id="225647"><span class="nick" style="color:#8dd3c7"><a href="#225647" label="[22:56:47]">&lt;stikonas&gt;</a></span><span class="message">perhaps some older version of aclocal would work, haven't tried them...</span></div><div class="line" id="225804"><span class="nick" style="color:#8dd3c7"><a href="#225804" label="[22:58:04]">&lt;stikonas&gt;</a></span><span class="message">Googulator: actually I don't think we need to run aclocall</span></div><div class="line" id="225819"><span class="nick" style="color:#8dd3c7"><a href="#225819" label="[22:58:19]">&lt;stikonas&gt;</a></span><span class="message">this is a perfectly fine and readable file <a rel="nofollow" href="https://github.com/ThomasDickey/autoconf-252-snapshots/blob/master/aclocal.m4">https://github.com/ThomasDickey/autoconf-252-snapshots/blob/master/aclocal.m4</a> </span></div><div class="line" id="225836"><span class="nick" style="color:#8dd3c7"><a href="#225836" label="[22:58:36]">&lt;stikonas&gt;</a></span><span class="message">I don't think anybody can complain that it is pregenerated</span></div><div class="line" id="225852"><span class="nick" style="color:#8dd3c7"><a href="#225852" label="[22:58:52]">&lt;stikonas&gt;</a></span><span class="message">so yes, autoreconf doesn't work on it</span></div><div class="line" id="225908"><span class="nick" style="color:#8dd3c7"><a href="#225908" label="[22:59:08]">&lt;stikonas&gt;</a></span><span class="message">but I think we can rebuild relevant files with gnu autoconf</span></div><div class="line" id="230808"><span class="nick" style="color:#2e2a4a"><a href="#230808" label="[23:08:08]">&lt;Googulator&gt;</a></span><span class="message">right, that aclocal.m4 appears to be handwritten, looking at the official GNU Autoconf Git history</span></div><div class="line" id="230852"><span class="nick" style="color:#2e2a4a"><a href="#230852" label="[23:08:52]">&lt;Googulator&gt;</a></span><span class="message">see <a rel="nofollow" href="https://github.com/autotools-mirror/autoconf/commit/10b394d34f740362d2beefa0102b33ac6a287a95#diff-d05beee91e3fb3e91d08b841553b74a24b9cfb9f3d238314e53229f2cf416475">https://github.com/autotools-mirror/autoconf/commit/10b394d34f740362d2beefa0102b33ac6a287a95#diff-d05beee91e3fb3e91d08b841553b74a24b9cfb9f3d238314e53229f2cf416475</a>  where one generated by aclocal.m4 got replaced by a handwritten version (slightly mangled by some kind of VCS import)</span></div><br /></div></body></html>
